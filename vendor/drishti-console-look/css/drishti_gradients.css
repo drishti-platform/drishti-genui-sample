@@ -1,0 +1,148 @@
+/*
+ * Project Drishti · Any data. Any domain. One grammar.
+ *
+ * Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+ * All rights reserved.
+ *
+ * PROPRIETARY AND CONFIDENTIAL.
+ *
+ * This file is the confidential and proprietary property of Ashutosh Sinha.
+ * Unauthorised copying, use, modification, distribution or disclosure of this
+ * file, via any medium, is strictly prohibited except with the express prior
+ * written permission of the copyright holder.
+ *
+ * See the LICENSE file in the root of this repository for the full terms.
+ */
+/*
+ * Gradients: every theme gets depth from its own two gradient colours (--d-grad-from, --d-grad-to), mixed lightly
+ * into its chrome. Only chrome is graded (the page, the top bar, headers, buttons, titles); panel bodies, tables and
+ * numbers stay on solid surfaces, so the contrast every theme is tested for is unchanged.
+ */
+
+/* the page: a soft diagonal wash from one theme colour to the other */
+body {
+  background:
+    radial-gradient(1200px 600px at 0% 0%, color-mix(in srgb, var(--d-grad-from) var(--g-page, 18%), transparent), transparent 62%),
+    radial-gradient(1000px 700px at 100% 100%, color-mix(in srgb, var(--d-grad-to) var(--g-page, 18%), transparent), transparent 62%),
+    var(--d-bg);
+  background-attachment: fixed;
+}
+
+/* the top bar: glass over the wash, with a thin gradient rule underneath */
+.tbar {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--d-grad-from) var(--g-bar, 22%), var(--d-bg)), var(--d-bg) 45%,
+    color-mix(in srgb, var(--d-grad-to) var(--g-bar, 22%), var(--d-bg)));
+  border-bottom: 0;
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--d-border) 60%, transparent);
+}
+.tbar::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px; pointer-events: none;
+  background: linear-gradient(90deg, var(--d-grad-from), var(--d-grad-to));
+  opacity: .75;
+}
+.tbar-brand span {
+  background: linear-gradient(90deg, var(--d-grad-from), var(--d-grad-to));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+
+/* the view header and panel headers: a tint that fades out, over solid surfaces */
+.vhead {
+  background: linear-gradient(120deg, color-mix(in srgb, var(--d-grad-from) var(--g-head, 16%), var(--d-bg-2)), var(--d-bg-2) 55%,
+    color-mix(in srgb, var(--d-grad-to) var(--g-head, 16%), var(--d-bg-2)));
+}
+.pnl { box-shadow: 0 1px 0 color-mix(in srgb, var(--d-grad-to) 12%, transparent), 0 8px 24px -18px color-mix(in srgb, var(--d-grad-from) 40%, transparent); }
+.pnl-h {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--d-grad-from) var(--g-pnl, 14%), var(--d-surface)), color-mix(in srgb, var(--d-grad-to) 4%, var(--d-surface)) 75%);
+  border-top-left-radius: var(--d-radius-6); border-top-right-radius: var(--d-radius-6);
+}
+.pnl-h h3::before {
+  content: ""; display: inline-block; width: 3px; height: .95em; margin-right: var(--d-sp-8); vertical-align: -.1em; border-radius: var(--d-radius-2);
+  background: linear-gradient(180deg, var(--d-grad-from), var(--d-grad-to));
+}
+
+/* titles: gradient text on large headings only (never on figures) */
+.adm > h1, .thome > h1, .help-hero h1, .login-box h1 {
+  background: linear-gradient(90deg, var(--d-grad-from), var(--d-grad-to));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.ws-h { border-image: linear-gradient(90deg, var(--d-grad-from), transparent 60%) 1; }
+
+/* accent controls: a gradient between the theme's button fill and its stronger shade, under the fill's own label. Only --d-fill and
+   --d-fill-strong: test_contrast checks --d-on-fill on both, so a theme with its own fill (Crimson Terminal's deep crimson) keeps it (QA2-03) */
+.btn-accent, .btn-pill.btn-accent {
+  background: linear-gradient(135deg, var(--d-fill), var(--d-fill-strong));
+  color: var(--d-on-fill);
+  border: 0;
+}
+.btn-accent:hover, .btn-pill.btn-accent:hover {
+  background: linear-gradient(135deg, var(--d-fill-strong), var(--d-fill));
+  color: var(--d-on-fill);
+}
+.pill {
+  border-color: transparent;
+  background: linear-gradient(var(--d-bg-2), var(--d-bg-2)) padding-box, linear-gradient(90deg, var(--d-grad-from), var(--d-grad-to)) border-box;
+  border: 1px solid transparent;
+}
+.strip-i dd.emph {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--d-grad-from) 22%, var(--d-emph-bg)), var(--d-emph-bg));
+}
+.hl-badge.hl-ok { box-shadow: 0 0 0 1px color-mix(in srgb, var(--d-grad-to) 25%, transparent); }
+
+/* people who prefer less: keep the solid look */
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  body { background: var(--d-bg); }
+  .tbar, .vhead, .pnl-h { background: var(--d-bg-2); }
+  .tbar-brand span, .adm > h1, .thome > h1, .help-hero h1, .login-box h1 { background: none; color: var(--d-ink); }
+}
+@media print {
+  body, .vhead, .pnl-h { background: var(--d-paper) !important; }
+  .pnl-h h3::before, .tbar::after { display: none; }
+}
+
+/* the top bar is full at laptop widths: the clock and desk name give way first (the clock is also in the footer) */
+
+/* How strongly each theme mixes its gradient colours into the chrome. A light page needs more of a colour to show it,
+   and so do near-black themes whose colours are dark; the defaults above suit the blue-black themes. */
+:root[data-theme="light"], :root[data-theme="crimson"], :root[data-theme="blue"], :root[data-theme="green"] { --g-page: 30%; --g-bar: 34%; --g-head: 26%; --g-pnl: 22%; }
+:root[data-theme="crimson-dark"] { --g-page: 36%; --g-bar: 42%; --g-head: 32%; --g-pnl: 26%; }
+:root[data-theme="terminal-green"] { --g-page: 32%; --g-bar: 38%; --g-head: 28%; --g-pnl: 24%; }   /* terminal-crimson and terminal-blue keep the defaults */
+:root[data-theme="wallstreet"] { --g-page: 22%; --g-bar: 28%; --g-head: 22%; --g-pnl: 18%; }
+
+
+/* Links inside tables are underlined (dotted), so an id that opens its entity reads as a link in every theme, also
+   where the theme's link colour sits close to its text colour (crimson). */
+.tbl td a.lnk, .tbl td a[href^="/v/"] { text-decoration: underline dotted; text-underline-offset: 3px;
+  text-decoration-color: color-mix(in srgb, currentColor 55%, transparent); }
+.tbl td a.lnk:hover, .tbl td a[href^="/v/"]:hover { text-decoration-style: solid; }
+/* A web address in a cell (a headline's link) opens in a new tab and is cut with an ellipsis; the full address is its title. */
+.tbl td a.lnk.ext { display: inline-block; max-width: 18em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: bottom; }
+
+/* Crimson, crimson dark, blue and green, as in Maya and Sajha: a solid navigation gradient (crimson-deep → crimson → indigo) with white
+   text and icons, and deep-crimson headings. The command line, the date box and the menus keep their own light grounds. */
+:root:is([data-theme^="crimson"], [data-theme="blue"], [data-theme="green"]) .tbar { background: linear-gradient(90deg, var(--d-nav-from), var(--d-nav-via) 55%, var(--d-nav-to)); color: var(--d-on-band); border-bottom-color: transparent; }
+:root:is([data-theme^="crimson"], [data-theme="blue"], [data-theme="green"]) .tbar .tbar-brand, :root:is([data-theme^="crimson"], [data-theme="blue"], [data-theme="green"]) .tbar .tbar-brand *, :root:is([data-theme^="crimson"], [data-theme="blue"], [data-theme="green"]) .tbar .tbar-menu-btn,
+:root:is([data-theme^="crimson"], [data-theme="blue"], [data-theme="green"]) .tbar .tbar-tools .tool, :root:is([data-theme^="crimson"], [data-theme="blue"], [data-theme="green"]) .tbar .tbar-tools .theme-btn, :root:is([data-theme^="crimson"], [data-theme="blue"], [data-theme="green"]) .tbar .uname { color: var(--d-on-band); }
+:root:is([data-theme^="crimson"], [data-theme="blue"], [data-theme="green"]) .tbar .tbar-menu-btn:hover, :root:is([data-theme^="crimson"], [data-theme="blue"], [data-theme="green"]) .tbar .tbar-menu-btn.show,
+:root:is([data-theme^="crimson"], [data-theme="blue"], [data-theme="green"]) .tbar .tbar-tools .tool:hover, :root:is([data-theme^="crimson"], [data-theme="blue"], [data-theme="green"]) .tbar .tbar-tools .tool.show { background: var(--d-band-hover); color: var(--d-on-band); }
+:root:is([data-theme^="crimson"], [data-theme="blue"], [data-theme="green"]) .tbar .tbar-menu-btn.active { background: var(--d-band-pressed); color: var(--d-on-band); box-shadow: inset 0 -3px 0 var(--d-on-band); }
+:root:is([data-theme^="crimson"], [data-theme="blue"], [data-theme="green"]) .tbar .tbar-menu-btn:focus-visible, :root:is([data-theme^="crimson"], [data-theme="blue"], [data-theme="green"]) .tbar .tool:focus-visible { outline-color: var(--d-on-band); }
+:root:is([data-theme^="crimson"], [data-theme="blue"], [data-theme="green"]) main h1, :root:is([data-theme^="crimson"], [data-theme="blue"], [data-theme="green"]) main h2 { color: var(--d-accent-strong); }
+:root:is([data-theme^="crimson"], [data-theme="blue"], [data-theme="green"]) .tbar .tbar-menu-btn.active::after, :root:is([data-theme^="crimson"], [data-theme="blue"], [data-theme="green"]) .tbar .tbar-menu-btn.show::after { background: var(--d-on-band); }
+:root:is([data-theme^="crimson"], [data-theme="blue"], [data-theme="green"]) .tbar .tbar-name small { color: var(--d-on-band); -webkit-text-fill-color: var(--d-on-band); opacity: .95; }
+:root:is([data-theme^="crimson"], [data-theme="blue"], [data-theme="green"]) .tbar .brand-mark { color: var(--d-on-band); }
+:root:is([data-theme^="crimson"], [data-theme="blue"], [data-theme="green"]) .tbar .brand-mark .eye { stroke: var(--d-on-band); }   /* the eye's outline is ink elsewhere: white on a coloured bar */
+
+
+/* The public pages' bar (landing, About, Help signed out) in the same colours as the top bar: the theme's gradient, white text,
+   the logo white; the accent button turns white with the accent as its text so it stands out on the band. */
+:root:is([data-theme^="crimson"], [data-theme="blue"], [data-theme="green"]) .nav-public { background: linear-gradient(90deg, var(--d-nav-from), var(--d-nav-via) 55%, var(--d-nav-to)); backdrop-filter: none; border-bottom-color: transparent; color: var(--d-on-band); }
+:root:is([data-theme^="crimson"], [data-theme="blue"], [data-theme="green"]) .nav-public :is(.brand, .brand > span, .links > a, .pub-user-btn, .uname, .theme-btn) { color: var(--d-on-band); -webkit-text-fill-color: var(--d-on-band); }
+:root:is([data-theme^="crimson"], [data-theme="blue"], [data-theme="green"]) .nav-public .brand-mark, :root:is([data-theme^="crimson"], [data-theme="blue"], [data-theme="green"]) .nav-public .brand-mark .eye { color: var(--d-on-band); stroke: var(--d-on-band); }
+:root:is([data-theme^="crimson"], [data-theme="blue"], [data-theme="green"]) .nav-public .links > a:hover { color: var(--d-on-band); opacity: .85; }
+:root:is([data-theme^="crimson"], [data-theme="blue"], [data-theme="green"]) .nav-public .links > a.btn-accent { background: var(--d-paper); color: var(--d-band-button-ink); -webkit-text-fill-color: var(--d-band-button-ink); }
+:root:is([data-theme^="crimson"], [data-theme="blue"], [data-theme="green"]) .nav-public :is(.btn-ghost, .theme-btn) { border-color: var(--d-band-edge); background: transparent; }
+:root:is([data-theme^="crimson"], [data-theme="blue"], [data-theme="green"]) .nav-public .pub-user-btn:hover { background: var(--d-band-hover); }
+/* the business date on the coloured bar: a white field with dark figures, like the command line (blue, green and crimson drew it
+   unreadable on the gradient) */
+:root:is([data-theme^="crimson"], [data-theme="blue"], [data-theme="green"]) .tbar .di-was-asof-date .di-control { background: var(--d-paper); color: var(--d-band-field-ink); -webkit-text-fill-color: var(--d-band-field-ink); border-color: var(--d-band-field-edge); color-scheme: light; }
+:root:is([data-theme^="crimson"], [data-theme="blue"], [data-theme="green"]) .tbar .asof-past .di-was-asof-date .di-control { background: var(--d-band-past-bg); color: var(--d-band-past-ink); -webkit-text-fill-color: var(--d-band-past-ink); border-color: var(--d-band-past-edge); }

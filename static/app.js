@@ -16,17 +16,15 @@ let examples = [];
 let last = null;
 
 function toast(text, tone) {
-  const t = el('div', 'toast', text); if (tone) t.dataset.tone = tone;
+  const t = el('div', 'gtoast', text); if (tone) t.dataset.tone = tone;
   $('toasts').appendChild(t); setTimeout(() => t.remove(), 4500);
 }
 
-// ---- theme and settings -----------------------------------------------------------------------------------------------------------
-function applyTheme(v) { if (v) document.documentElement.dataset.theme = v; else delete document.documentElement.dataset.theme; }
-applyTheme(store.get('genui-theme') || '');
+// ---- settings (the theme is the chrome's: static/chrome.js) -----------------------------------------------------------------------------------------------------------
 
 async function loadConfig() {
   const c = await (await fetch('/api/config')).json();
-  document.title = c.product; $('product').textContent = c.product; $('tagline').textContent = c.tagline;
+  document.title = c.product;
   $('asof').textContent = `as of ${c.as_of}`;
   showCompiler(c.compiler);
 }
@@ -47,10 +45,7 @@ async function refreshActions() {
   for (const x of a.slice(-8).reverse()) ul.appendChild(el('li', null, `${x.at} ${x.action} ${JSON.stringify(x.detail.effect || {})}`));
 }
 
-$('settings-btn').addEventListener('click', () => { refreshActions(); $('settings').showModal(); });
 $('compiler-chip').addEventListener('click', () => { refreshActions(); $('settings').showModal(); });
-$('theme').value = store.get('genui-theme') || '';
-$('theme').addEventListener('change', (e) => { applyTheme(e.target.value); store.set('genui-theme', e.target.value); });
 for (const r of document.querySelectorAll('input[name=cs]')) {
   r.addEventListener('change', async () => {
     const res = await fetch('/api/compiler', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ server: r.value }) });
@@ -148,6 +143,18 @@ function pre(obj) { const p = el('pre', 'json'); p.textContent = JSON.stringify(
 
 $('ask-form').addEventListener('submit', (e) => { e.preventDefault(); const q = $('q').value.trim(); if (q) ask(q); });
 $('back').addEventListener('click', () => { $('result').hidden = true; $('start').hidden = false; });
+
+// ---- the top bar's menus: each item names its action (data-action) ---------------------------------------------------------------
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('[data-action]');
+  if (!a) return;
+  e.preventDefault();
+  const act = a.dataset.action;
+  if (act === 'examples') { $('result').hidden = true; $('start').hidden = false; }
+  else if (act === 'settings') { refreshActions(); $('settings').showModal(); }
+  else if (act.startsWith('tab-') && !$('result').hidden) showTab(act.slice(4));
+  else if (act.startsWith('tab-')) toast('Ask a question first: there is no answer to show yet.', 'warn');
+});
 $('copy').addEventListener('click', async () => {
   try { await navigator.clipboard.writeText($('sutra-src').textContent); toast('Sutra copied', 'ok'); } catch (e) { toast('Copy is not allowed here; select the text instead', 'warn'); }
 });

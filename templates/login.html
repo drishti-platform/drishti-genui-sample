@@ -1,0 +1,18 @@
+{# Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved. #}
+{% extends "base.html" %}
+{% block title %}Sign in · {{ product }}{% endblock %}
+{% block screen %}login{% endblock %}
+{% block content %}
+<div class="login">
+  <form method="post" action="/login" class="login-box" autocomplete="on">
+    <h1>Sign in</h1>
+    {% if error %}<p class="pnl-err" role="alert">{{ error }}</p>{% endif %}
+    <p class="pnl-note" data-demo-note>Demo credential: user <b>admin</b>, password <b>admin123</b>. It is a sample login in <code>config.yaml</code> (<code>auth.users</code>): change it before anyone else can reach this app.</p>
+    <input type="hidden" name="next" value="{{ next }}">
+    <input type="hidden" name="token" value="{{ token }}">
+    <label for="lu">User</label><input id="lu" name="user" class="cmd-input" autocomplete="username" required autofocus{% if user_value %} value="{{ user_value }}"{% endif %}>
+    <label for="lp">Password</label><input id="lp" name="password" type="password" class="cmd-input" autocomplete="current-password" required>
+    <button type="submit" class="btn-pill btn-accent" data-sign-in>Sign in</button>
+  </form>
+</div>
+{% endblock %}

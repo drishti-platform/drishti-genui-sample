@@ -1,0 +1,55 @@
+{# Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved. #}
+{# The top bar, after the console's: the brand, the question box where the command line is, the business date and compiler chips, menus as mega-panels, quiet tools (theme, person). #}
+{% from "_macros.html" import brand_mark %}
+<header class="tbar" role="banner">
+ <div class="tbar-row1">
+  <a class="tbar-brand" href="/" aria-label="{{ product }} home">{{ brand_mark("brand-mark") }}
+    <span class="tbar-name"><span id="product">{{ product }}</span></span></a>
+
+  <div class="tbar-find">
+  {% if ask %}<form class="cmd" id="ask-form" role="search" autocomplete="off" data-command>
+    <label class="visually-hidden" for="q">Your question</label>
+    <div class="cmd-box">
+      <span class="cmd-prompt mono" aria-hidden="true">&gt;</span>
+      <input id="q" name="q" class="cmd-input" type="text" maxlength="400" spellcheck="false" placeholder="Ask a risk question, e.g. Why did the Rates desk VaR jump yesterday?">
+    </div>
+  </form>
+  <button type="submit" form="ask-form" class="tbar-find-btn" id="ask-btn" title="Ask" aria-label="Ask"><i class="bi bi-arrow-return-left" aria-hidden="true"></i></button>{% endif %}
+  <div class="asof" title="The mock business date">
+    <span class="asof-date mono" id="asof">as of {{ as_of }}</span>
+    <button type="button" class="chip chip-btn" id="compiler-chip" title="Where check_sutra compiles: open the settings"></button>
+  </div>
+  </div>
+
+  <nav class="tbar-menus" aria-label="Main">
+  {% for m in menus %}
+    <div class="dropdown tbar-menu">
+      <button class="tbar-menu-btn" type="button" data-bs-toggle="dropdown" data-bs-display="static" aria-expanded="false" title="{{ m.label }}">
+        <i class="bi bi-{{ m.icon }}" aria-hidden="true"></i><span class="tbar-menu-l">{{ m.label }}</span></button>
+      <div class="dropdown-menu mega-panel cols-1">
+        <div class="mega-col">
+          <div class="mega-title">{{ m.title }}</div>
+          {% for it in m['items'] %}<a class="mega-item" href="{{ it.href }}"{% if it.action %} data-action="{{ it.action }}"{% endif %}>
+            <span class="mega-icon"><i class="bi bi-{{ it.icon }}" aria-hidden="true"></i></span>
+            <span class="mega-text"><span class="mega-label">{{ it.label }}</span><span class="mega-desc">{{ it.desc }}</span></span></a>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  {% endfor %}
+  </nav>
+
+  <div class="tbar-tools">
+    {% include "_theme_menu.html" %}
+    <div class="dropdown">
+      <button class="tool user" type="button" data-bs-toggle="dropdown" aria-expanded="false" title="{{ user.display }}">
+        <span class="avatar" aria-hidden="true">{{ user.initial }}</span><span class="uname">{{ user.display }}</span></button>
+      <div class="dropdown-menu dropdown-menu-end user-menu">
+        <div class="user-menu-h"><div class="fw-semibold">{{ user.display }}</div><div class="text-muted-d">{{ user.name }}</div></div>
+        <div class="dropdown-divider"></div>
+        <form method="post" action="/logout" class="m-0"><button type="submit" class="dropdown-item" data-sign-out><i class="bi bi-box-arrow-right" aria-hidden="true"></i> Sign out</button></form>
+      </div>
+    </div>
+  </div>
+ </div>
+</header>

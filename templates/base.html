@@ -1,0 +1,33 @@
+{# Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved. #}
+{# The page frame, after the Drishti console's base: the theme before first paint, the console look sheets, the top bar, the footer. Every name comes from the config. #}
+<!doctype html>
+<html lang="en" data-theme="{{ default_theme }}" data-default-theme="{{ default_theme }}"{% if user %} data-signed-in{% endif %}>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0e1628">
+  <meta name="referrer" content="same-origin">
+  <meta name="copyright" content="{{ copyright }}">
+  <meta name="description" content="{{ product }}: {{ tagline }}">
+  <meta name="drishti-me" content="{{ user.name if user else 'anonymous' }}">
+  <title>{% block title %}{{ product }}{% endblock %}</title>
+  <link rel="icon" href="/static/vendor/img/icons/drishti_favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/static/vendor/img/icons/drishti_apple-touch-icon.png">
+  <script src="/static/vendor/js/drishti_theme-init.js"></script>
+  <link rel="stylesheet" href="/vendor/drishti-elements/{{ elements }}/css/drishti_tokens.css">
+  <link rel="stylesheet" href="/static/vendor/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="/static/vendor/bootstrap-icons/bootstrap-icons.css">
+  {% for sheet in ('theme', 'terminal', 'layout', 'nav', 'gradients', 'controls', 'touch', 'phone') %}<link rel="stylesheet" href="/static/vendor/css/drishti_{{ sheet }}.css">
+  {% endfor %}{% block head %}{% endblock %}
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body class="{% block body_class %}{% endblock %}" data-product="{{ product }}" data-screen="{% block screen %}home{% endblock %}">
+  <a class="skip-link" href="#main">Skip to content</a>
+  {% block nav %}{% if user %}{% include "_topbar.html" %}{% else %}{% include "_nav_public.html" %}{% endif %}{% endblock %}
+  <main id="main">{% block content %}{% endblock %}</main>
+  {% include "_footer.html" %}
+  <script src="/static/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="/static/chrome.js"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

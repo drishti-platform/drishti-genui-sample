@@ -10,3 +10,13 @@ as_of: "2026-12-03"        # the mock business date (fixed, so every run answers
 seed: 20261203
 compiler:
   server: v8             # v8 | browser | auto: where check_sutra (the mock MCP) compiles a Sutra; the browser always compiles what it paints
+ui:
+  default_theme: terminal   # the theme a browser starts with (terminal, light, wallstreet, blue, green, crimson, crimson-dark, terminal-green, terminal-crimson, terminal-blue)
+auth:
+  # DEMO CREDENTIAL: admin / admin123 ships so the sample runs at once. Change it (or remove it) before anyone else can reach this app.
+  # The password is plain text on purpose (owner decision for this sample); it is compared in constant time and never logged.
+  users:
+    - {user: admin, password: admin123, display: Administrator}
+  session_minutes: 480      # a session ends this long after sign-in
+  secret: ""                # signs the session cookie; empty = a random one per start (sessions end when the app restarts)
+  secure_cookie: false      # true behind HTTPS: adds the Secure flag

@@ -1,0 +1,13 @@
+{# Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved. #}
+{% extends "base.html" %}
+{% block title %}{{ product }} board{% endblock %}
+{% block body_class %}board-only{% endblock %}
+{% block screen %}board{% endblock %}
+{% block content %}
+  <div class="bar"><h1 id="title">Board</h1><span id="meta" class="muted"></span><span id="state" class="chip" data-state="connecting">connecting</span></div>
+  <p id="problem" class="problem" hidden></p>
+  <div class="page"><rachana-view id="view" runtime="/vendor/rachana/js/bundle/rachana.runtime.js"></rachana-view></div>
+{% endblock %}
+{% block head %}<link rel="stylesheet" href="/vendor/drishti-elements/{{ elements }}/drishti-elements.css">
+  <script src="/vendor/drishti-elements/{{ elements }}/drishti-elements.js"></script>{% endblock %}
+{% block scripts %}<script type="module" src="/static/board-page.js"></script>{% endblock %}

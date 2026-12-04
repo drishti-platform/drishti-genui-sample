@@ -57,8 +57,23 @@ def served():
     t.join(timeout=5)
 
 
+def sign_in(c, user="admin", password="admin123"):
+    """Sign in through the real form (token and all); returns the response of the POST."""
+    import re
+    tok = re.search(r'name="token" value="([^"]+)"', c.get("/login").text).group(1)
+    return c.post("/login", data={"user": user, "password": password, "token": tok, "next": "/"})
+
+
 @pytest.fixture(scope="session")
 def client(served):
+    import httpx
+    with httpx.Client(base_url=served, timeout=30) as c:
+        assert sign_in(c).status_code == 303
+        yield c
+
+
+@pytest.fixture()
+def anon(served):
     import httpx
     with httpx.Client(base_url=served, timeout=30) as c:
         yield c

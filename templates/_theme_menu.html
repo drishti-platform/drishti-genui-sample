@@ -1,0 +1,10 @@
+{# Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved. #}
+<div class="dropdown">
+  <button class="theme-btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Choose theme">
+    <i class="bi bi-palette" aria-hidden="true"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    {% for t in themes %}<li><button class="dropdown-item" type="button" data-theme-choice="{{ t.id }}"><span class="swatch swatch-{{ t.id }}"></span>{{ t.label }}</button></li>
+    {% endfor %}
+  </ul>
+</div>

@@ -7,7 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SKIP = {"vendor", "__pycache__", ".pytest_cache"}
 FORBIDDEN = [
-    r"drishti-platform", r"drishti-console", r"drishti_server", r"drishti\.server", r"from drishti\b", r"import drishti\b",
+    r"drishti-platform", r"drishti-console(?!-look)", r"drishti_server", r"drishti\.server", r"from drishti\b", r"import drishti\b",
     r"\b(18480|18791|18792|17480)\b", r"drishti\.py", r"drishti\.(com|io|net|org|finance|ai)\b", r"localhost:8080", r"IdeaProjects",
 ]
 SELF = Path(__file__).name
@@ -31,19 +31,30 @@ def test_no_drishti_server_code_or_url_anywhere_but_vendor():
 
 def test_the_page_loads_nothing_from_outside():
     bad = []
-    for p in list((ROOT / "static").glob("*")):
+    for p in list((ROOT / "static").glob("*")) + list((ROOT / "templates").glob("*")):
         for m in re.finditer(r"""(?:src|href)\s*=\s*["'](https?:)?//[^"']+|url\(\s*["']?https?://|import\s*\(?\s*["']https?://|fetch\(\s*["']https?://""", p.read_text(encoding="utf-8")):
             bad.append(f"{p.name}: {m.group(0)}")
     assert not bad, bad
 
 
 def test_no_inline_script_no_eval_in_the_page():
-    for p in (ROOT / "static").glob("*.html"):
+    for p in list((ROOT / "static").glob("*.html")) + list((ROOT / "templates").glob("*.html")):
         t = p.read_text(encoding="utf-8")
         assert not re.search(r"<script(?![^>]*\bsrc=)[^>]*>\s*\S", t), p.name
         assert not re.search(r"\son[a-z]+\s*=", t), p.name
     for p in (ROOT / "static").glob("*.js"):
         assert not re.search(r"\beval\s*\(|new Function\s*\(", p.read_text(encoding="utf-8")), p.name
+
+
+def test_the_console_look_is_vendored_not_imported():
+    """The look is files under vendor/drishti-console-look/ (recorded in VENDOR.md); templates draw their own markup and name nothing
+    of the product literally."""
+    assert (ROOT / "vendor/drishti-console-look/css/drishti_nav.css").is_file()
+    assert "drishti-console-look" in (ROOT / "vendor/VENDOR.md").read_text(encoding="utf-8")
+    for p in (ROOT / "templates").glob("*.html"):
+        t = p.read_text(encoding="utf-8")
+        assert "Drishti GenUI Sample" not in t, p.name                  # the product name comes from config.yaml
+        assert "Ashutosh" not in t.replace("Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved.", ""), p.name
 
 
 def test_every_file_has_the_copyright_header():
@@ -62,9 +73,9 @@ def test_file_size_cap():
 
 
 def test_only_the_allowed_python_dependencies_are_imported():
-    allowed = {"fastapi", "uvicorn", "yaml", "jsonschema", "starlette", "pydantic"}
+    allowed = {"fastapi", "uvicorn", "yaml", "jsonschema", "starlette", "pydantic", "jinja2"}
     stdlib = {"__future__", "argparse", "asyncio", "contextlib", "dataclasses", "datetime", "difflib", "functools", "json", "math", "os", "pathlib", "queue", "random",
-              "re", "shutil", "subprocess", "sys", "threading", "time", "typing", "uuid"}
+              "re", "secrets", "hmac", "hashlib", "base64", "urllib", "shutil", "subprocess", "sys", "threading", "time", "typing", "uuid"}
     local = {"app", "drishti_rachana", "rachana_genui"}
     seen = set()
     for p in (ROOT / "app").glob("*.py"):

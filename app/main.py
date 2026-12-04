@@ -7,13 +7,14 @@ import contextlib
 import json
 import queue
 from pathlib import Path
+from urllib.parse import quote
 from typing import Any
 
 from fastapi import FastAPI, Request
-from fastapi.responses import HTMLResponse, JSONResponse, Response, StreamingResponse
+from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse, Response, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 
-from . import compiler, mcp
+from . import auth, compiler, mcp, web
 from .config import CONFIG, ELEMENTS_VERSION, ROOT, VENDOR
 
 mcp.setup()
@@ -28,7 +29,7 @@ STATIC = ROOT / "static"
 HOST = views.BankHost()
 
 CSP = ("default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; "
-       "connect-src 'self'; worker-src 'self' blob:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'")
+       "connect-src 'self'; worker-src 'self' blob:; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; object-src 'none'")
 
 
 @contextlib.asynccontextmanager
@@ -50,10 +51,28 @@ app.include_router(rdp, prefix="/rdp")
 
 
 @app.middleware("http")
+async def gate(request: Request, call_next):
+    """Everything but the health probe, the static assets and the sign-in route needs a signed-in session; a state-changing request must
+    also be same-origin (the CSRF guard). Registered before `headers`, so `headers` wraps it and the refusals carry the headers too."""
+    path = request.url.path
+    if request.method not in auth.SAFE_METHODS and not auth.same_origin(request.headers, request.headers.get("host", "")):
+        return JSONResponse({"error": "cross-site request refused"}, status_code=403)
+    if auth.is_open(path):
+        return await call_next(request)
+    session = auth.read_session(request.cookies.get(auth.COOKIE))
+    if session is None:
+        if request.method == "GET" and "text/html" in request.headers.get("accept", ""):
+            return RedirectResponse("/login?next=" + quote(path), status_code=303)
+        return JSONResponse({"error": "sign in required"}, status_code=401)
+    request.state.session = session
+    return await call_next(request)
+
+
+@app.middleware("http")
 async def headers(request: Request, call_next):
     resp = await call_next(request)
     resp.headers.setdefault("X-Content-Type-Options", "nosniff")
-    resp.headers.setdefault("Referrer-Policy", "no-referrer")
+    resp.headers.setdefault("Referrer-Policy", "same-origin")
     ctype = resp.headers.get("content-type", "")
     if ctype.startswith("text/html"):
         resp.headers["Content-Security-Policy"] = CSP
@@ -61,15 +80,45 @@ async def headers(request: Request, call_next):
     return resp
 
 
-def page(name: str) -> HTMLResponse:
-    text = (STATIC / name).read_text(encoding="utf-8")
-    return HTMLResponse(text.replace("{{product}}", CONFIG["product"]).replace("{{tagline}}", CONFIG["tagline"])
-                        .replace("{{elements}}", ELEMENTS_VERSION).replace("{{copyright}}", CONFIG["copyright"]))
+def render(request: Request, name: str, **extra) -> HTMLResponse:
+    s = getattr(request.state, "session", None)
+    return HTMLResponse(web.render(name, s, **extra))
+
+
+@app.get("/login")
+async def login_page(request: Request, next: str = "/") -> Response:
+    if auth.read_session(request.cookies.get(auth.COOKIE)):
+        return RedirectResponse(auth.safe_next(next), status_code=303)
+    return render(request, "login.html", next=auth.safe_next(next), token=auth.login_token())
+
+
+@app.post("/login")
+async def login_submit(request: Request) -> Response:
+    form = auth.parse_form(await request.body())
+    nxt = auth.safe_next(form.get("next"))
+    if not auth.login_token_ok(form.get("token", "")):
+        return render(request, "login.html", next=nxt, token=auth.login_token(), error="The sign-in form expired: try again.")
+    user = auth.check_password(form.get("user", ""), form.get("password", ""))
+    if user is None:
+        await asyncio.sleep(0.5)                     # a wrong guess costs time
+        resp = render(request, "login.html", next=nxt, token=auth.login_token(), error="Wrong user or password.", user_value=form.get("user", "")[:64])
+        resp.status_code = 401
+        return resp
+    resp = RedirectResponse(nxt, status_code=303)
+    resp.set_cookie(auth.COOKIE, auth.make_session(user), max_age=auth.minutes() * 60, httponly=True, samesite="lax", secure=auth.secure_cookie(), path="/")
+    return resp
+
+
+@app.post("/logout")
+async def logout() -> Response:
+    resp = RedirectResponse("/login", status_code=303)
+    resp.delete_cookie(auth.COOKIE, path="/", httponly=True, samesite="lax")
+    return resp
 
 
 @app.get("/")
-async def index() -> HTMLResponse:
-    return page("index.html")
+async def index(request: Request) -> HTMLResponse:
+    return render(request, "index.html", ask=True)
 
 
 @app.get("/healthz")
@@ -78,9 +127,9 @@ async def healthz() -> dict:
 
 
 @app.get("/api/config")
-async def api_config() -> dict:
+async def api_config(request: Request) -> dict:
     return {"product": CONFIG["product"], "tagline": CONFIG["tagline"], "bank": CONFIG["bank"], "as_of": CONFIG["as_of"],
-            "elements": ELEMENTS_VERSION, "compiler": compiler.status()}
+            "elements": ELEMENTS_VERSION, "user": request.state.session["u"], "compiler": compiler.status()}
 
 
 @app.get("/api/compiler")
@@ -170,10 +219,10 @@ async def api_actions() -> dict:
 
 # ---- boards ---------------------------------------------------------------------------------------------------
 @app.get("/b/{board_id}")
-async def board_page(board_id: str) -> Response:
+async def board_page(board_id: str, request: Request) -> Response:
     if kit_boards.STORE.get(board_id) is None:
         return JSONResponse({"error": "no such board (it may have expired)"}, status_code=404)
-    return page("board.html")
+    return render(request, "board.html")
 
 
 @app.get("/b/{board_id}/board.json")
@@ -216,5 +265,6 @@ async def library(name: str) -> Response:
     return JSONResponse(cat.library_files([name]))
 
 
+app.mount("/static/vendor", StaticFiles(directory=VENDOR / "drishti-console-look"), name="console-look")   # before /static: the console sheets name their fonts here
 app.mount("/static", StaticFiles(directory=STATIC), name="static")
 app.mount("/vendor", StaticFiles(directory=VENDOR), name="vendor")

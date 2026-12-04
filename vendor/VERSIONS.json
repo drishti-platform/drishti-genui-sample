@@ -11,5 +11,11 @@
     "version": "3.6.0-dev",
     "branch": "i9d/elements-parity",
     "commit": "7158cf7488141d736c1d9406901b059e86953204"
+  },
+  "console_look": {
+    "repository": "drishti (console)",
+    "path_given": "drishti-console",
+    "branch": "i9d/shell-model",
+    "commit": "4c184b46494decb4a7103c43d1f8ea220461e85c"
   }
 }

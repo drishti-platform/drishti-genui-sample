@@ -1,0 +1,9 @@
+{# Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved. #}
+<footer class="site-footer">
+  <div class="inner">
+    {% if tagline %}<p class="sf-tag">{{ tagline }}</p>{% endif %}
+    <p class="sf-links"><span class="sf-name">{{ product }}</span>{% for link in footer_links %}
+      <a href="{{ link.href }}"><i class="bi bi-{{ link.icon }}" aria-hidden="true"></i> {{ link.label }}</a>{% endfor %}</p>
+    <p class="sf-fine">{{ copyright }} Synthetic data only.</p>
+  </div>
+</footer>

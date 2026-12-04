@@ -4,6 +4,7 @@
 and only through the paths you give it):
 
     python vendor/refresh.py --rachana PATH_TO_RACHANA_CHECKOUT --elements PATH_TO_ELEMENTS_CHECKOUT [--elements-dist DIST_FOLDER]
+                             [--console-look PATH_TO_CONSOLE_CHECKOUT]
 
   --rachana         a checkout of the Rachana repository: its JavaScript bundles, runtime sources, Python package, GenUI kit, libraries
                     (core, finance, ops) and the language tables are copied under vendor/rachana/
@@ -11,6 +12,10 @@ and only through the paths you give it):
                     (cli.py pack --libs all --maps --data) are built into a scratch folder and copied, whole, under
                     vendor/drishti-elements/<version>/ (the older version folder is removed)
   --elements-dist   use a release tree already built by `cli.py dist` (and its sibling pack folder, if any) instead of building one
+
+  --console-look   a checkout of the Drishti console (its folder that holds web/): the style sheets, scripts, brand images, Bootstrap, Bootstrap
+                    Icons and fonts that draw the console's chrome and themes are copied unchanged under vendor/drishti-console-look/. Read-only
+                    on the checkout; no console code is imported (see vendor/VENDOR.md)
 
 It records what it copied (repository, branch, commit, date) in vendor/VERSIONS.json; update vendor/VENDOR.md's table from it. Nothing is
 installed and nothing is fetched from a network: both inputs are folders you already have."""
@@ -100,19 +105,50 @@ def vendor_elements(e: Path | None, dist: Path | None) -> dict:
         shutil.rmtree(scratch, ignore_errors=True)
 
 
+LOOK_CSS = ("theme", "terminal", "layout", "nav", "gradients", "controls", "touch", "phone")
+LOOK_FILES = [("web/static/js/drishti_theme-init.js", "js/drishti_theme-init.js"), ("web/static/img/drishti_mark.svg", "img/drishti_mark.svg"),
+              ("web/static/img/icons/drishti_favicon.svg", "img/icons/drishti_favicon.svg"), ("web/static/img/icons/drishti_favicon.ico", "img/icons/drishti_favicon.ico"),
+              ("web/static/img/icons/drishti_apple-touch-icon.png", "img/icons/drishti_apple-touch-icon.png")]
+LOOK_TREES = [("web/static/vendor/bootstrap", "bootstrap"), ("web/static/vendor/bootstrap-icons", "bootstrap-icons"), ("web/static/vendor/fonts", "fonts")]
+
+
+def vendor_console_look(c: Path) -> dict:
+    """The console's look (chrome style sheets, theme bootstrap script, brand images, Bootstrap, icons, fonts), copied unchanged. Served at
+    /static/vendor/ so the console sheets' own absolute font URLs (/static/vendor/fonts/...) resolve as they are."""
+    out = HERE / "drishti-console-look"
+    need = [c / "web/static/css" / f"drishti_{n}.css" for n in LOOK_CSS] + [c / s for s, _ in LOOK_FILES] + [c / s for s, _ in LOOK_TREES]
+    missing = [str(p) for p in need if not p.exists()]
+    if missing:
+        sys.exit("not a Drishti console checkout, missing: " + ", ".join(missing))
+    if out.exists():
+        shutil.rmtree(out)
+    for n in LOOK_CSS:
+        (out / "css").mkdir(parents=True, exist_ok=True)
+        shutil.copy2(c / "web/static/css" / f"drishti_{n}.css", out / "css" / f"drishti_{n}.css")
+    for src, dst in LOOK_FILES:
+        (out / dst).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(c / src, out / dst)
+    for src, dst in LOOK_TREES:
+        shutil.copytree(c / src, out / dst)
+    return {"repository": "drishti (console)", "path_given": c.name, "branch": git(c, "rev-parse", "--abbrev-ref", "HEAD"), "commit": git(c, "rev-parse", "HEAD")}
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--rachana", type=Path)
     ap.add_argument("--elements", type=Path)
     ap.add_argument("--elements-dist", type=Path)
+    ap.add_argument("--console-look", type=Path)
     a = ap.parse_args()
-    if not (a.rachana or a.elements or a.elements_dist):
-        ap.error("give --rachana and/or --elements")
+    if not (a.rachana or a.elements or a.elements_dist or a.console_look):
+        ap.error("give --rachana, --elements and/or --console-look")
     record = {"date": time.strftime("%Y-%m-%d")}
     if a.rachana:
         record["rachana"] = vendor_rachana(a.rachana.resolve())
     if a.elements or a.elements_dist:
         record["elements"] = vendor_elements(a.elements.resolve() if a.elements else None, a.elements_dist.resolve() if a.elements_dist else None)
+    if a.console_look:
+        record["console_look"] = vendor_console_look(a.console_look.resolve())
     path = HERE / "VERSIONS.json"
     old = json.loads(path.read_text()) if path.is_file() else {}
     path.write_text(json.dumps({**old, **record}, indent=2) + "\n", encoding="utf-8")

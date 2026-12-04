@@ -46,6 +46,10 @@ def test_ask_three_questions_and_the_panels_paint(served):
         page.on("pageerror", lambda e: errors.append(str(e)))
         page.add_init_script("document.addEventListener('securitypolicyviolation', e => console.error('CSP ' + e.violatedDirective + ' ' + e.blockedURI));")
         page.goto(served)
+        assert "/login" in page.url                                              # the app opens on the sign-in page
+        page.fill("#lu", "admin")
+        page.fill("#lp", "admin123")
+        page.click("[data-sign-in]")
         page.wait_for_selector("#ladder .card", timeout=15000)
         assert page.locator("#ladder .card").count() >= 10
         assert "compiler: browser" in page.inner_text("#compiler-chip")          # the mode the server runs in is shown
@@ -79,3 +83,101 @@ def test_ask_three_questions_and_the_panels_paint(served):
         assert "the page compiled on the vendored Rachana bundle" in trace         # compiler.server = browser: the verdict came from this page
         browser.close()
     assert not errors, errors
+
+
+THEMES = ["terminal", "light", "blue", "wallstreet", "green", "crimson", "crimson-dark", "terminal-green", "terminal-crimson", "terminal-blue"]
+PAINTED_BG = """(() => { const v = document.getElementById('view'); const out = []; const walk = (root) => { for (const n of root.querySelectorAll('*')) {
+  const c = getComputedStyle(n).backgroundColor; if (c && c !== 'rgba(0, 0, 0, 0)' && c !== 'transparent') out.push(c); if (n.shadowRoot) walk(n.shadowRoot); } };
+  if (v.shadowRoot) walk(v.shadowRoot); walk(v); return out.slice(0, 40).join(';'); })()"""
+
+
+def _login(page, base):
+    page.goto(base)
+    page.fill("#lu", "admin")
+    page.fill("#lp", "admin123")
+    page.click("[data-sign-in]")
+    page.wait_for_selector("#ladder .card", timeout=15000)
+
+
+def _bg(page, sel):
+    return page.evaluate("(s) => getComputedStyle(document.querySelector(s)).backgroundColor", sel)
+
+
+def test_drishti_chrome_and_every_theme(served):
+    errors = []
+    with playwright.sync_playwright() as p:
+        browser = p.chromium.launch()
+        page = browser.new_page(viewport={"width": 1500, "height": 950})
+        page.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
+        page.on("pageerror", lambda e: errors.append(str(e)))
+        page.add_init_script("document.addEventListener('securitypolicyviolation', e => console.error('CSP ' + e.violatedDirective + ' ' + e.blockedURI));")
+        _login(page, served)
+        # the chrome: top bar with brand, menus, business date chip, user menu; the footer; the theme menu
+        for sel in (".tbar .tbar-brand .brand-mark", ".tbar-name", ".tbar-menus .tbar-menu-btn", ".tbar .asof #asof", ".tbar .user .uname", "footer.site-footer .sf-fine", ".tbar-tools .theme-btn"):
+            assert page.locator(sel).count() >= 1, sel
+        assert page.inner_text(".tbar-name").strip().lower() == "drishti genui sample"
+        assert "2026-12-03" in page.inner_text("#asof")
+        page.click(".tbar .user")
+        assert page.locator(".user-menu [data-sign-out]").is_visible()
+        page.keyboard.press("Escape")
+        page.click(".tbar-tools .theme-btn")
+        assert [b.get_attribute("data-theme-choice") for b in page.locator("[data-theme-choice]").all()] == THEMES
+        assert [b.inner_text().strip() for b in page.locator("[data-theme-choice]").all()][:3] == ["Terminal", "Parchment", "Blue"]
+        page.keyboard.press("Escape")
+        # the start page in every theme: attribute, the page's own background and a card's background change with it
+        seen_body, seen_card = {}, {}
+        for t in THEMES:
+            page.click(".tbar-tools .theme-btn")
+            page.click(f"[data-theme-choice='{t}']")
+            assert page.get_attribute("html", "data-theme") == t
+            assert page.evaluate("localStorage.getItem('drishti.theme')") == t
+            seen_body[t], seen_card[t] = _bg(page, "body"), _bg(page, ".card-btn")
+            assert page.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--d-surface').trim()") != ""
+            assert page.evaluate("document.documentElement.getAttribute('data-bs-theme')") == ("light" if t in ("light", "crimson") else "dark")
+        assert seen_card["light"] != seen_card["terminal"] and seen_card["blue"] != seen_card["terminal"] and len(set(seen_card.values())) >= 6, seen_card
+        # remembered per browser: a reload keeps the last choice, before first paint
+        page.reload()
+        page.wait_for_selector("#ladder .card")
+        assert page.get_attribute("html", "data-theme") == "terminal-blue"
+        # two dashboards: the painted panels (Elements) follow the theme as well
+        for question in ("Give me a VaR dashboard I can filter by entity, desk, book, asset class and date", "Explore counterparty exposure by rating, sector and country"):
+            page.fill("#q", question)
+            page.click("#ask-btn")
+            page.wait_for_selector("#busy", state="hidden", timeout=60000)
+            page.wait_for_selector("#result:not([hidden])")
+            wait_for_text(page, r"\d")
+            painted = {}
+            for t in THEMES:
+                page.click(".tbar-tools .theme-btn")
+                page.click(f"[data-theme-choice='{t}']")
+                page.wait_for_timeout(250)
+                painted[t] = page.evaluate(PAINTED_BG)
+                assert painted[t], (question, t)
+            assert painted["light"] != painted["terminal"] and len(set(painted.values())) >= 6, question
+        # sign out from the user menu
+        page.click(".tbar .user")
+        page.click("[data-sign-out]")
+        page.wait_for_url("**/login")
+        browser.close()
+    assert not errors, errors
+
+
+def test_sign_in_page_in_every_theme(served):
+    with playwright.sync_playwright() as p:
+        browser = p.chromium.launch()
+        page = browser.new_page()
+        page.goto(served)
+        assert page.locator(".nav-public .brand").count() == 1 and page.locator("footer.site-footer").count() == 1
+        assert "Demo credential" in page.inner_text(".login-box")
+        seen = set()
+        for t in THEMES:
+            page.click(".nav-public .theme-btn")
+            page.click(f"[data-theme-choice='{t}']")
+            seen.add(_bg(page, ".login-box"))
+        assert len(seen) >= 6
+        page.fill("#lu", "admin")
+        page.fill("#lp", "nope")
+        page.click("[data-sign-in]")
+        page.wait_for_selector("[role=alert]")
+        assert "Wrong user or password" in page.inner_text(".login-box")
+        browser.close()

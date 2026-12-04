@@ -194,9 +194,16 @@ def r_breaches(b) -> Draft:
     b.part(d, "drill down the limit hierarchy from firm to desk to book", "tree", over={"title": "Drill: firm, desk, book"}, span=12)
     b.part(d, "limit breaches with row actions to acknowledge or raise to the risk manager", "brk", span=12,
            over={"title": "Limits over their warning level", "actions": [
-               {"id": "ack", "label": "Acknowledge", "icon": "check", "do": [{"host": "limits.acknowledge", "with": {"name": "@.name"}}]},
-               {"id": "raise", "label": "Raise to risk manager", "icon": "send", "tone": "bad", "when": "@.status == 'Breach'",
+               {"id": "ack", "label": "Acknowledge", "icon": "check", "requires": "limits.act",
+                "do": [{"host": "limits.acknowledge", "with": {"name": "@.name"}}]},
+               {"id": "raise", "label": "Raise to risk manager", "icon": "send", "tone": "bad", "when": "@.status == 'Breach'", "requires": "limits.act",
                 "confirm": "Raise ${@.name} to the risk manager?", "do": [{"host": "limits.raise", "with": {"name": "@.name"}}]}]})
+    d.panel(id="note-form", kind="form", title="A note for the risk manager", submitLabel="Send note", span=12,
+            form={"fields": [{"id": "limit", "label": "Limit", "type": "enum", "options": ["Rates desk", "FX desk", "Credit desk", "Equities desk"], "required": True},
+                             {"id": "severity", "label": "How urgent", "type": "radio", "options": ["Today", "This week"], "required": True},
+                             {"id": "note", "label": "Note", "type": "textarea", "required": True, "max-length": 400}]},
+            initial={"severity": "'Today'"},
+            on={"submit": [{"host": "limits.note", "with": {"limit": "event.limit", "severity": "event.severity", "note": "event.note"}}]})
     return d
 
 

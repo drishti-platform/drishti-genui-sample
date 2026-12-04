@@ -145,7 +145,8 @@ async def healthz() -> dict:
 @app.get("/api/config")
 async def api_config(request: Request) -> dict:
     return {"product": CONFIG["product"], "tagline": CONFIG["tagline"], "bank": CONFIG["bank"], "as_of": CONFIG["as_of"],
-            "elements": ELEMENTS_VERSION, "user": request.state.session["u"], "compiler": compiler.status()}
+            "elements": ELEMENTS_VERSION, "user": request.state.session["u"], "role": request.state.session.get("r", ""),
+            "permissions": auth.permissions(request.state.session.get("r")), "compiler": compiler.status()}
 
 
 @app.get("/api/compiler")
@@ -226,6 +227,27 @@ async def api_action(name: str, request: Request) -> dict:
     except ValueError:
         body = {}
     return planner.record_action(name, body if isinstance(body, dict) else {})
+
+
+@app.post("/api/forms/{board_id}/{panel}")
+async def api_form(board_id: str, panel: str, request: Request) -> dict:
+    """The mock backend's side of a form a board posts (host.post): its business rules, answered as the FormAnswer's parts (outcome, problems,
+    notice). The compiler's own checks and the effects come from the page's runtime; the backend adds what only it knows."""
+    try:
+        body = await request.json()
+    except ValueError:
+        body = {}
+    values = body.get("values") if isinstance(body, dict) and isinstance(body.get("values"), dict) else {}
+    problems = []
+    note = str(values.get("note", "")).strip()
+    if "note" in values and len(note) < 10:
+        problems.append({"field": "note", "message": "Say a little more: the risk manager needs at least 10 characters.", "severity": "error"})
+    if values.get("severity") == "Today" and "note" in values and len(note) > 300:
+        problems.append({"message": "An urgent note is read on a phone: keep it under 300 characters.", "severity": "warn"})
+    if any(p["severity"] == "error" for p in problems):
+        return {"outcome": "refused", "problems": problems}
+    planner.record_action("form:" + panel, {"board": board_id, "values": values})
+    return {"outcome": "sent", "notice": {"text": "Note recorded for the risk manager (mock: nothing outside this demo was changed)", "tone": "ok"}}
 
 
 @app.get("/api/actions")

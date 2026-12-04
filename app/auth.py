@@ -60,9 +60,14 @@ def _sign(payload: str) -> str:
     return hmac.new(_secret(), payload.encode(), hashlib.sha256).hexdigest()
 
 
+def permissions(role: str | None) -> list[str]:
+    """What a role may do: the permission names (or families, ``limits.*``; ``*`` is all) that a Sutra's ``requires:`` is answered from."""
+    return [str(x) for x in ((_cfg().get("roles") or {}).get(role or "") or [])]
+
+
 def make_session(user: dict) -> str:
-    body = base64.urlsafe_b64encode(json.dumps({"u": user["user"], "d": user.get("display") or user["user"], "x": int(time.time()) + minutes() * 60,
-                                                "n": secrets.token_hex(8)}).encode()).decode()
+    body = base64.urlsafe_b64encode(json.dumps({"u": user["user"], "d": user.get("display") or user["user"], "r": user.get("role") or "",
+                                                "x": int(time.time()) + minutes() * 60, "n": secrets.token_hex(8)}).encode()).decode()
     return body + "." + _sign(body)
 
 

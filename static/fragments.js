@@ -4,7 +4,7 @@
 // doc block, its interface and a rendered example (a <rachana-view> over the library's example Sutra, mounted when it is opened). Every
 // string from the server is put in the page with textContent.
 import '/vendor/rachana/js/src/rachana_view.js';
-import '/static/stopgap-kinds.js';
+import { installHost } from '/static/host.js';
 
 const $ = (id) => document.getElementById(id);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -61,7 +61,7 @@ function build(det, f) {
   if (f.doc.keywords) body.appendChild(el('p', 'muted', 'Keywords: ' + f.doc.keywords.join(', ')));
   if (f.has_example) {
     const ex = el('div', 'frag-sec'); ex.appendChild(el('h4', null, 'Example'));
-    const view = document.createElement('rachana-view'); view.setAttribute('runtime', '/vendor/rachana/js/bundle/rachana.runtime.js'); view.className = 'frag-view';
+    const view = document.createElement('rachana-view'); view.setAttribute('runtime', '/vendor/rachana/js/bundle/rachana.runtime.js'); view.className = 'frag-view'; installHost(view, { board: 'fragment-' + f.id });
     ex.appendChild(view); body.appendChild(ex);
     fetch(`/api/fragments/${f.library}/${f.name}/example`).then((r) => r.json()).then(async (e) => {
       view.files = await filesOf(e.libraries[0]);
@@ -93,5 +93,6 @@ for (const l of data.libraries) {
 }
 for (const lv of [...levels].sort()) { const o = el('option', null, `Rachana ${lv}`); o.value = lv; $('f-level').appendChild(o); }
 for (const id of ['f-q', 'f-lib', 'f-level']) $(id).addEventListener('input', filter);
+{ const q0 = new URLSearchParams(location.search).get('q'); if (q0) $('f-q').value = q0; }
 $('f-count').dataset.total = String(data.count);
 filter();

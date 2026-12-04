@@ -69,21 +69,6 @@ dialog::backdrop { background: rgba(0, 0, 0, .45); }
 body.board-only .page { max-width: none; padding: .5rem 1rem 2rem; }
 .bar { display: flex; align-items: baseline; gap: 1rem; padding: .6rem 1rem; background: var(--d-surface); border-bottom: 1px solid var(--d-border); }
 .bar h1 { font-size: 1.1rem; }
-/* the stopgap painters of alert, prose and group (static/stopgap-kinds.js) */
-.gk-alert { border-left: 4px solid var(--d-muted); padding: .55rem .8rem; background: var(--d-surface-2); border-radius: 4px; }
-.gk-alert[data-tone="bad"] { border-left-color: var(--d-bad); } .gk-alert[data-tone="warn"] { border-left-color: var(--d-warn); }
-.gk-alert[data-tone="ok"] { border-left-color: var(--d-ok); } .gk-alert[data-tone="accent"] { border-left-color: var(--d-accent); }
-.gk-alert-h { display: block; }
-.gk-alert-hint { color: var(--d-muted); font-size: .85rem; }
-.gk-prose { line-height: 1.55; } .gk-h { margin: .6rem 0 .3rem; } .gk-p { margin: .35rem 0; } .gk-l { margin: .3rem 0; padding-left: 1.3rem; }
-.gk-quote { margin: .5rem 0; padding: .1rem .8rem; border-left: 3px solid var(--d-border); color: var(--d-muted); }
-.gk-code { background: var(--d-surface-2); padding: .5rem; overflow: auto; border-radius: 6px; }
-.gk-table { border-collapse: collapse; } .gk-table th, .gk-table td { border: 1px solid var(--d-border); padding: .25rem .5rem; }
-.gk-toc { display: grid; gap: .1rem; margin-bottom: .5rem; }
-.gk-group[data-layout="grid"], .gk-group[data-layout="columns"] { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: .8rem; }
-.gk-group[data-layout="stack"] { display: grid; gap: .8rem; }
-.gk-card { border: 1px solid var(--d-border); border-radius: 10px; padding: .6rem .8rem; background: var(--d-surface); }
-.gk-card-h { font-size: 1rem; margin-bottom: .3rem; }
 @media (max-width: 640px) { .ladder { grid-template-columns: 1fr; } }
 .tbar .cmd-box .cmd-input { padding-left: 1.9rem; }
 /* the Fragment library page */

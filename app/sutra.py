@@ -21,6 +21,7 @@ class Draft:
         self.libraries = [l if "@" in l else l + "@1" for l in libraries]
         self.controls: list[dict] = []
         self.state: dict = {}
+        self.overlays: dict = {}                # id -> {kind, title, panels} (level 1.4)
         self.data: dict = {}
         self.panels: list[dict] = []
         self.dims: dict[str, str] = {}          # control id -> the column it filters
@@ -94,6 +95,8 @@ class Draft:
             d["controls"] = self.controls
         if self.state:
             d["state"] = self.state
+        if self.overlays:
+            d["overlays"] = self.overlays
         if self.data:
             d["data"] = self.data
         d["panels"] = self.panels

@@ -79,6 +79,25 @@ export interface SequenceKindData {
   participants?: any;
   statuses?: any;
 }
+export interface PageShellOptions {
+  model: Record<string, any>;
+  page?: Record<string, any>;
+  mode?: string;
+  routes?: Record<string, string>;
+  fromParam?: string;
+  icon?: (string | ((a0: Document, a1: string) => Node | null));
+  mark?: ((a0: Document) => Node);
+  links?: { route: ((a0: Record<string, any>) => string | null) };
+  allowed?: ((a0: string) => boolean);
+  confirm?: ((a0: string) => (boolean | Promise<boolean>));
+  messages?: Record<string, string>;
+  command?: string;
+  commandHint?: string;
+  footer?: string;
+  rememberTheme?: boolean;
+  title?: boolean;
+  mainId?: string;
+}
 /** One message of a thread, as the component holds it. */
 export interface ThreadMessage {
   id: string;
@@ -158,6 +177,7 @@ export interface PaintOptions {
   mapsBase?: string;
   gl?: (() => Promise<void>);
   host?: { notify: ((a0: Record<string, any>, a1: Record<string, any>) => void) | null; run: ((a0: Record<string, any>, a1: Record<string, any>) => void) | null; bind: ((a0: Record<string, any>) => any) | null };
+  overlay?: ((a0: string, a1: { state: Record<string, any>; params: Record<string, any> }) => (any[] | Record<string, any> | Promise<any>));
   rdp?: any;
   asOf?: (boolean | Record<string, any>);
   live?: LiveOptions;

@@ -3047,6 +3047,24 @@
             "makers": {
               "file": "drishti-views/drishti_views-makers.js",
               "css": []
+            },
+            "pages": {
+              "file": "drishti-views/drishti_views-pages.js",
+              "css": [
+                "elements/drishti-views/drishti_views-pages.css"
+              ]
+            },
+            "overlays": {
+              "file": "drishti-views/drishti_views-overlays.js",
+              "css": [
+                "elements/drishti-views/drishti_views-overlays.css"
+              ]
+            },
+            "shell": {
+              "file": "drishti-views/drishti_views-shell.js",
+              "css": [
+                "elements/drishti-views/drishti_views-shell.css"
+              ]
             }
           }
         }

@@ -79,6 +79,25 @@ export interface SequenceKindData {
   participants?: any;
   statuses?: any;
 }
+export interface PageShellOptions {
+  model: Record<string, any>;
+  page?: Record<string, any>;
+  mode?: string;
+  routes?: Record<string, string>;
+  fromParam?: string;
+  icon?: (string | ((a0: Document, a1: string) => Node | null));
+  mark?: ((a0: Document) => Node);
+  links?: { route: ((a0: Record<string, any>) => string | null) };
+  allowed?: ((a0: string) => boolean);
+  confirm?: ((a0: string) => (boolean | Promise<boolean>));
+  messages?: Record<string, string>;
+  command?: string;
+  commandHint?: string;
+  footer?: string;
+  rememberTheme?: boolean;
+  title?: boolean;
+  mainId?: string;
+}
 /** One message of a thread, as the component holds it. */
 export interface ThreadMessage {
   id: string;
@@ -158,6 +177,7 @@ export interface PaintOptions {
   mapsBase?: string;
   gl?: (() => Promise<void>);
   host?: { notify: ((a0: Record<string, any>, a1: Record<string, any>) => void) | null; run: ((a0: Record<string, any>, a1: Record<string, any>) => void) | null; bind: ((a0: Record<string, any>) => any) | null };
+  overlay?: ((a0: string, a1: { state: Record<string, any>; params: Record<string, any> }) => (any[] | Record<string, any> | Promise<any>));
   rdp?: any;
   asOf?: (boolean | Record<string, any>);
   live?: LiveOptions;
@@ -199,6 +219,10 @@ export declare function say(messages: Record<string, string>, key: string, vars?
 export declare function drawCell(ctx: Record<string, any>, cell: Record<string, any>, tag?: string): HTMLElement;
 /** Draws a Link around a node: an address when the host's links.href answers one (a click still raises the cancelable link event), otherwise a button that asks the host (handle.open). A link is never followed by the painter on its own. */
 export declare function linkTo(ctx: Record<string, any>, link: Record<string, any>, content: (Node | string), label?: string): HTMLElement;
+/** An icon (contract 1.5: an icon name on a panel, action, tab or alert) put in an element, aria-hidden: the text beside it names the thing. The set is the pages part's, loaded the first time a view has an icon; a name it does not have draws none. */
+export declare function iconInto(ctx: Record<string, any>, el: HTMLElement, name: any): void;
+/** An address made safe for an href, or null (javascript:, data: and the like are refused). */
+export declare function safeHref(u: any): string | null;
 /** The words of the painters that load later (the makers part adds them when it loads); a host's own messages still win. */
 export declare const LAZY_MESSAGES: any;
 /** The states a panel's frame is drawn in (data-state on the frame). */
@@ -256,6 +280,12 @@ export declare class ViewHandle {
   change(control: string, value: any): Promise<{ effects: Record<string, any>[]; problems: Record<string, any>[]; state: Record<string, any> }>;
   /** A panel's selected row keys (the painter's `selection` of the panel, in the order shown), reported by its kind; the bulk bar follows. */
   setSelection(id: string, keys: any[], extra?: Record<string, any>): void;
+  /** The answer to a form the host posted (contract 1.5, FormAnswer {outcome, problems?, effects?, notice?, go?}): the problems shown at their fields (or at the form), a refused answer runs nothing; a sent or cancelled one runs its effects (state writes go into the next bind; notify, host, open and close are handed on), shows its notice and follows go through the route hook (the cancelable route event). A host that posts by itself calls this with what the server answered. */
+  answer(panel: string, ans: Record<string, any>, where?: Record<string, any>): Promise<{ effects: Record<string, any>[]; problems: Record<string, any>[]; state: Record<string, any>; outcome: string }>;
+  /** Opens an overlay (contract 1.5; the effect {do: open, overlay}): a dialog or a drawer over the view, its panels bound by the host's `options.overlay(id, {state, params})` (panels, or an object with them) or, without it, as the ViewModel holds them. At most two are open: a third closes the top one. */
+  openOverlay(id: string): Promise<boolean>;
+  /** Closes an overlay (the effect {do: close, overlay?}); with none named, the one on top. */
+  closeOverlay(id?: string): Promise<boolean>;
   /** The control values the reader set as query text (ctl.legs=2&ctl.when=2026-01-01..), for the host's address or its own request. */
   controlQuery(): string;
   /** Paint times and counts: firstPaintMs, readyMs, paints, patches applied, ignored and dropped, lastApplyMs. */
@@ -313,6 +343,8 @@ export declare function formSchema(panel: Record<string, any>): Record<string, a
 export declare function formValues(panel: Record<string, any>): Record<string, any>;
 /** Where each problem the host answered belongs in the form: a rule's message at the rule's first field, a message that begins with a field's label at that field, any other at the first field. The form shows them in its summary and at those fields. */
 export declare function problemsByField(panel: Record<string, any>, problems: Record<string, any>[]): Record<string, string>;
+/** A disabled action shows why in words (contract 1.5, ActionView.disabled): the host's words are the button's title and a visible line beside it (the button's description); nothing runs. Without words the button alone is answered back. */
+export declare function disabledWords(ctx: Record<string, any>, b: HTMLElement, why: (string | boolean)): HTMLElement;
 /** One view's historical state. */
 export declare class Historical {
   constructor(view: Record<string, any>);
@@ -366,6 +398,8 @@ export declare const cellLabel: any;
 export declare function cellPasses(text: string, numeric: boolean, f: any, shown?: string): boolean;
 /** How deep tabs may nest panels. */
 export declare const MAX_NESTING: number;
+/** The kinds the pages part draws. */
+export declare const PAGE_KINDS: readonly string[];
 /** The kinds drawn by drishti-chart's panel charts (hbar only in its donut shape). */
 export declare const CHART_KINDS: readonly string[];
 /** The rows of a chart's data table: its column heads and rows of text (at most 500 rows). */

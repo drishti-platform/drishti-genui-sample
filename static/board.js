@@ -5,7 +5,8 @@
 // painter draws it. Tables are read from the backend's Data Protocol host; this page computes no figure. Host effects (a button a Sutra
 // declares, such as Acknowledge) are handed to the backend's mock action endpoint.
 import '/vendor/rachana/js/src/rachana_view.js';
-import '/static/stopgap-kinds.js';     // draws alert, prose and group until Elements does (see that file)
+
+import { installHost } from '/static/host.js';
 
 const libraries = new Map();
 
@@ -29,6 +30,7 @@ export function mountBoard(view, id, hooks = {}) {
         .then((r) => r.json()).then((d) => say('action', d)).catch((e) => say('error', String(e)));
     },
   };
+  installHost(view, { board: id, notify: (text, tone) => say('notify', { text, tone }) });
   let version = 0;
   async function draw(board) {
     version = board.version;

@@ -161,4 +161,8 @@ $('copy').addEventListener('click', async () => {
 
 startCompileAgent(() => fetch('/api/compiler').then((r) => r.json()).then(showCompiler));
 loadConfig();
-fetch('/api/examples').then((r) => r.json()).then((d) => { examples = d.examples; renderLadder(); });
+fetch('/api/examples').then((r) => r.json()).then((d) => {
+  examples = d.examples; renderLadder();
+  const qs = new URLSearchParams(location.search), ex = examples.find((x) => x.id === qs.get('example'));     // route links: /?example=<id> and /?q=<question>
+  if (ex) ask(ex.question, ex.id); else if (qs.get('q')) ask(qs.get('q').slice(0, 500));
+});

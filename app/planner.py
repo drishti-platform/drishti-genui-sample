@@ -28,13 +28,13 @@ _LOCK = threading.Lock()
 STOP = {"a", "an", "the", "me", "show", "give", "of", "for", "to", "and", "i", "can", "with", "by", "is", "are", "what", "how", "my", "our"}
 
 # What a slip looks like in a first draft, so the trace shows a check failing and the agent repairing it (a model's typical mistakes).
-SLIPS = {"var-dashboard": ("value: var99,", "value: var_99,"), "limit-breaches": ("table: breaches", "table: breach"),
-         "var-explain": ("y: value", "y: val")}
+SLIPS = {"var-dashboard": ("var99: var99", "var99: var_99"), "limit-breaches": ("table: breaches", "table: breach"),
+         "var-explain": ("component: component", "component: componet")}
 
 
 def ladder() -> list[dict]:
     return [{"id": e.id, "level": e.level, "title": e.title, "question": e.question, "shows": e.shows, "bonus": e.bonus, "refine": e.refine,
-             "version": "1.4" if e.level >= 7 and e.id not in ("backtest-and-stress",) else "1.3"} for e in EXAMPLES]
+             "version": "1.4"} for e in EXAMPLES]
 
 
 def record_action(name: str, body: dict) -> dict:
@@ -48,6 +48,7 @@ class Tools:
         self.trace: list[dict] = []
         self.shapes: dict[str, dict] = {}
         self.said: list[str] = []
+        self.parts: list[dict] = []
         self._id = 0
 
     def say(self, text: str) -> None:
@@ -74,18 +75,58 @@ class Tools:
     def shape(self, view: str) -> dict:
         return self.shapes[view]
 
-    # recipes' view of the tools
-    def frag(self, need: str, want: str, view: str, entry: Optional[str] = None) -> dict:
-        res = self.call("search_fragments", {"query": need, "tables": {view: self.shape(view)}, "limit": 4}, why=f"find a fragment for: {need}")
-        hit = next((r for r in res.get("results", []) if r["id"] == want), None)
-        if hit is None:
-            self.say(f"{want} is not among the top matches for '{need}'; I use it anyway from my notes of the catalogue.")
-            return {"use": want, "with": {}}
-        use = json.loads(json.dumps(hit["use"]))
-        if entry and entry != view:
-            use = json.loads(json.dumps(use).replace(f"$.{view}", f"$.{entry}"))
-        if hit is not res["results"][0]:
-            self.say(f"The best match for '{need}' is {res['results'][0]['id']}, but {want} fits the shape better for this question.")
+    # ---- composing: a part of the screen, found in the catalogue --------------------------------------------------------------------
+    def part(self, d: Draft, ask: str, entry: Optional[str], record: bool = False, over: Optional[dict] = None, span: Optional[int] = None,
+             on: Optional[dict] = None) -> dict:
+        """One part of the screen, from the whole catalogue. The agent searches with the words of the need and the shape of the entry's
+        columns (search_fragments), takes the best-ranked fragment that is written at this Sutra's language level and whose parameters the
+        columns cover, reads its interface (get_fragment) and composes the ``use:`` from the mapping the search returned, then sets what the
+        layout wants (title, width, an event handler) where the fragment has a parameter for it. No fragment is named by a recipe."""
+        view = d.data[entry].get("table", entry) if entry else None
+        tables = {}
+        if entry:
+            shape = dict(self.shape(view))
+            if record:
+                shape["as"] = "record"
+            tables = {entry: shape}
+        res = self.call("search_fragments", {"query": ask, "tables": tables, "limit": 10}, why=f"find a fragment for: {ask}")
+        results = res.get("results", [])
+        skipped, pick, rank = [], None, 0
+        for i, r in enumerate(results, 1):
+            if r["level"] != d.level:
+                skipped.append(f"{r['id']} (written for Rachana {r['level']}; this Sutra is {d.level})")
+                continue
+            if entry and r.get("fit", {}).get("coverage", 0) < 1.0:
+                skipped.append(f"{r['id']} (its parameters are not all covered by the columns of {view})")
+                continue
+            pick, rank = r, i
+            break
+        if pick is None:
+            raise RuntimeError(f"no fragment of the catalogue fits '{ask}' at Rachana {d.level}")
+        info = self.get(pick["id"])
+        use = json.loads(json.dumps(pick["use"]))
+        params = info.get("params") or {}
+        use.setdefault("with", {})
+        laid = {**(over or {}), **({"span": span} if span else {})}
+        left = []
+        for k, v in laid.items():
+            if k in params:
+                use["with"][k] = v
+            else:
+                left.append(k)
+        if on:
+            use["on"] = on
+        if any(x.get("use") == use["use"] for x in d.panels):          # a fragment used again in one Sutra needs its own name for its panel ids
+            use["as"] = f"{entry or 'part'}-{len(d.panels) + 1}"
+        d.add_use(use)
+        said = f"For '{ask}' the catalogue ranks {len(results)} fragments; I take {pick['id']} (rank {rank}, score {round(pick['score'], 1)})"
+        if skipped:
+            said += "; passed over: " + "; ".join(skipped[:3])
+        if left:
+            said += f". It has no parameter for {', '.join(left)}, so I leave that to its default"
+        self.say(said + ".")
+        self.parts.append({"ask": ask, "entry": entry, "view": view, "chosen": pick["id"], "rank": rank, "score": pick["score"],
+                           "found": [r["id"] for r in results], "passed_over": skipped})
         return use
 
     def get(self, fid: str) -> dict:
@@ -230,7 +271,7 @@ def _build(tools: Tools, ex, params: Params, sess: dict, question: str, refined:
     # 2. find fragments, read them, assemble
     tools.say("Now I search the fragment catalogue for each part of the screen, with the shape of the table it would show.")
     b = type("Build", (), {})()
-    b.p, b.frag, b.get, b.say = p, tools.frag, tools.get, tools.say
+    b.p, b.part, b.say = p, tools.part, tools.say
     draft: Draft = ex.build(b)
     text = draft.text()
     tools.say(f"I assemble a Sutra (Rachana {draft.level}): {len(draft.panels)} panels, {len(draft.controls)} dropdown controls, {len(draft.data)} data entries.")
@@ -272,7 +313,7 @@ def _build(tools: Tools, ex, params: Params, sess: dict, question: str, refined:
     tools.say(f"Published: board {pub['board']} version {pub['version']}. The rows never passed through me; the page fetches them from the data host.")
     return {"ok": True, "example": ex.id, "level": ex.level, "title": draft.title, "summary": draft.doc["summary"], "board": {"id": pub["board"], "version": pub["version"],
             "url": f"/b/{pub['board']}", "refined": refined}, "sutra": text, "params": p.given(), "trace": tools.trace, "refine": ex.refine,
-            "tables": list(sources), "fragments": pub.get("fragments", []), "rachana": draft.level}
+            "tables": list(sources), "fragments": pub.get("fragments", []), "rachana": draft.level, "composition": tools.parts}
 
 
 def repair(text: str, problems: list[dict]) -> str:

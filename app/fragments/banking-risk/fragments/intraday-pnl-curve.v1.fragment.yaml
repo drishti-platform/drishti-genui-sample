@@ -1,0 +1,41 @@
+# Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved.
+# banking-risk: this application's own fragment library (Rachana library format).
+rachana: 1.4
+fragment: intraday-pnl-curve
+version: 1
+doc:
+  summary: Intraday P&L, minute by minute, as a live line that grows as new points arrive.
+  description: A line of the firm's P&L through the day, one point per time stamp, appended as the backend streams new points.
+  category: pnl
+  tags: [intraday, live, pnl, curve, line]
+  use-when: ['The reader watches the day''s P&L develop. Example question: Show firm P&L minute by minute today.']
+  avoid-when: ['End-of-day history: use banking-risk/var-trend-limit.', 'A table of desks: use banking-risk/live-desk-monitor.']
+  data:
+    table: rows
+    in-words: 'One row per time stamp: the time and the P&L so far.'
+    sample-row: {t: '09:41', pnl: 640000}
+  example:
+    use: banking-risk/intraday-pnl-curve@1
+    with: {rows: $.curve}
+  see-also: [banking-risk/live-desk-monitor, banking-risk/limit-utilisation-gauge]
+  keywords: [intraday, minute by minute, live, pnl curve, today, streaming, real time]
+params:
+  rows:
+    type: table
+    required: true
+    doc: One row per time stamp, live
+    columns:
+      t: {type: text, doc: 'The time stamp, for example 09:41'}
+      pnl: {type: number, doc: P&L so far today}
+    live: ok
+  title: {type: text, default: P&L through the day, doc: The panel's title}
+  span: {type: integer, min: 1, max: 12, optional: true, doc: The width in grid columns (1 to 12) on a wide screen}
+panels:
+- id: curve
+  kind: chart
+  type: line
+  title: arg.title
+  rows: arg.rows
+  x: t
+  y: [pnl]
+  span: arg.span

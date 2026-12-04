@@ -1,0 +1,14 @@
+# Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved.
+# banking-risk: this application's own fragment library (Rachana library format).
+# Synthetic demo content.
+rachana: 1.4
+sutra: var-headline-example
+version: 1
+libraries: [banking-risk@1]
+title: {id: '''var-headline'''}
+panels:
+- use: banking-risk/var-headline@1
+  with: {var99: 18400000}
+- use: banking-risk/var-headline@1
+  as: full
+  with: {var99: 21400000, var-change: 650000, label: 'Firm VaR 99%, 1 day', caption: Close of 2026-12-03, span: 6}

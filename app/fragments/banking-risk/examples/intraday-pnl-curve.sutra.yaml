@@ -1,0 +1,29 @@
+# Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved.
+# banking-risk: this application's own fragment library (Rachana library format).
+# Synthetic demo content.
+rachana: 1.4
+sutra: intraday-pnl-curve-example
+version: 1
+libraries: [banking-risk@1]
+title: {id: '''intraday-pnl-curve'''}
+data:
+  curve:
+    rows:
+    - {t: '09:30', pnl: 2400000}
+    - {t: '09:31', pnl: 2480000}
+    - {t: '09:32', pnl: 2560000}
+    - {t: '09:33', pnl: -2640000}
+    - {t: '09:34', pnl: -2720000}
+    - {t: '09:35', pnl: -2800000}
+    - {t: '09:36', pnl: 2880000}
+    - {t: '09:37', pnl: 2960000}
+    - {t: '09:38', pnl: 3040000}
+    - {t: '09:39', pnl: -3120000}
+    - {t: '09:40', pnl: -3200000}
+    - {t: '09:41', pnl: -3280000}
+panels:
+- use: banking-risk/intraday-pnl-curve@1
+  with: {rows: $.curve}
+- use: banking-risk/intraday-pnl-curve@1
+  as: full
+  with: {rows: $.curve, title: 'Firm P&L, minute by minute', span: 7}

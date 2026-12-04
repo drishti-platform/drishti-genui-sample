@@ -14,7 +14,7 @@ ALL = "All"
 
 
 class Draft:
-    def __init__(self, name: str, title: str, summary: str, description: str, level: str = "1.3", category: str = "market-risk",
+    def __init__(self, name: str, title: str, summary: str, description: str, level: str = "1.4", category: str = "market-risk",
                  libraries: tuple = ()):
         self.name, self.title, self.level = name, title, level
         self.doc = {"summary": summary, "description": description, "category": category}
@@ -75,13 +75,10 @@ class Draft:
         self.panels.append(kw)
         return kw
 
-    def use(self, use: dict, **extra: Any) -> dict:
-        """A fragment use as search_fragments answered it (``use`` and a ``with`` mapped to the columns) with the agent's own settings."""
-        if "span" in extra and not _has_param(use["use"], "span"):
-            extra.pop("span")                     # this fragment has no span: it takes the full width (the agent read its interface)
-        item = {"use": use["use"], "with": {**use.get("with", {}), **extra}}
+    def add_use(self, item: dict) -> dict:
+        """A fragment use the agent composed (``use``, its ``with`` mapped to the columns, an optional ``on``), added as a panel."""
         self.panels.append(item)
-        lib = use["use"].split("/")[0] + "@1"
+        lib = item["use"].split("/")[0] + "@1"
         if lib not in self.libraries:
             self.libraries.append(lib)
         return item
@@ -113,12 +110,6 @@ def _keys(v: Any) -> Any:
     if isinstance(v, list):
         return [_keys(x) for x in v]
     return v
-
-
-def _has_param(fragment: str, name: str) -> bool:
-    from . import mcp
-    info = mcp.call_tool("get_fragment", {"id": fragment, "include_source": False, "include_example": False})
-    return name in (info.get("params") or {})
 
 
 def _titled(doc: dict) -> dict:

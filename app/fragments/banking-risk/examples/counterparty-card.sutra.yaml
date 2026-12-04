@@ -12,7 +12,8 @@ data:
       status: Warning}
 panels:
 - use: banking-risk/counterparty-card@1
-  with: {counterparty: $.cp}
+  with: {name: $.cp.name}
 - use: banking-risk/counterparty-card@1
   as: full
-  with: {counterparty: $.cp, span: 6}
+  with: {name: $.cp.name, rating: $.cp.rating, country: $.cp.country, sector: $.cp.sector, exposure: $.cp.exposure, pfe: $.cp.pfe, collateral: $.cp.collateral, limit: $.cp.limit,
+    util: $.cp.util, status: $.cp.status, span: 6}

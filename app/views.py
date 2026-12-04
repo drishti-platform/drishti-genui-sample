@@ -522,6 +522,47 @@ def stress_results(c: Ctx) -> list[dict]:
 
 
 # ---- live ----------------------------------------------------------------------------------------------------------
+# ---- liquidity and credit quality (the bonus examples: LCR, credit stages, PD, LGD, EAD) ---------------------------------------------------
+LIQ_DIMS = {"entity", "region"}
+PD_OF = {"AAA": 0.0002, "AA": 0.0005, "A": 0.0012, "BBB": 0.0045, "BB": 0.0180, "B": 0.0650}
+STAGE_OF = {"AAA": "Stage 1", "AA": "Stage 1", "A": "Stage 1", "BBB": "Stage 1", "BB": "Stage 2", "B": "Stage 3"}
+
+
+@view("liquidity_lcr", "Liquidity coverage", [("hqla", N), ("net_outflows", N), ("lcr", N), ("floor", N)], LIQ_DIMS,
+      "One row: the stock of high-quality liquid assets, the net cash outflows over 30 days and the ratio, for the selected legal entity.")
+def liquidity_lcr(c: Ctx) -> list[dict]:
+    rows = []
+    for i, (e, region) in enumerate(md.ENTITIES):
+        if c.ok({"entity": e, "region": region}):
+            rows.append({"hqla": 61e9 + i * 7e9, "out": 47e9 + i * 2.5e9 - (i == 2) * 6e9})
+    hq, out = sum(r["hqla"] for r in rows), sum(r["out"] for r in rows)
+    return [{"hqla": round(hq, -6), "net_outflows": round(out, -6), "lcr": round(hq / out, 4), "floor": 1.0}]
+
+
+CRED_DIMS = {"rating_group", "sector", "country", "region"}
+
+
+def _loans(c: Ctx) -> list[dict]:
+    out = []
+    for r in c.cpties():
+        pd = PD_OF.get(r["rating_group"], PD_OF.get(r["rating"], 0.02))
+        out.append({"obligor": r["counterparty"], "stage": STAGE_OF.get(r["rating_group"], "Stage 1"), "pd": pd, "lgd": 0.45 if r["sector"] != "Banks" else 0.4,
+                    "ead": round(r["exposure"] + 0.3 * r["pfe"], -3)})
+    return out
+
+
+@view("credit_stages", "Credit stage mix", [("stage", S), ("amount", N)], CRED_DIMS, "The gross amount in IFRS 9 stage 1, 2 and 3.")
+def credit_stages(c: Ctx) -> list[dict]:
+    by = _group(_loans(c), "stage")
+    return [{"stage": st, "amount": round(sum(r["ead"] for r in by.get(st, [])), -3)} for st in ("Stage 1", "Stage 2", "Stage 3") if st in by]
+
+
+@view("credit_obligors", "PD, LGD and EAD by obligor", [("obligor", S), ("stage", S), ("pd", N), ("lgd", N), ("ead", N)], CRED_DIMS,
+      "One row per obligor: probability of default, loss given default and exposure at default.")
+def credit_obligors(c: Ctx) -> list[dict]:
+    return sorted(_loans(c), key=lambda r: -r["pd"] * r["lgd"] * r["ead"])[:25]
+
+
 LIVE_COLUMNS = [("desk", S), ("asset_class", S), ("pnl", N), ("var_used", N), ("limit", N), ("util", N), ("status", S), ("updated", S)]
 CURVE_COLUMNS = [("t", S), ("minute", I), ("pnl", N), ("var_used", N)]
 FIRM_COLUMNS = [("id", S), ("pnl", N), ("var_used", N), ("limit", N), ("util", N), ("util_pct", N), ("status", S), ("breaches", I), ("warnings", I),

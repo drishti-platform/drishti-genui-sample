@@ -1,8 +1,11 @@
 # Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved.
-"""The examples: each is a recipe the mock agent follows to turn a question into a Sutra. A recipe says what it needs (a fragment per need,
-found by search_fragments over the tables' shapes) and how the parts are assembled; the agent runs the tool calls (so every one is in the
-trace), assembles the Sutra and checks it. The ladder runs from one number to a full page; levels 1 to 6 are written at Rachana 1.3 and use
-the libraries' fragments; levels 7 to 10 are written at 1.4 (tabs, drill, bulk and row actions, group with each, prose, alerts)."""
+"""The examples: each is a LAYOUT HINT the mock agent follows to turn a question into a Sutra: the dropdown controls, the data entries
+(which table, which filters), and a list of parts, each a need in words (``b.part(d, "limits with share used", entry)``) with the width it
+wants. A recipe never names a fragment: the agent searches the whole catalogue (every vendored library and banking-risk) with the words
+and the shape of the entry's columns (search_fragments), takes the best-ranked fragment that is written at the Sutra's language level and
+whose parameters the columns cover, reads its interface (get_fragment) and composes the ``use:`` from the mapping the search returned.
+All the Sutras are written at Rachana 1.4, because a Sutra uses fragments of its own level only (the vendored libraries are mostly 1.3;
+a 1.4 Sutra can use their 1.4 fragments and banking-risk's)."""
 from __future__ import annotations
 
 from dataclasses import dataclass, field
@@ -85,12 +88,10 @@ def r_one_kpi(b) -> Draft:
     p = b.p
     d = Draft("firm-var-today", "Firm VaR today", "The firm's 99% one-day value at risk today, with its change on the day.",
               "One headline number from the market-risk system: VaR at 99% over one day, diversified across desks, "
-              "against the previous business day.", libraries=("core",))
+              "against the previous business day.")
     d.entry("kpi", "firm_kpi", kpi_where(d, p), record=True)
-    use = b.frag("one headline number with its change", "core/key-figure@1", "firm_kpi", entry="kpi")
-    b.get("core/key-figure@1")
-    d.use(use, value="$.kpi.var99", delta="$.kpi.var_change", fmt="amount0", **{"delta-fmt": "signed0"},
-          label=f"VaR 99%, 1 day{scope_text(p) or ', firm'}", caption=f"Diversified across books, close of {p.date or LATEST}; the change is on the previous day")
+    b.part(d, "one headline number: the firm VaR today with its change on the day", "kpi", record=True,
+           over={"label": f"VaR 99%, 1 day{scope_text(p) or ', firm'}", "caption": f"Diversified across books, close of {p.date or LATEST}; the change is on the previous day"})
     return d
 
 
@@ -99,15 +100,9 @@ def r_trades(b) -> Draft:
     p = b.p
     d = Draft("trades-and-positions", "Trades and positions", "Trades of the day with search and sort over every column.",
               "A searchable, sortable table of the trades behind the risk figures: product, counterparty, notional, market value, "
-              "day P&L and each trade's contribution to VaR.", libraries=("core",))
+              "day P&L and each trade's contribution to VaR.")
     d.entry("trades", "positions", d.where(fixed=fixed(p, "entity", "desk", "book", "asset_class")))
-    use = b.frag("table of trades with search and sort", "core/data-table@1", "positions", entry="trades")
-    cols = [{"label": "Trade", "bind": "@.trade_id"}, {"label": "Desk", "bind": "@.desk"}, {"label": "Book", "bind": "@.book"},
-            {"label": "Product", "bind": "@.product"}, {"label": "Counterparty", "bind": "@.counterparty"}, {"label": "Ccy", "bind": "@.currency"},
-            {"label": "Notional", "bind": "@.notional", "fmt": "amount0"}, {"label": "Market value", "bind": "@.mtm", "fmt": "amount0"},
-            {"label": "P&L day", "bind": "@.pnl_day", "fmt": "signed0", "tone": "sign"},
-            {"label": "VaR contribution", "bind": "@.component_var", "fmt": "amount0"}, {"label": "Trader", "bind": "@.trader"}]
-    d.use(use, rows="$.trades", columns=cols, title=f"Trades{scope_text(p)}", search=True, limit=400)
+    b.part(d, "table of trades and positions with search and sort", "trades", over={"title": f"Trades{scope_text(p)}"})
     return d
 
 
@@ -115,10 +110,9 @@ def r_trades(b) -> Draft:
 def r_history(b) -> Draft:
     p = b.p
     d = Draft("var-history", "VaR history", "VaR 99% one-day over the last 250 business days.",
-              "One chart: the diversified 99% one-day VaR for each of the last 250 business days.", libraries=("core",))
+              "One chart: the diversified 99% one-day VaR for each of the last 250 business days against its limit.")
     d.entry("trend", "var_trend", d.where(fixed=fixed(p, "entity", "desk", "book", "asset_class")))
-    use = b.frag("line of a measure over time", "core/series-line@1", "var_trend", entry="trend")
-    d.use(use, rows={"from": "$.trend", "columns": {"x": "date", "y": "var99"}}, title=f"VaR 99% 1d, last 250 days{scope_text(p)}", unit="USD")
+    b.part(d, "VaR history over time as a line against the limit", "trend", over={"title": f"VaR 99% 1d, last 250 days{scope_text(p)}"})
     return d
 
 
@@ -126,21 +120,14 @@ def r_history(b) -> Draft:
 def r_desk_pnl(b) -> Draft:
     p = b.p
     d = Draft("desk-pnl-today", "Desk P&L today", "Today's P&L by desk: the headline figures, the desks ranked and the biggest movers.",
-              "Day, month and year to date P&L for the selection, the P&L of each desk as ranked bars and the trades that moved most today.",
-              libraries=("core", "finance"))
+              "Day, month and year to date P&L for the selection, the P&L of each desk as ranked bars and the trades that moved most today.")
     w = d.where(fixed=fixed(p, "entity", "desk", "book", "asset_class"))
     d.entry("kpi", "firm_kpi", w, record=True)
     d.entry("pnl", "pnl_by_desk", w)
     d.entry("movers", "top_movers", w)
-    bars = b.frag("P&L by desk as bars", "finance/pnl-attribution-bars@1", "pnl_by_desk", entry="pnl")
-    tbl = b.frag("table of trades with search and sort", "core/data-table@1", "top_movers", entry="movers")
-    b.say("finance/pnl-tiles draws the three figures but stacks them full width; I write three metric panels to keep them in one row.")
-    for pid, label, col in (("m-day", "P&L today", "pnl_day"), ("m-mtd", "P&L month to date", "pnl_mtd"), ("m-ytd", "P&L year to date", "pnl_ytd")):
-        d.panel(id=pid, kind="metric", label=label, value=f"$.kpi.{col}", fmt="signed0", tone="sign", unit="USD", span=4)
-    d.use(bars, rows={"from": "$.pnl", "columns": {"label": "desk", "pnl": "pnl"}}, title="P&L by desk today", span=5)
-    cols = [{"label": "Trade", "bind": "@.trade_id", }, {"label": "Desk", "bind": "@.desk"}, {"label": "Product", "bind": "@.product"},
-            {"label": "Counterparty", "bind": "@.counterparty"}, {"label": "P&L day", "bind": "@.pnl_day", "fmt": "signed0", "tone": "sign"}]
-    d.use(tbl, rows="$.movers", columns=cols, title="Top movers", search=True, limit=12, span=7)
+    b.part(d, "P&L today, month to date and year to date as tiles", "kpi", record=True)
+    b.part(d, "P&L by desk ranked as bars", "pnl", over={"title": "P&L by desk today"}, span=5)
+    b.part(d, "top P&L movers: the trades that moved most today", "movers", over={"title": "Top movers", "limit": 12}, span=7)
     return d
 
 
@@ -149,28 +136,18 @@ def r_var_dashboard(b) -> Draft:
     p = b.p
     d = Draft("var-dashboard", "VaR dashboard", "VaR and ES by desk, the VaR trend and limit use, filtered by entity, desk, book, asset class and date.",
               "A market-risk dashboard. The dropdowns are Sutra controls: each change is sent to the backend as a filter and every panel is "
-              "answered again; the page computes no figure.", libraries=("core", "finance"))
+              "answered again; the page computes no figure.")
     var_controls(d, p)
     w = d.where()
     d.entry("kpi", "firm_kpi", w, record=True)
     d.entry("desks", "var_by_desk", w)
     d.entry("trend", "var_trend", d.where(skip=("date",)))
     d.entry("limits", "limit_use", w)
-    ubt = b.frag("rows with a measure against its limit and the share used", "core/use-bar-table@1", "var_by_desk", entry="desks")
-    lim = b.frag("many limits utilisation breaches first", "finance/limit-table@1", "limit_use", entry="limits")
-    b.frag("value at risk and expected shortfall tiles", "finance/var-tiles@1", "firm_kpi", entry="kpi")
-    b.say("finance/var-tiles stacks its tiles full width; I write the same figures as metric panels so they sit in one row.")
-    d.panel(id="m-var", kind="metric", label="VaR 99% 1d", value="$.kpi.var99", fmt="compact", delta="$.kpi.var_change", deltaFmt="signed0", span=3)
-    d.panel(id="m-es", kind="metric", label="ES 97.5% 1d", value="$.kpi.es975", fmt="compact", span=3)
-    d.panel(id="m-pnl", kind="metric", label="P&L today", value="$.kpi.pnl_day", fmt="signed0", tone="sign", span=3)
-    d.panel(id="m-util", kind="gauge", label="Limit used", value="$.kpi.util_pct", max=100, span=3)
-    d.panel(id="trend-chart", kind="chart", type="line", title="VaR, ES and limit over time", rows="$.trend", x="date",
-            y=["var99", "es975", "limit"], span=7)
-    d.use(ubt, rows={"from": "$.desks", "columns": {"name": "desk", "value": "var99", "limit": "limit", "change": "var_change"}},
-          title="VaR against limit by desk", **{"name-label": "Desk", "warn-at": 0.85}, span=5)
-    d.panel(id="es-chart", kind="chart", type="bar", title="VaR and ES by desk", rows="$.desks", x="desk", y=["var99", "es975"], span=6)
-    d.use(lim, rows={"from": "$.limits", "columns": {"name": "name", "limit": "limit", "used": "used", "owner": "owner"}},
-          title="Limit utilisation by book", **{"warn-at": 0.85}, span=6)
+    b.part(d, "headline VaR, expected shortfall, P&L today and limit use", "kpi", record=True)
+    b.part(d, "VaR history over time as a line against the limit", "trend", over={"title": "VaR, ES and limit over time"}, span=7)
+    b.part(d, "VaR by desk compared with the limit: used share and state of each desk", "desks", over={"title": "VaR against limit by desk", "warn-at": 0.85}, span=5)
+    b.part(d, "VaR and expected shortfall by desk as bars", "desks", over={"title": "VaR and ES by desk"}, span=6)
+    b.part(d, "limit utilisation by book, the breaches first", "limits", over={"title": "Limit utilisation by book", "warn-at": 0.85}, span=6)
     return d
 
 
@@ -179,7 +156,7 @@ def r_exposure(b) -> Draft:
     p = b.p
     d = Draft("exposure-explorer", "Counterparty exposure explorer", "Exposure by rating, sector, country and region; a click on a bar filters the rest.",
               "Cross-filtering dashboard over counterparty credit exposure. A click on a bar sets the matching dropdown; every other panel "
-              "is answered again for the selection. A panel never filters itself.", libraries=("core",))
+              "is answered again for the selection. A panel never filters itself.")
     d.control("rating", "Rating", RATINGS, p.rating or ALL, "rating_group")
     d.control("sector", "Sector", SECTORS, p.sector or ALL, "sector")
     d.control("country", "Country", COUNTRIES, p.country or ALL, "country")
@@ -191,26 +168,12 @@ def r_exposure(b) -> Draft:
     d.entry("byregion", "cpty_by_region", d.where(skip=("region",)))
     d.entry("heat", "cpty_heat", d.where())
     d.entry("top", "cpty_top", d.where())
-    b.frag("ranked bars of a measure by group", "core/ranked-bars@1", "cpty_by_rating", entry="byrating")
-    b.say("core/ranked-bars would draw these bars, but a click on a bar must set a dropdown, which needs the hbar panel's on: bar-click; I write hbar panels.")
-    for pid, label, val, fmt, span in (("m-exp", "Current exposure", "exposure", "compact", 3), ("m-pfe", "Potential future exposure", "pfe", "compact", 3),
-                                       ("m-coll", "Collateral held", "collateral", "compact", 3), ("m-top5", "Top 5 share", "top5_share", "pct0", 3)):
-        d.panel(id=pid, kind="metric", label=label, value=f"$.kpi.{val}", fmt=fmt, span=span)
-    d.panel(id="by-rating", kind="hbar", title="Exposure by rating (click to filter)", rows="$.byrating", label="label", value="exposure", fmt="compact",
-            span=4, on={"bar-click": [{"set": "rating", "field": "label"}]})
-    d.panel(id="by-sector", kind="hbar", title="Exposure by sector (click to filter)", rows="take($.bysector, 8)", label="label", value="exposure",
-            fmt="compact", span=4, on={"bar-click": [{"set": "sector", "field": "label"}]})
-    d.panel(id="by-country", kind="hbar", title="Exposure by country (click to filter)", rows="take($.bycountry, 8)", label="label", value="exposure",
-            fmt="compact", span=4, on={"bar-click": [{"set": "country", "field": "label"}]})
-    d.panel(id="by-region", kind="hbar", title="Exposure by region (click to filter)", rows="$.byregion", label="label", value="exposure",
-            fmt="compact", span=4, on={"bar-click": [{"set": "region", "field": "label"}]})
-    d.panel(id="heat-chart", kind="chart", type="heatmap", title="Exposure: rating by sector", rows="$.heat", x="sector", by="rating_group",
-            y="exposure", span=8)
-    cols = [{"label": "Counterparty", "bind": "@.counterparty"}, {"label": "Rating", "bind": "@.rating"}, {"label": "Country", "bind": "@.country"},
-            {"label": "Sector", "bind": "@.sector"}, {"label": "Exposure", "bind": "@.exposure", "fmt": "amount0"},
-            {"label": "PFE", "bind": "@.pfe", "fmt": "amount0"}, {"label": "Limit used", "bind": "@.util", "fmt": "pct0"},
-            {"label": "Status", "bind": "@.status", "tone": "status"}]
-    d.panel(id="cpty-table", kind="table", title="Counterparties", rows="$.top", columns=cols, search=True, limit=30, span=12)
+    b.part(d, "counterparty exposure, PFE, collateral and concentration of the top names", "kpi", record=True)
+    for entry, label, ctl in (("byrating", "rating", "rating"), ("bysector", "sector", "sector"), ("bycountry", "country", "country"), ("byregion", "region", "region")):
+        b.part(d, f"exposure by {label} as ranked bars to click and filter by", entry, over={"title": f"Exposure by {label} (click to filter)"}, span=4,
+               on={"group": [{"set": ctl, "field": "label"}]})
+    b.part(d, "exposure by rating and sector as a heat map", "heat", over={"title": "Exposure: rating by sector"}, span=8)
+    b.part(d, "counterparties with exposure, rating and status", "top", over={"title": "Counterparties"})
     return d
 
 
@@ -219,32 +182,21 @@ def r_breaches(b) -> Draft:
     p = b.p
     d = Draft("limit-breaches", "Limit breaches", "Limit breaches and warnings: a tab per desk, a drill from firm to desk to book and actions on the limits.",
               "Where the firm is against its VaR limits: a note on the worst limit, one tab per desk, the hierarchy to drill, and a table of "
-              "limits over their warning level with actions to acknowledge or raise them to the risk manager.", level="1.4", libraries=())
+              "limits over their warning level with actions to acknowledge or raise them to the risk manager.")
     var_controls(d, p, ("entity", "date"))
     w = d.where()
     d.entry("note", "breach_note", w, record=True)
     d.entry("desks", "var_by_desk", w)
     d.entry("tree", "limit_tree", w, key=["id"])
     d.entry("brk", "breaches", w, key=["name"])
-    b.frag("limit breaches hierarchy firm desk book", "finance/risk-hierarchy-tree@1", "limit_tree", entry="tree")
-    d.panel(id="note-tone-breach", kind="alert", is_="error", when="$.note.status == 'Breach'", heading="${$.note.heading}", text="${$.note.text}", icon="shield")
-    d.panel(id="note-tone-warn", kind="alert", is_="unavailable", when="$.note.status == 'Warning'", heading="${$.note.heading}", text="${$.note.text}", icon="bell")
-    d.panel(id="note-tone-ok", kind="alert", is_="info", when="$.note.status == 'OK'", heading="${$.note.heading}", text="${$.note.text}", icon="check")
-    d.panel(id="desk-tabs", kind="tabs", title="Desks", each="$.desks", tabTitle="@.desk", layout="tabs", span=12,
-            panels=[{"id": "tab-kv", "kind": "kv", "title": "${@.desk}", "columns": [
-                {"label": "VaR 99% 1d", "bind": "@.var99", "fmt": "amount0"}, {"label": "Limit", "bind": "@.limit", "fmt": "amount0"},
-                {"label": "Limit used", "bind": "@.util", "fmt": "pct0"}, {"label": "Status", "bind": "@.status", "tone": "status"},
-                {"label": "Change on the day", "bind": "@.var_change", "fmt": "signed0", "tone": "sign"}, {"label": "P&L today", "bind": "@.pnl", "fmt": "signed0", "tone": "sign"}]}])
-    d.panel(id="limit-drill", kind="tree", title="Drill: firm, desk, book", rows="$.tree", node="id", parent="parent", label="name", mode="grid", open=1, span=12)
-    cols = [{"label": "Limit", "bind": "@.name", "sub": "${@.level} · owner ${@.owner}"}, {"label": "VaR", "bind": "@.var99", "fmt": "amount0"},
-            {"label": "Limit", "bind": "@.limit", "fmt": "amount0"}, {"label": "Used", "bind": "@.util", "fmt": "pct0"},
-            {"label": "Over by", "bind": "@.excess", "fmt": "amount0"}, {"label": "Status", "bind": "@.status", "tone": "status"}]
-    d.panel(id="breach-table", kind="table", title="Limits over their warning level", rows="$.brk", columns=cols, select="multi", span=12,
-            actions=[{"id": "ack-selected", "label": "Acknowledge selected", "bulk": True, "do": [{"host": "limits.acknowledge"}]},
-                     {"id": "raise-selected", "label": "Raise to risk manager", "bulk": True, "confirm": True, "do": [{"host": "limits.raise"}]}],
-            **{"row-actions": [{"id": "ack", "label": "Acknowledge", "icon": "check", "do": [{"host": "limits.acknowledge", "with": {"name": "@.name"}}]},
-                               {"id": "raise", "label": "Raise to risk manager", "icon": "send", "tone": "bad", "when": "@.status == 'Breach'",
-                                "confirm": "Raise ${@.name} to the risk manager?", "do": [{"host": "limits.raise", "with": {"name": "@.name"}}]}]})
+    b.part(d, "state of the limits in words: a breach, a warning or all fine", "note", record=True, span=12)
+    b.part(d, "a tab per desk with its VaR, limit, status and P&L", "desks", over={"title": "Desks"}, span=12)
+    b.part(d, "drill down the limit hierarchy from firm to desk to book", "tree", over={"title": "Drill: firm, desk, book"}, span=12)
+    b.part(d, "limit breaches with row actions to acknowledge or raise to the risk manager", "brk", span=12,
+           over={"title": "Limits over their warning level", "actions": [
+               {"id": "ack", "label": "Acknowledge", "icon": "check", "do": [{"host": "limits.acknowledge", "with": {"name": "@.name"}}]},
+               {"id": "raise", "label": "Raise to risk manager", "icon": "send", "tone": "bad", "when": "@.status == 'Breach'",
+                "confirm": "Raise ${@.name} to the risk manager?", "do": [{"host": "limits.raise", "with": {"name": "@.name"}}]}]})
     return d
 
 
@@ -253,27 +205,16 @@ def r_desk_cards(b) -> Draft:
     p = b.p
     d = Draft("desk-cards", "Desk cards", "One card per desk with VaR, limit use, a status alert and a short commentary.",
               "A card for every desk, repeated from the desk summary: three figures, an alert that matches the desk's status and a commentary "
-              "the backend wrote from the figures.", level="1.4")
+              "the backend wrote from the figures.")
     var_controls(d, p, ("entity", "date"))
     w = d.where()
     d.entry("cards", "desk_cards", w)
-    d.entry("kpi", "firm_kpi", w, record=True)
-    b.frag("one card per desk with figures", "core/tile-grid@1", "desk_cards", entry="cards")
-    d.panel(id="intro", kind="prose", span=12,
-            text="## How to read the cards\n\nEach card is one desk. **VaR** is the 99% one-day value at risk; **limit used** is VaR over the desk's "
-                 "limit. A desk is in the *warning* band from 85% and *breached* from 100%.")
-    d.panel(id="firm-alert-w", kind="alert", is_="unavailable", when="$.kpi.status == 'Warning'", heading="Firm VaR close to its limit",
-            text="The firm is at ${$.kpi.util_pct}% of its VaR limit.", span=12)
-    d.panel(id="firm-alert-b", kind="alert", is_="error", when="$.kpi.status == 'Breach'", heading="Firm VaR over its limit",
-            text="The firm is at ${$.kpi.util_pct}% of its VaR limit.", span=12)
-    d.panel(id="desks", kind="group", each="$.cards", groupTitle="${@.desk}", layout="grid", span=12, panels=[
-        {"id": "c-var", "kind": "metric", "span": 4, "label": "VaR 99% 1d", "value": "@.var99", "fmt": "compact", "delta": "@.change", "deltaFmt": "signed0"},
-        {"id": "c-util", "kind": "metric", "span": 4, "label": "Limit used", "value": "@.util", "fmt": "pct0"},
-        {"id": "c-pnl", "kind": "metric", "span": 4, "label": "P&L today", "value": "@.pnl", "fmt": "signed0", "tone": "sign"},
-        {"id": "c-br", "kind": "alert", "is_": "error", "when": "@.status == 'Breach'", "heading": "Over limit", "text": "Headroom ${@.headroom}", "span": 12},
-        {"id": "c-wa", "kind": "alert", "is_": "unavailable", "when": "@.status == 'Warning'", "heading": "Close to limit", "text": "Headroom ${@.headroom}", "span": 12},
-        {"id": "c-ok", "kind": "alert", "is_": "info", "when": "@.status == 'OK'", "heading": "Within limit", "text": "Headroom ${@.headroom}", "span": 12},
-        {"id": "c-say", "kind": "prose", "text": "${@.commentary}", "span": 12}])
+    d.entry("note", "breach_note", w, record=True)
+    b.part(d, "a short written guide in Markdown: how to read the cards", None, span=12,
+           over={"text": "## How to read the cards\n\nEach card is one desk. **VaR** is the 99% one-day value at risk; **limit used** is VaR over the desk's "
+                         "limit. A desk is in the *warning* band from 85% and *breached* from 100%.", "toc": False})
+    b.part(d, "state of the limits in words: a breach, a warning or all fine", "note", record=True, span=12)
+    b.part(d, "a card per desk with VaR, limit used, P&L, a status alert and a commentary", "cards", span=12)
     return d
 
 
@@ -287,18 +228,10 @@ def r_live(b) -> Draft:
     d.entry("firm", "intraday_firm", record=True, key=["id"], live=True)
     d.entry("desks", "intraday_desks", d.where(), key=["desk"], live=True)
     d.entry("curve", "intraday_curve", key=["t"], live=True)
-    b.frag("live blotter of desks with status", "finance/live-blotter@1", "intraday_desks", entry="desks")
-    d.panel(id="m-pnl", kind="metric", label="Firm P&L", value="$.firm.pnl", fmt="signed0", tone="sign", span=3)
-    d.panel(id="m-var", kind="metric", label="VaR in use", value="$.firm.var_used", fmt="compact", span=3)
-    d.panel(id="m-util", kind="gauge", label="Firm limit used", value="$.firm.util_pct", max=100, span=3)
-    d.panel(id="m-state", kind="kv", title="Limit status", span=3, columns=[
-        {"label": "Firm", "bind": "$.firm.status", "tone": "status"}, {"label": "Desks in breach", "bind": "$.firm.breaches"},
-        {"label": "Desks in warning", "bind": "$.firm.warnings"}, {"label": "Updated", "bind": "$.firm.updated"}])
-    d.panel(id="curve-chart", kind="chart", type="line", title="Firm P&L, minute by minute", rows="$.curve", x="t", y=["pnl"], span=7)
-    cols = [{"label": "Desk", "bind": "@.desk"}, {"label": "Asset class", "bind": "@.asset_class"}, {"label": "P&L", "bind": "@.pnl", "fmt": "signed0", "tone": "sign"},
-            {"label": "VaR in use", "bind": "@.var_used", "fmt": "amount0"}, {"label": "Limit", "bind": "@.limit", "fmt": "amount0"},
-            {"label": "Used", "bind": "@.util", "fmt": "pct0"}, {"label": "Status", "bind": "@.status", "tone": "status"}, {"label": "Updated", "bind": "@.updated"}]
-    d.panel(id="desk-monitor", kind="table", title="Desks, live", rows="$.desks", columns=cols, span=5)
+    b.part(d, "one limit as a gauge: VaR in use against the limit and the headroom", "firm", record=True, span=4,
+           over={"label": "Firm limit used"})
+    b.part(d, "intraday P&L minute by minute as a live line", "curve", over={"title": "Firm P&L, minute by minute"}, span=8)
+    b.part(d, "live table of desks with P&L, VaR in use and status", "desks", over={"title": "Desks, live"}, span=12)
     return d
 
 
@@ -307,7 +240,7 @@ def r_explain(b) -> Draft:
     p = b.p
     d = Draft("var-explain", "Why did VaR move?", "Why desk VaR moved: the bridge, the contributors, the scenario P&L, the risk factors and the trades.",
               "A full explain page for a desk's VaR change: headline figures, a written explanation from the backend, the bridge from the previous "
-              "VaR, the biggest contributors, the scenario P&L distribution, the sensitivities and the trades booked.", level="1.4")
+              "VaR, the biggest contributors, the scenario P&L distribution, the sensitivities and the trades booked.")
     d.control("desk", "Desk", DESK_NAMES, p.desk or "Rates", "desk", with_all=False)
     d.control("entity", "Legal entity", ENTITY_NAMES, p.entity or ALL, "entity")
     d.control("date", "Business date", DATES[-5:][::-1], p.date or LATEST, "date", with_all=False)
@@ -320,26 +253,15 @@ def r_explain(b) -> Draft:
     d.entry("sens", "risk_factor_sens", w)
     d.entry("events", "trade_events", d.where(skip=("date",)))
     d.entry("trend", "var_trend", d.where(skip=("date",)))
-    b.frag("what makes up a VaR each position with its component", "finance/var-contributors@1", "var_contributors", entry="contrib")
-    b.frag("P&L explained from opening value through each effect", "finance/pnl-waterfall@1", "var_bridge", entry="bridge")
-    d.panel(id="m-var", kind="metric", label="VaR 99% 1d", value="$.kpi.var99", fmt="compact", delta="$.kpi.var_change", deltaFmt="signed0", span=3)
-    d.panel(id="m-es", kind="metric", label="ES 97.5%", value="$.kpi.es975", fmt="compact", span=3)
-    d.panel(id="m-pnl", kind="metric", label="P&L today", value="$.kpi.pnl_day", fmt="signed0", tone="sign", span=3)
-    d.panel(id="m-util", kind="gauge", label="Limit used", value="$.kpi.util_pct", max=100, span=3)
-    d.panel(id="alert-up", kind="alert", is_="unavailable", when="$.kpi.var_change > 0", heading="${$.expl.headline}",
-            text="VaR is ${$.kpi.util_pct}% of its limit; the explanation below was written from the figures.", span=12, icon="alert-triangle")
-    d.panel(id="why", kind="prose", text="${$.expl.text}", toc=False, span=7)
-    d.panel(id="trend-chart", kind="chart", type="line", title="VaR over time", rows="$.trend", x="date", y=["var99", "limit"], span=5)
-    d.panel(id="bridge-chart", kind="waterfall", title="From the previous VaR to today", rows="$.bridge", label="effect", value="amount",
-            total="total", fmt="compact", span=6)
-    d.panel(id="contrib-bars", kind="hbar", title="Biggest contributors to VaR", rows="$.contrib", label="name", value="component", fmt="compact", span=6)
-    d.panel(id="scen-hist", kind="histogram", title="Scenario P&L (500 scenarios)", rows="$.scen", value="pnl", bins=24, fmt="compact", span=6)
-    d.panel(id="sens-heat", kind="chart", type="heatmap", title="Risk-factor sensitivities", rows="$.sens", x="bucket", by="factor", y="value", span=6)
-    d.panel(id="trade-line", kind="timeline", title="Trades booked and events", rows="$.events", date="date", label="label", detail="detail", status="status", span=6)
-    cols = [{"label": "Position", "bind": "@.name"}, {"label": "Desk", "bind": "@.desk"}, {"label": "Book", "bind": "@.book"},
-            {"label": "VaR component", "bind": "@.component", "fmt": "amount0"}, {"label": "Stand-alone", "bind": "@.standalone", "fmt": "amount0"},
-            {"label": "Share", "bind": "@.share", "fmt": "pct0"}]
-    d.panel(id="contrib-table", kind="table", title="Contributors", rows="$.contrib", columns=cols, search=True, span=6)
+    b.part(d, "headline VaR, expected shortfall, P&L today and limit use", "kpi", record=True)
+    b.part(d, "why a figure moved: the explanation in words with a headline", "expl", record=True, span=7,
+           over={"detail": "The explanation below was written from the figures by the backend."})
+    b.part(d, "VaR history over time as a line against the limit", "trend", over={"title": "VaR over time"}, span=5)
+    b.part(d, "bridge from yesterday's VaR to today's through its effects as a waterfall", "bridge", over={"title": "From the previous VaR to today", "sum-label": "VaR today"}, span=6)
+    b.part(d, "what makes up the VaR: contribution of each position", "contrib", over={"title": "Biggest contributors to VaR"}, span=6)
+    b.part(d, "distribution of the scenario P&L behind the VaR", "scen", over={"title": "Scenario P&L (500 scenarios)", "bins": 24}, span=6)
+    b.part(d, "risk-factor sensitivities as a heat map", "sens", over={"title": "Risk-factor sensitivities"}, span=6)
+    b.part(d, "trades booked and events on a timeline", "events", over={"title": "Trades booked and events"}, span=12)
     return d
 
 
@@ -347,9 +269,9 @@ def r_explain(b) -> Draft:
 def r_cpty360(b) -> Draft:
     p = b.p
     name = p.counterparty or "ACME Bank"
-    d = Draft("counterparty-360", f"Counterparty 360", "A counterparty at a glance: exposure, PFE profile, collateral, limits, ratings and news.",
+    d = Draft("counterparty-360", "Counterparty 360", "A counterparty at a glance: exposure, PFE profile, collateral, limits, ratings and news.",
               "One counterparty seen whole: the card, the potential future exposure profile against its limit, the collateral held and posted, "
-              "its limits, the rating history and the latest news.", libraries=("core", "finance"))
+              "its limits, the rating history and the latest news.")
     d.control("counterparty", "Counterparty", CPTY_NAMES, name, "counterparty", with_all=False)
     w = d.where()
     d.entry("card", "cpty_card", w, record=True)
@@ -358,22 +280,12 @@ def r_cpty360(b) -> Draft:
     d.entry("lim", "cpty_limits", w)
     d.entry("ratings", "rating_history", w)
     d.entry("news", "cpty_news", w)
-    card = b.frag("counterparty at a glance name rating exposure limit", "finance/counterparty-card@1", "cpty_card", entry="card")
-    prof = b.frag("expected and potential future exposure through time against a limit", "finance/exposure-profile@1", "pfe_profile", entry="pfe")
-    coll = b.frag("collateral held and posted", "finance/collateral-ledger@1", "collateral_ledger", entry="coll")
-    lim = b.frag("many limits utilisation breaches first", "finance/limit-table@1", "cpty_limits", entry="lim")
-    tl = b.frag("dated events with a label a detail and a status", "core/event-timeline@1", "rating_history", entry="ratings")
-    nw = b.frag("dated headlines with a source", "core/headline-list@1", "cpty_news", entry="news")
-    d.use(card, counterparty="$.card")
-    for pid, label, val, fmt, tone in (("m-exp", "Current exposure", "exposure", "compact", None), ("m-pfe", "Peak PFE", "pfe", "compact", None),
-                                       ("m-net", "Net of collateral", "net_exposure", "compact", None), ("m-used", "PFE limit used", "util", "pct0", None)):
-        d.panel(id=pid, kind="metric", label=label, value=f"$.card.{val}", fmt=fmt, span=3)
-    d.use(prof, rows={"from": "$.pfe", "columns": {"date": "date", "expected": "expected", "potential": "potential"}}, limit="$.card.limit",
-          title="Potential future exposure", span=7)
-    d.use(lim, rows={"from": "$.lim", "columns": {"name": "name", "limit": "limit", "used": "used", "owner": "owner"}}, title="Limits", span=5)
-    d.use(coll, rows={"from": "$.coll", "columns": {k: k for k in ("asset", "direction", "nominal", "currency", "haircut", "value")}}, title="Collateral", span=7)
-    d.use(tl, rows={"from": "$.ratings", "columns": {k: k for k in ("date", "label", "detail", "status")}}, title="Rating history", span=5)
-    d.use(nw, rows={"from": "$.news", "columns": {k: k for k in ("date", "headline", "source", "link")}}, title="News", span=12)
+    b.part(d, "counterparty at a glance: rating, country, sector, exposure, limit used", "card", record=True, span=5)
+    b.part(d, "expected and potential future exposure through time against the limit", "pfe", over={"title": "Potential future exposure", "limit": "$.card.limit"}, span=7)
+    b.part(d, "collateral held and posted with haircuts", "coll", over={"title": "Collateral"}, span=7)
+    b.part(d, "limit utilisation of the counterparty, the breaches first", "lim", over={"title": "Limits"}, span=5)
+    b.part(d, "rating history and events on a timeline", "ratings", over={"title": "Rating history"}, span=5)
+    b.part(d, "latest news headlines with their source", "news", over={"title": "News"}, span=7)
     return d
 
 
@@ -381,18 +293,40 @@ def r_cpty360(b) -> Draft:
 def r_backtest(b) -> Draft:
     p = b.p
     d = Draft("backtest-and-stress", "Backtesting and stress", "Backtesting of VaR against daily P&L with its traffic-light zone, and the stress scenarios.",
-              "How well the VaR model holds: daily P&L against VaR with exceptions marked, the regulatory zone, and the stress scenario results.",
-              libraries=("finance",))
+              "How well the VaR model holds: daily P&L against VaR with exceptions marked, the regulatory zone, and the stress scenario results.")
     var_controls(d, p, ("entity", "desk"))
     w = d.where()
     d.entry("bt", "backtest", d.where(skip=("date",)))
     d.entry("stress", "stress_results", w)
-    chart = b.frag("daily P&L against VaR with exceptions marked", "finance/backtest-chart@1", "backtest", entry="bt")
-    light = b.frag("backtest traffic light exceptions zone", "finance/backtest-traffic-light@1", "backtest", entry="bt")
-    st = b.frag("stress scenarios with their P&L worst first", "finance/stress-table@1", "stress_results", entry="stress")
-    d.use(light, rows={"from": "$.bt", "columns": {"date": "date", "pnl": "pnl", "var": "var"}}, window=250, title="Backtest zone", span=4)
-    d.use(chart, rows={"from": "$.bt", "columns": {"date": "date", "pnl": "pnl", "var": "var"}}, title="Daily P&L against VaR", span=8)
-    d.use(st, rows={"from": "$.stress", "columns": {"scenario": "scenario", "pnl": "pnl", "description": "description"}}, title="Stress scenarios", span=12)
+    b.part(d, "backtest verdict: the count of exceptions and the traffic-light zone", "bt", span=4)
+    b.part(d, "daily P&L against VaR with the exceptions", "bt", over={"title": "Daily P&L against VaR"}, span=8)
+    b.part(d, "stress scenarios with their P&L, the worst first", "stress", over={"title": "Stress scenarios"}, span=12)
+    return d
+
+
+# ---- 13. liquidity -------------------------------------------------------------------------------------------------------------------------------------------------
+def r_liquidity(b) -> Draft:
+    p = b.p
+    d = Draft("liquidity-coverage", "Liquidity coverage", "The liquidity coverage ratio against its floor, with HQLA and net outflows.",
+              "Whether the bank meets its liquidity coverage requirement: the ratio, the stock of liquid assets, the 30-day net outflows and the surplus.")
+    d.control("entity", "Legal entity", ENTITY_NAMES, p.entity or ALL, "entity")
+    d.entry("lcr", "liquidity_lcr", d.where(), record=True)
+    b.part(d, "liquidity coverage ratio: HQLA over net outflows against the regulatory floor", "lcr", record=True, span=12,
+           over={"hqla": "$.lcr.hqla", "net-outflows": "$.lcr.net_outflows", "floor": "$.lcr.floor"})
+    return d
+
+
+# ---- 14. credit quality --------------------------------------------------------------------------------------------------------------------------------------------
+def r_credit(b) -> Draft:
+    p = b.p
+    d = Draft("credit-quality", "Credit quality", "The loan book by IFRS 9 stage, and PD, LGD and EAD by obligor with the expected loss.",
+              "Credit quality of the book: the split in stage 1, 2 and 3 and the credit risk parameters of the obligors with their expected loss.")
+    d.control("rating", "Rating", RATINGS, p.rating or ALL, "rating_group")
+    d.control("sector", "Sector", SECTORS, p.sector or ALL, "sector")
+    d.entry("stages", "credit_stages", d.where())
+    d.entry("obl", "credit_obligors", d.where())
+    b.part(d, "split of the loan book by IFRS 9 stage 1, 2 and 3 as a donut", "stages", over={"title": "Loan book by stage"}, span=4)
+    b.part(d, "PD, LGD and EAD by obligor with the expected loss", "obl", over={"title": "Credit parameters by obligor"}, span=8)
     return d
 
 
@@ -431,7 +365,7 @@ EXAMPLES: list[Example] = [
             "A tab per desk, a firm-desk-book drill, and acknowledge or raise actions.", [r"!\bbreach", r"\blimits?\b", r"\backnowledge\b", r"\bdrill\b"],
             r_breaches, ["breach_note", "var_by_desk", "limit_tree", "breaches"], refine=["Now only EMEA"]),
     Example("desk-cards", 8, "A card per desk", "Give me a card per desk with a status and a commentary", "One group per desk with alerts and written commentary.",
-            [r"!\bcards?\b", r"\bper desk\b", r"\bcommentary\b", r"\bstatus\b.*\bdesk"], r_desk_cards, ["desk_cards", "firm_kpi"], refine=["Now only APAC"]),
+            [r"!\bcards?\b", r"\bper desk\b", r"\bcommentary\b", r"\bstatus\b.*\bdesk"], r_desk_cards, ["desk_cards", "breach_note"], refine=["Now only APAC"]),
     Example("intraday-monitor", 9, "Live monitor", "Monitor intraday P&L and limits live", "Streaming desk monitor with status chips and filters.",
             [r"!\bintraday\b", r"\blive\b", r"\bmonitor", r"\breal.?time\b"], r_live, ["intraday_firm", "intraday_desks", "intraday_curve"],
             refine=["Only breaches", "Only FX"]),
@@ -442,6 +376,11 @@ EXAMPLES: list[Example] = [
     Example("counterparty-360", 10, "Counterparty 360", "Counterparty 360 for ACME Bank", "Card, PFE profile, collateral, limits, ratings and news.",
             [r"!\b360\b", r"\bcounterparty\b.*\b(card|view|profile)", r"\bacme\b", r"\bpfe\b"], r_cpty360,
             ["cpty_card", "pfe_profile", "collateral_ledger", "cpty_limits", "rating_history", "cpty_news"], bonus=True, refine=["Counterparty 360 for Rhine Landesbank"]),
+    Example("liquidity-coverage", 8, "Liquidity", "Do we meet the liquidity coverage ratio?", "The LCR against its floor, with HQLA, net outflows and the surplus.",
+            [r"!\blcr\b", r"!\bliquidity\b", r"\bhqla\b", r"\bcoverage ratio\b"], r_liquidity, ["liquidity_lcr"], bonus=True, refine=["Now only NB Europe PLC"]),
+    Example("credit-quality", 8, "Credit quality", "How is the credit quality of the loan book? Show stages, PD, LGD and EAD", "The IFRS 9 stage mix and PD, LGD, EAD with expected loss.",
+            [r"!\bifrs ?9\b", r"!\bcredit quality\b", r"\bpd\b.*\blgd\b", r"\bexpected loss\b", r"\bstage ?[123]\b", r"\bloan book\b"], r_credit,
+            ["credit_stages", "credit_obligors"], bonus=True, refine=["Only BBB"]),
     Example("backtest-and-stress", 7, "Backtesting and stress", "How is the VaR model performing? Show backtesting and stress", "Exceptions, the traffic-light zone and stress results.",
             [r"!\bbacktest", r"\bstress\b", r"\bexceptions?\b", r"\btraffic\b"], r_backtest, ["backtest", "stress_results"], bonus=True, refine=["Now only Rates"]),
 ]

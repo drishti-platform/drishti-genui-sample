@@ -14,7 +14,8 @@ THEMES = (("terminal", "Terminal"), ("light", "Parchment"), ("blue", "Blue"), ("
 #: the top bar's menus: label, icon, panel title, items (href, icon, label, description, action for the page script)
 MENUS = (
     {"label": "Examples", "icon": "grid-3x3-gap", "title": "Ask", "items": (
-        {"href": "/", "icon": "list-ol", "label": "All examples", "desc": "The ladder from one number to a full page", "action": "examples"},)},
+        {"href": "/", "icon": "list-ol", "label": "All examples", "desc": "The ladder from one number to a full page", "action": "examples"},
+        {"href": "/fragments", "icon": "grid-3x3-gap", "label": "Fragment library", "desc": "Every fragment the agent can compose from, with its doc and an example"},)},
     {"label": "Answer", "icon": "layout-text-window", "title": "This answer", "items": (
         {"href": "#", "icon": "bar-chart", "label": "Answer", "desc": "The painted screen", "action": "tab-answer"},
         {"href": "#", "icon": "code-slash", "label": "Sutra", "desc": "The source the agent wrote", "action": "tab-sutra"},

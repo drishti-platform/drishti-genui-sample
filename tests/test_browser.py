@@ -73,7 +73,7 @@ def test_ask_three_questions_and_the_panels_paint(served):
 
         ask(page, "Why did the Rates desk VaR jump yesterday?")                  # level 10: a full page (1.4 kinds)
         text = wait_for_text(page, r"Biggest contributors to VaR")
-        assert "Why VaR" in text and "Scenario P&L" in text
+        assert "Scenario P&L" in text and "Risk-factor sensitivities" in text and "Trades booked and events" in text
 
         page.click("#tab-sutra")
         assert page.inner_text("#sutra-src").startswith("rachana: 1.4")
@@ -181,3 +181,42 @@ def test_sign_in_page_in_every_theme(served):
         page.wait_for_selector("[role=alert]")
         assert "Wrong user or password" in page.inner_text(".login-box")
         browser.close()
+
+
+def test_fragment_library_page_renders_examples(served):
+    errors = []
+    with playwright.sync_playwright() as p:
+        browser = p.chromium.launch()
+        page = browser.new_page(viewport={"width": 1400, "height": 1000})
+        page.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
+        page.on("pageerror", lambda e: errors.append(str(e)))
+        page.add_init_script("document.addEventListener('securitypolicyviolation', e => console.error('CSP ' + e.violatedDirective + ' ' + e.blockedURI));")
+        _login(page, served)
+        page.click(".tbar-menus .tbar-menu-btn >> nth=0")
+        page.click("a[href='/fragments']")
+        page.wait_for_selector("details.frag", timeout=15000)
+        assert "153 fragments" in page.inner_text("#f-count")
+        assert page.locator("section.frag-lib").count() == 5
+        page.fill("#f-q", "limit breach")
+        assert page.locator("details.frag:not([hidden])").count() >= 1
+        page.select_option("#f-lib", "banking-risk")
+        page.fill("#f-q", "")
+        page.select_option("#f-lib", "banking-risk")
+        item = page.locator("details.frag[data-id='banking-risk/var-es-strip@1']")
+        item.locator("summary").click()
+        item.locator(".frag-body").wait_for(timeout=10000)
+        assert "Use when" in item.inner_text() and "Parameters, slots and events" in item.inner_text() and "Aggregates" in item.inner_text()
+        view = item.locator("rachana-view")
+        end = time.time() + 25
+        text = ""
+        while time.time() < end:
+            text = page.evaluate("""(sel) => { const out = []; const walk = (r) => { for (const n of r.childNodes) { if (n.nodeType === 3) { const t = n.textContent.trim(); if (t) out.push(t); }
+              else if (n.nodeType === 1) { if (n.tagName === 'STYLE' || n.tagName === 'SCRIPT') continue; if (n.shadowRoot) walk(n.shadowRoot); walk(n); } } }; walk(document.querySelector(sel)); return out.join(' | '); }""",
+                                 "details.frag[data-id='banking-risk/var-es-strip@1'] rachana-view")
+            if "VaR" in text and re.search(r"\d", text):
+                break
+            time.sleep(0.4)
+        assert "VaR" in text and re.search(r"\d", text), text[:400]
+        assert view.count() == 1
+        browser.close()
+    assert not errors, errors

@@ -50,3 +50,4 @@ panels:
   - {id: c-wa, kind: alert, is: unavailable, when: '@.status == ''Warning''', heading: Close to limit, text: 'Headroom ${@.headroom}', span: 12}
   - {id: c-ok, kind: alert, is: info, when: '@.status == ''OK''', heading: Within limit, text: 'Headroom ${@.headroom}', span: 12}
   - {id: c-say, kind: prose, text: '${@.commentary}', span: 12}
+  title: ' '

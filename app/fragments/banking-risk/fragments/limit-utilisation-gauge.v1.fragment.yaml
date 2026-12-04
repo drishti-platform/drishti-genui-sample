@@ -29,25 +29,29 @@ params:
   fmt: {type: format, default: amount0, doc: 'How the used amount, limit and headroom are written'}
   span: {type: integer, min: 1, max: 12, optional: true, doc: The width in grid columns (1 to 12) on a wide screen}
 panels:
-- {id: gauge, kind: gauge, label: arg.label, value: arg.used, max: arg.limit, fmt: pct0, span: arg.span}
+- {id: gauge, kind: gauge, label: arg.label, value: arg.used, max: arg.limit, fmt: pct0, span: arg.span, title: ' '}
 - id: figures
   kind: status
   fields:
   - {label: Used, bind: arg.used, fmt: '%{fmt}'}
   - {label: Limit, bind: arg.limit, fmt: '%{fmt}'}
   - {label: Headroom, bind: arg.limit - arg.used, fmt: '%{fmt}'}
+  title: ' '
 - id: over
   kind: status
   when: arg.used > arg.limit
   fields:
   - {label: Position, bind: '''Over the limit''', tone: bad}
+  title: ' '
 - id: near
   kind: status
   when: arg.used <= arg.limit && arg.used >= arg.warn-at * arg.limit
   fields:
   - {label: Position, bind: '''Near the limit''', tone: warn}
+  title: ' '
 - id: within
   kind: status
   when: arg.used < arg.warn-at * arg.limit
   fields:
   - {label: Position, bind: '''Within the limit''', tone: ok}
+  title: ' '

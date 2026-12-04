@@ -27,4 +27,4 @@ params:
   span: {type: integer, min: 1, max: 12, optional: true, doc: The width in grid columns (1 to 12) on a wide screen}
 panels:
 - {id: figure, kind: metric, label: arg.label, value: arg.var99, fmt: amount0, caption: '${coalesce(arg.caption, '''')}', delta: arg.var-change, deltaFmt: signed0,
-  span: arg.span}
+  span: arg.span, title: ' '}

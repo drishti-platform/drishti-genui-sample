@@ -14,7 +14,7 @@ from fastapi import FastAPI, Request
 from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse, Response, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 
-from . import auth, compiler, mcp, web
+from . import auth, compiler, fragments_api, mcp, web
 from .config import CONFIG, ELEMENTS_VERSION, ROOT, VENDOR
 
 mcp.setup()
@@ -119,6 +119,22 @@ async def logout() -> Response:
 @app.get("/")
 async def index(request: Request) -> HTMLResponse:
     return render(request, "index.html", ask=True)
+
+
+@app.get("/fragments")
+async def fragments_page(request: Request) -> HTMLResponse:
+    return render(request, "fragments.html")
+
+
+@app.get("/api/fragments")
+async def api_fragments() -> dict:
+    return fragments_api.listing()
+
+
+@app.get("/api/fragments/{library}/{name}/example")
+async def api_fragment_example(library: str, name: str) -> Response:
+    ex = fragments_api.example(library, name)
+    return JSONResponse(ex) if ex else JSONResponse({"error": "no such example"}, status_code=404)
 
 
 @app.get("/healthz")

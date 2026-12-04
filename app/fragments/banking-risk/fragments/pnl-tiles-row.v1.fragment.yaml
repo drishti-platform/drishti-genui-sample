@@ -25,6 +25,6 @@ params:
   pnl-ytd: {type: number, required: true, doc: P&L year to date}
   fmt: {type: format, default: signed0, doc: How the amounts are written}
 panels:
-- {id: day, kind: metric, label: P&L today, value: arg.pnl-day, fmt: '%{fmt}', tone: sign, unit: USD, span: 4}
-- {id: mtd, kind: metric, label: P&L month to date, value: arg.pnl-mtd, fmt: '%{fmt}', tone: sign, unit: USD, span: 4}
-- {id: ytd, kind: metric, label: P&L year to date, value: arg.pnl-ytd, fmt: '%{fmt}', tone: sign, unit: USD, span: 4}
+- {id: day, kind: metric, label: P&L today, value: arg.pnl-day, fmt: '%{fmt}', tone: sign, unit: USD, span: 4, title: ' '}
+- {id: mtd, kind: metric, label: P&L month to date, value: arg.pnl-mtd, fmt: '%{fmt}', tone: sign, unit: USD, span: 4, title: ' '}
+- {id: ytd, kind: metric, label: P&L year to date, value: arg.pnl-ytd, fmt: '%{fmt}', tone: sign, unit: USD, span: 4, title: ' '}

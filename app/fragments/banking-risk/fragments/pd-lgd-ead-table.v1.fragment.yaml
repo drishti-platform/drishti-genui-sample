@@ -39,8 +39,8 @@ params:
   fmt: {type: format, default: compact, doc: How EAD and expected loss are written}
   span: {type: integer, min: 1, max: 12, optional: true, doc: The width in grid columns (1 to 12) on a wide screen}
 panels:
-- {id: ead, kind: metric, label: Total EAD, value: 'sum(map(arg.rows, @.ead))', fmt: '%{fmt}', span: 6}
-- {id: el, kind: metric, label: Expected loss, value: 'sum(map(arg.rows, @.pd * @.lgd * @.ead))', fmt: '%{fmt}', span: 6}
+- {id: ead, kind: metric, label: Total EAD, value: 'sum(map(arg.rows, @.ead))', fmt: '%{fmt}', span: 6, title: ' '}
+- {id: el, kind: metric, label: Expected loss, value: 'sum(map(arg.rows, @.pd * @.lgd * @.ead))', fmt: '%{fmt}', span: 6, title: ' '}
 - id: table
   kind: table
   title: arg.title

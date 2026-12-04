@@ -30,7 +30,7 @@ params:
   var-change: {type: number, optional: true, doc: 'VaR''s change on the previous business day, written beside the VaR'}
   var-label: {type: text, default: VaR 99% 1d, doc: What the first tile is called}
 panels:
-- {id: var, kind: metric, label: arg.var-label, value: arg.var99, fmt: compact, delta: arg.var-change, deltaFmt: signed0, span: 3}
-- {id: es, kind: metric, label: ES 97.5% 1d, value: arg.es975, fmt: compact, span: 3}
-- {id: pnl, kind: metric, label: P&L today, value: arg.pnl-day, fmt: signed0, tone: sign, unit: USD, span: 3}
-- {id: used, kind: gauge, label: Limit used, value: arg.util-pct, max: 100, span: 3}
+- {id: var, kind: metric, label: arg.var-label, value: arg.var99, fmt: compact, delta: arg.var-change, deltaFmt: signed0, span: 3, title: ' '}
+- {id: es, kind: metric, label: ES 97.5% 1d, value: arg.es975, fmt: compact, span: 3, title: ' '}
+- {id: pnl, kind: metric, label: P&L today, value: arg.pnl-day, fmt: signed0, tone: sign, unit: USD, span: 3, title: ' '}
+- {id: used, kind: gauge, label: Limit used, value: arg.util-pct, max: 100, span: 3, title: ' '}

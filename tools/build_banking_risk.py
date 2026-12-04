@@ -52,7 +52,8 @@ def fragment_text(f: dict) -> str:
     top = {"rachana": float(LEVEL), "fragment": f["name"], "version": 1, "doc": doc, "params": f["params"]}
     if f.get("emits"):
         top["emits"] = f["emits"]
-    top["panels"] = f["panels"]
+    # a panel with no title would show its id in its frame: the headerless ones (tiles, status lines, prose) get a blank title; alerts take none
+    top["panels"] = [({**p, "title": " "} if "kind" in p and "title" not in p and p["kind"] != "alert" else p) for p in f["panels"]]
     return HEADER + dump(top)
 
 

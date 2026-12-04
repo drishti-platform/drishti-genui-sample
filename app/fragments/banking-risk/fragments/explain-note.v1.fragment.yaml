@@ -27,4 +27,4 @@ params:
   span: {type: integer, min: 1, max: 12, optional: true, doc: The width in grid columns (1 to 12) on a wide screen}
 panels:
 - {id: headline, kind: alert, is: unavailable, when: arg.moved, heading: '${arg.headline}', text: '${arg.detail}', icon: alert-triangle, span: 12}
-- {id: why, kind: prose, text: '${arg.text}', toc: false, span: arg.span}
+- {id: why, kind: prose, text: '${arg.text}', toc: false, span: arg.span, title: ' '}

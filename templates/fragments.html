@@ -1,0 +1,21 @@
+{# Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved. #}
+{% extends "base.html" %}
+{% block title %}Fragment library · {{ product }}{% endblock %}
+{% block screen %}fragments{% endblock %}
+{% block head %}<link rel="stylesheet" href="/vendor/drishti-elements/{{ elements }}/drishti-elements.css">
+  <script src="/vendor/drishti-elements/{{ elements }}/drishti-elements.js"></script>{% endblock %}
+{% block content %}
+<div class="page">
+  <h2>Fragment library</h2>
+  <p class="muted lede">Every fragment the mock agent can search and compose from: the vendored Rachana libraries and this app's own <code>banking-risk</code>. The agent ranks them on their doc blocks and on the shape of the data, reads the interface and writes a <code>use:</code>. Open a fragment for its doc and render its example.</p>
+  <div class="frag-bar">
+    <label class="visually-hidden" for="f-q">Filter</label>
+    <input id="f-q" type="search" class="cmd-input" placeholder="Filter by words: limit, VaR, exposure, table ...">
+    <select id="f-lib" aria-label="Library"><option value="">All libraries</option></select>
+    <select id="f-level" aria-label="Language level"><option value="">All levels</option></select>
+    <span class="chip" id="f-count"></span>
+  </div>
+  <div id="frag-libs"></div>
+</div>
+{% endblock %}
+{% block scripts %}<script type="module" src="/static/fragments.js"></script>{% endblock %}

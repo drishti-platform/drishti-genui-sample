@@ -86,3 +86,20 @@ body.board-only .page { max-width: none; padding: .5rem 1rem 2rem; }
 .gk-card-h { font-size: 1rem; margin-bottom: .3rem; }
 @media (max-width: 640px) { .ladder { grid-template-columns: 1fr; } }
 .tbar .cmd-box .cmd-input { padding-left: 1.9rem; }
+/* the Fragment library page */
+.frag-bar { display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; margin: .8rem 0; }
+.frag-bar input { flex: 1; min-width: 14rem; }
+.frag-bar select { font: inherit; padding: .35rem; background: var(--d-surface-2); color: var(--d-ink); border: 1px solid var(--d-border); border-radius: 6px; }
+.frag-lib h3 { margin: 1.2rem 0 .2rem; }
+details.frag { border: 1px solid var(--d-border); border-radius: 8px; background: var(--d-surface); margin: .35rem 0; }
+details.frag > summary { cursor: pointer; padding: .5rem .8rem; display: flex; gap: .5rem; align-items: baseline; flex-wrap: wrap; }
+.frag-id { font-weight: 700; }
+.frag-sum { color: var(--d-muted); flex: 1 1 20rem; }
+.frag-body { padding: .2rem 1rem 1rem; border-top: 1px solid var(--d-border); }
+.frag-sec h4 { font-size: .85rem; margin: .7rem 0 .2rem; color: var(--d-muted); }
+.frag-sec ul { margin: .2rem 0; padding-left: 1.2rem; }
+.frag-tab { border-collapse: collapse; width: 100%; font-size: .85rem; }
+.frag-tab th, .frag-tab td { border: 1px solid var(--d-border); padding: .2rem .45rem; text-align: left; vertical-align: top; }
+.frag-col td { color: var(--d-muted); }
+.frag-view { display: block; min-height: 6rem; border: 1px dashed var(--d-border); border-radius: 8px; padding: .5rem; }
+.frag-src summary { cursor: pointer; color: var(--d-muted); margin-top: .4rem; }

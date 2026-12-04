@@ -37,8 +37,8 @@ params:
   title: {type: text, default: Collateral, doc: The panel's title}
   span: {type: integer, min: 1, max: 12, optional: true, doc: The width in grid columns (1 to 12) on a wide screen}
 panels:
-- {id: held, kind: metric, label: Held, value: 'sum(map(arg.rows, if(@.direction == ''Held'', @.value, 0)))', fmt: compact, span: 6}
-- {id: posted, kind: metric, label: Posted, value: 'sum(map(arg.rows, if(@.direction == ''Posted'', @.value, 0)))', fmt: compact, span: 6}
+- {id: held, kind: metric, label: Held, value: 'sum(map(arg.rows, if(@.direction == ''Held'', @.value, 0)))', fmt: compact, span: 6, title: ' '}
+- {id: posted, kind: metric, label: Posted, value: 'sum(map(arg.rows, if(@.direction == ''Posted'', @.value, 0)))', fmt: compact, span: 6, title: ' '}
 - id: ledger
   kind: table
   title: arg.title

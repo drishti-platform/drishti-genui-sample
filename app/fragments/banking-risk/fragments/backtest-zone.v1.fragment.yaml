@@ -33,19 +33,22 @@ params:
       var: {type: number, doc: VaR as a positive loss}
   span: {type: integer, min: 1, max: 12, optional: true, doc: The width in grid columns (1 to 12) on a wide screen}
 panels:
-- {id: n, kind: metric, label: Exceptions in the window, value: 'sum(map(arg.rows, if(@.pnl < 0 - @.var, 1, 0)))', fmt: amount0, span: arg.span}
+- {id: n, kind: metric, label: Exceptions in the window, value: 'sum(map(arg.rows, if(@.pnl < 0 - @.var, 1, 0)))', fmt: amount0, span: arg.span, title: ' '}
 - id: green
   kind: status
   when: sum(map(arg.rows, if(@.pnl < 0 - @.var, 1, 0))) <= 4
   fields:
   - {label: Zone, bind: '''Green''', tone: ok}
+  title: ' '
 - id: amber
   kind: status
   when: sum(map(arg.rows, if(@.pnl < 0 - @.var, 1, 0))) > 4 && sum(map(arg.rows, if(@.pnl < 0 - @.var, 1, 0))) < 10
   fields:
   - {label: Zone, bind: '''Amber''', tone: warn}
+  title: ' '
 - id: red
   kind: status
   when: sum(map(arg.rows, if(@.pnl < 0 - @.var, 1, 0))) >= 10
   fields:
   - {label: Zone, bind: '''Red''', tone: bad}
+  title: ' '

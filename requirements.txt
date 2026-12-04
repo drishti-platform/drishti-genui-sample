@@ -4,6 +4,7 @@ fastapi
 uvicorn
 pyyaml
 jsonschema
+jinja2
 # Optional: compile on the server (compiler.server: v8). Without it the page compiles (compiler.server: browser).
 # mini-racer
 # Tests only: pytest, playwright (with a browser installed), httpx

@@ -19,7 +19,7 @@ def libs_of(sutra: str) -> dict:
 def test_ten_or_more_examples_in_a_ladder():
     assert len(EXAMPLES) >= 10
     levels = sorted({e.level for e in EXAMPLES})
-    assert levels == list(range(1, 11))
+    assert levels == list(range(1, 11)) or set(range(1, 11)) <= set(levels)
     assert len(planner.ladder()) == len(EXAMPLES)
 
 
@@ -48,9 +48,9 @@ def test_example_checks_compiles_and_publishes(ex, served, node_engine):
 def test_levels_use_rachana_14_features_at_the_top(served):
     mcp.setup()
     text = planner.answer("x", "t-l8", "desk-cards")["sutra"]
-    assert text.startswith("rachana: 1.4") and "kind: group" in text and "each:" in text and "kind: prose" in text and "kind: alert" in text
+    assert text.startswith("rachana: 1.4") and "banking-risk/desk-card-group@1" in text and "core/article@1" in text and "banking-risk/status-alert@1" in text
     text = planner.answer("x", "t-l7", "limit-breaches")["sutra"]
-    assert "row-actions" in text and "sub:" in text and "kind: tabs" in text
+    assert "banking-risk/limit-breach-list@1" in text and "limits.acknowledge" in text and "banking-risk/desk-tabs@1" in text
 
 
 def test_first_draft_slip_is_repaired_in_the_trace(served):

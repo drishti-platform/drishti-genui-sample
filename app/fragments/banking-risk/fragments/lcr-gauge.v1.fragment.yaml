@@ -26,20 +26,23 @@ params:
   floor: {type: number, default: 1.0, min: 0, doc: The regulatory minimum ratio; 1.0 is 100%}
   fmt: {type: format, default: compact, doc: How the amounts are written}
 panels:
-- {id: ratio, kind: metric, label: Liquidity coverage ratio, value: arg.hqla / arg.net-outflows, fmt: pct0, span: 4}
+- {id: ratio, kind: metric, label: Liquidity coverage ratio, value: arg.hqla / arg.net-outflows, fmt: pct0, span: 4, title: ' '}
 - id: ok
   kind: status
   when: arg.hqla / arg.net-outflows >= arg.floor
   fields:
   - {label: Requirement, bind: '''Met''', tone: ok}
+  title: ' '
 - id: short
   kind: status
   when: arg.hqla / arg.net-outflows < arg.floor
   fields:
   - {label: Requirement, bind: '''Shortfall''', tone: bad}
+  title: ' '
 - id: figures
   kind: status
   fields:
   - {label: HQLA, bind: arg.hqla, fmt: '%{fmt}'}
   - {label: Net outflows 30d, bind: arg.net-outflows, fmt: '%{fmt}'}
   - {label: Surplus / shortfall, bind: arg.hqla - arg.floor * arg.net-outflows, fmt: '%{fmt}', tone: sign}
+  title: ' '

@@ -26,7 +26,7 @@ params:
   collateral: {type: number, required: true, doc: Collateral held}
   top5-share: {type: number, required: true, min: 0, max: 1, doc: 'The share of exposure held by the five largest counterparties, 0 to 1'}
 panels:
-- {id: exp, kind: metric, label: Current exposure, value: arg.exposure, fmt: compact, span: 3}
-- {id: pfe, kind: metric, label: Potential future exposure, value: arg.pfe, fmt: compact, span: 3}
-- {id: coll, kind: metric, label: Collateral held, value: arg.collateral, fmt: compact, span: 3}
-- {id: top5, kind: metric, label: Top 5 share, value: arg.top5-share, fmt: pct0, span: 3}
+- {id: exp, kind: metric, label: Current exposure, value: arg.exposure, fmt: compact, span: 3, title: ' '}
+- {id: pfe, kind: metric, label: Potential future exposure, value: arg.pfe, fmt: compact, span: 3, title: ' '}
+- {id: coll, kind: metric, label: Collateral held, value: arg.collateral, fmt: compact, span: 3, title: ' '}
+- {id: top5, kind: metric, label: Top 5 share, value: arg.top5-share, fmt: pct0, span: 3, title: ' '}

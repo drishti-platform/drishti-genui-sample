@@ -22,12 +22,37 @@ again. A click on a bar sets a control the same way (cross-filtering). Rows neve
 ## Run
 
 ```bash
-pip install -r requirements.txt     # fastapi, uvicorn, pyyaml, jsonschema (already there? skip it)
+pip install -r requirements.txt     # fastapi, uvicorn, pyyaml, jsonschema, jinja2 (already there? skip it)
 python run.py                       # http://127.0.0.1:8765/     --port 9000, --host, --compiler v8|browser|auto
 ```
 
 Settings are in `config.yaml` (product name, host, port, the mock business date, the seed, `compiler.server`); `GENUI_APP_PORT`,
 `GENUI_APP_HOST`, `GENUI_APP_AS_OF`, `GENUI_APP_COMPILER_SERVER` override them. The product name and every name on the page come from the config.
+
+## Sign in
+
+Everything but `/healthz` and the static assets needs a session (the pages, `/api/*`, `/mcp`, `/rdp`, the boards and their SSE). Open the app and sign in:
+
+| User | Password |
+|---|---|
+| `admin` | `admin123` |
+
+**This is a demo credential** that ships so the sample runs at once; it says so on the sign-in page. Change it in `config.yaml` (`auth.users`) before anyone else can
+reach the app. The password is kept **in clear text** in `config.yaml` (an owner decision for this sample) and compared with `hmac.compare_digest`; it is never
+logged or put in a page. The session is a signed (HMAC-SHA256) cookie `genui_session`: `HttpOnly`, `SameSite=Lax`, with an expiry (`auth.session_minutes`, default
+480) and `Secure` when `auth.secure_cookie` is true (behind HTTPS). `auth.secret` signs it; empty means a random secret per start, so a restart signs everyone out.
+Sign out from the user menu. CSRF: every `POST` must be same-origin (`Origin` or `Sec-Fetch-Site`), the sign-in form also carries a signed, time-limited token.
+A browser or script that calls `/mcp` needs the cookie (sign in, then reuse it).
+
+## The look: Drishti's
+
+The chrome is the Drishti console's: the top bar (brand mark, product name, the question box where the command line is, the business-date chip, menus as
+mega-panels, the theme menu, the user menu), the footer, the sign-in page, fonts, colours and spacing, and the **ten themes** of its theme menu (Terminal,
+Parchment, Blue, Wall Street, Green, Crimson, Crimson dark, Green Terminal, Crimson Terminal, Blue Terminal), remembered per browser. The style sheets, the
+theme bootstrap script, Bootstrap and the brand files are **vendored unchanged** under `vendor/drishti-console-look/` (see `vendor/VENDOR.md`); the templates
+(`templates/`, Jinja) are this app's own markup. The Elements theme tokens follow the chosen theme, so the painted panels and charts switch with it. Product
+name, tagline and copyright come from `config.yaml` (`ui.default_theme` picks the starting theme). No Drishti server is needed and no Drishti Python is imported.
+`python vendor/refresh.py --console-look <console checkout>` refreshes the look.
 
 ## What it shows: the ladder
 
@@ -47,6 +72,8 @@ The start page lists the examples as numbered cards, from one number to a full p
 | 10 | A full explain page | Why did the Rates desk VaR jump yesterday? | KPIs, written explanation, bridge, contributors, scenario histogram, risk-factor heat map, trade timeline | 1.4 |
 | bonus | Counterparty 360 | Counterparty 360 for ACME Bank | card, PFE profile, collateral, limits, ratings, news (many fragments) | 1.3 |
 | bonus | Backtesting | How is the VaR model performing? Show backtesting and stress | exceptions, traffic-light zone, stress table | 1.3 |
+| bonus | Liquidity | Do we meet the liquidity coverage ratio? | LCR against its floor, HQLA, outflows, surplus | 1.4 |
+| bonus | Credit quality | How is the credit quality of the loan book? Show stages, PD, LGD and EAD | IFRS 9 stage mix, PD/LGD/EAD with expected loss | 1.4 |
 
 Refinements keep working on the same screen: *now only EMEA*, *only the Rates desk*, *show 2026-12-02*, *reset all filters*; the board
 repaints in place (a new version over SSE). Questions the agent does not match get a "what I can do" screen.
@@ -70,12 +97,12 @@ curl -s localhost:8765/mcp -H 'content-type: application/json' -d '{"jsonrpc":"2
 No model. `planner.answer(question)`: (1) deterministic intent matching (weighted regular expressions + word overlap with the example
 question); (2) parameters from the words (legal entity or region, desk, book, date, counterparty, rating, sector, country, status, top N);
 (3) the same sequence a model would run, each call through the MCP handler and recorded:
-`describe_data` -> `search_fragments` per need (with the table shapes) -> `get_fragment` -> assemble the Sutra -> `check_sutra` -> repair
+`describe_data` -> `search_fragments` per part (with the table shapes) -> `get_fragment` -> compose the `use:` blocks into the Sutra -> `check_sutra` -> repair
 from the problems' `expected` names and check again -> `publish_ui`. Some first drafts carry a deliberate slip (a wrong column or table name) so
 the trace shows a failed check and the repair.
 
 **Add an example:** (1) add a view (a computed table) in `app/views.py` with `@view(name, title, columns, dims)`; (2) write a recipe in
-`app/recipes.py`: build a `Draft` (controls, data entries with `d.where()`, panels, `b.frag(...)` for fragments from the catalogue), add an
+`app/recipes.py`: build a `Draft` (controls, data entries with `d.where()`) and `b.part(d, "the need in words", entry, ...)` for each part (the fragment is found by search, never named), add an
 `Example(...)` to `EXAMPLES` with a question, patterns and the tables it needs; (3) `pytest` checks it passes `check_sutra`, compiles and publishes.
 
 **Use a real model instead:** keep `/mcp`, the boards, `/rdp` and the page; replace `planner.answer` with a model that is given `tools/list`
@@ -95,20 +122,37 @@ mock MCP's `check_sutra`, **one setting** (`compiler.server` in `config.yaml`, `
 
 The header chip shows the mode in use; Settings switches it at run time. Nothing is installed for you.
 
+## The fragment library
+
+The agent composes every screen from **fragments**, never from a recipe that names them. The catalogue it searches is **153 fragments in five libraries**: the vendored
+Rachana libraries `core` 1.5.0 (46), `finance` (57), `ops` (7) and `ai` (5), and this app's own **`banking-risk`** (38, `app/fragments/banking-risk/`, language level 1.4):
+VaR/ES strip, limit gauge, VaR trend with its limit, VaR by desk, P&L bars and waterfall, top movers, backtest chart and traffic light, stress table, exposure by
+rating/sector/country and heat map, PFE profile, collateral summary, counterparty card and table, limit breach list with row actions, limit hierarchy, desk tabs
+and desk cards, risk-factor heat map and ladder, LCR, credit stage mix, PD/LGD/EAD, live desk monitor, explain note, and more. Each has a full `doc:` block (what it
+shows, when to use it and not, the data contract, parameters, events, `aggregates`, what it combines with, an example question), an example Sutra and a golden ViewModel,
+and passes Rachana's library gate (`tools/build_banking_risk.py` writes the library from `tools/br_spec_a.py` and `br_spec_b.py` and runs the gate when the Rachana jars
+are at hand). The **Fragment library** page (menu Examples) lists every fragment by library with its doc and a rendered example. The count is recorded in
+`tests/test_fragments.py`.
+
+How a screen is composed: a recipe in `app/recipes.py` is only a **layout hint** (dropdown controls, data entries and filters, and parts written as a need in words with
+a width). For each part the agent calls `search_fragments` over all libraries with the words and the shape of the entry's columns, takes the best-ranked fragment that
+is written at the Sutra's language level and whose parameters the columns cover, reads it with `get_fragment`, and writes the `use:` from the mapping the search returned.
+The trace shows each search (its ranked results) and the fragment chosen. A Sutra uses fragments of its own level only, so the Sutras are written at **Rachana 1.4** and use
+banking-risk and the 1.4 fragments of core; the 1.3 fragments of finance, ops and core are found and passed over, visibly, until level mixing arrives in Rachana.
+
 ## Level 1.4 and the painter
 
 Examples 7, 8 and 10 are written at Rachana 1.4 (`group` with `each`, `prose`, `alert`, `row-actions`, a cell's `sub`, tabs, `icon`). The
 compiler (vendored) builds them to the specification. The vendored **Drishti Elements 3.6.0-dev painter does not draw some of the 1.4 kinds
 yet**: `alert`, `prose` and `group` are drawn by a small stopgap, `static/stopgap-kinds.js` (through Elements' `registerKind`; delete it when
 the painter draws them), and a table's `row-actions` and `sub` are **declared in the Sutra but not drawn yet**; the same table offers the same
-actions as bulk actions on a multi-selection (`select: multi`), which the painter draws. The library fragments are at level 1.3, and a Sutra uses
-fragments of its own level only, so examples that use fragments are written at 1.3. The painter's validator writes console *warnings* for the
+actions as bulk actions on a multi-selection (`select: multi`), which the painter draws (the breach list fragment declares row actions only). The painter's validator writes console *warnings* for the
 kinds it does not know; the page has no console errors.
 
 ## Vendored libraries (`vendor/`)
 
 Everything the page loads comes from this folder (no CDN): see [vendor/VENDOR.md](vendor/VENDOR.md) (each item, source, commit, licence).
-`vendor/refresh.py --rachana <checkout> --elements <checkout>` re-vendors them mechanically.
+`vendor/refresh.py --rachana <checkout> --elements <checkout> --console-look <checkout>` re-vendors them mechanically (every library of the Rachana checkout is taken).
 
 ## Tests
 
@@ -119,8 +163,7 @@ pytest                        # from this folder
 `tests/`: each example's question produces a Sutra that passes `check_sutra`, compiles and publishes; the MCP JSON-RPC contract; the data
 endpoints (filters computed on the server, live ticks); both compiler modes (`v8` tests skip with a reason when `mini-racer` is missing; the
 `browser` mode runs with a stand-in page); the guard (no reference to Drishti server code or URLs outside `vendor/`, no CDN, no inline script,
-headers, size cap); and one Playwright test that opens the app, asks three questions, checks the panels paint, the dropdown re-filters and
-there are no console errors or CSP violations. Node.js (used by the tests to stand in for the page's compile) and Playwright with a browser are
+headers, size cap); sign-in (good and bad, protected routes, sign-out, cookie flags, CSRF); the fragment library (doc quality of every fragment, hashes, the Rachana gate when the jars are at hand, every example compiles, each example's fragments found by search and ranked at the top); and Playwright tests that sign in, check the Drishti top bar and footer, switch every theme, ask questions, check the panels paint and render the library page, with no console errors or CSP violations. Node.js (used by the tests to stand in for the page's compile) and Playwright with a browser are
 needed by those tests only; the application itself needs neither.
 
 Security of the page: strict Content-Security-Policy (`script-src 'self'`, no inline script, no `eval`), every string from the server set with `textContent`.
@@ -129,9 +172,11 @@ Security of the page: strict Content-Security-Policy (`script-src 'self'`, no in
 
 ```
 run.py  config.yaml  requirements.txt  pytest.ini  LICENSE  README.md
-app/        main.py (routes) mcp.py (JSON-RPC) planner.py (agent) recipes.py (examples) sutra.py (Sutra builder) views.py (computed tables, Data Protocol host)
+app/        main.py (routes) auth.py (sign-in) web.py (pages, themes, menus) fragments_api.py fragments/banking-risk/ (own library) mcp.py (JSON-RPC) planner.py (agent) recipes.py (examples) sutra.py (Sutra builder) views.py (computed tables, Data Protocol host)
             mockdata.py (synthetic, seeded) compiler.py (v8 / browser / auto) config.py
-static/     index.html app.js app.css board.html board.js board-page.js compile-agent.js stopgap-kinds.js
-vendor/     drishti-elements/<version>/  rachana/{js,python,kit,libraries,spec}  VENDOR.md  VERSIONS.json  refresh.py
+templates/  base, topbar, footer, theme menu, login, index, board, fragments (Jinja)
+static/     app.js app.css chrome.js fragments.js board.js board-page.js compile-agent.js stopgap-kinds.js
+tools/      build_banking_risk.py br_spec_a.py br_spec_b.py (write and gate the banking-risk library)
+vendor/     drishti-console-look/  drishti-elements/<version>/  rachana/{js,python,kit,libraries,spec}  VENDOR.md  VERSIONS.json  refresh.py
 tests/      pytest suite
 ```

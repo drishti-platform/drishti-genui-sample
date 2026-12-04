@@ -18,6 +18,9 @@ doc:
     use: banking-risk/counterparty-table@1
     with: {rows: $.cp}
   see-also: [banking-risk/counterparty-card, banking-risk/exposure-by-group-bars, banking-risk/exposure-heat-map]
+  questions: ['List the counterparties with their exposure, rating and status.', 'Which counterparties are we most exposed to?']
+  combines-with:
+  - {fragment: banking-risk/exposure-by-group-bars, how: the same exposure by group}
   keywords: [counterparties, table, list, exposure, rating, status, search]
 params:
   rows:

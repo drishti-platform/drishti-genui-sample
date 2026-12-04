@@ -20,6 +20,10 @@ doc:
     use: banking-risk/limit-utilisation-gauge@1
     with: {used: 15600000, limit: 20000000}
   see-also: [banking-risk/limit-utilisation-table, banking-risk/limit-breach-list, banking-risk/var-es-strip]
+  questions: ['How much of the VaR limit is used?', 'How close is this desk to its limit?', 'Is the limit breached and how much headroom is left?']
+  combines-with:
+  - {fragment: banking-risk/status-alert, how: the state said in words}
+  - {fragment: banking-risk/limit-utilisation-table, how: all the limits next to it}
   keywords: [limit, utilisation, utilization, headroom, breach, warning, gauge, capacity, used]
 params:
   used: {type: number, required: true, doc: The amount used}

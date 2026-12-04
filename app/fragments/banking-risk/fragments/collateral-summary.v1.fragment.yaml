@@ -21,6 +21,9 @@ doc:
     use: banking-risk/collateral-summary@1
     with: {rows: $.c}
   see-also: [banking-risk/counterparty-card, banking-risk/pfe-profile]
+  questions: ['What collateral is held and posted, with haircuts?', Show the collateral of this counterparty.]
+  combines-with:
+  - {fragment: banking-risk/counterparty-card, how: the counterparty it belongs to}
   keywords: [collateral, held, posted, haircut, margin, csa, ledger]
 params:
   rows:

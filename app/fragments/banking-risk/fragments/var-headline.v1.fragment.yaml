@@ -18,6 +18,10 @@ doc:
     use: banking-risk/var-headline@1
     with: {var99: 18400000}
   see-also: [banking-risk/var-es-strip, banking-risk/var-trend-limit, core/key-figure]
+  questions: ['What is the firm''s 1-day 99% VaR today?', 'How much VaR do we have and what changed since yesterday?']
+  combines-with:
+  - {fragment: banking-risk/var-trend-limit, how: the same VaR over time}
+  - {fragment: banking-risk/limit-utilisation-gauge, how: how close it is to the limit}
   keywords: [var, value at risk, one number, headline, today, firm var, 99%, one day, change on the day]
 params:
   var99: {type: number, required: true, doc: 'VaR 99% over one day, as a positive loss amount'}

@@ -18,6 +18,9 @@ doc:
     use: banking-risk/news-list@1
     with: {rows: $.n}
   see-also: [banking-risk/trade-event-timeline, banking-risk/counterparty-card]
+  questions: ['What is the latest news about this counterparty?', Show the newest headlines with their source.]
+  combines-with:
+  - {fragment: banking-risk/counterparty-card, how: the name the news is about}
   keywords: [news, headlines, latest, press, counterparty news]
 params:
   rows:

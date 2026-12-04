@@ -147,6 +147,11 @@ fragments of finance, ops, core and genomics too). **banking-risk is the incubat
 `treasury`) has a fragment that fits as well (its score within 88% of the best fit), the planner takes the domain library's; otherwise banking-risk's stands. A fragment
 that lacks the event a screen wires (the exposure bars' `group`) is passed over, visibly.
 
+The ranker's newer features are used: every banking-risk fragment carries `questions` (the ranker gives a request close to one a bonus) and `combines-with`
+(`tools/br_spec_c.py`). A page-shaped question (dashboard, monitor, 360, overview, page, review) first searches `kind: recipe` for a page template; its slots'
+suggestions, and the `combines-with` partners of every fragment already picked, win a near tie when a second fragment is chosen (the trace says so). Two fragments whose
+panels share an id (both have a `note`) get an `as:` name. The live monitor's views carry the `live` attribute, so a board follows `/rdp/data/changes` for its live tables.
+
 ## Level 1.4 and the painter
 
 The vendored Drishti Elements (3.6.0-dev, `i9d/elements-parity`) paints all of Sutra contract 1.5: `group`, `prose`, `alert`, images and page states, **row actions**, a cell's

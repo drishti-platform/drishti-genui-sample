@@ -18,6 +18,9 @@ doc:
     use: banking-risk/intraday-pnl-curve@1
     with: {rows: $.curve}
   see-also: [banking-risk/live-desk-monitor, banking-risk/limit-utilisation-gauge]
+  questions: [Show intraday P&L minute by minute as a live line., 'How has the firm P&L moved since the open?']
+  combines-with:
+  - {fragment: banking-risk/live-desk-monitor, how: the desks under the curve}
   keywords: [intraday, minute by minute, live, pnl curve, today, streaming, real time]
 params:
   rows:

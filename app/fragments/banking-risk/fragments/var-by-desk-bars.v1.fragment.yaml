@@ -19,6 +19,9 @@ doc:
     use: banking-risk/var-by-desk-bars@1
     with: {rows: $.desks}
   see-also: [banking-risk/limit-utilisation-table, banking-risk/pnl-by-desk-bars, banking-risk/var-es-strip]
+  questions: [Show VaR and expected shortfall by desk as bars., 'Which desk carries the most VaR?']
+  combines-with:
+  - {fragment: banking-risk/limit-utilisation-table, how: the limit of each desk}
   keywords: [var by desk, desk, expected shortfall, es, bars, compare desks, value at risk]
 params:
   rows:

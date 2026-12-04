@@ -18,6 +18,10 @@ doc:
     use: banking-risk/live-desk-monitor@1
     with: {rows: $.d}
   see-also: [banking-risk/limit-utilisation-table, banking-risk/trade-table]
+  questions: [Monitor intraday P&L and limits live., Show the desks ticking with their status.]
+  combines-with:
+  - {fragment: banking-risk/intraday-pnl-curve, how: the firm curve above the desks}
+  - {fragment: banking-risk/limit-utilisation-gauge, how: the firm limit}
   keywords: [live, intraday, streaming, real time, monitor, desks, ticking]
 params:
   rows:

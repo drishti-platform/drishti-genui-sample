@@ -20,6 +20,10 @@ doc:
     use: banking-risk/var-trend-limit@1
     with: {rows: $.series}
   see-also: [banking-risk/var-es-strip, banking-risk/backtest-chart, banking-risk/var-by-desk-bars]
+  questions: [Show VaR history against the limit for the last 250 days., 'How has VaR moved against its limit?']
+  combines-with:
+  - {fragment: banking-risk/var-es-strip, how: today's figures above the history}
+  - {fragment: banking-risk/backtest-chart, how: the P&L against it}
   keywords: [var, history, trend, over time, limit, line chart, 250 days, value at risk, time series]
 params:
   rows:

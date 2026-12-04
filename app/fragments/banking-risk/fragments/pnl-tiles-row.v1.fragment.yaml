@@ -18,6 +18,9 @@ doc:
     use: banking-risk/pnl-tiles-row@1
     with: {pnl-day: 1250000, pnl-mtd: 9800000, pnl-ytd: 61400000}
   see-also: [banking-risk/pnl-by-desk-bars, banking-risk/pnl-waterfall-bridge, banking-risk/var-es-strip]
+  questions: ['What is P&L today, month to date and year to date?', Show P&L as three tiles.]
+  combines-with:
+  - {fragment: banking-risk/pnl-by-desk-bars, how: the desks behind the P&L}
   keywords: [pnl, p&l, profit and loss, today, month to date, year to date, performance, desk result]
 params:
   pnl-day: {type: number, required: true, doc: P&L of the day; gains positive}

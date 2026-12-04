@@ -18,6 +18,10 @@ doc:
     use: banking-risk/explain-note@1
     with: {headline: VaR rose 12% on new trades, text: New swaps added 0.9m to the desk's VaR.}
   see-also: [banking-risk/pnl-waterfall-bridge, banking-risk/var-contributors, core/article]
+  questions: ['Why did the VaR move? Explain it in words.', Write what changed and what is behind it.]
+  combines-with:
+  - {fragment: banking-risk/pnl-waterfall-bridge, how: the bridge it explains}
+  - {fragment: banking-risk/var-contributors, how: the contributors it names}
   keywords: [explain, why, commentary, explanation, narrative, jump, moved, reason]
 params:
   headline: {type: text, required: true, doc: The one-line headline}

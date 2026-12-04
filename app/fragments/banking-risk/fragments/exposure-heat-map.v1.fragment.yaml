@@ -18,6 +18,9 @@ doc:
     use: banking-risk/exposure-heat-map@1
     with: {rows: $.cells}
   see-also: [banking-risk/exposure-by-group-bars, banking-risk/counterparty-table]
+  questions: [Show exposure by rating and sector as a heat map., 'Which rating and sector pairs hold the most exposure?']
+  combines-with:
+  - {fragment: banking-risk/exposure-by-group-bars, how: one dimension as bars}
   keywords: [heat map, heatmap, rating by sector, concentration, hot spots, matrix, exposure]
 params:
   rows:

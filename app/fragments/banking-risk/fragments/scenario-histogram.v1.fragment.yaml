@@ -19,6 +19,9 @@ doc:
     use: banking-risk/scenario-histogram@1
     with: {rows: $.scen}
   see-also: [banking-risk/var-contributors, banking-risk/pnl-waterfall-bridge]
+  questions: [Show the distribution of the scenario P&L behind the VaR., 'How are the 500 scenarios spread, and where is the tail?']
+  combines-with:
+  - {fragment: banking-risk/var-contributors, how: who sits in the tail}
   keywords: [histogram, distribution, scenario, scenarios, tail, historical simulation, pnl vector]
 params:
   rows:

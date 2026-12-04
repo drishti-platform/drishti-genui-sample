@@ -18,6 +18,9 @@ doc:
     use: banking-risk/desk-tabs@1
     with: {rows: $.desks}
   see-also: [banking-risk/desk-card-group, banking-risk/limit-hierarchy-tree]
+  questions: ['Give me a tab per desk with its VaR, limit, status and P&L.', Show each desk on its own tab.]
+  combines-with:
+  - {fragment: banking-risk/limit-hierarchy-tree, how: the drill beside the tabs}
   keywords: [tabs, per desk, a tab for each desk, desk summary, flip, figures per desk]
 params:
   rows:

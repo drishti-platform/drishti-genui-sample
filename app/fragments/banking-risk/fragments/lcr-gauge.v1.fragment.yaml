@@ -19,6 +19,9 @@ doc:
     use: banking-risk/lcr-gauge@1
     with: {hqla: 184000000000, net-outflows: 141000000000}
   see-also: [banking-risk/limit-utilisation-gauge, banking-risk/credit-stage-mix]
+  questions: ['Do we meet the liquidity coverage ratio?', 'How much HQLA do we have against net outflows?']
+  combines-with:
+  - {fragment: banking-risk/status-alert, how: the position in words}
   keywords: [lcr, liquidity coverage, hqla, liquidity, buffer, net outflows, basel, regulatory ratio]
 params:
   hqla: {type: number, required: true, doc: Stock of high-quality liquid assets}

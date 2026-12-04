@@ -19,6 +19,10 @@ doc:
     use: banking-risk/stress-scenario-table@1
     with: {rows: $.st}
   see-also: [banking-risk/scenario-histogram, banking-risk/backtest-zone]
+  questions: ['What do the stress scenarios cost, the worst first?', Show the stress test results.]
+  combines-with:
+  - {fragment: banking-risk/backtest-zone, how: model performance next to stress}
+  - {fragment: banking-risk/scenario-histogram, how: the scenario distribution}
   keywords: [stress, stress test, scenario, shock, crisis, worst case, what if]
 params:
   rows:

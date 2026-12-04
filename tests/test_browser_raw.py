@@ -222,10 +222,10 @@ def test_live_monitor_repaints_as_the_stream_delivers(served):
         streams = []
         page.on("request", lambda r: streams.append(r.url) if "/data/changes" in r.url else None)
         _ask(page, "Monitor intraday P&L and limits live")
-        root = "document.getElementById('view').painter.shadowRoot"
+        from test_browser import deep                                              # the text of the painted view, shadow roots included
         seen, end = [], time.time() + 25
         while time.time() < end and len(set(seen)) < 3:                          # the first paint and two more
-            t = page.evaluate(f"{root}.textContent")
+            t = deep(page)
             seen.append(tuple(sorted(set(re.findall(r"\b\d\d:\d\d:\d\d\b", t)))))
             time.sleep(0.5)
         assert streams, "no live stream was opened"

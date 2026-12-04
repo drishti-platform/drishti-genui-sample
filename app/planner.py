@@ -49,6 +49,7 @@ class Tools:
         self.shapes: dict[str, dict] = {}
         self.said: list[str] = []
         self.parts: list[dict] = []
+        self.partners: dict[str, str] = {}      # fragment (no major) -> why it is wanted: a chosen fragment's combines-with, a page template's slot suggestion
         self._id = 0
 
     def say(self, text: str) -> None:
@@ -93,6 +94,7 @@ class Tools:
         results = res.get("results", [])
         skipped, pick, rank = [], None, 0
         results = prefer_domain(results, d.level, bool(entry), over or {}, record)
+        results = prefer_partner(results, self.partners, d.level, bool(entry), over or {}, record)
         for i, r in enumerate(results, 1):
             if float(r["level"] or 0) > float(d.level):          # levels add: a Sutra uses fragments of its own level and below (Rachana 2.11.17)
                 skipped.append(f"{r['id']} (written for Rachana {r['level']}; this Sutra is {d.level})")
@@ -130,10 +132,15 @@ class Tools:
         taken = getattr(d, "_ids", set())
         mine = panel_ids(pick["id"])
         if "as" not in use and mine & taken:                       # two fragments with a panel of the same id (both have a 'note'): the second is named
-            use["as"] = pick["id"].split("/")[1]
+            use["as"] = pick["id"].split("/")[1].split("@")[0]
         d._ids = taken | ({f"{use['as']}-{i}" for i in mine} if "as" in use else mine)    # type: ignore[attr-defined]
         d.add_use(use)
         said = f"For '{ask}' the catalogue ranks {len(results)} fragments; I take {pick['id']} (rank {rank}, score {round(pick['score'], 1)})"
+        why_partner = self.partners.get(pick["id"].split("@")[0])
+        if why_partner:
+            said += f", a partner offered by {why_partner}"
+        for c in pick.get("combines-with") or []:                     # what this fragment goes with: wanted when a second one is picked
+            self.partners.setdefault(str(c.get("fragment")), f"{pick['id'].split('@')[0]} ({c.get('how', 'combines with it')})")
         if skipped:
             said += "; passed over: " + "; ".join(skipped[:3])
         if left:
@@ -147,6 +154,7 @@ class Tools:
         return self.call("get_fragment", {"id": fid, "include_source": False, "include_example": False}, why=f"read the interface of {fid}")
 
 
+PAGE_SHAPED = re.compile(r"\b(dashboard|monitor|360|overview|cockpit|workspace|page|review)\b", re.I)
 DOMAIN_LIBRARIES = ("market-risk", "credit-risk", "liquidity", "regulatory", "treasury")   # the Rachana domain libraries; banking-risk is this app's incubator
 CLOSE = 0.88                                                                               # a domain fragment this close to the best score is preferred
 
@@ -163,6 +171,21 @@ def prefer_domain(results: list[dict], level: str, with_table: bool, over: dict,
     best = max(r["score"] for r in ok)
     near = [r for r in ok if r["id"].split("/")[0] in DOMAIN_LIBRARIES and r["score"] >= CLOSE * best]
     if not near or ok[0]["id"].split("/")[0] in DOMAIN_LIBRARIES:
+        return results
+    first = max(near, key=lambda r: r["score"])
+    return [first] + [r for r in results if r is not first]
+
+
+def prefer_partner(results: list[dict], partners: dict[str, str], level: str, with_table: bool, over: dict, record: bool) -> list[dict]:
+    """When a second fragment is picked, one that an earlier pick `combines-with` (or that a page template's slot suggests) and that fits goes first if its
+    score is within CLOSE of the best fit's: the catalogue's own pairing decides between near equals."""
+    if not partners:
+        return results
+    ok = [r for r in results if float(r["level"] or 0) <= float(level) and (not with_table or covered(r, over, record))]
+    if not ok or ok[0]["id"].split("@")[0] in partners:
+        return results
+    near = [r for r in ok if r["id"].split("@")[0] in partners and r["score"] >= CLOSE * ok[0]["score"]]
+    if not near:
         return results
     first = max(near, key=lambda r: r["score"])
     return [first] + [r for r in results if r is not first]
@@ -343,6 +366,19 @@ def _build(tools: Tools, ex, params: Params, sess: dict, question: str, refined:
             r = tools.call("describe_data", {"table": name}, why=f"I need the columns of {name}")
             for t in r.get("tables", []):
                 tools.shapes[t["name"]] = {"columns": [{"name": c["name"], "type": c["type"]} for c in t["columns"]]}
+    # 1b. a page-shaped request: ask for a page template (a recipe) first; its slots' suggestions are the fragments to look at first
+    if PAGE_SHAPED.search(question + " " + ex.title):
+        rec = tools.call("search_fragments", {"query": question, "kind": "recipe", "limit": 3}, why="the request is page-shaped: is there a page template?")
+        got = rec.get("results") or []
+        if got:
+            top = got[0]
+            tools.say(f"This asks for a whole page, so I look for a page template first: {top['id']} fits ({len(top.get('slots') or {})} slots). Its slots suggest fragments; "
+                      "I look at those first and fill each part from the data I may read.")
+            for slot, info in (top.get("slots") or {}).items():
+                for sug in info.get("suggest") or []:
+                    tools.partners.setdefault(sug, f"the {slot} slot of {top['id'].split('@')[0]}")
+        else:
+            tools.say("This asks for a whole page; the catalogue has no page template for it, so I compose it part by part.")
     # 2. find fragments, read them, assemble
     tools.say("Now I search the fragment catalogue for each part of the screen, with the shape of the table it would show.")
     b = type("Build", (), {})()

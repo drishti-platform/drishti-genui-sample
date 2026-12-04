@@ -21,6 +21,9 @@ doc:
     use: banking-risk/sensitivity-ladder@1
     with: {rows: $.sens}
   see-also: [banking-risk/risk-factor-heat-map, banking-risk/var-contributors]
+  questions: [Show the sensitivities as a table by risk factor and bucket., Give me the sensitivity ladder with totals.]
+  combines-with:
+  - {fragment: banking-risk/risk-factor-heat-map, how: the same numbers as colours}
   keywords: [ladder, sensitivity ladder, delta ladder, pivot, buckets, totals, dv01, risk factors]
 params:
   rows:

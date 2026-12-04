@@ -22,6 +22,10 @@ doc:
     use: banking-risk/pnl-waterfall-bridge@1
     with: {rows: $.steps}
   see-also: [banking-risk/var-contributors, banking-risk/var-trend-limit, banking-risk/pnl-by-desk-bars]
+  questions: [Bridge yesterday's VaR to today's through its effects., Show the P&L attribution as a waterfall.]
+  combines-with:
+  - {fragment: banking-risk/var-contributors, how: the contributors}
+  - {fragment: banking-risk/explain-note, how: the words}
   keywords: [bridge, waterfall, attribution, explain, change, walk, var change, pnl explain]
 params:
   rows:

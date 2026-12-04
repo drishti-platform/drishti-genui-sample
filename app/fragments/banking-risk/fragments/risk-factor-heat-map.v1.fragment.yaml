@@ -19,6 +19,9 @@ doc:
     use: banking-risk/risk-factor-heat-map@1
     with: {rows: $.sens}
   see-also: [banking-risk/sensitivity-ladder, banking-risk/var-contributors]
+  questions: [Show risk-factor sensitivities as a heat map., 'Which factors and maturities is the book most sensitive to?']
+  combines-with:
+  - {fragment: banking-risk/sensitivity-ladder, how: the same numbers as a table}
   keywords: [risk factor, sensitivity, sensitivities, heat map, delta, pv01, dv01, buckets]
 params:
   rows:

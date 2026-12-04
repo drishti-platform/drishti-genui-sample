@@ -23,6 +23,9 @@ doc:
     use: banking-risk/pd-lgd-ead-table@1
     with: {rows: $.o}
   see-also: [banking-risk/credit-stage-mix, banking-risk/counterparty-table]
+  questions: ['Show PD, LGD and EAD by obligor with the expected loss.', 'Which obligors carry the most expected loss?']
+  combines-with:
+  - {fragment: banking-risk/credit-stage-mix, how: the stage mix above the table}
   keywords: [pd, lgd, ead, expected loss, ecl, credit risk, probability of default, loss given default, obligor]
 params:
   rows:

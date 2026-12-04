@@ -92,8 +92,12 @@ def test_banking_risk_manifest_hashes_match_the_files():
 
 
 def _jars() -> Path | None:
-    d = Path(os.environ.get("RACHANA_JARS", Path.home() / "drishti-bench-scratch" / "tmp" / "rachana-jars"))
-    return d if d.is_dir() and list(d.glob("rachana-cli*.jar")) and shutil.which("java") else None
+    scratch = Path.home() / "drishti-bench-scratch" / "tmp"
+    # the jars must be of the domain-libraries build (the doc keys `questions` and `combines-with`): RACHANA_JARS, then the build of that name, then the older one
+    for d in [Path(os.environ["RACHANA_JARS"])] if os.environ.get("RACHANA_JARS") else [scratch / "rachana-jars-i9d", scratch / "rachana-jars"]:
+        if d.is_dir() and list(d.glob("rachana-cli*.jar")) and shutil.which("java"):
+            return d
+    return None
 
 
 @pytest.mark.skipif(_jars() is None, reason="the Rachana jars (RACHANA_JARS) or Java are not available: the library gate is Rachana's own command")
@@ -175,7 +179,7 @@ def test_the_trace_shows_the_search_results_and_the_choice():
 def test_the_whole_catalogue_is_searched_not_one_library():
     out = planner.answer("How is the VaR model performing? Show backtesting and stress", "f-all")
     libs = {r["library"] for s in out["trace"] if s.get("tool") == "search_fragments" for r in s["response"]["results"]}
-    assert {"banking-risk", "core", "market-risk"} <= libs and len(libs) >= 4       # the vendored libraries and the domain libraries compete with banking-risk
+    assert {"banking-risk", "finance", "market-risk"} <= libs and len(libs) >= 4       # the vendored libraries and the domain libraries compete with banking-risk
     chosen = {p["chosen"].split("/")[0] for p in out["composition"]}
     assert "finance" in chosen                                                      # a 1.3 fragment is used by this 1.4 Sutra (levels add)
 

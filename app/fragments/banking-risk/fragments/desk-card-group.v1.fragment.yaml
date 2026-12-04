@@ -19,6 +19,9 @@ doc:
     use: banking-risk/desk-card-group@1
     with: {rows: $.desks}
   see-also: [banking-risk/desk-tabs, banking-risk/status-alert]
+  questions: [Give me a card per desk with a status and a commentary., 'Show every desk as a card with VaR, limit used and P&L.']
+  combines-with:
+  - {fragment: banking-risk/status-alert, how: a banner for the worst desk}
   keywords: [card, cards, per desk, each desk, commentary, status, desk summary]
 params:
   rows:

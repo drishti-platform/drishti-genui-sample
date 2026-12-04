@@ -20,6 +20,10 @@ doc:
     use: banking-risk/pfe-profile@1
     with: {rows: $.profile}
   see-also: [banking-risk/counterparty-card, banking-risk/collateral-summary, banking-risk/exposure-strip]
+  questions: [Show expected and potential future exposure through time against the limit., 'How does the exposure to this counterparty develop?']
+  combines-with:
+  - {fragment: banking-risk/counterparty-card, how: the counterparty}
+  - {fragment: banking-risk/collateral-summary, how: the collateral against it}
   keywords: [pfe, potential future exposure, expected exposure, profile, ee, epe, counterparty, limit]
 params:
   rows:

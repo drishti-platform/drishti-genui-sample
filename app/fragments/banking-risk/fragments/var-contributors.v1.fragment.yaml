@@ -21,6 +21,10 @@ doc:
     use: banking-risk/var-contributors@1
     with: {rows: $.c}
   see-also: [banking-risk/pnl-waterfall-bridge, banking-risk/risk-factor-heat-map, banking-risk/scenario-histogram]
+  questions: ['What makes up the VaR? Which positions contribute most?', 'Who contributes most to the desk VaR?']
+  combines-with:
+  - {fragment: banking-risk/pnl-waterfall-bridge, how: the move being explained}
+  - {fragment: banking-risk/explain-note, how: the written explanation}
   keywords: [contributors, contribution, component var, decomposition, what drives, positions, drivers of var]
 params:
   rows:

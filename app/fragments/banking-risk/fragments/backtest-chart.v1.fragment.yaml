@@ -19,6 +19,9 @@ doc:
     use: banking-risk/backtest-chart@1
     with: {rows: $.days}
   see-also: [banking-risk/backtest-zone, banking-risk/var-trend-limit, banking-risk/stress-scenario-table]
+  questions: [Show daily P&L against VaR with the exceptions., 'On which days did the loss exceed VaR?']
+  combines-with:
+  - {fragment: banking-risk/backtest-zone, how: the verdict on those exceptions}
   keywords: [backtest, backtesting, exceptions, var model, p&l against var, validation]
 params:
   rows:

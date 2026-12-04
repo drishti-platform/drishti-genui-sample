@@ -19,6 +19,10 @@ doc:
     use: banking-risk/limit-hierarchy-tree@1
     with: {rows: $.nodes}
   see-also: [banking-risk/limit-utilisation-table, banking-risk/limit-breach-list, banking-risk/desk-tabs]
+  questions: [Drill down the limit hierarchy from firm to desk to book., 'Where in the hierarchy is the limit breached?']
+  combines-with:
+  - {fragment: banking-risk/limit-breach-list, how: the breaches as rows}
+  - {fragment: banking-risk/desk-tabs, how: a tab per desk}
   keywords: [hierarchy, tree, drill, firm, desk, book, limit tree, drill down]
 params:
   rows:

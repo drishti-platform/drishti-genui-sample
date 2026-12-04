@@ -18,6 +18,9 @@ doc:
     use: banking-risk/top-movers-table@1
     with: {rows: $.t}
   see-also: [banking-risk/trade-table, banking-risk/pnl-by-desk-bars]
+  questions: ['What moved most today? Show the top P&L movers.', 'Which trades moved the P&L the most?']
+  combines-with:
+  - {fragment: banking-risk/pnl-by-desk-bars, how: the desks the movers belong to}
   keywords: [top movers, movers, biggest, p&l, trades, drivers, winners and losers]
 params:
   rows:

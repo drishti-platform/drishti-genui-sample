@@ -21,6 +21,11 @@ doc:
     use: banking-risk/var-es-strip@1
     with: {var99: 18400000, es975: 24100000, pnl-day: 1250000, util-pct: 72}
   see-also: [banking-risk/limit-utilisation-gauge, banking-risk/var-trend-limit, banking-risk/pnl-tiles-row]
+  questions: ['What are our headline VaR, expected shortfall, P&L today and limit use?', Give me the headline risk figures for the firm in one row., 'How big is VaR
+      and ES today and how much of the limit is used?']
+  combines-with:
+  - {fragment: banking-risk/var-trend-limit, how: the history under the headline row}
+  - {fragment: banking-risk/var-by-desk-bars, how: the desks behind the headline}
   keywords: [var, value at risk, es, expected shortfall, kpi, headline, limit use, today, firm]
 params:
   var99: {type: number, required: true, doc: 'VaR 99% over one day, as a positive loss amount'}

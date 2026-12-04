@@ -20,6 +20,10 @@ doc:
     use: banking-risk/limit-utilisation-table@1
     with: {rows: $.limits}
   see-also: [banking-risk/limit-breach-list, banking-risk/limit-utilisation-gauge, banking-risk/limit-hierarchy-tree]
+  questions: ['Show the limit utilisation by book, the breaches first.', 'Which limits are nearly used up?', 'How much headroom does each limit have?']
+  combines-with:
+  - {fragment: banking-risk/limit-breach-list, how: 'the ones in breach, with actions'}
+  - {fragment: banking-risk/limit-utilisation-gauge, how: one limit in detail}
   keywords: [limit utilisation, limits, utilization, headroom, breach, warning, by book, by desk, monitoring]
 params:
   rows:

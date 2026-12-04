@@ -21,6 +21,10 @@ doc:
     use: banking-risk/backtest-zone@1
     with: {rows: $.days}
   see-also: [banking-risk/backtest-chart, banking-risk/stress-scenario-table]
+  questions: ['How is the VaR model performing? How many exceptions and which zone?', 'Is the backtest green, amber or red?']
+  combines-with:
+  - {fragment: banking-risk/backtest-chart, how: the exceptions it counts}
+  - {fragment: banking-risk/stress-scenario-table, how: stress next to backtest}
   keywords: [traffic light, zone, exceptions, backtest, green amber red, basel, model validation]
 params:
   rows:

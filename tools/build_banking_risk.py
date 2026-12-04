@@ -24,6 +24,7 @@ ROOT = HERE.parent
 sys.path.insert(0, str(HERE))
 import br_spec_a  # noqa: E402,F401
 import br_spec_b  # noqa: E402,F401
+from br_spec_c import EXTRA  # noqa: E402
 from br_spec_a import FRAGMENTS  # noqa: E402
 
 LIB = ROOT / "app" / "fragments" / "banking-risk"
@@ -48,6 +49,9 @@ def fragment_text(f: dict) -> str:
         doc["aggregates"] = f["aggregates"]
     doc["example"] = {"use": f"banking-risk/{f['name']}@1", "with": f["example_min"]}
     doc["see-also"] = f["see_also"]
+    if f["name"] in EXTRA:                             # what the fragment answers and what it combines with (br_spec_c.py)
+        doc["questions"] = EXTRA[f["name"]]["questions"]
+        doc["combines-with"] = EXTRA[f["name"]]["combines_with"]
     doc["keywords"] = f["keywords"]
     top = {"rachana": float(LEVEL), "fragment": f["name"], "version": 1, "doc": doc, "params": f["params"]}
     if f.get("emits"):
@@ -107,7 +111,7 @@ def write() -> None:
 
 
 def jars() -> str:
-    return str(Path(os.environ.get("RACHANA_JARS", Path.home() / "drishti-bench-scratch/tmp/rachana-jars")) / "*")
+    return str(Path(os.environ.get("RACHANA_JARS", Path.home() / "drishti-bench-scratch/tmp/rachana-jars-i9d")) / "*")
 
 
 def run(*args: str) -> subprocess.CompletedProcess:

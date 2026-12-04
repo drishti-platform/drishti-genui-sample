@@ -27,6 +27,11 @@ doc:
         do:
         - set: {state: picked, to: '@.name'}
   see-also: [banking-risk/status-alert, banking-risk/limit-utilisation-table, core/record-list]
+  questions: ['Which limits are breached? Let me act on them.', List the limits over their warning level with acknowledge and raise buttons., 'What breaches does
+      the risk manager need to see today?']
+  combines-with:
+  - {fragment: banking-risk/limit-hierarchy-tree, how: where in the limit tree the breach sits}
+  - {fragment: banking-risk/status-alert, how: a banner above the list}
   keywords: [breach, breached, limit breach, acknowledge, raise, escalate, actions, risk manager, excess]
 params:
   rows:

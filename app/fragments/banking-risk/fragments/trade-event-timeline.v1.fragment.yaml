@@ -19,6 +19,9 @@ doc:
     use: banking-risk/trade-event-timeline@1
     with: {rows: $.ev}
   see-also: [banking-risk/news-list, banking-risk/counterparty-card]
+  questions: [Show trades booked and events on a timeline., 'What happened to this book over the last weeks?']
+  combines-with:
+  - {fragment: banking-risk/var-trend-limit, how: the VaR on the same dates}
   keywords: [timeline, events, history, rating history, trades booked, what happened, changes]
 params:
   rows:

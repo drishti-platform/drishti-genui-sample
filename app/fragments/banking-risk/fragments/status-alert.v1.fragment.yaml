@@ -18,6 +18,9 @@ doc:
     use: banking-risk/status-alert@1
     with: {status: Breach, heading: Rates desk is over its VaR limit, text: VaR is 108% of the limit.}
   see-also: [banking-risk/limit-breach-list, banking-risk/limit-utilisation-gauge, core/alert-banner]
+  questions: ['Say the state of the limits in words: a breach, a warning or fine.', Give me a banner that follows the status.]
+  combines-with:
+  - {fragment: banking-risk/limit-breach-list, how: the rows behind the banner}
   keywords: [alert, breach, warning, status, banner, limit status, notice]
 params:
   status: {type: text, required: true, doc: 'Breach, Warning or OK'}

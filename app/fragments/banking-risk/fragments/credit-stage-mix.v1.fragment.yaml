@@ -22,6 +22,9 @@ doc:
     use: banking-risk/credit-stage-mix@1
     with: {rows: $.mix}
   see-also: [banking-risk/pd-lgd-ead-table, banking-risk/exposure-by-group-bars]
+  questions: ['How is the loan book split by IFRS 9 stage?', 'What share of the book is in stage 2 and stage 3?']
+  combines-with:
+  - {fragment: banking-risk/pd-lgd-ead-table, how: the obligors behind the stages}
   keywords: [stage, ifrs 9, ifrs9, stage 1, stage 2, stage 3, credit quality, impairment, donut, loan book]
 params:
   rows:

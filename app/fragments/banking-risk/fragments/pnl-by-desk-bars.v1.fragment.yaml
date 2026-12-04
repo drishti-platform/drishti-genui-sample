@@ -18,6 +18,10 @@ doc:
     use: banking-risk/pnl-by-desk-bars@1
     with: {rows: $.desks}
   see-also: [banking-risk/pnl-tiles-row, banking-risk/top-movers-table, banking-risk/pnl-waterfall-bridge]
+  questions: [Show P&L by desk ranked as bars., 'Which desks made and lost money today?']
+  combines-with:
+  - {fragment: banking-risk/top-movers-table, how: the movers}
+  - {fragment: banking-risk/pnl-tiles-row, how: the totals}
   keywords: [pnl by desk, p&l, desk, ranking, bars, winners, losers, profit]
 params:
   rows:

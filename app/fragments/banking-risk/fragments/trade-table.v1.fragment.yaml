@@ -20,6 +20,9 @@ doc:
     use: banking-risk/trade-table@1
     with: {rows: $.t}
   see-also: [banking-risk/top-movers-table, banking-risk/live-desk-monitor]
+  questions: [Show me the trades and positions with search and sort., List the trades of this book.]
+  combines-with:
+  - {fragment: banking-risk/trade-event-timeline, how: the same trades over time}
   keywords: [trades, positions, blotter, search, sort, notional, market value, trade list]
 params:
   rows:

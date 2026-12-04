@@ -19,6 +19,11 @@ doc:
     use: banking-risk/exposure-by-group-bars@1
     with: {rows: $.groups}
   see-also: [banking-risk/exposure-heat-map, banking-risk/exposure-strip, banking-risk/counterparty-table]
+  questions: [Show exposure by rating as ranked bars I can click to filter., 'Where is the exposure concentrated by sector, country or region?', Split the counterparty
+      exposure by rating.]
+  combines-with:
+  - {fragment: banking-risk/exposure-heat-map, how: two dimensions at once}
+  - {fragment: banking-risk/counterparty-table, how: the counterparties behind a bar}
   keywords: [exposure by rating, exposure by sector, exposure by country, concentration, split, breakdown, bars, group]
 params:
   rows:

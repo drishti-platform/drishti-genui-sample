@@ -11,38 +11,36 @@ doc:
   use-when: ['The reader looks at one counterparty. Example question: Counterparty 360 for ACME Bank.']
   avoid-when: ['Many counterparties: use banking-risk/counterparty-table.', 'Exposure through time: use banking-risk/pfe-profile.']
   data:
-    in-words: 'One counterparty: name, rating, country, sector, exposure, PFE, collateral, limit, share used, status.'
+    table: counterparty
+    in-words: 'One counterparty record: name, rating, country, sector, exposure, PFE, collateral, limit, share used, status.'
     sample-row: {name: ACME Bank, rating: A, country: United States, sector: Banks, exposure: 820000000, pfe: 1300000000, collateral: 410000000, limit: 1500000000,
       util: 0.87, status: Warning}
   example:
     use: banking-risk/counterparty-card@1
-    with: {name: $.cp.name}
+    with: {counterparty: $.cp}
   see-also: [banking-risk/pfe-profile, banking-risk/collateral-summary, banking-risk/news-list]
+  questions: ['Show the counterparty at a glance: rating, country, sector, exposure, limit used.', Give me the card of this counterparty., 'Who is this counterparty
+      and how much do we have with them?']
+  combines-with:
+  - {fragment: banking-risk/pfe-profile, how: its exposure through time}
+  - {fragment: banking-risk/collateral-summary, how: its collateral}
   keywords: [counterparty, card, '360', name, rating, country, sector, exposure, limit used, profile]
 params:
-  name: {type: text, required: true, doc: The counterparty's name}
-  rating: {type: text, optional: true, doc: 'The rating, for example A or BBB'}
-  country: {type: text, optional: true, doc: The country of risk}
-  sector: {type: text, optional: true, doc: The sector}
-  exposure: {type: number, optional: true, doc: Current exposure}
-  pfe: {type: number, optional: true, doc: Potential future exposure}
-  collateral: {type: number, optional: true, doc: Collateral held}
-  limit: {type: number, optional: true, doc: The counterparty limit}
-  util: {type: number, optional: true, doc: 'Share of the limit used, 1.0 is the limit'}
-  status: {type: text, optional: true, doc: 'OK, Warning or Breach'}
+  counterparty: {type: 'record{name: text, rating: text, country: text, sector: text, exposure: number, pfe: number, collateral: number, limit: number, util: number,
+      status: text}', required: true, doc: 'The counterparty''s record: its name (the card''s title follows it) and the figures you have; one not given is left blank'}
   span: {type: integer, min: 1, max: 12, optional: true, doc: The width in grid columns (1 to 12) on a wide screen}
 panels:
 - id: card
   kind: status
-  title: ${arg.name}
+  title: ${arg.counterparty.name}
   span: arg.span
   fields:
-  - {label: Rating, bind: arg.rating}
-  - {label: Country, bind: arg.country}
-  - {label: Sector, bind: arg.sector}
-  - {label: Exposure, bind: arg.exposure, fmt: amount0}
-  - {label: PFE, bind: arg.pfe, fmt: amount0}
-  - {label: Collateral, bind: arg.collateral, fmt: amount0}
-  - {label: Limit, bind: arg.limit, fmt: amount0}
-  - {label: Limit used, bind: arg.util, fmt: pct0}
-  - {label: Status, bind: arg.status, tone: status}
+  - {label: Rating, bind: arg.counterparty.rating}
+  - {label: Country, bind: arg.counterparty.country}
+  - {label: Sector, bind: arg.counterparty.sector}
+  - {label: Exposure, bind: arg.counterparty.exposure, fmt: amount0}
+  - {label: PFE, bind: arg.counterparty.pfe, fmt: amount0}
+  - {label: Collateral, bind: arg.counterparty.collateral, fmt: amount0}
+  - {label: Limit, bind: arg.counterparty.limit, fmt: amount0}
+  - {label: Limit used, bind: arg.counterparty.util, fmt: pct0}
+  - {label: Status, bind: arg.counterparty.status, tone: status}

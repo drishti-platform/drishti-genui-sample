@@ -171,6 +171,24 @@ The page is the host of the painter and gives it the hooks of contract 1.5 (`sta
 The app keeps its own Jinja chrome; it does not use the Elements `Shell`. (The vendored `<rachana-view>` hands the painter only some hooks, so `static/host.js` adds the rest to
 the painter's own options object when the view is ready.)
 
+## Entity links
+
+A trade id, a counterparty, a desk, a book, a legal entity, a limit, a gene or a variant on any screen is a link. Nobody writes the link:
+
+1. **Kinds come only from the data host.** `app/entities.py` declares, once, which columns hold ids of which kind (`ref: {kind}` or `ref: {kind, id: <id column>}` for a label column).
+   The table schemas of `/rdp/data` carry them and `describe_data` repeats them, so the agent sees which columns are linkable. The agent never writes a kind or an address:
+   the kit's `check_sutra` refuses a `link(...)`, a mapping with `kind`/`id`, or an address built from a column (RGK-135). A Sutra at level 1.4 (the planner writes 1.4) makes a link of every `ref` cell.
+   A label column's `id` sibling must be read by the fragment (the data client only asks for the columns a Sutra uses), so a limit's name is its id (`Desk` or `Desk/Book`).
+2. **The link map** `GET /rdp/data/links` (named in the base document) says where a kind opens: the kit's `register_link` with the pattern of `config.yaml` `links.entity`
+   (default `{base}/e/{kind}/{id}`), `ETag` (the version hash), `Cache-Control: private, max-age=300`, `304` on `If-None-Match`; `{base}` is the origin the reader used.
+3. **Without Drishti** every kind opens the app's own detail page `/e/<kind>/<id>`: the record from the mock data.
+4. **With Drishti**: set `drishti.data_protocol` in `config.yaml` (or `GENUI_APP_DRISHTI_DATA_PROTOCOL`) to the Drishti Data Protocol base. The server reads `{base}/links`, Drishti's own
+   link map (cached, revalidated with its ETag), and `GET /api/links` hands the page that map restricted to the kinds this host declares. The page resolves a link with Drishti's map first and this
+   app's map second, so each kind opens where Drishti says (a kind Drishti has no page for stays on the detail page). The app writes none of Drishti's address patterns. A map belongs to its
+   host (two maps are never merged into one document, PROTOCOL 4.1), so the merge is per kind in the resolver. If Drishti's `/links` is not available the sample pages are used and the cause is logged once.
+5. **In the page** `<rachana-view>` holds the resolver for its data host's map; `static/host.js` only adds Drishti's map as `view.linkResolver` and also feeds the sample's own map, so a
+   board of inline rows (which carries no `ref`) resolves any link value it holds. A guard test fails on a `/v/` pattern or an `http` URL in app code.
+
 ## Raw views of an answer
 
 Like the Drishti screens, every answer has, beside **Answer** and **Agent trace**:
@@ -202,7 +220,7 @@ pytest                        # from this folder
 `tests/`: each example's question produces a Sutra that passes `check_sutra`, compiles and publishes; the MCP JSON-RPC contract; the data
 endpoints (filters computed on the server, live ticks); both compiler modes (`v8` tests skip with a reason when `mini-racer` is missing; the
 `browser` mode runs with a stand-in page); the guard (no reference to Drishti server code or URLs outside `vendor/`, no CDN, no inline script,
-headers, size cap); sign-in (good and bad, protected routes, sign-out, cookie flags, CSRF); the fragment library (doc quality of every fragment, hashes, the Rachana gate when the jars are at hand, every example compiles, each example's fragments found by search and ranked at the top); and Playwright tests that sign in, check the Drishti top bar and footer, switch every theme, ask questions, check the panels paint and render the library page, with no console errors or CSP violations. Node.js (used by the tests to stand in for the page's compile) and Playwright with a browser are
+headers, size cap); entity links (`ref` in schemas and `describe_data`, the link map and its ETag/304, the detail pages, Drishti's map merged per kind against a fake Drishti, RGK-135, and a browser test that a trade id is a link and follows the setting; the guard forbids address patterns in app code); sign-in (good and bad, protected routes, sign-out, cookie flags, CSRF); the fragment library (doc quality of every fragment, hashes, the Rachana gate when the jars are at hand, every example compiles, each example's fragments found by search and ranked at the top); and Playwright tests that sign in, check the Drishti top bar and footer, switch every theme, ask questions, check the panels paint and render the library page, with no console errors or CSP violations. Node.js (used by the tests to stand in for the page's compile) and Playwright with a browser are
 needed by those tests only; the application itself needs neither.
 
 Security of the page: strict Content-Security-Policy (`script-src 'self'`, no inline script, no `eval`), every string from the server set with `textContent`.
@@ -212,7 +230,7 @@ Security of the page: strict Content-Security-Policy (`script-src 'self'`, no in
 ```
 run.py  config.yaml  requirements.txt  pytest.ini  LICENSE  README.md
 app/        main.py (routes) auth.py (sign-in) web.py (pages, themes, menus) fragments_api.py fragments/banking-risk/ (own library) mcp.py (JSON-RPC) planner.py (agent) recipes.py (examples) sutra.py (Sutra builder) views.py (computed tables, Data Protocol host)
-            mockdata.py (synthetic, seeded) genomics.py (synthetic genomics) expand.py (fragments written out) compiler.py (v8 / browser / auto) config.py
+            entities.py (ref kinds, link registry, detail records, Drishti's map) mockdata.py (synthetic, seeded) genomics.py (synthetic genomics) expand.py (fragments written out) compiler.py (v8 / browser / auto) config.py
 templates/  base, topbar, footer, theme menu, login, index, board, fragments (Jinja)
 static/     app.js app.css chrome.js fragments.js board.js board-page.js compile-agent.js host.js raw.js
 tools/      build_banking_risk.py br_spec_a.py br_spec_b.py (write and gate the banking-risk library)

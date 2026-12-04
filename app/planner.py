@@ -274,6 +274,11 @@ RESET = re.compile(r"\b(reset|clear|all desks|every desk|everything|no filter|re
 
 # ---- the answer ---------------------------------------------------------------------------------------------------------------------------------------------------
 def answer(question: str, session_id: str, example_id: Optional[str] = None) -> dict:
+    from perf import hooks as perf_hooks         # measurement only (perf/hooks.py): records the spans of this question
+    return perf_hooks.timed_answer(_answer, question, session_id, example_id)
+
+
+def _answer(question: str, session_id: str, example_id: Optional[str] = None) -> dict:
     with _LOCK:                                  # one agent run at a time (the kit's attempt counters and boards are per process)
         sess = SESSIONS.setdefault(session_id, {"board": None, "example": None, "params": Params()})
         tools = Tools()

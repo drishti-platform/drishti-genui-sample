@@ -19,8 +19,8 @@ from app.recipes import EXAMPLES
 mcp.setup()
 
 #: The catalogue as recorded: the libraries and how many fragments each holds. A change is deliberate: update this, the README and VENDOR.md.
-RECORDED = {"ai": 5, "banking-risk": 38, "core": 46, "finance": 57, "ops": 7}
-RECORDED_TOTAL = 153
+RECORDED = {"ai": 5, "banking-risk": 38, "core": 46, "credit-risk": 9, "finance": 57, "genomics": 29, "liquidity": 6, "market-risk": 8, "ops": 7, "regulatory": 7, "treasury": 7}
+RECORDED_TOTAL = 219
 BANKING = ROOT / "app" / "fragments" / "banking-risk"
 
 
@@ -167,9 +167,33 @@ def test_the_trace_shows_the_search_results_and_the_choice():
 def test_the_whole_catalogue_is_searched_not_one_library():
     out = planner.answer("How is the VaR model performing? Show backtesting and stress", "f-all")
     libs = {r["library"] for s in out["trace"] if s.get("tool") == "search_fragments" for r in s["response"]["results"]}
-    assert {"banking-risk", "core"} <= libs and len(libs) >= 3                      # the vendored libraries compete with banking-risk
+    assert {"banking-risk", "core", "market-risk"} <= libs and len(libs) >= 4       # the vendored libraries and the domain libraries compete with banking-risk
+    chosen = {p["chosen"].split("/")[0] for p in out["composition"]}
+    assert "finance" in chosen                                                      # a 1.3 fragment is used by this 1.4 Sutra (levels add)
+
+
+def test_a_domain_library_is_preferred_when_it_covers_the_need_as_well():
+    out = planner.answer("Show VaR history for the last 250 days", "f-domain")
+    assert [p["chosen"] for p in out["composition"]] == ["market-risk/var-trend-chart@1"]
+    kept = planner.answer("Do we meet the liquidity coverage ratio?", "f-kept")      # no domain fragment is that close: banking-risk's stays
+    assert kept["composition"][0]["chosen"] == "banking-risk/lcr-gauge@1"
+
+
+def test_a_fragment_without_the_event_the_screen_wires_is_passed_over():
+    out = planner.answer("Explore counterparty exposure by rating, sector and country", "f-event")
     passed = [t for p in out["composition"] for t in p["passed_over"]]
-    assert any("written for Rachana 1.3" in t for t in passed)                      # and are passed over by language level, visibly
+    assert any("no event group to wire" in t for t in passed) or all(p["chosen"].startswith("banking-risk/") for p in out["composition"][1:5])
+
+
+@pytest.mark.parametrize("ask", ["Give me an overview of cohort ONC-1: samples, variants, the genes altered most and the pathways",
+                                 "Which variants are associated with response? Show the Manhattan plot and the top hits",
+                                 "How good is the sequencing quality of this call set? Show coverage and read depth"])
+def test_genomics_examples_use_the_genomics_library_and_end_with_the_research_note(ask):
+    out = planner.answer(ask, "f-gx-" + str(abs(hash(ask))))
+    assert out["ok"], out.get("error")
+    used = used_fragments(out["sutra"])
+    assert used[-1] == "genomics/research-use-note@1" and all(u.startswith("genomics/") for u in used)
+    assert "Synthetic demonstration data" in out["sutra"]
 
 
 def test_search_quality_for_the_example_questions():

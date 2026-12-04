@@ -26,6 +26,7 @@ export const LAZY_MESSAGES = {};
 /** The painter's own words; a host's options.messages replaces any of them ({name} is filled in as text). */
 export const MESSAGES = Object.freeze({
   noData: 'No data available',
+  panelHelp: 'Help: {title}',
   submit: 'Submit',
   cancel: 'Cancel',
   yes: 'Yes',
@@ -45,12 +46,15 @@ export const MESSAGES = Object.freeze({
   allTabs: 'Show all {count} tabs',
   allCount: 'Show all {count}',
   openSutra: 'Open this Sutra in the designer',
+  withWord: 'with',
+  openConnector: "Open this connector's page",
   change: 'change',
   pivot: 'Pivot',
   pivotTitle: 'Pivot {title}: rows, columns, values and filters',
   inactiveTitle: 'Not active: an administrator turned this off',
   openExternal: 'Opens {url} in a new tab',
   error: 'This panel could not be filled',
+  errorShape: 'The data did not have the shape this panel expects.',
   notDrawn: 'This drishti-views does not draw the kind "{kind}"',
   painterFailed: 'This panel could not be drawn',
   waiting: 'Waiting',
@@ -80,8 +84,9 @@ export const MESSAGES = Object.freeze({
   moreRows: '{count} more rows',
   rowActions: 'Actions',
   showMore: 'Show {count} more',
-  filterRows: 'Filter the rows',
+  filterRows: 'Filter rows',
   filterColumn: 'Filter {label}',
+  columnMenu: 'Column menu: {label}',
   clearFilters: 'Clear filters',
   searchValues: 'Search the values',
   selectAll: 'Select all',
@@ -230,7 +235,7 @@ export function drawCell(ctx, cell, tag) {
 }
 
 /**
- * An icon (contract 1.5: an icon name on a panel, action, tab or alert) put in an element, aria-hidden: the text beside it names the thing. The set is the pages part's, loaded the first
+ * An icon (contract 1.5: an icon name on a panel, action, tab or alert) put in an element, aria-hidden: the text beside it names the thing. The set is the icons part's (the one icon library), loaded the first
  * time a view has an icon; a name it does not have draws none.
  * @param {Object} ctx the paint's context
  * @param {HTMLElement} el
@@ -241,7 +246,7 @@ export function iconInto(ctx, el, name) {
   if (typeof name !== 'string' || !name) { return; }
   const slot = h(ctx.doc, 'span', { cls: 'dv-ic', attrs: { 'aria-hidden': 'true' } });
   el.insertBefore(slot, el.firstChild);
-  ctx.library('drishti-views:pages').then((P) => P.icon(slot, name)).catch(() => slot.remove());
+  ctx.library('drishti-views:icons').then((I) => I.icon(slot, name)).catch(() => slot.remove());
 }
 
 /** A list text (an array of strings) as the strings to draw as chips, or null. */

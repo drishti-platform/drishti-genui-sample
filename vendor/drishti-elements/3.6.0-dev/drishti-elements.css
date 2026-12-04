@@ -1027,6 +1027,8 @@ a.drishti-toast:focus-visible, .drishti-toast button:focus-visible { outline: 2p
 .di-form-field[hidden] { display: none; }
 .di-label { font-weight: 600; color: var(--d-muted); font-size: 0.92em; }
 .di-req { color: var(--d-bad); }
+/* a required field's mark is drawn, not written: the label's name stays the words (the second content is the empty alternative text) */
+.di-label-req::after { content: ' *'; content: ' *' / ''; color: var(--d-bad); }
 .di-check-label, .di-radio { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
 .di-radios { display: flex; flex-wrap: wrap; gap: 4px 14px; }
 .di-fieldset { border: 1px solid var(--d-border); border-radius: 8px; padding: 8px 12px 12px; display: flex; flex-direction: column; gap: 10px; }
@@ -2751,6 +2753,7 @@ body.dd-dragging, body.dd-dragging * { cursor: grabbing; user-select: none; }
 .dv-panel[hidden] { display: none; }
 .dv-panel:focus-visible { outline: 2px solid var(--d-accent); outline-offset: 1px; }
 .dv-panel-h { display: flex; align-items: center; gap: var(--d-sp-6); padding: var(--d-sp-6) var(--dv-pad); border-bottom: 1px solid var(--d-border); min-width: 0; }
+.dv-sep { color: var(--d-faint); }
 .dv-panel-title { margin: 0; font-size: var(--d-fs-13); font-weight: 600; flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .dv-panel-tags { display: flex; gap: var(--d-sp-4); align-items: center; flex: none; }
 .dv-panel-acts { display: flex; gap: var(--d-sp-4); align-items: center; flex: none; }
@@ -2801,13 +2804,13 @@ body.dd-dragging, body.dd-dragging * { cursor: grabbing; user-select: none; }
 .dv-ctl-num { width: 6.5rem; }
 /* the holder keeps the size of the component that fills it (drishti-inputs may arrive after the first paint, as it does on a loaded machine), so the bar wraps the same way and nothing below moves */
 .dv-ctl-toggle { min-width: 9rem; }
-.dv-ctl-date { min-width: 19.5rem; }
-.dv-ctl-date .dv-ctl-w { min-height: 2.6rem; }
+.dv-ctl-date { min-width: 11rem; }
 .dv-ctl-number-range { min-width: 17.5rem; }
 .dv-ctl-number-range .dv-ctl-w { min-height: 3.3rem; }
 .dv-ctl-slider { min-width: 21.5rem; }
 .dv-ctl-slider.dv-ctl-own-label .dv-ctl-w { min-height: 7rem; }
 .dv-ctl-search { min-width: 17rem; }
+.dv-ctl-day { width: 10.5rem; }
 .dv-ctl-head .dv-ctl-w { min-height: 2.5rem; }
 .dv-ctl-dash { color: var(--d-faint); }
 .dv-ctl-note { color: var(--d-faint); font-size: var(--d-fs-11); }
@@ -2898,6 +2901,15 @@ th[aria-sort="ascending"] .dv-sort::after { content: " ▲"; } th[aria-sort="des
 .dv-cf-all { border-bottom: 1px solid var(--d-border); }
 .dv-cf-note { margin: 0; color: var(--d-bad); font-size: var(--d-fs-12); }
 .dv-cf-foot { display: flex; gap: var(--d-sp-6); justify-content: flex-end; }
+.dv-hmenu { border: 0; background: none; padding: 0 0 0 var(--d-sp-2); font: inherit; color: var(--d-faint); cursor: pointer; }
+.dv-hm { position: absolute; z-index: 20; top: 2.4em; left: var(--dv-cf-left, 0); min-width: 11rem; display: flex; flex-direction: column; padding: var(--d-sp-2); background: var(--d-surface); color: var(--d-ink); border: 1px solid var(--d-border); border-radius: var(--d-radius-4); box-shadow: 0 6px 24px rgba(0, 0, 0, 0.25); }
+.dv-hm-item { border: 0; background: none; color: inherit; font: inherit; text-align: left; padding: var(--d-sp-6) var(--d-sp-8); cursor: pointer; border-radius: var(--d-radius-4); }
+.dv-hm-item:hover, .dv-hm-item:focus-visible { background: color-mix(in srgb, var(--d-accent) 14%, transparent); outline: none; }
+.dv-hm-item[aria-checked="true"] { font-weight: 600; }
+.dv-hm-item[aria-checked="true"]::before { content: "\2713 "; }
+.dv-tbl th.dv-pin, .dv-tbl td.dv-pin { position: sticky; z-index: 1; background: var(--d-surface); }
+.dv-tree-table { min-width: 0; }
+.dv-hmenu:focus-visible { outline: 2px solid var(--d-accent); outline-offset: 1px; }
 .dv-tool-btn:focus-visible, .dv-funnel:focus-visible { outline: 2px solid var(--d-accent); outline-offset: 1px; }
 .dv-more-btn { margin-top: var(--d-sp-6); border: 1px solid var(--d-border); background: var(--d-surface); color: var(--d-link); border-radius: var(--d-radius-pill); font: inherit; padding: var(--d-sp-1) var(--d-sp-10); cursor: pointer; }
 .dv-more-btn[hidden] { display: none; }
@@ -3075,6 +3087,9 @@ th[aria-sort="ascending"] .dv-sort::after { content: " ▲"; } th[aria-sort="des
 .dv-off { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: var(--d-sp-6); }
 .dv-why { font-size: var(--d-fs-11_5, 11.5px); color: var(--d-muted); }
 .dv-menu-wrap { position: relative; display: inline-block; }
+.dv-help { font-size: var(--d-fs-11); color: var(--d-muted); text-decoration: none; border: 1px solid var(--d-border); border-radius: 50%; width: 1.6em; height: 1.6em; display: inline-flex; align-items: center; justify-content: center; }
+.dv-help:hover, .dv-help:focus-visible { color: var(--d-ink); }
+@media print { .dv-help { display: none; } }
 /* ---- elements/drishti-views/drishti_views-threads.css (drishti-views) ---- */
 /* drishti-views's threads part: a scroll window of threads (a heading, then its messages as articles). Colours are theme tokens; the draft
    is marked by a dashed edge and the word "Draft", never by colour alone. */
@@ -3190,6 +3205,8 @@ th[aria-sort="ascending"] .dv-sort::after { content: " ▲"; } th[aria-sort="des
 .dv-alert-hint { color: var(--d-muted); }
 .dv-alert-code code { font-family: var(--d-font-mono); font-size: var(--d-fs-12); color: var(--d-muted); }
 .dv-alert-links { list-style: none; margin: var(--d-sp-6) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--d-sp-4) var(--d-sp-12); }
+.dv-alert-acts { margin: var(--d-sp-6) 0 0; display: flex; flex-wrap: wrap; gap: var(--d-sp-6); }
+.dv-alert-acts[hidden] { display: none; }
 .dv-pagestate { padding: var(--dv-pad) 0; }
 @media (forced-colors: active) { .dv-alert { border-color: CanvasText; } }
 /* ---- elements/drishti-views/drishti_views-overlays.css (drishti-views) ---- */
@@ -3401,6 +3418,7 @@ th[aria-sort="ascending"] .dv-sort::after { content: " ▲"; } th[aria-sort="des
 .dsh-crumbs ol { display: flex; flex-wrap: wrap; align-items: center; list-style: none; margin: 0; padding: 0; font-size: var(--d-fs-13_12); color: var(--d-muted); }
 .dsh-crumbs li, .dsh-crumbs li > * { display: inline-flex; align-items: center; gap: var(--d-sp-4); min-width: 0; overflow-wrap: anywhere; }
 .dsh-crumbs li + li::before { content: "›"; margin: 0 var(--d-sp-5_6); color: var(--d-faint); }
+.dsh-title { flex: 1 1 100%; margin: 0; font-size: var(--d-fs-16); font-weight: 600; color: var(--d-ink); }
 .dsh-crumbs li[aria-current] { color: var(--d-ink); font-weight: 600; }
 .dsh-linkbtn { background: none; border: 0; padding: 0; color: var(--d-link); font: inherit; cursor: pointer; }
 .dsh-htools { display: flex; flex-wrap: wrap; gap: var(--d-sp-6_4); }

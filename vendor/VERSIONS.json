@@ -4,14 +4,14 @@
     "repository": "drishti-rachana",
     "path_given": "rachana-domain-libs",
     "branch": "i9d/domain-libs",
-    "commit": "50b88a870c13c19288b5413df1237f56983f1314",
+    "commit": "d190fcb8d82c78ae6a03e79216988dc916f5c5d1",
     "python_package_version": "1.4.2"
   },
   "elements": {
     "repository": "drishti-elements",
     "version": "3.6.0-dev",
     "branch": "i9d/elements-parity",
-    "commit": "0391ecd1d06d92877f3d016e6132ac77da974d9f"
+    "commit": "d3be1a3787ce4dc7490a9d609a8ead9467de98da"
   },
   "console_look": {
     "repository": "drishti (console)",

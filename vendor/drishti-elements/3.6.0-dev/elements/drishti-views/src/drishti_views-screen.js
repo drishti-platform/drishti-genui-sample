@@ -57,11 +57,11 @@ export class Screen {
     const parts = [];
     if (str(t.pill)) { parts.push(h(doc, 'span', { cls: 'dv-pill', text: t.pill })); }
     if (str(t.id)) { parts.push(h(doc, 'span', { cls: 'dv-id', text: t.id })); }
-    const out = h(doc, 'h2', { cls: 'dv-title', attrs: { id: this.ctx.uid('title') } }, parts);
+    const out = h(doc, 'h' + this.ctx.hb, { cls: 'dv-title', attrs: { id: this.ctx.uid('title') } }, parts);
     if (t.with && typeof t.with === 'object') {
       const w = drawCell(this.ctx, t.with);
       w.classList.add('dv-with');
-      if (str(t.with.label)) { out.appendChild(h(doc, 'span', { cls: 'dv-with-label', text: t.with.label })); }
+      out.appendChild(h(doc, 'span', { cls: 'dv-with-label', text: str(t.with.label) || say(this.ctx.messages, 'withWord') }));      // the word between the two names: the producer's, else "with"
       out.appendChild(w);
     }
     if (!parts.length) { out.appendChild(h(doc, 'span', { cls: 'dv-id', text: this.ctx.label })); }

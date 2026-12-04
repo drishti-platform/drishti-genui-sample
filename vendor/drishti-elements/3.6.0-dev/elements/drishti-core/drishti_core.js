@@ -3048,11 +3048,23 @@
               "file": "drishti-views/drishti_views-makers.js",
               "css": []
             },
+            "dense": {
+              "file": "drishti-views/drishti_views-dense.js",
+              "css": []
+            },
+            "tabletools": {
+              "file": "drishti-views/drishti_views-tabletools.js",
+              "css": []
+            },
             "pages": {
               "file": "drishti-views/drishti_views-pages.js",
               "css": [
                 "elements/drishti-views/drishti_views-pages.css"
               ]
+            },
+            "icons": {
+              "file": "drishti-views/drishti_views-icons.js",
+              "css": []
             },
             "overlays": {
               "file": "drishti-views/drishti_views-overlays.js",
@@ -3822,7 +3834,7 @@
       const words = o.text !== undefined && o.text !== null ? o.text : (kind === 'loading' ? 'Loading…' : kind === 'restricted' ? maskLabel(restrictedValue(o.reason)) : '');
       el.appendChild(h(doc, 'span', { cls: kind === 'loading' ? 'drishti-state-text drishti-visually-hidden' : 'drishti-state-text', text: words }));
       if (kind === 'stale' && o.since) { el.appendChild(h(doc, 'span', { cls: 'drishti-state-detail', text: 'as of ' + o.since })); }
-      if (o.detail) { el.appendChild(h(doc, 'span', { cls: 'drishti-state-detail', text: o.detail })); }
+      if (o.detail) { el.appendChild(doc.createTextNode(' ')); el.appendChild(h(doc, 'span', { cls: 'drishti-state-detail', text: o.detail })); }
       if (o.fix && (kind === 'error' || kind === 'stale' || kind === 'empty')) {
         const f = o.fix;
         el.appendChild(f.href && !f.run

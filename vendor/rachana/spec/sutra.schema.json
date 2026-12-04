@@ -22,8 +22,39 @@
           "type" : "string"
         },
         "link" : {
-          "description" : "Open the entity the value names",
-          "type" : "boolean"
+          "anyOf" : [ {
+            "type" : "boolean"
+          }, {
+            "additionalProperties" : false,
+            "anyOf" : [ {
+              "required" : [ "route" ]
+            }, {
+              "required" : [ "args" ]
+            } ],
+            "description" : "A page of the host by its route, or this page with other arguments (SPEC 2.11.8)",
+            "properties" : {
+              "anchor" : {
+                "description" : "The place in that page the address ends at, a template, with or without a leading #; the host writes the fragment",
+                "pattern" : "^#?([A-Za-z0-9_.:-]|\\$\\{[^}]*\\})+$",
+                "type" : "string"
+              },
+              "args" : {
+                "additionalProperties" : {
+                  "type" : [ "string", "number", "boolean" ]
+                },
+                "type" : "object"
+              },
+              "route" : {
+                "pattern" : "^[a-z][a-z0-9-]*(\\.[a-z][a-z0-9-]*)*$",
+                "type" : "string"
+              },
+              "target" : {
+                "enum" : [ "same", "new" ]
+              }
+            },
+            "type" : "object"
+          } ],
+          "description" : "true: open the entity the value names; or a route link { route, args?, target?, anchor? }: the text opens that page of the host (table and ladder; language 1.4)"
         },
         "sub" : {
           "description" : "A template: the cell's second line (table and ladder; language 1.4)",
@@ -814,7 +845,7 @@
                   },
                   "icon" : {
                     "anyOf" : [ {
-                      "enum" : [ "activity", "alert-circle", "alert-triangle", "archive", "arrow-down", "arrow-left", "arrow-right", "arrow-up", "bell", "book", "bookmark", "briefcase", "building", "calendar", "chart-bar", "chart-line", "chart-pie", "check", "check-circle", "chevron-down", "chevron-left", "chevron-right", "chevron-up", "clock", "cloud", "code", "copy", "database", "download", "edit", "external-link", "eye", "eye-off", "file", "file-text", "filter", "flag", "folder", "globe", "grid", "help-circle", "home", "image", "inbox", "info", "key", "layers", "link", "list", "lock", "log-in", "log-out", "mail", "map", "menu", "message", "minus", "more-horizontal", "more-vertical", "pause", "pencil", "pin", "play", "plus", "power", "printer", "redo", "refresh", "save", "search", "send", "server", "settings", "share", "shield", "star", "stop", "table", "tag", "terminal", "trash", "undo", "unlock", "upload", "user", "users", "x", "x-circle", "zap" ]
+                      "enum" : [ "activity", "add-circle", "alarm", "alert-circle", "alert-triangle", "api", "approve", "archive", "arrow-down", "arrow-left", "arrow-right", "arrow-up", "assay", "attach", "audit", "ban", "bank", "bell", "book", "bookmark", "breach", "briefcase", "bug", "building", "business-date", "calculator", "calendar", "chart-bar", "chart-line", "chart-pie", "check", "check-circle", "chevron-down", "chevron-left", "chevron-right", "chevron-up", "chromosome", "circle", "climate", "clipboard", "clock", "cloud", "code", "cohort", "collapse", "comment", "commodity", "compare", "copy", "counterparty", "currency", "dashboard", "database", "date-range", "device", "document", "download", "drag", "edit", "eraser", "expand", "exposure", "external-link", "eye", "eye-off", "feed", "file", "file-text", "filter", "flag", "folder", "fullscreen", "fullscreen-exit", "gene", "genome", "globe", "grid", "help-circle", "hierarchy", "history", "home", "idea", "image", "inbox", "info", "inspect", "json", "key", "keyboard", "lab", "layers", "limit", "link", "list", "live", "location", "lock", "log-in", "log-out", "mail", "map", "menu", "message", "minus", "module", "money", "more-horizontal", "more-vertical", "news", "package", "pathway", "pause", "pdf", "pencil", "percent", "person-add", "phenotype", "phone", "pin", "pivot", "play", "plugin", "plus", "policy", "portfolio", "position", "power", "price", "printer", "recycle", "redo", "refresh", "report", "risk", "sample", "save", "scenario", "search", "send", "sequence", "server", "settings", "share", "shield", "shortcut", "sort", "sort-ascending", "sort-descending", "spreadsheet", "star", "stop", "stopwatch", "stress", "table", "tag", "terminal", "theme", "timer", "tools", "trade", "trash", "trend-down", "trend-up", "tune", "undo", "unlock", "upload", "user", "users", "variant", "verified", "wand", "weather", "x", "x-circle", "zap", "zip" ]
                     }, {
                       "pattern" : "\\$\\{"
                     } ],
@@ -999,7 +1030,7 @@
             },
             "tabIcon" : {
               "anyOf" : [ {
-                "enum" : [ "activity", "alert-circle", "alert-triangle", "archive", "arrow-down", "arrow-left", "arrow-right", "arrow-up", "bell", "book", "bookmark", "briefcase", "building", "calendar", "chart-bar", "chart-line", "chart-pie", "check", "check-circle", "chevron-down", "chevron-left", "chevron-right", "chevron-up", "clock", "cloud", "code", "copy", "database", "download", "edit", "external-link", "eye", "eye-off", "file", "file-text", "filter", "flag", "folder", "globe", "grid", "help-circle", "home", "image", "inbox", "info", "key", "layers", "link", "list", "lock", "log-in", "log-out", "mail", "map", "menu", "message", "minus", "more-horizontal", "more-vertical", "pause", "pencil", "pin", "play", "plus", "power", "printer", "redo", "refresh", "save", "search", "send", "server", "settings", "share", "shield", "star", "stop", "table", "tag", "terminal", "trash", "undo", "unlock", "upload", "user", "users", "x", "x-circle", "zap" ]
+                "enum" : [ "activity", "add-circle", "alarm", "alert-circle", "alert-triangle", "api", "approve", "archive", "arrow-down", "arrow-left", "arrow-right", "arrow-up", "assay", "attach", "audit", "ban", "bank", "bell", "book", "bookmark", "breach", "briefcase", "bug", "building", "business-date", "calculator", "calendar", "chart-bar", "chart-line", "chart-pie", "check", "check-circle", "chevron-down", "chevron-left", "chevron-right", "chevron-up", "chromosome", "circle", "climate", "clipboard", "clock", "cloud", "code", "cohort", "collapse", "comment", "commodity", "compare", "copy", "counterparty", "currency", "dashboard", "database", "date-range", "device", "document", "download", "drag", "edit", "eraser", "expand", "exposure", "external-link", "eye", "eye-off", "feed", "file", "file-text", "filter", "flag", "folder", "fullscreen", "fullscreen-exit", "gene", "genome", "globe", "grid", "help-circle", "hierarchy", "history", "home", "idea", "image", "inbox", "info", "inspect", "json", "key", "keyboard", "lab", "layers", "limit", "link", "list", "live", "location", "lock", "log-in", "log-out", "mail", "map", "menu", "message", "minus", "module", "money", "more-horizontal", "more-vertical", "news", "package", "pathway", "pause", "pdf", "pencil", "percent", "person-add", "phenotype", "phone", "pin", "pivot", "play", "plugin", "plus", "policy", "portfolio", "position", "power", "price", "printer", "recycle", "redo", "refresh", "report", "risk", "sample", "save", "scenario", "search", "send", "sequence", "server", "settings", "share", "shield", "shortcut", "sort", "sort-ascending", "sort-descending", "spreadsheet", "star", "stop", "stopwatch", "stress", "table", "tag", "terminal", "theme", "timer", "tools", "trade", "trash", "trend-down", "trend-up", "tune", "undo", "unlock", "upload", "user", "users", "variant", "verified", "wand", "weather", "x", "x-circle", "zap", "zip" ]
               }, {
                 "pattern" : "\\$\\{"
               } ],
@@ -1673,7 +1704,7 @@
                   },
                   "icon" : {
                     "anyOf" : [ {
-                      "enum" : [ "activity", "alert-circle", "alert-triangle", "archive", "arrow-down", "arrow-left", "arrow-right", "arrow-up", "bell", "book", "bookmark", "briefcase", "building", "calendar", "chart-bar", "chart-line", "chart-pie", "check", "check-circle", "chevron-down", "chevron-left", "chevron-right", "chevron-up", "clock", "cloud", "code", "copy", "database", "download", "edit", "external-link", "eye", "eye-off", "file", "file-text", "filter", "flag", "folder", "globe", "grid", "help-circle", "home", "image", "inbox", "info", "key", "layers", "link", "list", "lock", "log-in", "log-out", "mail", "map", "menu", "message", "minus", "more-horizontal", "more-vertical", "pause", "pencil", "pin", "play", "plus", "power", "printer", "redo", "refresh", "save", "search", "send", "server", "settings", "share", "shield", "star", "stop", "table", "tag", "terminal", "trash", "undo", "unlock", "upload", "user", "users", "x", "x-circle", "zap" ]
+                      "enum" : [ "activity", "add-circle", "alarm", "alert-circle", "alert-triangle", "api", "approve", "archive", "arrow-down", "arrow-left", "arrow-right", "arrow-up", "assay", "attach", "audit", "ban", "bank", "bell", "book", "bookmark", "breach", "briefcase", "bug", "building", "business-date", "calculator", "calendar", "chart-bar", "chart-line", "chart-pie", "check", "check-circle", "chevron-down", "chevron-left", "chevron-right", "chevron-up", "chromosome", "circle", "climate", "clipboard", "clock", "cloud", "code", "cohort", "collapse", "comment", "commodity", "compare", "copy", "counterparty", "currency", "dashboard", "database", "date-range", "device", "document", "download", "drag", "edit", "eraser", "expand", "exposure", "external-link", "eye", "eye-off", "feed", "file", "file-text", "filter", "flag", "folder", "fullscreen", "fullscreen-exit", "gene", "genome", "globe", "grid", "help-circle", "hierarchy", "history", "home", "idea", "image", "inbox", "info", "inspect", "json", "key", "keyboard", "lab", "layers", "limit", "link", "list", "live", "location", "lock", "log-in", "log-out", "mail", "map", "menu", "message", "minus", "module", "money", "more-horizontal", "more-vertical", "news", "package", "pathway", "pause", "pdf", "pencil", "percent", "person-add", "phenotype", "phone", "pin", "pivot", "play", "plugin", "plus", "policy", "portfolio", "position", "power", "price", "printer", "recycle", "redo", "refresh", "report", "risk", "sample", "save", "scenario", "search", "send", "sequence", "server", "settings", "share", "shield", "shortcut", "sort", "sort-ascending", "sort-descending", "spreadsheet", "star", "stop", "stopwatch", "stress", "table", "tag", "terminal", "theme", "timer", "tools", "trade", "trash", "trend-down", "trend-up", "tune", "undo", "unlock", "upload", "user", "users", "variant", "verified", "wand", "weather", "x", "x-circle", "zap", "zip" ]
                     }, {
                       "pattern" : "\\$\\{"
                     } ],
@@ -5167,6 +5198,11 @@
               } ],
               "description" : "A page of the host by its route, or this page with other arguments (SPEC 2.11.8)",
               "properties" : {
+                "anchor" : {
+                  "description" : "The place in that page the address ends at, a template, with or without a leading #; the host writes the fragment",
+                  "pattern" : "^#?([A-Za-z0-9_.:-]|\\$\\{[^}]*\\})+$",
+                  "type" : "string"
+                },
                 "args" : {
                   "additionalProperties" : {
                     "type" : [ "string", "number", "boolean" ]
@@ -5303,6 +5339,11 @@
                     } ],
                     "description" : "A page of the host by its route, or this page with other arguments (SPEC 2.11.8)",
                     "properties" : {
+                      "anchor" : {
+                        "description" : "The place in that page the address ends at, a template, with or without a leading #; the host writes the fragment",
+                        "pattern" : "^#?([A-Za-z0-9_.:-]|\\$\\{[^}]*\\})+$",
+                        "type" : "string"
+                      },
                       "args" : {
                         "additionalProperties" : {
                           "type" : [ "string", "number", "boolean" ]
@@ -5415,7 +5456,7 @@
               },
               "icon" : {
                 "anyOf" : [ {
-                  "enum" : [ "activity", "alert-circle", "alert-triangle", "archive", "arrow-down", "arrow-left", "arrow-right", "arrow-up", "bell", "book", "bookmark", "briefcase", "building", "calendar", "chart-bar", "chart-line", "chart-pie", "check", "check-circle", "chevron-down", "chevron-left", "chevron-right", "chevron-up", "clock", "cloud", "code", "copy", "database", "download", "edit", "external-link", "eye", "eye-off", "file", "file-text", "filter", "flag", "folder", "globe", "grid", "help-circle", "home", "image", "inbox", "info", "key", "layers", "link", "list", "lock", "log-in", "log-out", "mail", "map", "menu", "message", "minus", "more-horizontal", "more-vertical", "pause", "pencil", "pin", "play", "plus", "power", "printer", "redo", "refresh", "save", "search", "send", "server", "settings", "share", "shield", "star", "stop", "table", "tag", "terminal", "trash", "undo", "unlock", "upload", "user", "users", "x", "x-circle", "zap" ]
+                  "enum" : [ "activity", "add-circle", "alarm", "alert-circle", "alert-triangle", "api", "approve", "archive", "arrow-down", "arrow-left", "arrow-right", "arrow-up", "assay", "attach", "audit", "ban", "bank", "bell", "book", "bookmark", "breach", "briefcase", "bug", "building", "business-date", "calculator", "calendar", "chart-bar", "chart-line", "chart-pie", "check", "check-circle", "chevron-down", "chevron-left", "chevron-right", "chevron-up", "chromosome", "circle", "climate", "clipboard", "clock", "cloud", "code", "cohort", "collapse", "comment", "commodity", "compare", "copy", "counterparty", "currency", "dashboard", "database", "date-range", "device", "document", "download", "drag", "edit", "eraser", "expand", "exposure", "external-link", "eye", "eye-off", "feed", "file", "file-text", "filter", "flag", "folder", "fullscreen", "fullscreen-exit", "gene", "genome", "globe", "grid", "help-circle", "hierarchy", "history", "home", "idea", "image", "inbox", "info", "inspect", "json", "key", "keyboard", "lab", "layers", "limit", "link", "list", "live", "location", "lock", "log-in", "log-out", "mail", "map", "menu", "message", "minus", "module", "money", "more-horizontal", "more-vertical", "news", "package", "pathway", "pause", "pdf", "pencil", "percent", "person-add", "phenotype", "phone", "pin", "pivot", "play", "plugin", "plus", "policy", "portfolio", "position", "power", "price", "printer", "recycle", "redo", "refresh", "report", "risk", "sample", "save", "scenario", "search", "send", "sequence", "server", "settings", "share", "shield", "shortcut", "sort", "sort-ascending", "sort-descending", "spreadsheet", "star", "stop", "stopwatch", "stress", "table", "tag", "terminal", "theme", "timer", "tools", "trade", "trash", "trend-down", "trend-up", "tune", "undo", "unlock", "upload", "user", "users", "variant", "verified", "wand", "weather", "x", "x-circle", "zap", "zip" ]
                 }, {
                   "pattern" : "\\$\\{"
                 } ],
@@ -5956,7 +5997,7 @@
         },
         "icon" : {
           "anyOf" : [ {
-            "enum" : [ "activity", "alert-circle", "alert-triangle", "archive", "arrow-down", "arrow-left", "arrow-right", "arrow-up", "bell", "book", "bookmark", "briefcase", "building", "calendar", "chart-bar", "chart-line", "chart-pie", "check", "check-circle", "chevron-down", "chevron-left", "chevron-right", "chevron-up", "clock", "cloud", "code", "copy", "database", "download", "edit", "external-link", "eye", "eye-off", "file", "file-text", "filter", "flag", "folder", "globe", "grid", "help-circle", "home", "image", "inbox", "info", "key", "layers", "link", "list", "lock", "log-in", "log-out", "mail", "map", "menu", "message", "minus", "more-horizontal", "more-vertical", "pause", "pencil", "pin", "play", "plus", "power", "printer", "redo", "refresh", "save", "search", "send", "server", "settings", "share", "shield", "star", "stop", "table", "tag", "terminal", "trash", "undo", "unlock", "upload", "user", "users", "x", "x-circle", "zap" ]
+            "enum" : [ "activity", "add-circle", "alarm", "alert-circle", "alert-triangle", "api", "approve", "archive", "arrow-down", "arrow-left", "arrow-right", "arrow-up", "assay", "attach", "audit", "ban", "bank", "bell", "book", "bookmark", "breach", "briefcase", "bug", "building", "business-date", "calculator", "calendar", "chart-bar", "chart-line", "chart-pie", "check", "check-circle", "chevron-down", "chevron-left", "chevron-right", "chevron-up", "chromosome", "circle", "climate", "clipboard", "clock", "cloud", "code", "cohort", "collapse", "comment", "commodity", "compare", "copy", "counterparty", "currency", "dashboard", "database", "date-range", "device", "document", "download", "drag", "edit", "eraser", "expand", "exposure", "external-link", "eye", "eye-off", "feed", "file", "file-text", "filter", "flag", "folder", "fullscreen", "fullscreen-exit", "gene", "genome", "globe", "grid", "help-circle", "hierarchy", "history", "home", "idea", "image", "inbox", "info", "inspect", "json", "key", "keyboard", "lab", "layers", "limit", "link", "list", "live", "location", "lock", "log-in", "log-out", "mail", "map", "menu", "message", "minus", "module", "money", "more-horizontal", "more-vertical", "news", "package", "pathway", "pause", "pdf", "pencil", "percent", "person-add", "phenotype", "phone", "pin", "pivot", "play", "plugin", "plus", "policy", "portfolio", "position", "power", "price", "printer", "recycle", "redo", "refresh", "report", "risk", "sample", "save", "scenario", "search", "send", "sequence", "server", "settings", "share", "shield", "shortcut", "sort", "sort-ascending", "sort-descending", "spreadsheet", "star", "stop", "stopwatch", "stress", "table", "tag", "terminal", "theme", "timer", "tools", "trade", "trash", "trend-down", "trend-up", "tune", "undo", "unlock", "upload", "user", "users", "variant", "verified", "wand", "weather", "x", "x-circle", "zap", "zip" ]
           }, {
             "pattern" : "\\$\\{"
           } ],
@@ -6064,6 +6105,11 @@
                 } ],
                 "description" : "A page of the host by its route, or this page with other arguments (SPEC 2.11.8)",
                 "properties" : {
+                  "anchor" : {
+                    "description" : "The place in that page the address ends at, a template, with or without a leading #; the host writes the fragment",
+                    "pattern" : "^#?([A-Za-z0-9_.:-]|\\$\\{[^}]*\\})+$",
+                    "type" : "string"
+                  },
                   "args" : {
                     "additionalProperties" : {
                       "type" : [ "string", "number", "boolean" ]
@@ -6469,7 +6515,7 @@
               },
               "icon" : {
                 "anyOf" : [ {
-                  "enum" : [ "activity", "alert-circle", "alert-triangle", "archive", "arrow-down", "arrow-left", "arrow-right", "arrow-up", "bell", "book", "bookmark", "briefcase", "building", "calendar", "chart-bar", "chart-line", "chart-pie", "check", "check-circle", "chevron-down", "chevron-left", "chevron-right", "chevron-up", "clock", "cloud", "code", "copy", "database", "download", "edit", "external-link", "eye", "eye-off", "file", "file-text", "filter", "flag", "folder", "globe", "grid", "help-circle", "home", "image", "inbox", "info", "key", "layers", "link", "list", "lock", "log-in", "log-out", "mail", "map", "menu", "message", "minus", "more-horizontal", "more-vertical", "pause", "pencil", "pin", "play", "plus", "power", "printer", "redo", "refresh", "save", "search", "send", "server", "settings", "share", "shield", "star", "stop", "table", "tag", "terminal", "trash", "undo", "unlock", "upload", "user", "users", "x", "x-circle", "zap" ]
+                  "enum" : [ "activity", "add-circle", "alarm", "alert-circle", "alert-triangle", "api", "approve", "archive", "arrow-down", "arrow-left", "arrow-right", "arrow-up", "assay", "attach", "audit", "ban", "bank", "bell", "book", "bookmark", "breach", "briefcase", "bug", "building", "business-date", "calculator", "calendar", "chart-bar", "chart-line", "chart-pie", "check", "check-circle", "chevron-down", "chevron-left", "chevron-right", "chevron-up", "chromosome", "circle", "climate", "clipboard", "clock", "cloud", "code", "cohort", "collapse", "comment", "commodity", "compare", "copy", "counterparty", "currency", "dashboard", "database", "date-range", "device", "document", "download", "drag", "edit", "eraser", "expand", "exposure", "external-link", "eye", "eye-off", "feed", "file", "file-text", "filter", "flag", "folder", "fullscreen", "fullscreen-exit", "gene", "genome", "globe", "grid", "help-circle", "hierarchy", "history", "home", "idea", "image", "inbox", "info", "inspect", "json", "key", "keyboard", "lab", "layers", "limit", "link", "list", "live", "location", "lock", "log-in", "log-out", "mail", "map", "menu", "message", "minus", "module", "money", "more-horizontal", "more-vertical", "news", "package", "pathway", "pause", "pdf", "pencil", "percent", "person-add", "phenotype", "phone", "pin", "pivot", "play", "plugin", "plus", "policy", "portfolio", "position", "power", "price", "printer", "recycle", "redo", "refresh", "report", "risk", "sample", "save", "scenario", "search", "send", "sequence", "server", "settings", "share", "shield", "shortcut", "sort", "sort-ascending", "sort-descending", "spreadsheet", "star", "stop", "stopwatch", "stress", "table", "tag", "terminal", "theme", "timer", "tools", "trade", "trash", "trend-down", "trend-up", "tune", "undo", "unlock", "upload", "user", "users", "variant", "verified", "wand", "weather", "x", "x-circle", "zap", "zip" ]
                 }, {
                   "pattern" : "\\$\\{"
                 } ],
@@ -6659,7 +6705,7 @@
         },
         "tabIcon" : {
           "anyOf" : [ {
-            "enum" : [ "activity", "alert-circle", "alert-triangle", "archive", "arrow-down", "arrow-left", "arrow-right", "arrow-up", "bell", "book", "bookmark", "briefcase", "building", "calendar", "chart-bar", "chart-line", "chart-pie", "check", "check-circle", "chevron-down", "chevron-left", "chevron-right", "chevron-up", "clock", "cloud", "code", "copy", "database", "download", "edit", "external-link", "eye", "eye-off", "file", "file-text", "filter", "flag", "folder", "globe", "grid", "help-circle", "home", "image", "inbox", "info", "key", "layers", "link", "list", "lock", "log-in", "log-out", "mail", "map", "menu", "message", "minus", "more-horizontal", "more-vertical", "pause", "pencil", "pin", "play", "plus", "power", "printer", "redo", "refresh", "save", "search", "send", "server", "settings", "share", "shield", "star", "stop", "table", "tag", "terminal", "trash", "undo", "unlock", "upload", "user", "users", "x", "x-circle", "zap" ]
+            "enum" : [ "activity", "add-circle", "alarm", "alert-circle", "alert-triangle", "api", "approve", "archive", "arrow-down", "arrow-left", "arrow-right", "arrow-up", "assay", "attach", "audit", "ban", "bank", "bell", "book", "bookmark", "breach", "briefcase", "bug", "building", "business-date", "calculator", "calendar", "chart-bar", "chart-line", "chart-pie", "check", "check-circle", "chevron-down", "chevron-left", "chevron-right", "chevron-up", "chromosome", "circle", "climate", "clipboard", "clock", "cloud", "code", "cohort", "collapse", "comment", "commodity", "compare", "copy", "counterparty", "currency", "dashboard", "database", "date-range", "device", "document", "download", "drag", "edit", "eraser", "expand", "exposure", "external-link", "eye", "eye-off", "feed", "file", "file-text", "filter", "flag", "folder", "fullscreen", "fullscreen-exit", "gene", "genome", "globe", "grid", "help-circle", "hierarchy", "history", "home", "idea", "image", "inbox", "info", "inspect", "json", "key", "keyboard", "lab", "layers", "limit", "link", "list", "live", "location", "lock", "log-in", "log-out", "mail", "map", "menu", "message", "minus", "module", "money", "more-horizontal", "more-vertical", "news", "package", "pathway", "pause", "pdf", "pencil", "percent", "person-add", "phenotype", "phone", "pin", "pivot", "play", "plugin", "plus", "policy", "portfolio", "position", "power", "price", "printer", "recycle", "redo", "refresh", "report", "risk", "sample", "save", "scenario", "search", "send", "sequence", "server", "settings", "share", "shield", "shortcut", "sort", "sort-ascending", "sort-descending", "spreadsheet", "star", "stop", "stopwatch", "stress", "table", "tag", "terminal", "theme", "timer", "tools", "trade", "trash", "trend-down", "trend-up", "tune", "undo", "unlock", "upload", "user", "users", "variant", "verified", "wand", "weather", "x", "x-circle", "zap", "zip" ]
           }, {
             "pattern" : "\\$\\{"
           } ],
@@ -7567,7 +7613,7 @@
             "properties" : {
               "icon" : {
                 "anyOf" : [ {
-                  "enum" : [ "activity", "alert-circle", "alert-triangle", "archive", "arrow-down", "arrow-left", "arrow-right", "arrow-up", "bell", "book", "bookmark", "briefcase", "building", "calendar", "chart-bar", "chart-line", "chart-pie", "check", "check-circle", "chevron-down", "chevron-left", "chevron-right", "chevron-up", "clock", "cloud", "code", "copy", "database", "download", "edit", "external-link", "eye", "eye-off", "file", "file-text", "filter", "flag", "folder", "globe", "grid", "help-circle", "home", "image", "inbox", "info", "key", "layers", "link", "list", "lock", "log-in", "log-out", "mail", "map", "menu", "message", "minus", "more-horizontal", "more-vertical", "pause", "pencil", "pin", "play", "plus", "power", "printer", "redo", "refresh", "save", "search", "send", "server", "settings", "share", "shield", "star", "stop", "table", "tag", "terminal", "trash", "undo", "unlock", "upload", "user", "users", "x", "x-circle", "zap" ]
+                  "enum" : [ "activity", "add-circle", "alarm", "alert-circle", "alert-triangle", "api", "approve", "archive", "arrow-down", "arrow-left", "arrow-right", "arrow-up", "assay", "attach", "audit", "ban", "bank", "bell", "book", "bookmark", "breach", "briefcase", "bug", "building", "business-date", "calculator", "calendar", "chart-bar", "chart-line", "chart-pie", "check", "check-circle", "chevron-down", "chevron-left", "chevron-right", "chevron-up", "chromosome", "circle", "climate", "clipboard", "clock", "cloud", "code", "cohort", "collapse", "comment", "commodity", "compare", "copy", "counterparty", "currency", "dashboard", "database", "date-range", "device", "document", "download", "drag", "edit", "eraser", "expand", "exposure", "external-link", "eye", "eye-off", "feed", "file", "file-text", "filter", "flag", "folder", "fullscreen", "fullscreen-exit", "gene", "genome", "globe", "grid", "help-circle", "hierarchy", "history", "home", "idea", "image", "inbox", "info", "inspect", "json", "key", "keyboard", "lab", "layers", "limit", "link", "list", "live", "location", "lock", "log-in", "log-out", "mail", "map", "menu", "message", "minus", "module", "money", "more-horizontal", "more-vertical", "news", "package", "pathway", "pause", "pdf", "pencil", "percent", "person-add", "phenotype", "phone", "pin", "pivot", "play", "plugin", "plus", "policy", "portfolio", "position", "power", "price", "printer", "recycle", "redo", "refresh", "report", "risk", "sample", "save", "scenario", "search", "send", "sequence", "server", "settings", "share", "shield", "shortcut", "sort", "sort-ascending", "sort-descending", "spreadsheet", "star", "stop", "stopwatch", "stress", "table", "tag", "terminal", "theme", "timer", "tools", "trade", "trash", "trend-down", "trend-up", "tune", "undo", "unlock", "upload", "user", "users", "variant", "verified", "wand", "weather", "x", "x-circle", "zap", "zip" ]
                 }, {
                   "pattern" : "\\$\\{"
                 } ],
@@ -7586,6 +7632,11 @@
                 } ],
                 "description" : "A page of the host by its route, or this page with other arguments (SPEC 2.11.8)",
                 "properties" : {
+                  "anchor" : {
+                    "description" : "The place in that page the address ends at, a template, with or without a leading #; the host writes the fragment",
+                    "pattern" : "^#?([A-Za-z0-9_.:-]|\\$\\{[^}]*\\})+$",
+                    "type" : "string"
+                  },
                   "args" : {
                     "additionalProperties" : {
                       "type" : [ "string", "number", "boolean" ]
@@ -7624,7 +7675,7 @@
               },
               "icon" : {
                 "anyOf" : [ {
-                  "enum" : [ "activity", "alert-circle", "alert-triangle", "archive", "arrow-down", "arrow-left", "arrow-right", "arrow-up", "bell", "book", "bookmark", "briefcase", "building", "calendar", "chart-bar", "chart-line", "chart-pie", "check", "check-circle", "chevron-down", "chevron-left", "chevron-right", "chevron-up", "clock", "cloud", "code", "copy", "database", "download", "edit", "external-link", "eye", "eye-off", "file", "file-text", "filter", "flag", "folder", "globe", "grid", "help-circle", "home", "image", "inbox", "info", "key", "layers", "link", "list", "lock", "log-in", "log-out", "mail", "map", "menu", "message", "minus", "more-horizontal", "more-vertical", "pause", "pencil", "pin", "play", "plus", "power", "printer", "redo", "refresh", "save", "search", "send", "server", "settings", "share", "shield", "star", "stop", "table", "tag", "terminal", "trash", "undo", "unlock", "upload", "user", "users", "x", "x-circle", "zap" ]
+                  "enum" : [ "activity", "add-circle", "alarm", "alert-circle", "alert-triangle", "api", "approve", "archive", "arrow-down", "arrow-left", "arrow-right", "arrow-up", "assay", "attach", "audit", "ban", "bank", "bell", "book", "bookmark", "breach", "briefcase", "bug", "building", "business-date", "calculator", "calendar", "chart-bar", "chart-line", "chart-pie", "check", "check-circle", "chevron-down", "chevron-left", "chevron-right", "chevron-up", "chromosome", "circle", "climate", "clipboard", "clock", "cloud", "code", "cohort", "collapse", "comment", "commodity", "compare", "copy", "counterparty", "currency", "dashboard", "database", "date-range", "device", "document", "download", "drag", "edit", "eraser", "expand", "exposure", "external-link", "eye", "eye-off", "feed", "file", "file-text", "filter", "flag", "folder", "fullscreen", "fullscreen-exit", "gene", "genome", "globe", "grid", "help-circle", "hierarchy", "history", "home", "idea", "image", "inbox", "info", "inspect", "json", "key", "keyboard", "lab", "layers", "limit", "link", "list", "live", "location", "lock", "log-in", "log-out", "mail", "map", "menu", "message", "minus", "module", "money", "more-horizontal", "more-vertical", "news", "package", "pathway", "pause", "pdf", "pencil", "percent", "person-add", "phenotype", "phone", "pin", "pivot", "play", "plugin", "plus", "policy", "portfolio", "position", "power", "price", "printer", "recycle", "redo", "refresh", "report", "risk", "sample", "save", "scenario", "search", "send", "sequence", "server", "settings", "share", "shield", "shortcut", "sort", "sort-ascending", "sort-descending", "spreadsheet", "star", "stop", "stopwatch", "stress", "table", "tag", "terminal", "theme", "timer", "tools", "trade", "trash", "trend-down", "trend-up", "tune", "undo", "unlock", "upload", "user", "users", "variant", "verified", "wand", "weather", "x", "x-circle", "zap", "zip" ]
                 }, {
                   "pattern" : "\\$\\{"
                 } ],
@@ -7674,7 +7725,7 @@
                 },
                 "icon" : {
                   "anyOf" : [ {
-                    "enum" : [ "activity", "alert-circle", "alert-triangle", "archive", "arrow-down", "arrow-left", "arrow-right", "arrow-up", "bell", "book", "bookmark", "briefcase", "building", "calendar", "chart-bar", "chart-line", "chart-pie", "check", "check-circle", "chevron-down", "chevron-left", "chevron-right", "chevron-up", "clock", "cloud", "code", "copy", "database", "download", "edit", "external-link", "eye", "eye-off", "file", "file-text", "filter", "flag", "folder", "globe", "grid", "help-circle", "home", "image", "inbox", "info", "key", "layers", "link", "list", "lock", "log-in", "log-out", "mail", "map", "menu", "message", "minus", "more-horizontal", "more-vertical", "pause", "pencil", "pin", "play", "plus", "power", "printer", "redo", "refresh", "save", "search", "send", "server", "settings", "share", "shield", "star", "stop", "table", "tag", "terminal", "trash", "undo", "unlock", "upload", "user", "users", "x", "x-circle", "zap" ]
+                    "enum" : [ "activity", "add-circle", "alarm", "alert-circle", "alert-triangle", "api", "approve", "archive", "arrow-down", "arrow-left", "arrow-right", "arrow-up", "assay", "attach", "audit", "ban", "bank", "bell", "book", "bookmark", "breach", "briefcase", "bug", "building", "business-date", "calculator", "calendar", "chart-bar", "chart-line", "chart-pie", "check", "check-circle", "chevron-down", "chevron-left", "chevron-right", "chevron-up", "chromosome", "circle", "climate", "clipboard", "clock", "cloud", "code", "cohort", "collapse", "comment", "commodity", "compare", "copy", "counterparty", "currency", "dashboard", "database", "date-range", "device", "document", "download", "drag", "edit", "eraser", "expand", "exposure", "external-link", "eye", "eye-off", "feed", "file", "file-text", "filter", "flag", "folder", "fullscreen", "fullscreen-exit", "gene", "genome", "globe", "grid", "help-circle", "hierarchy", "history", "home", "idea", "image", "inbox", "info", "inspect", "json", "key", "keyboard", "lab", "layers", "limit", "link", "list", "live", "location", "lock", "log-in", "log-out", "mail", "map", "menu", "message", "minus", "module", "money", "more-horizontal", "more-vertical", "news", "package", "pathway", "pause", "pdf", "pencil", "percent", "person-add", "phenotype", "phone", "pin", "pivot", "play", "plugin", "plus", "policy", "portfolio", "position", "power", "price", "printer", "recycle", "redo", "refresh", "report", "risk", "sample", "save", "scenario", "search", "send", "sequence", "server", "settings", "share", "shield", "shortcut", "sort", "sort-ascending", "sort-descending", "spreadsheet", "star", "stop", "stopwatch", "stress", "table", "tag", "terminal", "theme", "timer", "tools", "trade", "trash", "trend-down", "trend-up", "tune", "undo", "unlock", "upload", "user", "users", "variant", "verified", "wand", "weather", "x", "x-circle", "zap", "zip" ]
                   }, {
                     "pattern" : "\\$\\{"
                   } ],
@@ -7704,7 +7755,7 @@
               "properties" : {
                 "icon" : {
                   "anyOf" : [ {
-                    "enum" : [ "activity", "alert-circle", "alert-triangle", "archive", "arrow-down", "arrow-left", "arrow-right", "arrow-up", "bell", "book", "bookmark", "briefcase", "building", "calendar", "chart-bar", "chart-line", "chart-pie", "check", "check-circle", "chevron-down", "chevron-left", "chevron-right", "chevron-up", "clock", "cloud", "code", "copy", "database", "download", "edit", "external-link", "eye", "eye-off", "file", "file-text", "filter", "flag", "folder", "globe", "grid", "help-circle", "home", "image", "inbox", "info", "key", "layers", "link", "list", "lock", "log-in", "log-out", "mail", "map", "menu", "message", "minus", "more-horizontal", "more-vertical", "pause", "pencil", "pin", "play", "plus", "power", "printer", "redo", "refresh", "save", "search", "send", "server", "settings", "share", "shield", "star", "stop", "table", "tag", "terminal", "trash", "undo", "unlock", "upload", "user", "users", "x", "x-circle", "zap" ]
+                    "enum" : [ "activity", "add-circle", "alarm", "alert-circle", "alert-triangle", "api", "approve", "archive", "arrow-down", "arrow-left", "arrow-right", "arrow-up", "assay", "attach", "audit", "ban", "bank", "bell", "book", "bookmark", "breach", "briefcase", "bug", "building", "business-date", "calculator", "calendar", "chart-bar", "chart-line", "chart-pie", "check", "check-circle", "chevron-down", "chevron-left", "chevron-right", "chevron-up", "chromosome", "circle", "climate", "clipboard", "clock", "cloud", "code", "cohort", "collapse", "comment", "commodity", "compare", "copy", "counterparty", "currency", "dashboard", "database", "date-range", "device", "document", "download", "drag", "edit", "eraser", "expand", "exposure", "external-link", "eye", "eye-off", "feed", "file", "file-text", "filter", "flag", "folder", "fullscreen", "fullscreen-exit", "gene", "genome", "globe", "grid", "help-circle", "hierarchy", "history", "home", "idea", "image", "inbox", "info", "inspect", "json", "key", "keyboard", "lab", "layers", "limit", "link", "list", "live", "location", "lock", "log-in", "log-out", "mail", "map", "menu", "message", "minus", "module", "money", "more-horizontal", "more-vertical", "news", "package", "pathway", "pause", "pdf", "pencil", "percent", "person-add", "phenotype", "phone", "pin", "pivot", "play", "plugin", "plus", "policy", "portfolio", "position", "power", "price", "printer", "recycle", "redo", "refresh", "report", "risk", "sample", "save", "scenario", "search", "send", "sequence", "server", "settings", "share", "shield", "shortcut", "sort", "sort-ascending", "sort-descending", "spreadsheet", "star", "stop", "stopwatch", "stress", "table", "tag", "terminal", "theme", "timer", "tools", "trade", "trash", "trend-down", "trend-up", "tune", "undo", "unlock", "upload", "user", "users", "variant", "verified", "wand", "weather", "x", "x-circle", "zap", "zip" ]
                   }, {
                     "pattern" : "\\$\\{"
                   } ],
@@ -7732,7 +7783,7 @@
                       },
                       "icon" : {
                         "anyOf" : [ {
-                          "enum" : [ "activity", "alert-circle", "alert-triangle", "archive", "arrow-down", "arrow-left", "arrow-right", "arrow-up", "bell", "book", "bookmark", "briefcase", "building", "calendar", "chart-bar", "chart-line", "chart-pie", "check", "check-circle", "chevron-down", "chevron-left", "chevron-right", "chevron-up", "clock", "cloud", "code", "copy", "database", "download", "edit", "external-link", "eye", "eye-off", "file", "file-text", "filter", "flag", "folder", "globe", "grid", "help-circle", "home", "image", "inbox", "info", "key", "layers", "link", "list", "lock", "log-in", "log-out", "mail", "map", "menu", "message", "minus", "more-horizontal", "more-vertical", "pause", "pencil", "pin", "play", "plus", "power", "printer", "redo", "refresh", "save", "search", "send", "server", "settings", "share", "shield", "star", "stop", "table", "tag", "terminal", "trash", "undo", "unlock", "upload", "user", "users", "x", "x-circle", "zap" ]
+                          "enum" : [ "activity", "add-circle", "alarm", "alert-circle", "alert-triangle", "api", "approve", "archive", "arrow-down", "arrow-left", "arrow-right", "arrow-up", "assay", "attach", "audit", "ban", "bank", "bell", "book", "bookmark", "breach", "briefcase", "bug", "building", "business-date", "calculator", "calendar", "chart-bar", "chart-line", "chart-pie", "check", "check-circle", "chevron-down", "chevron-left", "chevron-right", "chevron-up", "chromosome", "circle", "climate", "clipboard", "clock", "cloud", "code", "cohort", "collapse", "comment", "commodity", "compare", "copy", "counterparty", "currency", "dashboard", "database", "date-range", "device", "document", "download", "drag", "edit", "eraser", "expand", "exposure", "external-link", "eye", "eye-off", "feed", "file", "file-text", "filter", "flag", "folder", "fullscreen", "fullscreen-exit", "gene", "genome", "globe", "grid", "help-circle", "hierarchy", "history", "home", "idea", "image", "inbox", "info", "inspect", "json", "key", "keyboard", "lab", "layers", "limit", "link", "list", "live", "location", "lock", "log-in", "log-out", "mail", "map", "menu", "message", "minus", "module", "money", "more-horizontal", "more-vertical", "news", "package", "pathway", "pause", "pdf", "pencil", "percent", "person-add", "phenotype", "phone", "pin", "pivot", "play", "plugin", "plus", "policy", "portfolio", "position", "power", "price", "printer", "recycle", "redo", "refresh", "report", "risk", "sample", "save", "scenario", "search", "send", "sequence", "server", "settings", "share", "shield", "shortcut", "sort", "sort-ascending", "sort-descending", "spreadsheet", "star", "stop", "stopwatch", "stress", "table", "tag", "terminal", "theme", "timer", "tools", "trade", "trash", "trend-down", "trend-up", "tune", "undo", "unlock", "upload", "user", "users", "variant", "verified", "wand", "weather", "x", "x-circle", "zap", "zip" ]
                         }, {
                           "pattern" : "\\$\\{"
                         } ],
@@ -8340,6 +8391,10 @@
       "max" : 1,
       "min" : 1
     },
+    "join" : {
+      "max" : 2,
+      "min" : 1
+    },
     "last" : {
       "max" : 1,
       "min" : 1
@@ -8678,6 +8733,14 @@
     "stddev_pop" : {
       "max" : 2,
       "min" : 1
+    },
+    "string" : {
+      "max" : 1,
+      "min" : 1
+    },
+    "string_agg" : {
+      "max" : 4,
+      "min" : 2
     },
     "sum" : {
       "max" : 2,

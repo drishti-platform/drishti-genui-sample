@@ -83,7 +83,7 @@ export function strip(sh, items, rail) {
   const kids = items.map((t, i) => sh.link(t.href, rail ? 'dsh-rlink' : 'dsh-tab', [sh.icon(t.icon), h(doc, 'span', { text: t.label })],
     { title: t.desc || null, 'aria-current': i === at ? 'page' : null, 'data-tab': t.id || null }));
   if (rail) { kids.push(sh.btn('dsh-rlink dsh-rkeys', [sh.icon('keyboard'), h(doc, 'span', {}, [sh.say('shKeys') + ' ', h(doc, 'kbd', { text: '?' })])], { 'aria-label': sh.say('shRailKeys'), 'data-sh-tool': 'keys' }, () => sh.emit('keys', {}))); }
-  return h(doc, 'nav', { cls: rail ? 'dsh-rail' : 'dsh-tabs', attrs: { 'aria-label': sh.say(rail ? 'shRail' : 'shSections') } }, kids);
+  return h(doc, 'nav', { cls: rail ? 'dsh-rail' : 'dsh-tabs', attrs: { 'aria-label': (typeof sh.m.section_label === 'string' && sh.m.section_label) || sh.say(rail ? 'shRail' : 'shSections') } }, kids);
 }
 
 /** A head tool: an ActionView, or a menu of them; requires the host refuses, or the compiler's disabled words, disable it with the reason. */
@@ -113,12 +113,13 @@ function headButton(sh, a, cls) {
 /** The page's head: its breadcrumb (the last entry is the page) and its head tools. Only in full. */
 export function head(sh) {
   const doc = sh.doc, page = sh.page || {}, crumbs = list(page.breadcrumb).filter((c) => c && c.label), tools = list(page.tools).filter((a) => a && a.label);
-  if (!crumbs.length && !tools.length) { return null; }
+  const title = typeof page.title === 'string' ? page.title.trim() : '';
+  if (!crumbs.length && !tools.length && !title) { return null; }
   const trail = crumbs.length ? h(doc, 'nav', { cls: 'dsh-crumbs', attrs: { 'aria-label': sh.say('shCrumbs') } }, [h(doc, 'ol', {}, crumbs.map((c, i) => {
     const last = i === crumbs.length - 1, kids = [sh.icon(c.icon, true), c.label];
     return h(doc, 'li', { attrs: { 'aria-current': last ? 'page' : null } }, [!last && c.link ? sh.routeLink(c.link, kids) : h(doc, 'span', {}, kids)]);
   }))]) : null;
-  return h(doc, 'div', { cls: 'dsh-head' }, [trail, tools.length ? h(doc, 'div', { cls: 'dsh-htools', attrs: { role: 'group', 'aria-label': sh.say('shTools') } }, tools.map((a) => headTool(sh, a))) : null]);
+  return h(doc, 'div', { cls: 'dsh-head' }, [trail, title ? h(doc, 'h1', { cls: 'dsh-title', text: title }) : null, tools.length ? h(doc, 'div', { cls: 'dsh-htools', attrs: { role: 'group', 'aria-label': sh.say('shTools') } }, tools.map((a) => headTool(sh, a))) : null]);
 }
 
 /** The footer: the tagline, the product and its version, the links, Keys, then the fine print. */

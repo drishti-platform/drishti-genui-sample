@@ -22,7 +22,7 @@ import { h, showState, stateBlock, noticeSlot } from '../../drishti-core/src/dri
 import { kindOf } from './drishti_views-kinds.js';
 import { say, iconInto } from './drishti_views-cells.js';
 import { drawActions, drawBulk, bulkCount } from './drishti_views-forms.js';
-import { PRESENTS } from './drishti_views-present.js';
+import { PRESENTS } from './drishti_views-drawn.js';
 
 /** The states a panel's frame is drawn in (data-state on the frame). */
 export const PANEL_STATES = Object.freeze(['ready', 'error', 'denied', 'waiting', 'computing', 'stale', 'failed', 'empty', 'unknown-kind', 'lazy', 'phone']);
@@ -46,7 +46,8 @@ function stateOf(p) {
   if (c === 'computing' && !last) { return 'computing'; }
   if (p.phone && typeof p.phone === 'object' && ((p.phone.spark && typeof p.phone.spark === 'object') || Array.isArray(p.phone.list))) { return 'phone'; }      // the server's phone tier: a glance, not the whole panel
   if (p.load === 'visible' && p.empty !== true && (p.data === null || p.data === undefined)) { return 'lazy'; }       // contract 1.4: drawn when near the viewport
-  if ((p.empty === true && !(p.kind === 'image' && p.data)) || p.data === null || p.data === undefined) { return 'empty'; }      // an image the host did not resolve is drawn: its alt words
+  const heads = p.kind === 'table' && p.data && Array.isArray(p.data.columns) && p.data.columns.length > 0 && !(Array.isArray(p.data.rows) && p.data.rows.length);       // an empty table (no rows) keeps its column headers
+  if ((p.empty === true && !(p.kind === 'image' && p.data) && !heads) || p.data === null || p.data === undefined) { return 'empty'; }      // an image the host did not resolve is drawn: its alt words
   return kindOf(p.kind) ? 'ready' : 'unknown-kind';
 }
 
@@ -60,7 +61,7 @@ export class PanelFrame {
     this.ctx = ctx;
     this.id = String(panel.id);
     const doc = ctx.doc, hid = ctx.uid('h-' + this.id);
-    this.title = h(doc, 'h3', { cls: 'dv-panel-title', attrs: { id: hid } });
+    this.title = h(doc, 'h' + Math.min(6, ctx.hl || 3), { cls: 'dv-panel-title', attrs: { id: hid } });
     this.tags = h(doc, 'span', { cls: 'dv-panel-tags' });
     this.acts = h(doc, 'span', { cls: 'dv-panel-acts', attrs: { hidden: '' } });
     this.head = h(doc, 'header', { cls: 'dv-panel-h' }, [this.title, this.tags, this.acts]);
@@ -76,6 +77,19 @@ export class PanelFrame {
     this.draw(panel);
   }
 
+  /** Moves the panel's title to heading level n (a panel inside a section or a group sits one below it). */
+  level(n) { this.lv = n; this.tag(); }
+
+  /** The title's tag: a heading of the level, or, with no title, a hidden span that only names the group (no heading in the outline). */
+  tag() {
+    const t = this.title, none = this.panel && !this.panel.title, tag = none ? 'span' : 'h' + Math.min(6, this.lv || this.ctx.hl || 3);
+    if (t.localName === tag) { return; }
+    const nt = h(this.ctx.doc, tag, { cls: 'dv-panel-title', attrs: { id: t.id, hidden: none ? '' : null } });
+    while (t.firstChild) { nt.appendChild(t.firstChild); }
+    t.replaceWith(nt);
+    this.title = nt;
+  }
+
   /** The bulk bar's count and buttons follow the selection (n rows selected). */
   selected(n) { bulkCount(this.ctx, this.bulk, n); }
 
@@ -88,6 +102,7 @@ export class PanelFrame {
     const ctx = this.ctx, doc = ctx.doc, el = this.element, state = stateOf(panel);
     const same = this.panel && this.panel.kind === panel.kind && el.getAttribute('data-state') === 'ready' && state === 'ready';
     this.panel = panel;
+    this.tag();
     this.past = !!(ctx.readOnly && ctx.readOnly());
     el.setAttribute('data-kind', String(panel.kind));
     el.setAttribute('data-state', state);
@@ -99,7 +114,7 @@ export class PanelFrame {
     this.title.textContent = typeof panel.title === 'string' && panel.title ? panel.title : this.id;
     iconInto(ctx, this.title, panel.icon);
     this.headTags(panel);
-    drawActions(ctx, panel, this.acts);
+    drawActions(ctx, panel.kind === 'alert' ? {} : panel, this.acts);      // an alert's buttons sit inside it (the pages part draws them)
     drawBulk(ctx, panel, this.bulk);
     this.notices.set(panel.notices);
     this.computeStrip(panel);
@@ -113,10 +128,13 @@ export class PanelFrame {
     this.clearBody();
     const m = ctx.messages;
     if (state === 'error') {
-      this.body.appendChild(stateBlock(doc, 'error', { text: say(m, 'error'), detail: panel.error }));
+      this.body.appendChild(stateBlock(doc, 'error', { text: say(m, 'noData'), detail: say(m, 'errorShape') }));
+      this.body.firstChild.title = panel.error;
+      this.body.firstChild.appendChild(h(doc, 'span', { cls: 'drishti-state-detail', text: panel.error }));      // the producer's own words, after the server-drawn ones
     } else if (state === 'denied') {
-      const b = stateBlock(doc, 'empty', { text: say(m, 'denied'), detail: panel.denied });
+      const why = String(panel.denied), b = stateBlock(doc, 'empty', { text: why.charAt(0).toUpperCase() + why.slice(1) });
       b.setAttribute('data-state', 'denied');
+      b.appendChild(doc.createTextNode(' '));
       b.appendChild(h(doc, 'span', { cls: 'dv-denied-why', text: say(m, deniedKey(panel.denied)) }));      // why, in words, by the reason
       this.body.appendChild(b);
     } else if (state === 'waiting') {
@@ -169,7 +187,10 @@ export class PanelFrame {
   headTags(panel) {
     const doc = this.ctx.doc, m = this.ctx.messages, t = this.tags;
     while (t.firstChild) { t.removeChild(t.firstChild); }
+    const hp = this.ctx.helpHref(panel), name = String(panel.title || this.id);
+    if (hp) { t.appendChild(h(doc, 'a', { cls: 'dv-help', text: '?', attrs: { href: hp, 'aria-label': say(m, 'panelHelp', { title: name }), title: say(m, 'panelHelp', { title: name }) } })); }
     if (panel.code) { t.appendChild(h(doc, 'span', { cls: 'dv-code', text: String(panel.code) })); }
+    if (panel.code && panel.key) { t.appendChild(h(doc, 'span', { cls: 'dv-sep', text: '·', attrs: { 'aria-hidden': 'true' } })); }      // "CRV · F4"
     if (panel.key) { t.appendChild(h(doc, 'kbd', { cls: 'dv-key', text: String(panel.key) })); }
     if (panel.inferred === true) { t.appendChild(h(doc, 'span', { cls: 'dv-tag', text: say(m, 'inferred'), attrs: { title: panel.explanation || null } })); }
     const stale = panel.provenance && panel.provenance.stale === true;

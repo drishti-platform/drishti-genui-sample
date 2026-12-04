@@ -76,7 +76,7 @@ def test_only_the_allowed_python_dependencies_are_imported():
     allowed = {"fastapi", "uvicorn", "yaml", "jsonschema", "starlette", "pydantic", "jinja2"}
     stdlib = {"__future__", "argparse", "asyncio", "contextlib", "copy", "dataclasses", "datetime", "difflib", "functools", "json", "math", "os", "pathlib", "queue", "random",
               "re", "secrets", "hmac", "hashlib", "base64", "urllib", "shutil", "subprocess", "sys", "threading", "time", "typing", "uuid"}
-    local = {"app", "drishti_rachana", "rachana_genui"}
+    local = {"app", "perf", "drishti_rachana", "rachana_genui"}
     seen = set()
     for p in (ROOT / "app").glob("*.py"):
         for m in re.finditer(r"^\s*(?:from|import)\s+([A-Za-z_][\w]*)", p.read_text(encoding="utf-8"), re.M):

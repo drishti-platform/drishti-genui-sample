@@ -2,8 +2,9 @@
   "date": "2026-12-04",
   "rachana": {
     "repository": "drishti-rachana",
-    "branch": "i9d/level-14",
-    "commit": "c3b94cce35a109ad4d033314e17dbd7b9e84781d",
+    "path_given": "rachana-core-frag",
+    "branch": "i9d/core-fragments",
+    "commit": "763b806fc9bb6253e83d9ed4fb7a0cf6a80c869b",
     "python_package_version": "1.4.2"
   },
   "elements": {

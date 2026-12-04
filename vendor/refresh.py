@@ -31,7 +31,7 @@ import time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-LIBRARIES = ("core", "finance", "ops")
+LIBRARIES = None      # every folder of the checkout's libraries/ (core, finance, ops, ai, ...)
 
 
 def git(repo: Path, *args: str) -> str:
@@ -66,8 +66,10 @@ def vendor_rachana(r: Path) -> dict:
     replace(r / "python/src/drishti_rachana", out / "python/drishti_rachana", ignore=lambda d, n: clean(d, n) + (["bundle"] if Path(d).name == "drishti_rachana" else []))
     replace(r / "tools/sajha/rachana_genui", out / "kit/rachana_genui", ignore=clean)
     replace(r / "tools/sajha/schemas", out / "kit/schemas")
-    for lib in LIBRARIES:
-        replace(r / "libraries" / lib, out / "libraries" / lib)
+    if (out / "libraries").exists():
+        shutil.rmtree(out / "libraries")
+    for lib in sorted(d for d in (r / "libraries").iterdir() if d.is_dir()):
+        replace(lib, out / "libraries" / lib.name)
     (out / "spec").mkdir(exist_ok=True)
     for f in ("rachana.lang.json", "sutra.schema.json"):
         shutil.copy2(r / "spec/1" / f, out / "spec" / f)

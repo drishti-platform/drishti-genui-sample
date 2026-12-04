@@ -8,8 +8,13 @@
 //                      (the runtime's `fire`), then the mock backend's business rules (POST /api/forms/<board>/<panel>).
 //   host.file(f, o)    refuses politely: this sample takes no files.
 //   overlay(id, ctx)   the panels of an overlay a Sutra opens (the painter asks each time one opens): the ones the ViewModel holds.
+//   view.linkResolver  entity links ({kind, id} of a `ref` column): the maps the hosts publish decide, never this file. Drishti's own map (when the
+//                      server has one: GET /api/links) is asked first, the sample's own map (GET <data base>/links, for boards of inline rows too)
+//                      second; a kind in neither is plain text. <rachana-view> holds the resolver for its data host's map; no address is written here.
 // The vendored <rachana-view> hands the painter only bind, check, confirm, allowed, notify and run; the rest is added to the painter's own options
 // object when the view is ready (the painter reads every hook when it uses it). Text from the server is only ever set with textContent.
+
+import { LinkMap } from '/vendor/rachana/js/src/links.js';
 
 let session = null;
 export function whoami() {
@@ -22,6 +27,20 @@ export function can(permissions, name) {
   const n = String(name || '');
   return (permissions || []).some((p) => p === '*' || p === n || (p.endsWith('.*') && n.startsWith(p.slice(0, -1))));
 }
+
+const MAPS = { drishti: new LinkMap(), own: new LinkMap(), at: 0, pending: null };
+
+/** Loads (or revalidates, with If-None-Match) the two link maps; resolves when both are held. Never rejects: a missing map is an empty one. */
+export function linksReady() {
+  if (MAPS.pending) return MAPS.pending;
+  if (MAPS.at && Date.now() - MAPS.at < 30000) return Promise.resolve();
+  MAPS.pending = Promise.all([MAPS.drishti.load('/api/links'), MAPS.own.load('/rdp/data/links')])
+    .catch(() => null).then(() => { MAPS.at = Date.now(); MAPS.pending = null; });
+  return MAPS.pending;
+}
+
+/** The address of an entity link: Drishti's page when its map has the kind, else this app's own page, else null (the painter draws text). */
+export function entityAddress(link) { return MAPS.drishti.href(link) || MAPS.own.href(link); }
 
 const ROUTES = {
   home: () => '/',
@@ -54,6 +73,8 @@ function fired(view, panel, trigger, values) {
 export function installHost(view, ctx = {}) {
   const say = (t, tone) => { if (ctx.notify) ctx.notify(t, tone); };
   let perms = [];
+  view.linkResolver = entityAddress;
+  linksReady();
   whoami().then((w) => { perms = w.permissions; });
   view.host = Object.assign(view.host || {}, { allowed: (name) => can(perms, name) });
   view.addEventListener('rachana-view:ready', async () => {

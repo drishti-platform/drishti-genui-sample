@@ -81,6 +81,9 @@ function attach() {
   return true;
 }
 setInterval(attach, 50);
+// A painter that is created and paints inside one 50 ms poll is missed by the observer above (the view first reads the data host's link map, then paints at
+// once): the view's own events mark such a paint, and an episode that saw no mutation takes the first of them as its first panel.
+for (const type of ['rachana-view:ready', 'rachana-view:change']) document.addEventListener(type, () => { attach(); P.paintedAt = now(); P.lastActivity = P.paintedAt; }, true);
 
 /** Start an episode (ask, board-event, rebind, load ...): t0 now; panels already there do not count as a first panel. */
 export function begin(name) {
@@ -98,6 +101,7 @@ window.__perf.begin = begin;
 window.__perf.settled = (quiet = 300, timeout = 30000) => new Promise((resolve) => {
   const e = P.current, start = now();
   const tick = () => {
+    if (e.first == null && P.paintedAt != null && P.paintedAt >= e.t0) { e.first = P.paintedAt; e.lastMutation = e.lastMutation || P.paintedAt; e.panels = e.panels || panels(painterRoot()).length; }
     const last = Math.max(P.lastActivity, e.lastMutation || 0, e.t0);
     if ((now() - last > quiet && P.inflight === 0 && e.first != null) || now() - start > timeout) {
       e.done = e.done || true;

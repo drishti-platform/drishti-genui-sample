@@ -7,7 +7,7 @@
 import '/static/perf-marks.js';     // measurement only: marks and spans in window.__perf
 import '/vendor/rachana/js/src/rachana_view.js';
 
-import { installHost } from '/static/host.js';
+import { installHost, linksReady } from '/static/host.js';
 
 const libraries = new Map();
 
@@ -37,6 +37,7 @@ export function mountBoard(view, id, hooks = {}) {
     version = board.version;
     say('board', board);
     view.files = await filesOf(board.libraries);
+    await linksReady();                                    // the maps are held before the first paint, so the cells are links at once
     if (board.protocol) {
       const u = new URL(board.protocol, location.href);
       view.setAttribute('data', location.origin + u.pathname);

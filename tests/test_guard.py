@@ -74,7 +74,7 @@ def test_file_size_cap():
 
 def test_only_the_allowed_python_dependencies_are_imported():
     allowed = {"fastapi", "uvicorn", "yaml", "jsonschema", "starlette", "pydantic", "jinja2"}
-    stdlib = {"__future__", "argparse", "asyncio", "contextlib", "copy", "dataclasses", "datetime", "difflib", "functools", "json", "math", "os", "pathlib", "queue", "random",
+    stdlib = {"__future__", "argparse", "asyncio", "contextlib", "copy", "dataclasses", "datetime", "difflib", "functools", "json", "logging", "math", "os", "pathlib", "queue", "random",
               "re", "secrets", "hmac", "hashlib", "base64", "urllib", "shutil", "subprocess", "sys", "threading", "time", "typing", "uuid"}
     local = {"app", "perf", "drishti_rachana", "rachana_genui"}
     seen = set()
@@ -83,3 +83,16 @@ def test_only_the_allowed_python_dependencies_are_imported():
             seen.add(m.group(1))
     extra = seen - allowed - stdlib - local - {"py_mini_racer"}
     assert not extra, extra
+
+
+def test_no_address_pattern_in_app_code():
+    """The owner's rule: no hard-coded URL anywhere. App code (Python, scripts, templates) writes no `/v/` entity route and no http(s) URL; where a
+    record opens comes from the data host's link map, and the one pattern this app owns is config.yaml's links.entity."""
+    bad = []
+    files = list((ROOT / "app").glob("*.py")) + list((ROOT / "static").glob("*.js")) + list((ROOT / "templates").glob("*.html")) + [ROOT / "run.py"]
+    for p in files:
+        for n, line in enumerate(p.read_text(encoding="utf-8").splitlines(), 1):
+            code = line.split("#", 1)[0] if p.suffix == ".py" else line
+            if re.search(r"""https?://|['"`(]/v/|/v/\{""", code):
+                bad.append(f"{p.relative_to(ROOT)}:{n}: {line.strip()[:80]}")
+    assert not bad, bad

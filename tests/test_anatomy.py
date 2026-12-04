@@ -105,4 +105,4 @@ def test_no_stopgap_painters_remain():
         t = p.read_text(encoding="utf-8")
         assert "stopgap" not in t and "gk-" not in t, p.name
     versions = json.loads((ROOT / "vendor" / "VERSIONS.json").read_text())
-    assert versions["elements"]["commit"].startswith("0391ecd") and versions["rachana"]["commit"].startswith("50b88a87")
+    assert versions["elements"]["commit"].startswith("d3be1a3") and versions["rachana"]["commit"].startswith("d190fcb8")

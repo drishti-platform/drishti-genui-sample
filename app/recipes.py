@@ -287,7 +287,8 @@ def r_cpty360(b) -> Draft:
     d.entry("lim", "cpty_limits", w)
     d.entry("ratings", "rating_history", w)
     d.entry("news", "cpty_news", w)
-    b.part(d, "counterparty at a glance: rating, country, sector, exposure, limit used", "card", record=True, span=5)
+    b.part(d, "counterparty at a glance: rating, country, sector, exposure, limit used", "card", record=True, span=5,
+           over={"name": name})     # a text parameter is words, not a field: the card's title is the counterparty's name
     b.part(d, "expected and potential future exposure through time against the limit", "pfe", over={"title": "Potential future exposure", "limit": "$.card.limit"}, span=7)
     b.part(d, "collateral held and posted with haircuts", "coll", over={"title": "Collateral"}, span=7)
     b.part(d, "limit utilisation of the counterparty, the breaches first", "lim", over={"title": "Limits"}, span=5)

@@ -14,7 +14,7 @@ from fastapi import FastAPI, Request
 from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse, Response, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 
-from . import auth, compiler, fragments_api, mcp, web
+from . import auth, compiler, expand, fragments_api, mcp, web
 from .config import CONFIG, ELEMENTS_VERSION, ROOT, VENDOR
 
 mcp.setup()
@@ -267,6 +267,16 @@ async def board_page(board_id: str, request: Request) -> Response:
 async def board_json(board_id: str) -> Response:
     b = kit_boards.STORE.get(board_id)
     return JSONResponse(b.message()) if b else JSONResponse({"error": "no such board"}, status_code=404)
+
+
+@app.get("/b/{board_id}/anatomy")
+async def board_anatomy(board_id: str) -> Response:
+    """The raw views of a board: its Sutra as written and expanded (the fragments written out), the data entries and each panel's piece of both."""
+    b = kit_boards.STORE.get(board_id)
+    if b is None:
+        return JSONResponse({"error": "no such board"}, status_code=404)
+    cat = kit_catalogue.load(kit_settings().libraries)
+    return JSONResponse({**expand.anatomy(b.sutra, cat), "version": b.version, "title": b.title})
 
 
 @app.get("/b/{board_id}/events")

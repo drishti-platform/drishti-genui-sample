@@ -19,8 +19,8 @@ from app.recipes import EXAMPLES
 mcp.setup()
 
 #: The catalogue as recorded: the libraries and how many fragments each holds. A change is deliberate: update this, the README and VENDOR.md.
-RECORDED = {"ai": 5, "banking-risk": 38, "core": 46, "credit-risk": 9, "finance": 57, "genomics": 29, "liquidity": 6, "market-risk": 8, "ops": 7, "regulatory": 7, "treasury": 7}
-RECORDED_TOTAL = 219
+RECORDED = {"ai": 5, "banking-risk": 38, "core": 46, "credit-risk": 10, "finance": 57, "genomics": 35, "liquidity": 7, "market-risk": 9, "ops": 7, "regulatory": 8, "treasury": 8}
+RECORDED_TOTAL = 230
 BANKING = ROOT / "app" / "fragments" / "banking-risk"
 
 

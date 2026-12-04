@@ -128,9 +128,9 @@ The header chip shows the mode in use; Settings switches it at run time. Nothing
 
 ## The fragment library
 
-The agent composes every screen from **fragments**, never from a recipe that names them. The catalogue it searches is **219 fragments in eleven libraries**: the vendored
-Rachana libraries `core` 1.5.0 (46), `finance` (57), `ops` (7), `ai` (5), the domain libraries `market-risk` (8), `credit-risk` (9), `liquidity` (6), `regulatory` (7),
-`treasury` (7) and `genomics` (29), and this app's own **`banking-risk`** (38, `app/fragments/banking-risk/`, language level 1.4):
+The agent composes every screen from **fragments**, never from a recipe that names them. The catalogue it searches is **230 fragments in eleven libraries**: the vendored
+Rachana libraries `core` 1.5.0 (46), `finance` (57), `ops` (7), `ai` (5), the domain libraries `market-risk` (9), `credit-risk` (10), `liquidity` (7), `regulatory` (8),
+`treasury` (8) and `genomics` (35), and this app's own **`banking-risk`** (38, `app/fragments/banking-risk/`, language level 1.4):
 VaR/ES strip, limit gauge, VaR trend with its limit, VaR by desk, P&L bars and waterfall, top movers, backtest chart and traffic light, stress table, exposure by
 rating/sector/country and heat map, PFE profile, collateral summary, counterparty card and table, limit breach list with row actions, limit hierarchy, desk tabs
 and desk cards, risk-factor heat map and ladder, LCR, credit stage mix, PD/LGD/EAD, live desk monitor, explain note, and more. Each has a full `doc:` block (what it

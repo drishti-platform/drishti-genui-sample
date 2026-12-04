@@ -4,6 +4,7 @@ menu, real row actions, a form posted to the mock backend and answered with a Fo
 import csv
 import io
 import json
+import re
 import time
 
 import pytest
@@ -61,7 +62,7 @@ def test_raw_tabs_and_data_downloads(served):
         page.click("#tab-expanded")
         _until(page, "document.getElementById('expanded-src').textContent.length > 50")
         exp = page.inner_text("#expanded-src")
-        assert "use:" not in exp and "row-actions" in exp and "kind: table" in exp
+        assert not re.search(r"(^|\s)use:", exp) and "row-actions" in exp and "kind: table" in exp
         assert "fragment use(s) written out" in page.inner_text("#expanded-meta")
         page.click("#tab-viewmodel")
         vm = json.loads(page.inner_text("#vm-src"))
@@ -197,5 +198,37 @@ def test_genomics_example_paints_and_ends_with_the_research_note(served):
             text = page.evaluate("document.getElementById('view').painter.shadowRoot.textContent")
             time.sleep(0.4)
         assert "research" in text.lower() and "Synthetic" in text and "Call rate" in text
+        browser.close()
+    assert not errors, errors
+
+
+def test_limit_breach_rows_show_their_level_and_owner(served):
+    """The cell's `sub` reads `level` and `owner`, which no column binds: they must still arrive (once blank: '· owner' with nothing after it)."""
+    with playwright.sync_playwright() as p:
+        browser, page, errors = _page(p, served)
+        _ask(page, BREACH_Q)
+        rows = page.locator("#view tr:has(button:has-text('Acknowledge'))")
+        rows.first.wait_for(timeout=20000)
+        subs = [re.sub(r"\s+", " ", rows.nth(i).inner_text()) for i in range(rows.count())]
+        assert subs and all(re.search(r"(Firm|Desk|Book) · owner \S", s) for s in subs), subs
+        browser.close()
+    assert not errors, errors
+
+
+def test_live_monitor_repaints_as_the_stream_delivers(served):
+    """Example 9: the board follows /rdp/data/changes (the view carries `live`), so the desk table's Updated column and the curve move without a reload."""
+    with playwright.sync_playwright() as p:
+        browser, page, errors = _page(p, served)
+        streams = []
+        page.on("request", lambda r: streams.append(r.url) if "/data/changes" in r.url else None)
+        _ask(page, "Monitor intraday P&L and limits live")
+        root = "document.getElementById('view').painter.shadowRoot"
+        seen, end = [], time.time() + 25
+        while time.time() < end and len(set(seen)) < 3:                          # the first paint and two more
+            t = page.evaluate(f"{root}.textContent")
+            seen.append(tuple(sorted(set(re.findall(r"\b\d\d:\d\d:\d\d\b", t)))))
+            time.sleep(0.5)
+        assert streams, "no live stream was opened"
+        assert len(set(seen)) >= 3, f"fewer than two live repaints: {sorted(set(seen))}"
         browser.close()
     assert not errors, errors

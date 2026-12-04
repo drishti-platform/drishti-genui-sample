@@ -127,6 +127,11 @@ class Tools:
             use["on"] = on
         if any(x.get("use") == use["use"] for x in d.panels):          # a fragment used again in one Sutra needs its own name for its panel ids
             use["as"] = f"{entry or 'part'}-{len(d.panels) + 1}"
+        taken = getattr(d, "_ids", set())
+        mine = panel_ids(pick["id"])
+        if "as" not in use and mine & taken:                       # two fragments with a panel of the same id (both have a 'note'): the second is named
+            use["as"] = pick["id"].split("/")[1]
+        d._ids = taken | ({f"{use['as']}-{i}" for i in mine} if "as" in use else mine)    # type: ignore[attr-defined]
         d.add_use(use)
         said = f"For '{ask}' the catalogue ranks {len(results)} fragments; I take {pick['id']} (rank {rank}, score {round(pick['score'], 1)})"
         if skipped:
@@ -169,6 +174,16 @@ def record_params(fid: str) -> list[str]:
     from rachana_genui.settings import settings
     e = kit_catalogue.load(settings().libraries).find(fid)
     return [n for n, p in (e.params if e else {}).items() if isinstance(p, dict) and str(p.get("type", "")).startswith("record")]
+
+
+def panel_ids(fid: str) -> set[str]:
+    """The panel ids a fragment declares (read from the catalogue's own copy of its file), to name a use whose ids would collide."""
+    from rachana_genui import catalogue as kit_catalogue
+    from rachana_genui.settings import settings
+    cat = kit_catalogue.load(settings().libraries)
+    e = cat.find(fid)
+    text = cat.libraries[e.library]["files"].get(e.file) if e else None
+    return {str(x.get("id")) for x in (yaml.safe_load((text or "").replace("%{", "_{")) or {}).get("panels") or [] if isinstance(x, dict)}
 
 
 def covered(r: dict, over: dict, record: bool = False) -> bool:

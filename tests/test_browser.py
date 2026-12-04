@@ -195,7 +195,7 @@ def test_fragment_library_page_renders_examples(served):
         page.click(".tbar-menus .tbar-menu-btn >> nth=0")
         page.click("a[href='/fragments']")
         page.wait_for_selector("details.frag", timeout=15000)
-        assert "219 fragments" in page.inner_text("#f-count")
+        assert "230 fragments" in page.inner_text("#f-count")
         assert page.locator("section.frag-lib").count() == 11
         page.fill("#f-q", "limit breach")
         assert page.locator("details.frag:not([hidden])").count() >= 1

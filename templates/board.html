@@ -6,7 +6,7 @@
 {% block content %}
   <div class="bar"><h1 id="title">Board</h1><span id="meta" class="muted"></span><span id="state" class="chip" data-state="connecting">connecting</span></div>
   <p id="problem" class="problem" hidden></p>
-  <div class="page"><rachana-view id="view" complete runtime="/vendor/rachana/js/bundle/rachana.runtime.js"></rachana-view></div>
+  <div class="page"><rachana-view id="view" complete live runtime="/vendor/rachana/js/bundle/rachana.runtime.js"></rachana-view></div>
 {% endblock %}
 {% block head %}<link rel="stylesheet" href="/vendor/drishti-elements/{{ elements }}/drishti-elements.css">
   <script src="/vendor/drishti-elements/{{ elements }}/drishti-elements.js"></script>{% endblock %}

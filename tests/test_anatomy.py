@@ -2,6 +2,7 @@
 """The raw views' server side: the Sutra expanded (checked against the compiler for every example), the anatomy endpoint, the data behind a screen,
 the host's roles and form backend, and the vendored Elements/Rachana state (no stopgap painters)."""
 import json
+import re
 
 import pytest
 import yaml
@@ -35,7 +36,7 @@ def test_the_expanded_sutra_compiles_to_the_same_panels(ex, node_engine):
     cat = _cat()
     names = [str(x).split("@")[0] for x in (yaml.safe_load(out["sutra"]).get("libraries") or [])]
     x = expand.expand_text(out["sutra"], cat)
-    assert not x.get("error") and "use:" not in x["text"], x.get("error")
+    assert not x.get("error") and not re.search(r"(^|\s)use:", x["text"]), x.get("error")
     a = node_engine._call("view", {"sutra": out["sutra"], "file": "a.sutra.yaml", "files": cat.library_files(names), "since": "1.4"})["viewModel"]
     b = node_engine._call("view", {"sutra": x["text"], "file": "b.sutra.yaml", "since": "1.4"})["viewModel"]
     assert _norm(a["panels"]) == _norm(b["panels"])
@@ -44,7 +45,7 @@ def test_the_expanded_sutra_compiles_to_the_same_panels(ex, node_engine):
 def test_anatomy_endpoint_gives_written_expanded_and_every_panel(client):
     out = planner.answer("Which limits are breached? Let me drill down and act on them", "an-api")
     a = client.get(f"/b/{out['board']['id']}/anatomy").json()
-    assert a["written"] == out["sutra"] and "use: banking-risk/limit-breach-list@1" in a["written"] and "use:" not in a["expanded"]
+    assert a["written"] == out["sutra"] and "use: banking-risk/limit-breach-list@1" in a["written"] and not re.search(r"(^|\s)use:", a["expanded"])
     assert "row-actions" in a["expanded"] and "banking-risk/limit-breach-list@1" in a["used"]
     p = a["panels"]["breaches"]
     assert p["used"] == "banking-risk/limit-breach-list@1" and "kind: table" in p["expanded"] and "use:" in p["written"]
@@ -104,4 +105,4 @@ def test_no_stopgap_painters_remain():
         t = p.read_text(encoding="utf-8")
         assert "stopgap" not in t and "gk-" not in t, p.name
     versions = json.loads((ROOT / "vendor" / "VERSIONS.json").read_text())
-    assert versions["elements"]["commit"].startswith("0391ecd") and versions["rachana"]["commit"].startswith("b1c098e1")
+    assert versions["elements"]["commit"].startswith("0391ecd") and versions["rachana"]["commit"].startswith("50b88a87")

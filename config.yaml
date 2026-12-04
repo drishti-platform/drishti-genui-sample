@@ -6,6 +6,8 @@ copyright: "Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved.
 bank: Northbridge          # the fictional bank all the mock data belongs to
 host: 127.0.0.1
 port: 8765
+scheme: http            # the scheme of this app's own address when public_url is empty (https behind TLS)
+public_url: ""           # this app's address as readers reach it; empty: scheme://host:port
 as_of: "2026-12-03"        # the mock business date (fixed, so every run answers the same)
 seed: 20261203
 compiler:
@@ -24,3 +26,13 @@ auth:
   session_minutes: 480      # a session ends this long after sign-in
   secret: ""                # signs the session cookie; empty = a random one per start (sessions end when the app restarts)
   secure_cookie: false      # true behind HTTPS: adds the Secure flag
+drishti:
+  # The Drishti Data Protocol base (a reference host). Empty: no Drishti, every entity link opens this app's own detail page (/e/<kind>/<id>).
+  # When set, the app reads {base}/links (Drishti's own link map) and links the kinds Drishti has pages for to Drishti, at the addresses
+  # Drishti publishes; it writes none of Drishti's address patterns. Example form: <scheme>://<drishti-host>:<port>/rdp/v1. A Drishti
+  # that does not answer /links yet is logged and the sample pages are used.
+  data_protocol: ""
+  timeout_seconds: 3
+  cache_seconds: 60
+links:
+  entity: "{base}/e/{kind}/{id}"   # where a record opens in THIS app (its detail page); only {base}, {kind} and {id}. Drishti's own pages come from its link map

@@ -20,8 +20,16 @@ def load() -> dict:
         if v is not None and not isinstance(cfg[k], dict):
             cfg[k] = type(cfg[k])(v) if not isinstance(cfg[k], str) else v
     comp = cfg.get("compiler") or {}
+    dr = cfg.get("drishti") or {}
+    cfg["drishti"] = {"data_protocol": os.environ.get("GENUI_APP_DRISHTI_DATA_PROTOCOL", dr.get("data_protocol") or ""),
+                      "timeout_seconds": float(dr.get("timeout_seconds", 3)), "cache_seconds": float(dr.get("cache_seconds", 60))}
     cfg["compiler"] = {"server": os.environ.get("GENUI_APP_COMPILER_SERVER", comp.get("server", "v8"))}
     return cfg
 
 
 CONFIG = load()
+
+
+def public_url() -> str:
+    """This application's own address as readers reach it: the public_url setting, else scheme://host:port from the config."""
+    return str(CONFIG.get("public_url") or f"{CONFIG.get('scheme', 'http')}://{CONFIG['host']}:{CONFIG['port']}").rstrip("/")

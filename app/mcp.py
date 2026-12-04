@@ -13,7 +13,7 @@ import sys
 import time
 from typing import Any, Optional
 
-from .config import CONFIG, ROOT, VENDOR
+from .config import CONFIG, ROOT, VENDOR, public_url as config_public_url
 
 for p in (VENDOR / "rachana" / "kit", VENDOR / "rachana" / "python"):
     if str(p) not in sys.path:
@@ -24,7 +24,7 @@ from rachana_genui.backends import standalone  # noqa: E402
 from rachana_genui.base import definition  # noqa: E402
 from rachana_genui.settings import Settings, use as use_settings  # noqa: E402
 
-from . import views  # noqa: E402
+from . import entities, views  # noqa: E402
 from . import compiler  # noqa: E402
 
 TOOLS = ("search_fragments", "get_fragment", "describe_data", "check_sutra", "publish_ui")
@@ -35,7 +35,7 @@ _ready = False
 
 
 def public_url() -> str:
-    return f"http://{CONFIG['host']}:{CONFIG['port']}"
+    return config_public_url()
 
 
 def setup(port: Optional[int] = None) -> None:
@@ -58,6 +58,7 @@ def setup(port: Optional[int] = None) -> None:
     use_settings(s)
     boards.ensure_server = lambda loader: public_url()           # boards are served by this FastAPI app, not the kit's stdlib server
     standalone.boards = boards
+    entities.register_links()
     register_tables()
     _ready = True
 
@@ -81,7 +82,8 @@ def register_tables() -> None:
                 c["in-words"] = "filter by this column; values: " + " | ".join(domains[n])
             cols.append(c)
         sample = (v.fn(views.Ctx(None)) or [{}])[0]
-        standalone.register_table(v.name, cols, v.doc or v.title, v.title, {"protocol": public_url() + DATA_BASE, "table": v.name})
+        standalone.register_table(v.name, cols, v.doc or v.title, v.title, {"protocol": public_url() + DATA_BASE, "table": v.name},
+                                  ref=entities.refs_for(v.name, [c["name"] for c in cols]))
         standalone._TABLES[v.name]["sample-row"] = {k: x for k, x in sample.items() if not isinstance(x, str) or len(x) < 60}
         standalone._TABLES[v.name]["dated"] = "date" in v.dims
         standalone._TABLES[v.name]["grain"] = "computed for the filter the page sends"
@@ -89,7 +91,7 @@ def register_tables() -> None:
                               ("intraday_firm", "Intraday firm P&L, VaR use and status, live", views.FIRM_COLUMNS),
                               ("intraday_curve", "Intraday firm P&L curve, one point a minute, live", views.CURVE_COLUMNS)):
         standalone.register_table(name, [{"name": n, "type": "text" if t == "string" else "number"} for n, t in cols], title, title,
-                                  {"protocol": public_url() + DATA_BASE, "table": name})
+                                  {"protocol": public_url() + DATA_BASE, "table": name}, ref=entities.refs_for(name, [n for n, _ in cols]))
         standalone._TABLES[name]["live"] = True
 
 

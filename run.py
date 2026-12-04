@@ -23,9 +23,9 @@ def main() -> int:
         os.environ["GENUI_APP_HOST"] = a.host
     if a.compiler:
         os.environ["GENUI_APP_COMPILER_SERVER"] = a.compiler
-    from app.config import CONFIG
+    from app.config import CONFIG, public_url
     import uvicorn
-    print(f"{CONFIG['product']}: http://{CONFIG['host']}:{CONFIG['port']}/  (Ctrl-C to stop)", flush=True)
+    print(f"{CONFIG['product']}: {public_url()}/  (Ctrl-C to stop)", flush=True)
     uvicorn.run("app.main:app", host=str(CONFIG["host"]), port=int(CONFIG["port"]), log_level="warning")
     return 0
 

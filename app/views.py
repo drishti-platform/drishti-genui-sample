@@ -19,7 +19,7 @@ from typing import Any, Callable, Optional
 from drishti_rachana.server import DataHost, _eval, _refs
 from drishti_rachana.protocol import ProtocolError
 
-from . import mockdata as md
+from . import entities, mockdata as md
 
 RHO = 0.35        # diversification between books in the mock aggregation
 
@@ -112,7 +112,9 @@ class View:
         return self.columns + [(d, "date" if d == "date" else "string") for d in sorted(self.dims - have)]
 
     def schema(self) -> dict:
-        return {"title": self.title, "columns": [{"name": n, "type": t} for n, t in self.all_columns()],
+        cols = self.all_columns()
+        refs = entities.refs_for(self.name, [n for n, _ in cols])
+        return {"title": self.title, "columns": [{"name": n, "type": t, **({"ref": refs[n]} if n in refs else {})} for n, t in cols],
                 "can": ["page", "sort", "filter", "offset", "count"]}
 
 
@@ -354,7 +356,7 @@ def limit_tree(c: Ctx) -> list[dict]:
 @view("breaches", "Limit breaches and warnings", [("name", S), ("level", S), ("var99", N), ("limit", N), ("util", N), ("status", S), ("owner", S),
       ("since", D), ("excess", N)], FACT_DIMS)
 def breaches(c: Ctx) -> list[dict]:
-    return [{**{k: r[k] for k in ("name", "level", "var99", "limit", "util", "status", "owner", "since")}, "excess": max(0, r["var99"] - r["limit"])}
+    return [{**{k: r[k] for k in ("level", "var99", "limit", "util", "status", "owner", "since")}, "name": r["id"], "excess": max(0, r["var99"] - r["limit"])}
             for r in limit_tree(c) if r["status"] != "OK" and r["level"] != "Firm"]
 
 
@@ -635,7 +637,7 @@ class BankHost(DataHost):
             t = self.add_table(v.name, [], None, v.title, v.schema())
             t.view = v      # type: ignore[attr-defined]
         self.add_table("intraday_desks", lambda: [dict(r) for r in LIVE.rows.values()], ["desk"], "Intraday desk monitor",
-                       {"columns": [{"name": n, "type": t} for n, t in LIVE_COLUMNS], "key": ["desk"],
+                       {"columns": [{"name": n, "type": t, **({"ref": r[n]} if n in r else {})} for r in [entities.refs_for("intraday_desks", [c for c, _ in LIVE_COLUMNS])] for n, t in LIVE_COLUMNS], "key": ["desk"],
                         "can": ["page", "sort", "filter", "offset", "count", "changes", "replay", "changes.filter"]})
         self.add_table("intraday_firm", lambda: [LIVE.firm()], ["id"], "Intraday firm figures",
                        {"columns": [{"name": n, "type": t} for n, t in FIRM_COLUMNS], "key": ["id"],

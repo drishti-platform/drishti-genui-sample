@@ -1,0 +1,25 @@
+{# Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved. #}
+{% extends "base.html" %}
+{% block title %}{{ rec.title }} - {{ product }}{% endblock %}
+{% block screen %}entity{% endblock %}
+{% macro show(v) %}{% if v is none %}-{% elif v is boolean %}{{ 'yes' if v else 'no' }}{% elif v is integer %}{{ '{:,}'.format(v) }}{% elif v is float %}{{ '{:,.4g}'.format(v) }}{% else %}{{ v }}{% endif %}{% endmacro %}
+{% block content %}
+  <div class="entity-page" data-kind="{{ kind }}" data-id="{{ ident }}">
+    <p class="muted"><a href="/">Back to the examples</a></p>
+    <h1 id="entity-title">{{ rec.title }}</h1>
+    <p class="muted">{{ kind_title }} · the mock data's own record (no other system is configured to open it)</p>
+    <table class="entity-fields">
+      {% for label, value in rec.fields %}<tr><th scope="row">{{ label }}</th><td>{{ show(value) }}</td></tr>
+      {% endfor %}
+    </table>
+    {% if rec.rows and rec.rows.rows %}
+    <h2>{{ rec.rows.title }}</h2>
+    <table class="entity-rows">
+      <thead><tr>{% for c in rec.rows.columns %}<th>{{ c.replace('_', ' ') }}</th>{% endfor %}</tr></thead>
+      <tbody>{% for r in rec.rows.rows %}<tr>{% for c in rec.rows.columns %}<td>{{ show(r.get(c)) }}</td>{% endfor %}</tr>
+      {% endfor %}</tbody>
+    </table>
+    {% endif %}
+    {% if rec.note %}<p class="muted">{{ rec.note }}</p>{% endif %}
+  </div>
+{% endblock %}

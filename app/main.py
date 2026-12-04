@@ -14,13 +14,13 @@ from fastapi import FastAPI, Request
 from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse, Response, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 
-from . import auth, compiler, expand, fragments_api, mcp, web
+from . import auth, compiler, entities, expand, fragments_api, mcp, web
 from .config import CONFIG, ELEMENTS_VERSION, ROOT, VENDOR
 
 mcp.setup()
 
 from drishti_rachana.adapters.fastapi import RachanaRouter  # noqa: E402
-from rachana_genui import boards as kit_boards, catalogue as kit_catalogue  # noqa: E402
+from rachana_genui import boards as kit_boards, catalogue as kit_catalogue, links as kit_links  # noqa: E402
 from rachana_genui.settings import settings as kit_settings  # noqa: E402
 
 from . import planner, views  # noqa: E402
@@ -44,6 +44,42 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(title=CONFIG["product"], lifespan=lifespan, docs_url=None, redoc_url=None)
+
+HOST.base = mcp.DATA_BASE                # the base document names {base}/links, so a reader finds the link map from it
+HOST.set_links(lambda origin: kit_links.document(origin or ""))     # the kit's registry (entities.register_links), as describe_links answers it
+
+
+def origin_of(request: Request) -> str:
+    """The origin this reader reached the app at (the link map's base: its addresses are this app's own pages)."""
+    return f"{request.url.scheme}://{request.headers.get('host') or request.url.netloc}"
+
+
+@app.get(mcp.DATA_BASE + "/links")
+async def rdp_links(request: Request) -> Response:
+    """The link map of this data host (PROTOCOL 4.1): where a record of each kind opens, with ETag and 304."""
+    r = HOST.handle("GET", "/links", headers=dict(request.headers), caller=origin_of(request))
+    return Response(r.body, status_code=r.status, media_type=r.content_type, headers=r.headers)
+
+
+@app.get("/api/links")
+async def api_links(request: Request) -> Response:
+    """Drishti's own link map for the kinds this host declares (only when drishti.data_protocol is set and its /links answers): the page
+    resolves a link with it first and with the host's map otherwise. No Drishti (or none answering): a valid map with no kinds, so every
+    kind falls to the sample's own page and the browser sees no failed request."""
+    doc = await asyncio.to_thread(entities.drishti_map)
+    if doc is None:
+        doc = {"links": 1, "version": "none", "base": origin_of(request), "kinds": {}}
+    return JSONResponse(doc, headers={"Cache-Control": "private, max-age=60"})
+
+
+@app.get("/e/{kind}/{ident:path}")
+async def entity_page(kind: str, ident: str, request: Request) -> Response:
+    """The detail page of a record, for when no Drishti page opens it: the mock data's own fields."""
+    rec = entities.record(kind, ident)
+    if rec is None:
+        return JSONResponse({"error": "no such record"}, status_code=404)
+    return render(request, "entity.html", kind=kind, kind_title=entities.KINDS.get(kind, kind), ident=ident, rec=rec)
+
 
 rdp = RachanaRouter()
 rdp.host = HOST                       # the Data Protocol routes (/data, /data/tables/<t>/query, /data/changes) over the bank's views

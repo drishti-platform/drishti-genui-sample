@@ -101,3 +101,9 @@ details.frag > summary { cursor: pointer; padding: .5rem .8rem; display: flex; g
 .raw-type { display: block; font-weight: 400; font-size: .7rem; color: var(--d-muted); }
 .gx-pmenu { position: absolute; z-index: 50; min-width: 9.5rem; background: var(--d-surface); border: 1px solid var(--d-border); border-radius: 8px; box-shadow: var(--d-shadow); padding: .25rem; display: grid; }
 .gx-pmi { text-align: left; background: none; border: 0; color: var(--d-ink); font: inherit; padding: .4rem .6rem; border-radius: 5px; cursor: pointer; } .gx-pmi:hover, .gx-pmi:focus-visible { background: var(--d-surface-2); }
+
+/* the entity detail page (/e/<kind>/<id>) */
+.entity-page { max-width: 960px; margin: 1.5rem auto; padding: 0 16px; }
+.entity-fields th { text-align: left; padding: 2px 16px 2px 0; font-weight: 600; white-space: nowrap; }
+.entity-fields td, .entity-rows td, .entity-rows th { padding: 2px 12px 2px 0; }
+.entity-rows { margin-bottom: 2rem; }

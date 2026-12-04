@@ -116,11 +116,19 @@ def _library_files(name: str) -> dict:
     return catalogue.load(settings().libraries).library_files([name])
 
 
+def _library_files_all() -> dict:
+    from rachana_genui import catalogue
+    from rachana_genui.settings import settings
+    cat = catalogue.load(settings().libraries)
+    return cat.library_files(list(cat.libraries))
+
+
 @needs_node
 @pytest.mark.parametrize("library", sorted(RECORDED))
 def test_every_example_of_every_library_compiles(library, node_engine):
-    files = _library_files(library)
-    examples = {k: v for k, v in files.items() if k.endswith(".sutra.yaml") and "/examples/" in k}
+    own = _library_files(library)
+    examples = {k: v for k, v in own.items() if k.endswith(".sutra.yaml") and "/examples/" in k}
+    files = _library_files_all()                       # a domain library's page examples use fragments of the others (finance, core ...)
     assert len(examples) >= RECORDED[library]
     for path, text in examples.items():
         res = node_engine.check(text, path.rsplit("/", 1)[-1], None, files)

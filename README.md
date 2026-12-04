@@ -36,6 +36,7 @@ Everything but `/healthz` and the static assets needs a session (the pages, `/ap
 | User | Password |
 |---|---|
 | `admin` | `admin123` |
+| `viewer` | `viewer123` (reads every screen; its action buttons are disabled) |
 
 **This is a demo credential** that ships so the sample runs at once; it says so on the sign-in page. Change it in `config.yaml` (`auth.users`) before anyone else can
 reach the app. The password is kept **in clear text** in `config.yaml` (an owner decision for this sample) and compared with `hmac.compare_digest`; it is never
@@ -74,6 +75,9 @@ The start page lists the examples as numbered cards, from one number to a full p
 | bonus | Backtesting | How is the VaR model performing? Show backtesting and stress | exceptions, traffic-light zone, stress table | 1.3 |
 | bonus | Liquidity | Do we meet the liquidity coverage ratio? | LCR against its floor, HQLA, outflows, surplus | 1.4 |
 | bonus | Credit quality | How is the credit quality of the loan book? Show stages, PD, LGD and EAD | IFRS 9 stage mix, PD/LGD/EAD with expected loss | 1.4 |
+| bonus | Genomics: cohort | Give me an overview of cohort ONC-1: samples, variants, the genes altered most and the pathways | cohort tiles, genes by altered samples, pathways, research-use note | 1.4 |
+| bonus | Genomics: association | Which variants are associated with response? Show the Manhattan plot and the top hits | Manhattan plot, top hits, research-use note | 1.4 |
+| bonus | Genomics: sequencing quality | How good is the sequencing quality of this call set? Show coverage and read depth | QC tiles, coverage per gene, read depth, research-use note | 1.4 |
 
 Refinements keep working on the same screen: *now only EMEA*, *only the Rates desk*, *show 2026-12-02*, *reset all filters*; the board
 repaints in place (a new version over SSE). Questions the agent does not match get a "what I can do" screen.
@@ -124,8 +128,9 @@ The header chip shows the mode in use; Settings switches it at run time. Nothing
 
 ## The fragment library
 
-The agent composes every screen from **fragments**, never from a recipe that names them. The catalogue it searches is **153 fragments in five libraries**: the vendored
-Rachana libraries `core` 1.5.0 (46), `finance` (57), `ops` (7) and `ai` (5), and this app's own **`banking-risk`** (38, `app/fragments/banking-risk/`, language level 1.4):
+The agent composes every screen from **fragments**, never from a recipe that names them. The catalogue it searches is **219 fragments in eleven libraries**: the vendored
+Rachana libraries `core` 1.5.0 (46), `finance` (57), `ops` (7), `ai` (5), the domain libraries `market-risk` (8), `credit-risk` (9), `liquidity` (6), `regulatory` (7),
+`treasury` (7) and `genomics` (29), and this app's own **`banking-risk`** (38, `app/fragments/banking-risk/`, language level 1.4):
 VaR/ES strip, limit gauge, VaR trend with its limit, VaR by desk, P&L bars and waterfall, top movers, backtest chart and traffic light, stress table, exposure by
 rating/sector/country and heat map, PFE profile, collateral summary, counterparty card and table, limit breach list with row actions, limit hierarchy, desk tabs
 and desk cards, risk-factor heat map and ladder, LCR, credit stage mix, PD/LGD/EAD, live desk monitor, explain note, and more. Each has a full `doc:` block (what it
@@ -136,18 +141,47 @@ are at hand). The **Fragment library** page (menu Examples) lists every fragment
 
 How a screen is composed: a recipe in `app/recipes.py` is only a **layout hint** (dropdown controls, data entries and filters, and parts written as a need in words with
 a width). For each part the agent calls `search_fragments` over all libraries with the words and the shape of the entry's columns, takes the best-ranked fragment that
-is written at the Sutra's language level and whose parameters the columns cover, reads it with `get_fragment`, and writes the `use:` from the mapping the search returned.
-The trace shows each search (its ranked results) and the fragment chosen. A Sutra uses fragments of its own level only, so the Sutras are written at **Rachana 1.4** and use
-banking-risk and the 1.4 fragments of core; the 1.3 fragments of finance, ops and core are found and passed over, visibly, until level mixing arrives in Rachana.
+is written at the Sutra's language level or below (levels add) and whose parameters the columns cover (a value the layout gives counts), reads it with `get_fragment`, and writes the `use:` from the mapping the search returned.
+The trace shows each search (its ranked results) and the fragment chosen. The Sutras are written at **Rachana 1.4** and use fragments of any level up to 1.4 (the 1.3
+fragments of finance, ops, core and genomics too). **banking-risk is the incubator**: where a domain library (`market-risk`, `credit-risk`, `liquidity`, `regulatory`,
+`treasury`) has a fragment that fits as well (its score within 88% of the best fit), the planner takes the domain library's; otherwise banking-risk's stands. A fragment
+that lacks the event a screen wires (the exposure bars' `group`) is passed over, visibly.
 
 ## Level 1.4 and the painter
 
-Examples 7, 8 and 10 are written at Rachana 1.4 (`group` with `each`, `prose`, `alert`, `row-actions`, a cell's `sub`, tabs, `icon`). The
-compiler (vendored) builds them to the specification. The vendored **Drishti Elements 3.6.0-dev painter does not draw some of the 1.4 kinds
-yet**: `alert`, `prose` and `group` are drawn by a small stopgap, `static/stopgap-kinds.js` (through Elements' `registerKind`; delete it when
-the painter draws them), and a table's `row-actions` and `sub` are **declared in the Sutra but not drawn yet**; the same table offers the same
-actions as bulk actions on a multi-selection (`select: multi`), which the painter draws (the breach list fragment declares row actions only). The painter's validator writes console *warnings* for the
-kinds it does not know; the page has no console errors.
+The vendored Drishti Elements (3.6.0-dev, `i9d/elements-parity`) paints all of Sutra contract 1.5: `group`, `prose`, `alert`, images and page states, **row actions**, a cell's
+**`sub`**, icons, route links, overlays, the new form fields and the form answer. There is **no stopgap painter** any more. Example 7 uses real row actions
+(Acknowledge on every limit, Raise to risk manager on the breached ones, both `requires: limits.act`), a `sub` line under each limit and a form that posts to the mock backend.
+
+The page is the host of the painter and gives it the hooks of contract 1.5 (`static/host.js`):
+
+| Hook | What this app does |
+|---|---|
+| `options.links.route(ref)` | a route link of a Sutra becomes an address of this app (`home`, `examples`, `fragments`, `board`, `example`, `ask`); a route it has no page for is said in a toast |
+| `options.host.allowed(requires)` | a role check from the signed-in user: `config.yaml` `auth.roles` maps a role to permissions (`*`, a family `limits.*`, or a name). `admin` may do everything; the demo user `viewer` / `viewer123` reads but its action buttons are disabled |
+| `options.host.post(req)` | a form's submit or cancel is answered with a `FormAnswer`: the runtime's own checks and effects, then the mock backend's rules (`POST /api/forms/<board>/<panel>`: the note form needs 10 characters) and its notice |
+| `options.overlay(id)` | the panels of an overlay a Sutra opens (the ones the ViewModel holds). The mock agent's own Sutras open no overlay: the kit's safety rule RGK-133 forbids a generated Sutra to open one; Sutras written by a host (library examples) may |
+| `host.file` | refuses politely: this sample takes no files |
+
+The app keeps its own Jinja chrome; it does not use the Elements `Shell`. (The vendored `<rachana-view>` hands the painter only some hooks, so `static/host.js` adds the rest to
+the painter's own options object when the view is ready.)
+
+## Raw views of an answer
+
+Like the Drishti screens, every answer has, beside **Answer** and **Agent trace**:
+
+- **Sutra**: the text as the agent wrote it, with its `use:` fragments. **Sutra expanded**: the same Sutra with every use written out as the panels it makes. The compiler has no text
+  form of its own expansion, so `app/expand.py` writes the fragments out from their source following the language's rules; `tests/test_anatomy.py` compiles the expanded text for
+  every example and requires the same ViewModel panels as the written text.
+- **ViewModel**: the compiled JSON the renderer draws, as it is now.
+- **Data**: every table the screen reads, with its columns and types, the filter applied (the controls' values and the filter the plan sends), and **JSON** and **CSV** download.
+  The rows are read again from the backend with the same query the screen's plan made (all columns), so the figures are what the backend computed. A live table moves between reads.
+- **A menu on every panel** (the vertical dots in its header): **Show Sutra** (the use as written and the panel as expanded) and **Show data** (the tables that panel reads, same view as the Data tab).
+
+## Genomics (research display only)
+
+Three more questions use the `genomics` library, with synthetic data (`app/genomics.py`: invented gene symbols, plausible figures, no real person or study), each ending with the
+library's research-use note: a **cohort overview**, an **association study** (Manhattan plot and top hits) and **sequencing quality** (call-set metrics, coverage, read depth).
 
 ## Vendored libraries (`vendor/`)
 
@@ -173,9 +207,9 @@ Security of the page: strict Content-Security-Policy (`script-src 'self'`, no in
 ```
 run.py  config.yaml  requirements.txt  pytest.ini  LICENSE  README.md
 app/        main.py (routes) auth.py (sign-in) web.py (pages, themes, menus) fragments_api.py fragments/banking-risk/ (own library) mcp.py (JSON-RPC) planner.py (agent) recipes.py (examples) sutra.py (Sutra builder) views.py (computed tables, Data Protocol host)
-            mockdata.py (synthetic, seeded) compiler.py (v8 / browser / auto) config.py
+            mockdata.py (synthetic, seeded) genomics.py (synthetic genomics) expand.py (fragments written out) compiler.py (v8 / browser / auto) config.py
 templates/  base, topbar, footer, theme menu, login, index, board, fragments (Jinja)
-static/     app.js app.css chrome.js fragments.js board.js board-page.js compile-agent.js stopgap-kinds.js
+static/     app.js app.css chrome.js fragments.js board.js board-page.js compile-agent.js host.js raw.js
 tools/      build_banking_risk.py br_spec_a.py br_spec_b.py (write and gate the banking-risk library)
 vendor/     drishti-console-look/  drishti-elements/<version>/  rachana/{js,python,kit,libraries,spec}  VENDOR.md  VERSIONS.json  refresh.py
 tests/      pytest suite

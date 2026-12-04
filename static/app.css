@@ -88,3 +88,16 @@ details.frag > summary { cursor: pointer; padding: .5rem .8rem; display: flex; g
 .frag-col td { color: var(--d-muted); }
 .frag-view { display: block; min-height: 6rem; border: 1px dashed var(--d-border); border-radius: 8px; padding: .5rem; }
 .frag-src summary { cursor: pointer; color: var(--d-muted); margin-top: .4rem; }
+
+/* the raw views: expanded Sutra, ViewModel, data tables, the per-panel menu and its dialog */
+.raw-dialog { max-width: min(72rem, calc(100% - 2rem)); max-height: 85vh; overflow: auto; }
+.raw-dialog .pane-bar h2 { font-size: 1.05rem; flex: 1; }
+.raw-ctl { margin: .4rem 0 .8rem; padding: .4rem .7rem; background: var(--d-surface-2); border-radius: 6px; font-size: .9rem; }
+.raw-set { margin: 1rem 0; } .raw-set-h { display: flex; gap: .6rem; align-items: baseline; flex-wrap: wrap; } .raw-set-h h4 { margin: 0; flex: 0 1 auto; }
+.raw-set-h .btn { padding: .15rem .6rem; font-size: .8rem; } .raw-filter { margin: .2rem 0 .4rem; font-size: .82rem; overflow-wrap: anywhere; }
+.raw-wrap { overflow: auto; max-height: 26rem; border: 1px solid var(--d-border); border-radius: 6px; }
+.raw-tab { border-collapse: collapse; font-size: .82rem; width: 100%; } .raw-tab th, .raw-tab td { padding: .2rem .5rem; border-bottom: 1px solid var(--d-border); white-space: nowrap; }
+.raw-tab th { position: sticky; top: 0; background: var(--d-surface-2); text-align: left; } .raw-tab th.read { color: var(--d-accent); } .raw-tab td.r-num { text-align: right; }
+.raw-type { display: block; font-weight: 400; font-size: .7rem; color: var(--d-muted); }
+.gx-pmenu { position: absolute; z-index: 50; min-width: 9.5rem; background: var(--d-surface); border: 1px solid var(--d-border); border-radius: 8px; box-shadow: var(--d-shadow); padding: .25rem; display: grid; }
+.gx-pmi { text-align: left; background: none; border: 0; color: var(--d-ink); font: inherit; padding: .4rem .6rem; border-radius: 5px; cursor: pointer; } .gx-pmi:hover, .gx-pmi:focus-visible { background: var(--d-surface-2); }

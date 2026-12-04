@@ -5,6 +5,7 @@
 // in the page with textContent. The page computes no figure: the backend answers every table (and every filter change).
 import { mountBoard } from '/static/board.js';
 import { startCompileAgent } from '/static/compile-agent.js';
+import { anatomy, datasets, renderSets, controlValues, installPanelMenu, download } from '/static/raw.js';
 
 const $ = (id) => document.getElementById(id);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -86,10 +87,37 @@ async function ask(question, example) {
   } finally { $('busy').hidden = true; $('ask-btn').disabled = false; }
 }
 
+const TABS = ['answer', 'sutra', 'expanded', 'viewmodel', 'data', 'trace'];
 function showTab(name) {
-  for (const t of ['answer', 'sutra', 'trace']) { $('pane-' + t).hidden = t !== name; $('tab-' + t).setAttribute('aria-selected', String(t === name)); }
+  for (const t of TABS) { $('pane-' + t).hidden = t !== name; $('tab-' + t).setAttribute('aria-selected', String(t === name)); }
+  if (name === 'expanded') renderExpanded().catch((e) => toast(`Could not show the expanded Sutra: ${e}`, 'bad'));
+  else if (name === 'viewmodel') renderViewModel();
+  else if (name === 'data') renderData().catch((e) => toast(`Could not read the data: ${e}`, 'bad'));
 }
-for (const t of ['answer', 'sutra', 'trace']) $('tab-' + t).addEventListener('click', () => showTab(t));
+for (const t of TABS) $('tab-' + t).addEventListener('click', () => showTab(t));
+
+// the raw views: what the screen is written as, what it is compiled to and what it reads
+const current = () => (last && last.board ? { id: last.board.id, version: mounted && mounted.version ? mounted.version() : last.board.version } : null);
+async function renderExpanded() {
+  const b = current(); if (!b) return;
+  const a = await anatomy(b.id, last.board.version);
+  $('expanded-src').textContent = a.expanded;
+  $('expanded-meta').textContent = a.error ? `Could not expand: ${a.error}` : `${a.used.length} fragment use(s) written out: ${[...new Set(a.used)].join(', ') || 'none'}`;
+}
+function renderViewModel() {
+  const vm = $('view').painter && $('view').painter.viewModel;
+  $('vm-src').textContent = vm ? JSON.stringify(vm, null, 1) : 'The screen has not been drawn yet.';
+  $('vm-meta').textContent = vm ? `contract ${vm.contract || ''} · ${(vm.panels || []).length} panels` : '';
+}
+async function renderData() {
+  const b = current(); if (!b) return;
+  const box = $('data-sets'); box.replaceChildren(el('p', 'muted', 'Reading the tables...'));
+  const [a, sets] = await Promise.all([anatomy(b.id, last.board.version), datasets($('view'))]);
+  renderSets(box, sets, controlValues(a, $('view')));
+}
+$('copy-expanded').addEventListener('click', async () => { try { await navigator.clipboard.writeText($('expanded-src').textContent); toast('Expanded Sutra copied', 'ok'); } catch (e) { toast('Copy is not allowed here; select the text instead', 'warn'); } });
+$('copy-vm').addEventListener('click', async () => { try { await navigator.clipboard.writeText($('vm-src').textContent); toast('ViewModel copied', 'ok'); } catch (e) { toast('Copy is not allowed here; select the text instead', 'warn'); } });
+$('dl-vm').addEventListener('click', () => download('viewmodel.json', 'application/json', $('vm-src').textContent));
 
 function renderResult(out) {
   $('start').hidden = true; $('result').hidden = false;
@@ -107,7 +135,8 @@ function renderResult(out) {
   if (out.refine && out.refine.length) { rf.appendChild(el('span', 'muted', 'Refine: ')); for (const r of out.refine) rf.appendChild(chip(r, () => ask(r))); rf.appendChild(chip('Reset filters', () => ask('Reset all filters'))); }
   $('problem').hidden = true;
   const view = $('view');
-  if (mounted && mounted.id === out.board.id) return;           // the same board: its new version repaints in place over SSE
+  if (!view.dataset.rawMenu) { view.dataset.rawMenu = '1'; installPanelMenu({ view, board: () => current() || { id: out.board.id, version: out.board.version } }); }
+  if (mounted && mounted.id === out.board.id) { if (!$('pane-expanded').hidden || !$('pane-data').hidden || !$('pane-viewmodel').hidden) setTimeout(() => showTab(TABS.find((t) => !$('pane-' + t).hidden)), 1200); return; }           // the same board: its new version repaints in place over SSE
   if (mounted) mounted.close();
   view.controls = {};
   mounted = { id: out.board.id, ...mountBoard(view, out.board.id, {

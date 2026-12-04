@@ -1,0 +1,3028 @@
+{
+ "date": "2026-12-04",
+ "time": "13:12:55",
+ "machine": "x86_64, 24 cpus, python 3.13.15",
+ "compiler": "browser",
+ "targets": {
+  "first_panel_no_ai_ms": 300,
+  "rebind_ms": 100,
+  "fresh_ai_screen_streaming_ms": 3000,
+  "repeated_question": "near instant"
+ },
+ "server_start_ms": 301,
+ "examples": 3,
+ "server_questions": [
+  {
+   "example": "firm-var-today",
+   "ok": true,
+   "cold_planner_ms": 1055.38,
+   "warm_planner_p50_ms": 337.28,
+   "tool_calls": 6,
+   "check_rounds": 1,
+   "repairs": 0,
+   "tool_totals_warm": {
+    "describe_data": 1.9,
+    "search_fragments": 38.4,
+    "get_fragment": 20.5,
+    "check_sutra": 24.1,
+    "publish_ui": 24.5
+   },
+   "sutra_bytes": 666,
+   "response_bytes": 35432
+  },
+  {
+   "example": "var-dashboard",
+   "ok": true,
+   "cold_planner_ms": 760.33,
+   "warm_planner_p50_ms": 765.95,
+   "tool_calls": 19,
+   "check_rounds": 2,
+   "repairs": 1,
+   "tool_totals_warm": {
+    "describe_data": 4.4,
+    "search_fragments": 217.5,
+    "get_fragment": 107.0,
+    "check_sutra": 66.4,
+    "publish_ui": 33.8
+   },
+   "sutra_bytes": 3873,
+   "response_bytes": 225264
+  },
+  {
+   "example": "intraday-monitor",
+   "ok": true,
+   "cold_planner_ms": 767.6,
+   "warm_planner_p50_ms": 784.22,
+   "tool_calls": 13,
+   "check_rounds": 1,
+   "repairs": 0,
+   "tool_totals_warm": {
+    "describe_data": 3.4,
+    "search_fragments": 134.9,
+    "get_fragment": 69.8,
+    "check_sutra": 30.4,
+    "publish_ui": 28.1
+   },
+   "sutra_bytes": 1572,
+   "response_bytes": 118444
+  }
+ ],
+ "server_raw": {
+  "firm-var-today": {
+   "cold": [
+    {
+     "at": 1796407971.5860791,
+     "question": "What's the firm's 1-day 99% VaR today?",
+     "example": "firm-var-today",
+     "ok": true,
+     "planner_ms": 1055.38,
+     "tool_calls": 6,
+     "tools": [
+      {
+       "tool": "describe_data",
+       "ms": 30.4,
+       "bytes_in": 64,
+       "bytes_out": 29
+      },
+      {
+       "tool": "describe_data",
+       "ms": 0.8,
+       "bytes_in": 21,
+       "bytes_out": 1316
+      },
+      {
+       "tool": "search_fragments",
+       "ms": 716.5,
+       "bytes_in": 643,
+       "bytes_out": 24812
+      },
+      {
+       "tool": "get_fragment",
+       "ms": 21.5,
+       "bytes_in": 88,
+       "bytes_out": 3032
+      },
+      {
+       "tool": "check_sutra",
+       "ms": 25.1,
+       "bytes_in": 1232,
+       "bytes_out": 673
+      },
+      {
+       "tool": "publish_ui",
+       "ms": 26.1,
+       "bytes_in": 896,
+       "bytes_out": 331
+      }
+     ],
+     "tool_totals": {
+      "describe_data": {
+       "calls": 2,
+       "ms": 31.2,
+       "bytes_out": 1345
+      },
+      "search_fragments": {
+       "calls": 1,
+       "ms": 716.5,
+       "bytes_out": 24812
+      },
+      "get_fragment": {
+       "calls": 1,
+       "ms": 21.5,
+       "bytes_out": 3032
+      },
+      "check_sutra": {
+       "calls": 1,
+       "ms": 25.1,
+       "bytes_out": 673
+      },
+      "publish_ui": {
+       "calls": 1,
+       "ms": 26.1,
+       "bytes_out": 331
+      }
+     },
+     "check_rounds": 1,
+     "repairs": 0,
+     "compile": {
+      "where": "inside check_sutra (v8 or the kit's rules only)",
+      "ms": 25.1,
+      "calls": 0
+     },
+     "sutra_bytes": 666,
+     "model_calls": [],
+     "model_ms": 0,
+     "board": "Zco22roH8OO4VS2enKikRg",
+     "data": {},
+     "data_bytes": 0,
+     "http_ms": 1058.69,
+     "server_timing": "planner;desc=\"agent loop, 6 tool calls, 1 checks\";dur=1055.38, describe_data;desc=\"2 calls\";dur=31.2, search_fragments;desc=\"1 calls\";dur=716.5, get_fragment;desc=\"1 calls\";dur=21.5, check_sutra;desc=\"1 calls\";dur=25.1, publish_ui;desc=\"1 calls\";dur=26.1, compile;desc=\"inside check_sutra (v8 or the kit's rule\";dur=25.1, model;desc=\"0 calls (mock: none)\";dur=0, total;dur=1057.49",
+     "response_bytes": 35432
+    }
+   ],
+   "warm": [
+    {
+     "at": 1796407973.4699244,
+     "question": "What's the firm's 1-day 99% VaR today?",
+     "example": "firm-var-today",
+     "ok": true,
+     "planner_ms": 337.28,
+     "tool_calls": 6,
+     "tools": [
+      {
+       "tool": "describe_data",
+       "ms": 1.1,
+       "bytes_in": 64,
+       "bytes_out": 29
+      },
+      {
+       "tool": "describe_data",
+       "ms": 0.8,
+       "bytes_in": 21,
+       "bytes_out": 1316
+      },
+      {
+       "tool": "search_fragments",
+       "ms": 38.4,
+       "bytes_in": 643,
+       "bytes_out": 24812
+      },
+      {
+       "tool": "get_fragment",
+       "ms": 20.5,
+       "bytes_in": 88,
+       "bytes_out": 3032
+      },
+      {
+       "tool": "check_sutra",
+       "ms": 24.1,
+       "bytes_in": 1232,
+       "bytes_out": 673
+      },
+      {
+       "tool": "publish_ui",
+       "ms": 24.5,
+       "bytes_in": 896,
+       "bytes_out": 331
+      }
+     ],
+     "tool_totals": {
+      "describe_data": {
+       "calls": 2,
+       "ms": 1.9,
+       "bytes_out": 1345
+      },
+      "search_fragments": {
+       "calls": 1,
+       "ms": 38.4,
+       "bytes_out": 24812
+      },
+      "get_fragment": {
+       "calls": 1,
+       "ms": 20.5,
+       "bytes_out": 3032
+      },
+      "check_sutra": {
+       "calls": 1,
+       "ms": 24.1,
+       "bytes_out": 673
+      },
+      "publish_ui": {
+       "calls": 1,
+       "ms": 24.5,
+       "bytes_out": 331
+      }
+     },
+     "check_rounds": 1,
+     "repairs": 0,
+     "compile": {
+      "where": "inside check_sutra (v8 or the kit's rules only)",
+      "ms": 24.1,
+      "calls": 0
+     },
+     "sutra_bytes": 666,
+     "model_calls": [],
+     "model_ms": 0,
+     "board": "tATnW9m34CfACnjKCQADdA",
+     "data": {},
+     "data_bytes": 0,
+     "http_ms": 340.29,
+     "server_timing": "planner;desc=\"agent loop, 6 tool calls, 1 checks\";dur=337.28, describe_data;desc=\"2 calls\";dur=1.9, search_fragments;desc=\"1 calls\";dur=38.4, get_fragment;desc=\"1 calls\";dur=20.5, check_sutra;desc=\"1 calls\";dur=24.1, publish_ui;desc=\"1 calls\";dur=24.5, compile;desc=\"inside check_sutra (v8 or the kit's rule\";dur=24.1, model;desc=\"0 calls (mock: none)\";dur=0, total;dur=338.43",
+     "response_bytes": 35430
+    }
+   ]
+  },
+  "var-dashboard": {
+   "cold": [
+    {
+     "at": 1796407972.3518796,
+     "question": "Give me a VaR dashboard I can filter by entity, desk, book, asset class and date",
+     "example": "var-dashboard",
+     "ok": true,
+     "planner_ms": 760.33,
+     "tool_calls": 19,
+     "tools": [
+      {
+       "tool": "describe_data",
+       "ms": 1.1,
+       "bytes_in": 86,
+       "bytes_out": 29
+      },
+      {
+       "tool": "describe_data",
+       "ms": 0.9,
+       "bytes_in": 21,
+       "bytes_out": 1316
+      },
+      {
+       "tool": "describe_data",
+       "ms": 0.8,
+       "bytes_in": 24,
+       "bytes_out": 1198
+      },
+      {
+       "tool": "describe_data",
+       "ms": 0.8,
+       "bytes_in": 22,
+       "bytes_out": 720
+      },
+      {
+       "tool": "describe_data",
+       "ms": 0.8,
+       "bytes_in": 22,
+       "bytes_out": 1109
+      },
+      {
+       "tool": "search_fragments",
+       "ms": 23.0,
+       "bytes_in": 123,
+       "bytes_out": 591
+      },
+      {
+       "tool": "search_fragments",
+       "ms": 39.0,
+       "bytes_in": 634,
+       "bytes_out": 34835
+      },
+      {
+       "tool": "get_fragment",
+       "ms": 20.6,
+       "bytes_in": 88,
+       "bytes_out": 3848
+      },
+      {
+       "tool": "search_fragments",
+       "ms": 32.6,
+       "bytes_in": 291,
+       "bytes_out": 36271
+      },
+      {
+       "tool": "get_fragment",
+       "ms": 20.6,
+       "bytes_in": 90,
+       "bytes_out": 4380
+      },
+      {
+       "tool": "search_fragments",
+       "ms": 40.1,
+       "bytes_in": 544,
+       "bytes_out": 35896
+      },
+      {
+       "tool": "get_fragment",
+       "ms": 21.3,
+       "bytes_in": 93,
+       "bytes_out": 4923
+      },
+      {
+       "tool": "search_fragments",
+       "ms": 39.7,
+       "bytes_in": 516,
+       "bytes_out": 33001
+      },
+      {
+       "tool": "get_fragment",
+       "ms": 21.1,
+       "bytes_in": 92,
+       "bytes_out": 2631
+      },
+      {
+       "tool": "search_fragments",
+       "ms": 37.7,
+       "bytes_in": 390,
+       "bytes_out": 36473
+      },
+      {
+       "tool": "get_fragment",
+       "ms": 22.3,
+       "bytes_in": 99,
+       "bytes_out": 3545
+      },
+      {
+       "tool": "check_sutra",
+       "ms": 32.9,
+       "bytes_in": 5466,
+       "bytes_out": 997
+      },
+      {
+       "tool": "check_sutra",
+       "ms": 32.3,
+       "bytes_in": 5465,
+       "bytes_out": 910
+      },
+      {
+       "tool": "publish_ui",
+       "ms": 32.8,
+       "bytes_in": 4424,
+       "bytes_out": 664
+      }
+     ],
+     "tool_totals": {
+      "describe_data": {
+       "calls": 5,
+       "ms": 4.4,
+       "bytes_out": 4372
+      },
+      "search_fragments": {
+       "calls": 6,
+       "ms": 212.1,
+       "bytes_out": 177067
+      },
+      "get_fragment": {
+       "calls": 5,
+       "ms": 105.9,
+       "bytes_out": 19327
+      },
+      "check_sutra": {
+       "calls": 2,
+       "ms": 65.2,
+       "bytes_out": 1907
+      },
+      "publish_ui": {
+       "calls": 1,
+       "ms": 32.8,
+       "bytes_out": 664
+      }
+     },
+     "check_rounds": 2,
+     "repairs": 1,
+     "compile": {
+      "where": "inside check_sutra (v8 or the kit's rules only)",
+      "ms": 65.2,
+      "calls": 0
+     },
+     "sutra_bytes": 3873,
+     "model_calls": [],
+     "model_ms": 0,
+     "board": "an9KfRWgOl9ilFQtR6xtWQ",
+     "data": {},
+     "data_bytes": 0,
+     "http_ms": 765.18,
+     "server_timing": "planner;desc=\"agent loop, 19 tool calls, 2 checks\";dur=760.33, describe_data;desc=\"5 calls\";dur=4.4, search_fragments;desc=\"6 calls\";dur=212.1, get_fragment;desc=\"5 calls\";dur=105.9, check_sutra;desc=\"2 calls\";dur=65.2, publish_ui;desc=\"1 calls\";dur=32.8, compile;desc=\"inside check_sutra (v8 or the kit's rule\";dur=65.2, model;desc=\"0 calls (mock: none)\";dur=0, total;dur=763.68",
+     "response_bytes": 225264
+    }
+   ],
+   "warm": [
+    {
+     "at": 1796407974.241447,
+     "question": "Give me a VaR dashboard I can filter by entity, desk, book, asset class and date",
+     "example": "var-dashboard",
+     "ok": true,
+     "planner_ms": 765.95,
+     "tool_calls": 19,
+     "tools": [
+      {
+       "tool": "describe_data",
+       "ms": 1.1,
+       "bytes_in": 86,
+       "bytes_out": 29
+      },
+      {
+       "tool": "describe_data",
+       "ms": 0.9,
+       "bytes_in": 21,
+       "bytes_out": 1316
+      },
+      {
+       "tool": "describe_data",
+       "ms": 0.8,
+       "bytes_in": 24,
+       "bytes_out": 1198
+      },
+      {
+       "tool": "describe_data",
+       "ms": 0.8,
+       "bytes_in": 22,
+       "bytes_out": 720
+      },
+      {
+       "tool": "describe_data",
+       "ms": 0.8,
+       "bytes_in": 22,
+       "bytes_out": 1109
+      },
+      {
+       "tool": "search_fragments",
+       "ms": 24.0,
+       "bytes_in": 123,
+       "bytes_out": 591
+      },
+      {
+       "tool": "search_fragments",
+       "ms": 39.0,
+       "bytes_in": 634,
+       "bytes_out": 34835
+      },
+      {
+       "tool": "get_fragment",
+       "ms": 20.4,
+       "bytes_in": 88,
+       "bytes_out": 3848
+      },
+      {
+       "tool": "search_fragments",
+       "ms": 32.6,
+       "bytes_in": 291,
+       "bytes_out": 36271
+      },
+      {
+       "tool": "get_fragment",
+       "ms": 21.4,
+       "bytes_in": 90,
+       "bytes_out": 4380
+      },
+      {
+       "tool": "search_fragments",
+       "ms": 42.7,
+       "bytes_in": 544,
+       "bytes_out": 35896
+      },
+      {
+       "tool": "get_fragment",
+       "ms": 22.1,
+       "bytes_in": 93,
+       "bytes_out": 4923
+      },
+      {
+       "tool": "search_fragments",
+       "ms": 42.5,
+       "bytes_in": 516,
+       "bytes_out": 33001
+      },
+      {
+       "tool": "get_fragment",
+       "ms": 22.1,
+       "bytes_in": 92,
+       "bytes_out": 2631
+      },
+      {
+       "tool": "search_fragments",
+       "ms": 36.7,
+       "bytes_in": 390,
+       "bytes_out": 36473
+      },
+      {
+       "tool": "get_fragment",
+       "ms": 21.0,
+       "bytes_in": 99,
+       "bytes_out": 3545
+      },
+      {
+       "tool": "check_sutra",
+       "ms": 32.8,
+       "bytes_in": 5466,
+       "bytes_out": 997
+      },
+      {
+       "tool": "check_sutra",
+       "ms": 33.6,
+       "bytes_in": 5465,
+       "bytes_out": 910
+      },
+      {
+       "tool": "publish_ui",
+       "ms": 33.8,
+       "bytes_in": 4424,
+       "bytes_out": 664
+      }
+     ],
+     "tool_totals": {
+      "describe_data": {
+       "calls": 5,
+       "ms": 4.4,
+       "bytes_out": 4372
+      },
+      "search_fragments": {
+       "calls": 6,
+       "ms": 217.5,
+       "bytes_out": 177067
+      },
+      "get_fragment": {
+       "calls": 5,
+       "ms": 107.0,
+       "bytes_out": 19327
+      },
+      "check_sutra": {
+       "calls": 2,
+       "ms": 66.4,
+       "bytes_out": 1907
+      },
+      "publish_ui": {
+       "calls": 1,
+       "ms": 33.8,
+       "bytes_out": 664
+      }
+     },
+     "check_rounds": 2,
+     "repairs": 1,
+     "compile": {
+      "where": "inside check_sutra (v8 or the kit's rules only)",
+      "ms": 66.4,
+      "calls": 0
+     },
+     "sutra_bytes": 3873,
+     "model_calls": [],
+     "model_ms": 0,
+     "board": "iRZgB_CGPgiQe6jxQacuxQ",
+     "data": {},
+     "data_bytes": 0,
+     "http_ms": 770.69,
+     "server_timing": "planner;desc=\"agent loop, 19 tool calls, 2 checks\";dur=765.95, describe_data;desc=\"5 calls\";dur=4.4, search_fragments;desc=\"6 calls\";dur=217.5, get_fragment;desc=\"5 calls\";dur=107.0, check_sutra;desc=\"2 calls\";dur=66.4, publish_ui;desc=\"1 calls\";dur=33.8, compile;desc=\"inside check_sutra (v8 or the kit's rule\";dur=66.4, model;desc=\"0 calls (mock: none)\";dur=0, total;dur=769.21",
+     "response_bytes": 225264
+    }
+   ]
+  },
+  "intraday-monitor": {
+   "cold": [
+    {
+     "at": 1796407973.1265216,
+     "question": "Monitor intraday P&L and limits live",
+     "example": "intraday-monitor",
+     "ok": true,
+     "planner_ms": 767.6,
+     "tool_calls": 13,
+     "tools": [
+      {
+       "tool": "describe_data",
+       "ms": 1.1,
+       "bytes_in": 71,
+       "bytes_out": 29
+      },
+      {
+       "tool": "describe_data",
+       "ms": 0.8,
+       "bytes_in": 26,
+       "bytes_out": 691
+      },
+      {
+       "tool": "describe_data",
+       "ms": 0.8,
+       "bytes_in": 27,
+       "bytes_out": 597
+      },
+      {
+       "tool": "describe_data",
+       "ms": 0.8,
+       "bytes_in": 27,
+       "bytes_out": 439
+      },
+      {
+       "tool": "search_fragments",
+       "ms": 22.2,
+       "bytes_in": 79,
+       "bytes_out": 3802
+      },
+      {
+       "tool": "search_fragments",
+       "ms": 37.8,
+       "bytes_in": 554,
+       "bytes_out": 32253
+      },
+      {
+       "tool": "get_fragment",
+       "ms": 24.3,
+       "bytes_in": 99,
+       "bytes_out": 3357
+      },
+      {
+       "tool": "search_fragments",
+       "ms": 35.1,
+       "bytes_in": 250,
+       "bytes_out": 28366
+      },
+      {
+       "tool": "get_fragment",
+       "ms": 23.1,
+       "bytes_in": 94,
+       "bytes_out": 2456
+      },
+      {
+       "tool": "search_fragments",
+       "ms": 37.7,
+       "bytes_in": 409,
+       "bytes_out": 32389
+      },
+      {
+       "tool": "get_fragment",
+       "ms": 21.4,
+       "bytes_in": 93,
+       "bytes_out": 3574
+      },
+      {
+       "tool": "check_sutra",
+       "ms": 26.5,
+       "bytes_in": 2596,
+       "bytes_out": 835
+      },
+      {
+       "tool": "publish_ui",
+       "ms": 26.9,
+       "bytes_in": 2054,
+       "bytes_out": 567
+      }
+     ],
+     "tool_totals": {
+      "describe_data": {
+       "calls": 4,
+       "ms": 3.5,
+       "bytes_out": 1756
+      },
+      "search_fragments": {
+       "calls": 4,
+       "ms": 132.8,
+       "bytes_out": 96810
+      },
+      "get_fragment": {
+       "calls": 3,
+       "ms": 68.8,
+       "bytes_out": 9387
+      },
+      "check_sutra": {
+       "calls": 1,
+       "ms": 26.5,
+       "bytes_out": 835
+      },
+      "publish_ui": {
+       "calls": 1,
+       "ms": 26.9,
+       "bytes_out": 567
+      }
+     },
+     "check_rounds": 1,
+     "repairs": 0,
+     "compile": {
+      "where": "inside check_sutra (v8 or the kit's rules only)",
+      "ms": 26.5,
+      "calls": 0
+     },
+     "sutra_bytes": 1572,
+     "model_calls": [],
+     "model_ms": 0,
+     "board": "auSrp9d763PTu3MjpehFlQ",
+     "data": {},
+     "data_bytes": 0,
+     "http_ms": 771.51,
+     "server_timing": "planner;desc=\"agent loop, 13 tool calls, 1 checks\";dur=767.6, describe_data;desc=\"4 calls\";dur=3.5, search_fragments;desc=\"4 calls\";dur=132.8, get_fragment;desc=\"3 calls\";dur=68.8, check_sutra;desc=\"1 calls\";dur=26.5, publish_ui;desc=\"1 calls\";dur=26.9, compile;desc=\"inside check_sutra (v8 or the kit's rule\";dur=26.5, model;desc=\"0 calls (mock: none)\";dur=0, total;dur=769.83",
+     "response_bytes": 118444
+    }
+   ],
+   "warm": [
+    {
+     "at": 1796407975.0359838,
+     "question": "Monitor intraday P&L and limits live",
+     "example": "intraday-monitor",
+     "ok": true,
+     "planner_ms": 784.22,
+     "tool_calls": 13,
+     "tools": [
+      {
+       "tool": "describe_data",
+       "ms": 1.1,
+       "bytes_in": 71,
+       "bytes_out": 29
+      },
+      {
+       "tool": "describe_data",
+       "ms": 0.8,
+       "bytes_in": 26,
+       "bytes_out": 691
+      },
+      {
+       "tool": "describe_data",
+       "ms": 0.8,
+       "bytes_in": 27,
+       "bytes_out": 597
+      },
+      {
+       "tool": "describe_data",
+       "ms": 0.7,
+       "bytes_in": 27,
+       "bytes_out": 439
+      },
+      {
+       "tool": "search_fragments",
+       "ms": 21.9,
+       "bytes_in": 79,
+       "bytes_out": 3802
+      },
+      {
+       "tool": "search_fragments",
+       "ms": 35.8,
+       "bytes_in": 554,
+       "bytes_out": 32253
+      },
+      {
+       "tool": "get_fragment",
+       "ms": 23.0,
+       "bytes_in": 99,
+       "bytes_out": 3357
+      },
+      {
+       "tool": "search_fragments",
+       "ms": 35.6,
+       "bytes_in": 250,
+       "bytes_out": 28366
+      },
+      {
+       "tool": "get_fragment",
+       "ms": 23.9,
+       "bytes_in": 94,
+       "bytes_out": 2456
+      },
+      {
+       "tool": "search_fragments",
+       "ms": 41.6,
+       "bytes_in": 409,
+       "bytes_out": 32389
+      },
+      {
+       "tool": "get_fragment",
+       "ms": 22.9,
+       "bytes_in": 93,
+       "bytes_out": 3574
+      },
+      {
+       "tool": "check_sutra",
+       "ms": 30.4,
+       "bytes_in": 2596,
+       "bytes_out": 835
+      },
+      {
+       "tool": "publish_ui",
+       "ms": 28.1,
+       "bytes_in": 2054,
+       "bytes_out": 567
+      }
+     ],
+     "tool_totals": {
+      "describe_data": {
+       "calls": 4,
+       "ms": 3.4,
+       "bytes_out": 1756
+      },
+      "search_fragments": {
+       "calls": 4,
+       "ms": 134.9,
+       "bytes_out": 96810
+      },
+      "get_fragment": {
+       "calls": 3,
+       "ms": 69.8,
+       "bytes_out": 9387
+      },
+      "check_sutra": {
+       "calls": 1,
+       "ms": 30.4,
+       "bytes_out": 835
+      },
+      "publish_ui": {
+       "calls": 1,
+       "ms": 28.1,
+       "bytes_out": 567
+      }
+     },
+     "check_rounds": 1,
+     "repairs": 0,
+     "compile": {
+      "where": "inside check_sutra (v8 or the kit's rules only)",
+      "ms": 30.4,
+      "calls": 0
+     },
+     "sutra_bytes": 1572,
+     "model_calls": [],
+     "model_ms": 0,
+     "board": "nS3nzh6deMKUgiXx_gD44g",
+     "data": {},
+     "data_bytes": 0,
+     "http_ms": 787.35,
+     "server_timing": "planner;desc=\"agent loop, 13 tool calls, 1 checks\";dur=784.22, describe_data;desc=\"4 calls\";dur=3.4, search_fragments;desc=\"4 calls\";dur=134.9, get_fragment;desc=\"3 calls\";dur=69.8, check_sutra;desc=\"1 calls\";dur=30.4, publish_ui;desc=\"1 calls\";dur=28.1, compile;desc=\"inside check_sutra (v8 or the kit's rule\";dur=30.4, model;desc=\"0 calls (mock: none)\";dur=0, total;dur=786.18",
+     "response_bytes": 118444
+    }
+   ]
+  }
+ },
+ "search": {
+  "questions": 3,
+  "runs": 2,
+  "samples": 22,
+  "tool_ms": {
+   "n": 22,
+   "min": 19.1,
+   "p50": 34.2,
+   "p95": 40.8,
+   "max": 42.3,
+   "mean": 32.6
+  },
+  "http_ms": {
+   "n": 22,
+   "min": 23.0,
+   "p50": 38.98,
+   "p95": 45.85,
+   "max": 47.08,
+   "mean": 37.38
+  },
+  "per_question": {
+   "firm-var-today": {
+    "calls_per_run": 1,
+    "tool_ms": {
+     "n": 2,
+     "min": 35.7,
+     "p50": 35.7,
+     "p95": 36.1,
+     "max": 36.1,
+     "mean": 35.9
+    },
+    "http_ms": {
+     "n": 2,
+     "min": 40.27,
+     "p50": 40.27,
+     "p95": 41.83,
+     "max": 41.83,
+     "mean": 41.05
+    }
+   },
+   "var-dashboard": {
+    "calls_per_run": 6,
+    "tool_ms": {
+     "n": 12,
+     "min": 19.8,
+     "p50": 36.2,
+     "p95": 40.8,
+     "max": 42.3,
+     "mean": 34.07
+    },
+    "http_ms": {
+     "n": 12,
+     "min": 24.06,
+     "p50": 40.93,
+     "p95": 45.85,
+     "max": 47.08,
+     "mean": 39.0
+    }
+   },
+   "intraday-monitor": {
+    "calls_per_run": 4,
+    "tool_ms": {
+     "n": 8,
+     "min": 19.1,
+     "p50": 33.1,
+     "p95": 38.7,
+     "max": 38.7,
+     "mean": 29.55
+    },
+    "http_ms": {
+     "n": 8,
+     "min": 23.0,
+     "p50": 37.57,
+     "p95": 43.65,
+     "max": 43.65,
+     "mean": 34.02
+    }
+   }
+  },
+  "catalogue": {
+   "libraries": 11,
+   "fragments": 230
+  }
+ },
+ "browser": {
+  "questions": {
+   "firm-var-today": {
+    "cold": {
+     "name": "ask",
+     "first_panel_ms": 2385.5,
+     "full_screen_ms": 2385.5,
+     "panels": 2,
+     "ask_response_ms": 1630.5,
+     "board_event_ms": 1638.4,
+     "ask_fetch_ms": 1630.4,
+     "data_reads": 2,
+     "data_read_ms": 99.1,
+     "data_bytes": 1345,
+     "server_data_ms": 2.56,
+     "timed_out": false,
+     "server": {
+      "at": 1796407979.0542653,
+      "question": "What's the firm's 1-day 99% VaR today?",
+      "example": "firm-var-today",
+      "ok": true,
+      "planner_ms": 1622.76,
+      "tool_calls": 6,
+      "tools": [
+       {
+        "tool": "describe_data",
+        "ms": 2,
+        "bytes_in": 64,
+        "bytes_out": 29
+       },
+       {
+        "tool": "describe_data",
+        "ms": 1.5,
+        "bytes_in": 21,
+        "bytes_out": 1316
+       },
+       {
+        "tool": "search_fragments",
+        "ms": 70.5,
+        "bytes_in": 643,
+        "bytes_out": 24812
+       },
+       {
+        "tool": "get_fragment",
+        "ms": 35,
+        "bytes_in": 88,
+        "bytes_out": 3032
+       },
+       {
+        "tool": "check_sutra",
+        "ms": 708.1,
+        "bytes_in": 1232,
+        "bytes_out": 457
+       },
+       {
+        "tool": "publish_ui",
+        "ms": 410.7,
+        "bytes_in": 896,
+        "bytes_out": 331
+       }
+      ],
+      "tool_totals": {
+       "describe_data": {
+        "calls": 2,
+        "ms": 3.5,
+        "bytes_out": 1345
+       },
+       "search_fragments": {
+        "calls": 1,
+        "ms": 70.5,
+        "bytes_out": 24812
+       },
+       "get_fragment": {
+        "calls": 1,
+        "ms": 35,
+        "bytes_out": 3032
+       },
+       "check_sutra": {
+        "calls": 1,
+        "ms": 708.1,
+        "bytes_out": 457
+       },
+       "publish_ui": {
+        "calls": 1,
+        "ms": 410.7,
+        "bytes_out": 331
+       }
+      },
+      "check_rounds": 1,
+      "repairs": 0,
+      "compile": {
+       "where": "browser",
+       "ms": 1048.9,
+       "calls": 4
+      },
+      "sutra_bytes": 666,
+      "model_calls": [],
+      "model_ms": 0,
+      "board": "hNJvbMRRP1dAF8muP6Sy7Q",
+      "data": {
+       "firm_kpi": {
+        "reads": 1,
+        "ms": 2.56,
+        "rows": 1,
+        "bytes": 447
+       }
+      },
+      "data_bytes": 447
+     },
+     "viewmodel_bytes": 739
+    },
+    "warm": [
+     {
+      "name": "ask",
+      "first_panel_ms": 1271.9,
+      "full_screen_ms": 1280.1,
+      "panels": 2,
+      "ask_response_ms": 1258.7,
+      "board_event_ms": 974.2,
+      "ask_fetch_ms": 1258.7,
+      "data_reads": 2,
+      "data_read_ms": 16.5,
+      "data_bytes": 1345,
+      "server_data_ms": 2.17,
+      "timed_out": false,
+      "server": {
+       "at": 1796407981.1485617,
+       "question": "What's the firm's 1-day 99% VaR today?",
+       "example": "firm-var-today",
+       "ok": true,
+       "planner_ms": 968.57,
+       "tool_calls": 6,
+       "tools": [
+        {
+         "tool": "describe_data",
+         "ms": 1.5,
+         "bytes_in": 64,
+         "bytes_out": 29
+        },
+        {
+         "tool": "describe_data",
+         "ms": 1.1,
+         "bytes_in": 21,
+         "bytes_out": 1316
+        },
+        {
+         "tool": "search_fragments",
+         "ms": 52.1,
+         "bytes_in": 643,
+         "bytes_out": 24812
+        },
+        {
+         "tool": "get_fragment",
+         "ms": 27,
+         "bytes_in": 88,
+         "bytes_out": 3032
+        },
+        {
+         "tool": "check_sutra",
+         "ms": 295.1,
+         "bytes_in": 1232,
+         "bytes_out": 457
+        },
+        {
+         "tool": "publish_ui",
+         "ms": 294.7,
+         "bytes_in": 931,
+         "bytes_out": 331
+        }
+       ],
+       "tool_totals": {
+        "describe_data": {
+         "calls": 2,
+         "ms": 2.6,
+         "bytes_out": 1345
+        },
+        "search_fragments": {
+         "calls": 1,
+         "ms": 52.1,
+         "bytes_out": 24812
+        },
+        "get_fragment": {
+         "calls": 1,
+         "ms": 27,
+         "bytes_out": 3032
+        },
+        "check_sutra": {
+         "calls": 1,
+         "ms": 295.1,
+         "bytes_out": 457
+        },
+        "publish_ui": {
+         "calls": 1,
+         "ms": 294.7,
+         "bytes_out": 331
+        }
+       },
+       "check_rounds": 1,
+       "repairs": 0,
+       "compile": {
+        "where": "browser",
+        "ms": 529.2,
+        "calls": 4
+       },
+       "sutra_bytes": 666,
+       "model_calls": [],
+       "model_ms": 0,
+       "board": "hNJvbMRRP1dAF8muP6Sy7Q",
+       "data": {
+        "firm_kpi": {
+         "reads": 1,
+         "ms": 2.17,
+         "rows": 1,
+         "bytes": 447
+        }
+       },
+       "data_bytes": 447
+      },
+      "viewmodel_bytes": 739
+     }
+    ]
+   },
+   "var-dashboard": {
+    "cold": {
+     "name": "ask",
+     "first_panel_ms": 2530.4,
+     "full_screen_ms": 2679.3,
+     "panels": 18,
+     "ask_response_ms": 1736.6,
+     "board_event_ms": 1733.8,
+     "ask_fetch_ms": 1736.5,
+     "data_reads": 8,
+     "data_read_ms": 379.1,
+     "data_bytes": 29340,
+     "server_data_ms": 268.72,
+     "timed_out": false,
+     "server": {
+      "at": 1796407983.5561125,
+      "question": "Give me a VaR dashboard I can filter by entity, desk, book, asset class and date",
+      "example": "var-dashboard",
+      "ok": true,
+      "planner_ms": 1726.35,
+      "tool_calls": 19,
+      "tools": [
+       {
+        "tool": "describe_data",
+        "ms": 1,
+        "bytes_in": 86,
+        "bytes_out": 29
+       },
+       {
+        "tool": "describe_data",
+        "ms": 0.7,
+        "bytes_in": 21,
+        "bytes_out": 1316
+       },
+       {
+        "tool": "describe_data",
+        "ms": 0.7,
+        "bytes_in": 24,
+        "bytes_out": 1198
+       },
+       {
+        "tool": "describe_data",
+        "ms": 0.7,
+        "bytes_in": 22,
+        "bytes_out": 720
+       },
+       {
+        "tool": "describe_data",
+        "ms": 0.7,
+        "bytes_in": 22,
+        "bytes_out": 1109
+       },
+       {
+        "tool": "search_fragments",
+        "ms": 24.2,
+        "bytes_in": 123,
+        "bytes_out": 591
+       },
+       {
+        "tool": "search_fragments",
+        "ms": 37.4,
+        "bytes_in": 634,
+        "bytes_out": 34835
+       },
+       {
+        "tool": "get_fragment",
+        "ms": 20.9,
+        "bytes_in": 88,
+        "bytes_out": 3848
+       },
+       {
+        "tool": "search_fragments",
+        "ms": 34.9,
+        "bytes_in": 291,
+        "bytes_out": 36271
+       },
+       {
+        "tool": "get_fragment",
+        "ms": 22.2,
+        "bytes_in": 90,
+        "bytes_out": 4380
+       },
+       {
+        "tool": "search_fragments",
+        "ms": 42.8,
+        "bytes_in": 544,
+        "bytes_out": 35896
+       },
+       {
+        "tool": "get_fragment",
+        "ms": 23.3,
+        "bytes_in": 93,
+        "bytes_out": 4923
+       },
+       {
+        "tool": "search_fragments",
+        "ms": 41.8,
+        "bytes_in": 516,
+        "bytes_out": 33001
+       },
+       {
+        "tool": "get_fragment",
+        "ms": 23,
+        "bytes_in": 92,
+        "bytes_out": 2631
+       },
+       {
+        "tool": "search_fragments",
+        "ms": 37,
+        "bytes_in": 390,
+        "bytes_out": 36473
+       },
+       {
+        "tool": "get_fragment",
+        "ms": 21.2,
+        "bytes_in": 99,
+        "bytes_out": 3545
+       },
+       {
+        "tool": "check_sutra",
+        "ms": 39.4,
+        "bytes_in": 5466,
+        "bytes_out": 997
+       },
+       {
+        "tool": "check_sutra",
+        "ms": 528.3,
+        "bytes_in": 5465,
+        "bytes_out": 694
+       },
+       {
+        "tool": "publish_ui",
+        "ms": 482.2,
+        "bytes_in": 4459,
+        "bytes_out": 664
+       }
+      ],
+      "tool_totals": {
+       "describe_data": {
+        "calls": 5,
+        "ms": 3.8,
+        "bytes_out": 4372
+       },
+       "search_fragments": {
+        "calls": 6,
+        "ms": 218.1,
+        "bytes_out": 177067
+       },
+       "get_fragment": {
+        "calls": 5,
+        "ms": 110.6,
+        "bytes_out": 19327
+       },
+       "check_sutra": {
+        "calls": 2,
+        "ms": 567.7,
+        "bytes_out": 1691
+       },
+       "publish_ui": {
+        "calls": 1,
+        "ms": 482.2,
+        "bytes_out": 664
+       }
+      },
+      "check_rounds": 2,
+      "repairs": 1,
+      "compile": {
+       "where": "browser",
+       "ms": 938.2,
+       "calls": 5
+      },
+      "sutra_bytes": 3873,
+      "model_calls": [],
+      "model_ms": 0,
+      "board": "hNJvbMRRP1dAF8muP6Sy7Q",
+      "data": {
+       "firm_kpi": {
+        "reads": 1,
+        "ms": 139.01,
+        "rows": 1,
+        "bytes": 451
+       },
+       "var_by_desk": {
+        "reads": 1,
+        "ms": 1.79,
+        "rows": 6,
+        "bytes": 1050
+       },
+       "var_trend": {
+        "reads": 1,
+        "ms": 116.76,
+        "rows": 250,
+        "bytes": 22498
+       },
+       "limit_use": {
+        "reads": 1,
+        "ms": 11.16,
+        "rows": 16,
+        "bytes": 2466
+       }
+      },
+      "data_bytes": 26465
+     },
+     "viewmodel_bytes": 19126
+    },
+    "warm": [
+     {
+      "name": "ask",
+      "first_panel_ms": 2540.5,
+      "full_screen_ms": 2594.8,
+      "panels": 18,
+      "ask_response_ms": 2150,
+      "board_event_ms": 1668.8,
+      "ask_fetch_ms": 2150,
+      "data_reads": 8,
+      "data_read_ms": 443.7,
+      "data_bytes": 29343,
+      "server_data_ms": 286.7,
+      "timed_out": false,
+      "server": {
+       "at": 1796407986.5599992,
+       "question": "Give me a VaR dashboard I can filter by entity, desk, book, asset class and date",
+       "example": "var-dashboard",
+       "ok": true,
+       "planner_ms": 1660.83,
+       "tool_calls": 19,
+       "tools": [
+        {
+         "tool": "describe_data",
+         "ms": 1.1,
+         "bytes_in": 86,
+         "bytes_out": 29
+        },
+        {
+         "tool": "describe_data",
+         "ms": 0.7,
+         "bytes_in": 21,
+         "bytes_out": 1316
+        },
+        {
+         "tool": "describe_data",
+         "ms": 0.7,
+         "bytes_in": 24,
+         "bytes_out": 1198
+        },
+        {
+         "tool": "describe_data",
+         "ms": 0.7,
+         "bytes_in": 22,
+         "bytes_out": 720
+        },
+        {
+         "tool": "describe_data",
+         "ms": 0.7,
+         "bytes_in": 22,
+         "bytes_out": 1109
+        },
+        {
+         "tool": "search_fragments",
+         "ms": 21.8,
+         "bytes_in": 123,
+         "bytes_out": 591
+        },
+        {
+         "tool": "search_fragments",
+         "ms": 38,
+         "bytes_in": 634,
+         "bytes_out": 34835
+        },
+        {
+         "tool": "get_fragment",
+         "ms": 22.1,
+         "bytes_in": 88,
+         "bytes_out": 3848
+        },
+        {
+         "tool": "search_fragments",
+         "ms": 38.5,
+         "bytes_in": 291,
+         "bytes_out": 36271
+        },
+        {
+         "tool": "get_fragment",
+         "ms": 23.4,
+         "bytes_in": 90,
+         "bytes_out": 4380
+        },
+        {
+         "tool": "search_fragments",
+         "ms": 42.4,
+         "bytes_in": 544,
+         "bytes_out": 35896
+        },
+        {
+         "tool": "get_fragment",
+         "ms": 21.8,
+         "bytes_in": 93,
+         "bytes_out": 4923
+        },
+        {
+         "tool": "search_fragments",
+         "ms": 41.4,
+         "bytes_in": 516,
+         "bytes_out": 33001
+        },
+        {
+         "tool": "get_fragment",
+         "ms": 21.3,
+         "bytes_in": 92,
+         "bytes_out": 2631
+        },
+        {
+         "tool": "search_fragments",
+         "ms": 38.3,
+         "bytes_in": 390,
+         "bytes_out": 36473
+        },
+        {
+         "tool": "get_fragment",
+         "ms": 22.1,
+         "bytes_in": 99,
+         "bytes_out": 3545
+        },
+        {
+         "tool": "check_sutra",
+         "ms": 41.2,
+         "bytes_in": 5466,
+         "bytes_out": 997
+        },
+        {
+         "tool": "check_sutra",
+         "ms": 449.3,
+         "bytes_in": 5465,
+         "bytes_out": 694
+        },
+        {
+         "tool": "publish_ui",
+         "ms": 485.8,
+         "bytes_in": 4459,
+         "bytes_out": 664
+        }
+       ],
+       "tool_totals": {
+        "describe_data": {
+         "calls": 5,
+         "ms": 3.9,
+         "bytes_out": 4372
+        },
+        "search_fragments": {
+         "calls": 6,
+         "ms": 220.4,
+         "bytes_out": 177067
+        },
+        "get_fragment": {
+         "calls": 5,
+         "ms": 110.7,
+         "bytes_out": 19327
+        },
+        "check_sutra": {
+         "calls": 2,
+         "ms": 490.5,
+         "bytes_out": 1691
+        },
+        "publish_ui": {
+         "calls": 1,
+         "ms": 485.8,
+         "bytes_out": 664
+        }
+       },
+       "check_rounds": 2,
+       "repairs": 1,
+       "compile": {
+        "where": "browser",
+        "ms": 865.9,
+        "calls": 5
+       },
+       "sutra_bytes": 3873,
+       "model_calls": [],
+       "model_ms": 0,
+       "board": "hNJvbMRRP1dAF8muP6Sy7Q",
+       "data": {
+        "firm_kpi": {
+         "reads": 1,
+         "ms": 150.35,
+         "rows": 1,
+         "bytes": 451
+        },
+        "var_by_desk": {
+         "reads": 1,
+         "ms": 1.93,
+         "rows": 6,
+         "bytes": 1050
+        },
+        "var_trend": {
+         "reads": 1,
+         "ms": 122.19,
+         "rows": 250,
+         "bytes": 22498
+        },
+        "limit_use": {
+         "reads": 1,
+         "ms": 12.23,
+         "rows": 16,
+         "bytes": 2466
+        }
+       },
+       "data_bytes": 26465
+      },
+      "viewmodel_bytes": 19126
+     }
+    ]
+   },
+   "intraday-monitor": {
+    "cold": {
+     "name": "ask",
+     "first_panel_ms": 1619.2,
+     "full_screen_ms": 1635.7,
+     "panels": 10,
+     "ask_response_ms": 1562.9,
+     "board_event_ms": 1296.5,
+     "ask_fetch_ms": 1562.8,
+     "data_reads": 7,
+     "data_read_ms": 99,
+     "data_bytes": 4503,
+     "server_data_ms": 0.28,
+     "timed_out": false,
+     "server": {
+      "at": 1796407989.1707647,
+      "question": "Monitor intraday P&L and limits live",
+      "example": "intraday-monitor",
+      "ok": true,
+      "planner_ms": 1291.22,
+      "tool_calls": 13,
+      "tools": [
+       {
+        "tool": "describe_data",
+        "ms": 1.3,
+        "bytes_in": 71,
+        "bytes_out": 29
+       },
+       {
+        "tool": "describe_data",
+        "ms": 1,
+        "bytes_in": 26,
+        "bytes_out": 691
+       },
+       {
+        "tool": "describe_data",
+        "ms": 1.5,
+        "bytes_in": 27,
+        "bytes_out": 597
+       },
+       {
+        "tool": "describe_data",
+        "ms": 0.7,
+        "bytes_in": 27,
+        "bytes_out": 439
+       },
+       {
+        "tool": "search_fragments",
+        "ms": 22.3,
+        "bytes_in": 79,
+        "bytes_out": 3802
+       },
+       {
+        "tool": "search_fragments",
+        "ms": 37.1,
+        "bytes_in": 554,
+        "bytes_out": 32253
+       },
+       {
+        "tool": "get_fragment",
+        "ms": 20.5,
+        "bytes_in": 99,
+        "bytes_out": 3357
+       },
+       {
+        "tool": "search_fragments",
+        "ms": 31.2,
+        "bytes_in": 250,
+        "bytes_out": 28366
+       },
+       {
+        "tool": "get_fragment",
+        "ms": 20.9,
+        "bytes_in": 94,
+        "bytes_out": 2456
+       },
+       {
+        "tool": "search_fragments",
+        "ms": 68.1,
+        "bytes_in": 409,
+        "bytes_out": 32389
+       },
+       {
+        "tool": "get_fragment",
+        "ms": 21.2,
+        "bytes_in": 93,
+        "bytes_out": 3574
+       },
+       {
+        "tool": "check_sutra",
+        "ms": 276.9,
+        "bytes_in": 2596,
+        "bytes_out": 619
+       },
+       {
+        "tool": "publish_ui",
+        "ms": 283.9,
+        "bytes_in": 2089,
+        "bytes_out": 567
+       }
+      ],
+      "tool_totals": {
+       "describe_data": {
+        "calls": 4,
+        "ms": 4.5,
+        "bytes_out": 1756
+       },
+       "search_fragments": {
+        "calls": 4,
+        "ms": 158.7,
+        "bytes_out": 96810
+       },
+       "get_fragment": {
+        "calls": 3,
+        "ms": 62.6,
+        "bytes_out": 9387
+       },
+       "check_sutra": {
+        "calls": 1,
+        "ms": 276.9,
+        "bytes_out": 619
+       },
+       "publish_ui": {
+        "calls": 1,
+        "ms": 283.9,
+        "bytes_out": 567
+       }
+      },
+      "check_rounds": 1,
+      "repairs": 0,
+      "compile": {
+       "where": "browser",
+       "ms": 501,
+       "calls": 4
+      },
+      "sutra_bytes": 1572,
+      "model_calls": [],
+      "model_ms": 0,
+      "board": "hNJvbMRRP1dAF8muP6Sy7Q",
+      "data": {
+       "intraday_firm": {
+        "reads": 1,
+        "ms": 0.05,
+        "rows": 1,
+        "bytes": 297
+       },
+       "intraday_desks": {
+        "reads": 1,
+        "ms": 0.14,
+        "rows": 6,
+        "bytes": 654
+       },
+       "intraday_curve": {
+        "reads": 1,
+        "ms": 0.09,
+        "rows": 39,
+        "bytes": 1495
+       }
+      },
+      "data_bytes": 2446
+     },
+     "viewmodel_bytes": 5784
+    },
+    "warm": [
+     {
+      "name": "ask",
+      "first_panel_ms": null,
+      "full_screen_ms": 58565.6,
+      "panels": 10,
+      "ask_response_ms": null,
+      "board_event_ms": null,
+      "ask_fetch_ms": null,
+      "data_reads": 0,
+      "data_read_ms": 0,
+      "data_bytes": 0,
+      "server_data_ms": 0,
+      "timed_out": true,
+      "server": {
+       "at": 1796408071.0235798,
+       "question": "Monitor intraday P&L and limits live",
+       "example": "intraday-monitor",
+       "ok": true,
+       "planner_ms": 81124.88,
+       "tool_calls": 13,
+       "tools": [
+        {
+         "tool": "describe_data",
+         "ms": 2,
+         "bytes_in": 71,
+         "bytes_out": 29
+        },
+        {
+         "tool": "describe_data",
+         "ms": 1.5,
+         "bytes_in": 26,
+         "bytes_out": 691
+        },
+        {
+         "tool": "describe_data",
+         "ms": 1.4,
+         "bytes_in": 27,
+         "bytes_out": 597
+        },
+        {
+         "tool": "describe_data",
+         "ms": 1.4,
+         "bytes_in": 27,
+         "bytes_out": 439
+        },
+        {
+         "tool": "search_fragments",
+         "ms": 40.6,
+         "bytes_in": 79,
+         "bytes_out": 3802
+        },
+        {
+         "tool": "search_fragments",
+         "ms": 64.6,
+         "bytes_in": 554,
+         "bytes_out": 32253
+        },
+        {
+         "tool": "get_fragment",
+         "ms": 27.8,
+         "bytes_in": 99,
+         "bytes_out": 3357
+        },
+        {
+         "tool": "search_fragments",
+         "ms": 41.2,
+         "bytes_in": 250,
+         "bytes_out": 28366
+        },
+        {
+         "tool": "get_fragment",
+         "ms": 27.4,
+         "bytes_in": 94,
+         "bytes_out": 2456
+        },
+        {
+         "tool": "search_fragments",
+         "ms": 48.2,
+         "bytes_in": 409,
+         "bytes_out": 32389
+        },
+        {
+         "tool": "get_fragment",
+         "ms": 27.3,
+         "bytes_in": 93,
+         "bytes_out": 3574
+        },
+        {
+         "tool": "check_sutra",
+         "ms": 40038.3,
+         "bytes_in": 2596,
+         "bytes_out": 619
+        },
+        {
+         "tool": "publish_ui",
+         "ms": 40033,
+         "bytes_in": 2089,
+         "bytes_out": 567
+        }
+       ],
+       "tool_totals": {
+        "describe_data": {
+         "calls": 4,
+         "ms": 6.3,
+         "bytes_out": 1756
+        },
+        "search_fragments": {
+         "calls": 4,
+         "ms": 194.6,
+         "bytes_out": 96810
+        },
+        "get_fragment": {
+         "calls": 3,
+         "ms": 82.5,
+         "bytes_out": 9387
+        },
+        "check_sutra": {
+         "calls": 1,
+         "ms": 40038.3,
+         "bytes_out": 619
+        },
+        "publish_ui": {
+         "calls": 1,
+         "ms": 40033,
+         "bytes_out": 567
+        }
+       },
+       "check_rounds": 1,
+       "repairs": 0,
+       "compile": {
+        "where": "inside check_sutra (v8 or the kit's rules only)",
+        "ms": 40038.3,
+        "calls": 0
+       },
+       "sutra_bytes": 1572,
+       "model_calls": [],
+       "model_ms": 0,
+       "board": "hNJvbMRRP1dAF8muP6Sy7Q",
+       "data": {},
+       "data_bytes": 0
+      },
+      "viewmodel_bytes": 6940
+     }
+    ]
+   }
+  },
+  "rebind": [
+   {
+    "name": "rebind",
+    "first_panel_ms": null,
+    "full_screen_ms": 64.2,
+    "panels": 18,
+    "ask_response_ms": null,
+    "board_event_ms": null,
+    "ask_fetch_ms": null,
+    "data_reads": 0,
+    "data_read_ms": 0,
+    "data_bytes": 0,
+    "server_data_ms": 0,
+    "timed_out": true
+   },
+   {
+    "name": "rebind",
+    "first_panel_ms": 379.8,
+    "full_screen_ms": 413.1,
+    "panels": 18,
+    "ask_response_ms": null,
+    "board_event_ms": null,
+    "ask_fetch_ms": null,
+    "data_reads": 4,
+    "data_read_ms": 354.1,
+    "data_bytes": 24257,
+    "server_data_ms": 281.08,
+    "timed_out": false
+   }
+  ],
+  "load": {
+   "cold_signin_to_ladder_ms": 521,
+   "cold_navigation": {
+    "dcl": 220,
+    "load": 220,
+    "ttfb": 12
+   },
+   "cold_paints": {
+    "first-paint": 208,
+    "first-contentful-paint": 208
+   },
+   "cold_resources": {
+    "app static": {
+     "count": 20,
+     "ms": 43.4,
+     "transfer": 44455,
+     "decoded": 588223
+    },
+    "vendor css/js/icons": {
+     "count": 1,
+     "ms": 0.0,
+     "transfer": 0,
+     "decoded": 25238
+    },
+    "elements.css": {
+     "count": 1,
+     "ms": 10.0,
+     "transfer": 286966,
+     "decoded": 286666
+    },
+    "elements.js": {
+     "count": 1,
+     "ms": 20.1,
+     "transfer": 3631520,
+     "decoded": 3631220
+    },
+    "fonts": {
+     "count": 3,
+     "ms": 0.0,
+     "transfer": 0,
+     "decoded": 130296
+    },
+    "rachana js src": {
+     "count": 4,
+     "ms": 23.0,
+     "transfer": 36357,
+     "decoded": 35157
+    },
+    "api": {
+     "count": 23,
+     "ms": 2663.5,
+     "transfer": 87980,
+     "decoded": 81080
+    },
+    "rachana tools (browser compile)": {
+     "count": 1,
+     "ms": 7.2,
+     "transfer": 2517634,
+     "decoded": 2517334
+    },
+    "libraries json": {
+     "count": 2,
+     "ms": 61.0,
+     "transfer": 574088,
+     "decoded": 573488
+    },
+    "rachana runtime": {
+     "count": 1,
+     "ms": 7.1,
+     "transfer": 2346175,
+     "decoded": 2345875
+    },
+    "data (rdp)": {
+     "count": 6,
+     "ms": 28.1,
+     "transfer": 4694,
+     "decoded": 2894
+    }
+   },
+   "cold_resource_list": [
+    {
+     "url": "/static/vendor/js/drishti_theme-init.js",
+     "start": 18,
+     "ms": 0,
+     "transfer": 0,
+     "encoded": 2885,
+     "decoded": 2885,
+     "type": "script",
+     "server": "total=9.78"
+    },
+    {
+     "url": "/vendor/drishti-elements/3.6.0-dev/css/drishti_tokens.css",
+     "start": 18,
+     "ms": 0,
+     "transfer": 0,
+     "encoded": 25238,
+     "decoded": 25238,
+     "type": "link",
+     "server": "total=8.06"
+    },
+    {
+     "url": "/static/vendor/bootstrap/css/bootstrap.min.css",
+     "start": 18,
+     "ms": 0,
+     "transfer": 0,
+     "encoded": 232111,
+     "decoded": 232111,
+     "type": "link",
+     "server": "total=8.06"
+    },
+    {
+     "url": "/static/vendor/bootstrap-icons/bootstrap-icons.css",
+     "start": 18,
+     "ms": 0,
+     "transfer": 0,
+     "encoded": 73271,
+     "decoded": 73271,
+     "type": "link",
+     "server": "total=8.09"
+    },
+    {
+     "url": "/static/vendor/css/drishti_theme.css",
+     "start": 18,
+     "ms": 0,
+     "transfer": 0,
+     "encoded": 20441,
+     "decoded": 20441,
+     "type": "link",
+     "server": "total=8.02"
+    },
+    {
+     "url": "/static/vendor/css/drishti_terminal.css",
+     "start": 18,
+     "ms": 0,
+     "transfer": 0,
+     "encoded": 68926,
+     "decoded": 68926,
+     "type": "link",
+     "server": "total=7.72"
+    },
+    {
+     "url": "/static/vendor/css/drishti_layout.css",
+     "start": 18,
+     "ms": 0,
+     "transfer": 0,
+     "encoded": 11088,
+     "decoded": 11088,
+     "type": "link",
+     "server": "total=8.01"
+    },
+    {
+     "url": "/static/vendor/css/drishti_nav.css",
+     "start": 18,
+     "ms": 0,
+     "transfer": 0,
+     "encoded": 14860,
+     "decoded": 14860,
+     "type": "link",
+     "server": "total=8.87"
+    },
+    {
+     "url": "/static/vendor/css/drishti_gradients.css",
+     "start": 18,
+     "ms": 0,
+     "transfer": 0,
+     "encoded": 12018,
+     "decoded": 12018,
+     "type": "link",
+     "server": "total=8.43"
+    },
+    {
+     "url": "/static/vendor/css/drishti_controls.css",
+     "start": 18,
+     "ms": 0,
+     "transfer": 0,
+     "encoded": 6880,
+     "decoded": 6880,
+     "type": "link",
+     "server": "total=7.07"
+    },
+    {
+     "url": "/static/vendor/css/drishti_touch.css",
+     "start": 18,
+     "ms": 0,
+     "transfer": 0,
+     "encoded": 4649,
+     "decoded": 4649,
+     "type": "link",
+     "server": "total=6.15"
+    },
+    {
+     "url": "/static/vendor/css/drishti_phone.css",
+     "start": 18,
+     "ms": 0,
+     "transfer": 0,
+     "encoded": 6615,
+     "decoded": 6615,
+     "type": "link",
+     "server": "total=5.3"
+    },
+    {
+     "url": "/vendor/drishti-elements/3.6.0-dev/drishti-elements.css",
+     "start": 18,
+     "ms": 10,
+     "transfer": 286966,
+     "encoded": 286666,
+     "decoded": 286666,
+     "type": "link",
+     "server": "total=2.12"
+    },
+    {
+     "url": "/static/app.css",
+     "start": 18,
+     "ms": 0,
+     "transfer": 0,
+     "encoded": 9766,
+     "decoded": 9766,
+     "type": "link",
+     "server": "total=4.95"
+    },
+    {
+     "url": "/vendor/drishti-elements/3.6.0-dev/drishti-elements.js",
+     "start": 18,
+     "ms": 20.1,
+     "transfer": 3631520,
+     "encoded": 3631220,
+     "decoded": 3631220,
+     "type": "script",
+     "server": "total=4.48"
+    },
+    {
+     "url": "/static/vendor/bootstrap/js/bootstrap.bundle.min.js",
+     "start": 19,
+     "ms": 0,
+     "transfer": 0,
+     "encoded": 80496,
+     "decoded": 80496,
+     "type": "script",
+     "server": "total=4.22"
+    },
+    {
+     "url": "/static/chrome.js",
+     "start": 19,
+     "ms": 0,
+     "transfer": 0,
+     "encoded": 1562,
+     "decoded": 1562,
+     "type": "script",
+     "server": "total=3.41"
+    },
+    {
+     "url": "/static/app.js",
+     "start": 19,
+     "ms": 7.3,
+     "transfer": 12594,
+     "encoded": 12294,
+     "decoded": 12294,
+     "type": "script",
+     "server": "total=1.62"
+    },
+    {
+     "url": "/static/vendor/bootstrap-icons/fonts/bootstrap-icons.woff2?30af91bf14e37666a085fb8a161ff36d",
+     "start": 180,
+     "ms": 0,
+     "transfer": 0,
+     "encoded": 92064,
+     "decoded": 92064,
+     "type": "css",
+     "server": "total=1.73"
+    },
+    {
+     "url": "/static/vendor/fonts/cinzel-700-latin.woff2",
+     "start": 180,
+     "ms": 0,
+     "transfer": 0,
+     "encoded": 15184,
+     "decoded": 15184,
+     "type": "css",
+     "server": "total=1.97"
+    },
+    {
+     "url": "/static/vendor/fonts/playfair-display-500-latin.woff2",
+     "start": 180,
+     "ms": 0,
+     "transfer": 0,
+     "encoded": 23048,
+     "decoded": 23048,
+     "type": "css",
+     "server": "total=2.84"
+    },
+    {
+     "url": "/static/board.js",
+     "start": 194,
+     "ms": 6.9,
+     "transfer": 3090,
+     "encoded": 2790,
+     "decoded": 2790,
+     "type": "script",
+     "server": "total=2.61"
+    },
+    {
+     "url": "/static/compile-agent.js",
+     "start": 194,
+     "ms": 6.6,
+     "transfer": 2088,
+     "encoded": 1788,
+     "decoded": 1788,
+     "type": "script",
+     "server": "total=1.12"
+    },
+    {
+     "url": "/static/raw.js",
+     "start": 194,
+     "ms": 8.6,
+     "transfer": 11304,
+     "encoded": 11004,
+     "decoded": 11004,
+     "type": "script",
+     "server": "total=3.35"
+    },
+    {
+     "url": "/static/perf-marks.js",
+     "start": 202,
+     "ms": 7.2,
+     "transfer": 9241,
+     "encoded": 8941,
+     "decoded": 8941,
+     "type": "script",
+     "server": "total=2.66"
+    },
+    {
+     "url": "/static/host.js",
+     "start": 202,
+     "ms": 6.8,
+     "transfer": 6138,
+     "encoded": 5838,
+     "decoded": 5838,
+     "type": "script",
+     "server": "total=2.2"
+    },
+    {
+     "url": "/vendor/rachana/js/src/rachana_view.js",
+     "start": 202,
+     "ms": 7,
+     "transfer": 14886,
+     "encoded": 14586,
+     "decoded": 14586,
+     "type": "script",
+     "server": "total=2.2"
+    },
+    {
+     "url": "/vendor/rachana/js/src/worker_screen.js",
+     "start": 210,
+     "ms": 4.4,
+     "transfer": 5076,
+     "encoded": 4776,
+     "decoded": 4776,
+     "type": "script",
+     "server": "total=0.89"
+    },
+    {
+     "url": "/vendor/rachana/js/src/screen.js",
+     "start": 210,
+     "ms": 5.2,
+     "transfer": 8288,
+     "encoded": 7988,
+     "decoded": 7988,
+     "type": "script",
+     "server": "total=1.9"
+    },
+    {
+     "url": "/vendor/rachana/js/src/rdp.js",
+     "start": 210,
+     "ms": 6.4,
+     "transfer": 8107,
+     "encoded": 7807,
+     "decoded": 7807,
+     "type": "script",
+     "server": "total=3.52"
+    },
+    {
+     "url": "/api/config",
+     "start": 219,
+     "ms": 4.1,
+     "transfer": 703,
+     "encoded": 403,
+     "decoded": 403,
+     "type": "fetch",
+     "server": "total=1.17"
+    },
+    {
+     "url": "/api/examples",
+     "start": 219,
+     "ms": 4.4,
+     "transfer": 4929,
+     "encoded": 4629,
+     "decoded": 4629,
+     "type": "fetch",
+     "server": "total=0.71"
+    },
+    {
+     "url": "/api/ask",
+     "start": 354,
+     "ms": 1627.2,
+     "transfer": 36205,
+     "encoded": 35905,
+     "decoded": 35905,
+     "type": "fetch",
+     "server": "planner=1622.76 describe_data=3.5 search_fragments=70.5 get_fragment=35 check_sutra=708.1 publish_ui=410.7 compile=1048.9 model=0 total=1624.87"
+    },
+    {
+     "url": "/vendor/rachana/js/bundle/rachana.tools.js",
+     "start": 892,
+     "ms": 7.2,
+     "transfer": 2517634,
+     "encoded": 2517334,
+     "decoded": 2517334,
+     "type": "script",
+     "server": "total=0.78"
+    },
+    {
+     "url": "/api/compiler/result",
+     "start": 1019,
+     "ms": 4.9,
+     "transfer": 317,
+     "encoded": 17,
+     "decoded": 17,
+     "type": "fetch",
+     "server": "total=1.03"
+    },
+    {
+     "url": "/api/compiler",
+     "start": 1023,
+     "ms": 3.1,
+     "transfer": 488,
+     "encoded": 188,
+     "decoded": 188,
+     "type": "fetch",
+     "server": "total=0.96"
+    },
+    {
+     "url": "/libraries/banking-risk.json",
+     "start": 1027,
+     "ms": 30.7,
+     "transfer": 287044,
+     "encoded": 286744,
+     "decoded": 286744,
+     "type": "fetch",
+     "server": "total=28.32"
+    },
+    {
+     "url": "/api/compiler/result",
+     "start": 1565,
+     "ms": 3.6,
+     "transfer": 317,
+     "encoded": 17,
+     "decoded": 17,
+     "type": "fetch",
+     "server": "total=0.8"
+    },
+    {
+     "url": "/api/compiler",
+     "start": 1573,
+     "ms": 2.4,
+     "transfer": 488,
+     "encoded": 188,
+     "decoded": 188,
+     "type": "fetch",
+     "server": "total=0.52"
+    },
+    {
+     "url": "/api/compiler/result",
+     "start": 1607,
+     "ms": 3.5,
+     "transfer": 317,
+     "encoded": 17,
+     "decoded": 17,
+     "type": "fetch",
+     "server": "total=0.59"
+    },
+    {
+     "url": "/api/compiler",
+     "start": 1610,
+     "ms": 2.5,
+     "transfer": 488,
+     "encoded": 188,
+     "decoded": 188,
+     "type": "fetch",
+     "server": "total=0.71"
+    },
+    {
+     "url": "/api/compiler/result",
+     "start": 1976,
+     "ms": 3.1,
+     "transfer": 317,
+     "encoded": 17,
+     "decoded": 17,
+     "type": "fetch",
+     "server": "total=0.59"
+    },
+    {
+     "url": "/api/compiler",
+     "start": 1980,
+     "ms": 2.1,
+     "transfer": 488,
+     "encoded": 188,
+     "decoded": 188,
+     "type": "fetch",
+     "server": "total=0.47"
+    },
+    {
+     "url": "/api/config",
+     "start": 1984,
+     "ms": 2.3,
+     "transfer": 703,
+     "encoded": 403,
+     "decoded": 403,
+     "type": "fetch",
+     "server": "total=0.52"
+    },
+    {
+     "url": "/libraries/banking-risk.json",
+     "start": 1993,
+     "ms": 30.3,
+     "transfer": 287044,
+     "encoded": 286744,
+     "decoded": 286744,
+     "type": "fetch",
+     "server": "total=28"
+    },
+    {
+     "url": "/vendor/rachana/js/bundle/rachana.runtime.js",
+     "start": 2026,
+     "ms": 7.1,
+     "transfer": 2346175,
+     "encoded": 2345875,
+     "decoded": 2345875,
+     "type": "script",
+     "server": "total=0.68"
+    },
+    {
+     "url": "/rdp/data",
+     "start": 2640,
+     "ms": 4.5,
+     "transfer": 402,
+     "encoded": 102,
+     "decoded": 102,
+     "type": "fetch",
+     "server": "total=2.02"
+    },
+    {
+     "url": "/rdp/data/tables/firm_kpi",
+     "start": 2640,
+     "ms": 4.6,
+     "transfer": 1198,
+     "encoded": 898,
+     "decoded": 898,
+     "type": "fetch",
+     "server": "total=1.69"
+    },
+    {
+     "url": "/rdp/data/tables/firm_kpi/rows",
+     "start": 2648,
+     "ms": 5.1,
+     "transfer": 747,
+     "encoded": 447,
+     "decoded": 447,
+     "type": "fetch",
+     "server": "data=2.56 total=3.36"
+    },
+    {
+     "url": "/api/perf/last",
+     "start": 3045,
+     "ms": 3,
+     "transfer": 1384,
+     "encoded": 1084,
+     "decoded": 1084,
+     "type": "fetch",
+     "server": "total=0.39"
+    },
+    {
+     "url": "/api/ask",
+     "start": 3103,
+     "ms": 972.9,
+     "transfer": 36234,
+     "encoded": 35934,
+     "decoded": 35934,
+     "type": "fetch",
+     "server": "planner=968.57 describe_data=2.6 search_fragments=52.1 get_fragment=27 check_sutra=295.1 publish_ui=294.7 compile=529.2 model=0 total=970.46"
+    },
+    {
+     "url": "/api/compiler/result",
+     "start": 3515,
+     "ms": 2.1,
+     "transfer": 317,
+     "encoded": 17,
+     "decoded": 17,
+     "type": "fetch",
+     "server": "total=0.42"
+    },
+    {
+     "url": "/api/compiler",
+     "start": 3518,
+     "ms": 2.4,
+     "transfer": 488,
+     "encoded": 188,
+     "decoded": 188,
+     "type": "fetch",
+     "server": "total=0.62"
+    },
+    {
+     "url": "/api/compiler/result",
+     "start": 3776,
+     "ms": 2.5,
+     "transfer": 317,
+     "encoded": 17,
+     "decoded": 17,
+     "type": "fetch",
+     "server": "total=0.59"
+    },
+    {
+     "url": "/api/compiler",
+     "start": 3779,
+     "ms": 4,
+     "transfer": 488,
+     "encoded": 188,
+     "decoded": 188,
+     "type": "fetch",
+     "server": "total=0.29"
+    },
+    {
+     "url": "/api/compiler/result",
+     "start": 3807,
+     "ms": 2.9,
+     "transfer": 317,
+     "encoded": 17,
+     "decoded": 17,
+     "type": "fetch",
+     "server": "total=0.43"
+    },
+    {
+     "url": "/api/compiler",
+     "start": 3809,
+     "ms": 1.9,
+     "transfer": 488,
+     "encoded": 188,
+     "decoded": 188,
+     "type": "fetch",
+     "server": "total=0.42"
+    },
+    {
+     "url": "/api/compiler/result",
+     "start": 4070,
+     "ms": 3,
+     "transfer": 317,
+     "encoded": 17,
+     "decoded": 17,
+     "type": "fetch",
+     "server": "total=0.64"
+    },
+    {
+     "url": "/api/compiler",
+     "start": 4074,
+     "ms": 3.1,
+     "transfer": 488,
+     "encoded": 188,
+     "decoded": 188,
+     "type": "fetch",
+     "server": "total=0.57"
+    },
+    {
+     "url": "/rdp/data",
+     "start": 4358,
+     "ms": 4.7,
+     "transfer": 402,
+     "encoded": 102,
+     "decoded": 102,
+     "type": "fetch",
+     "server": "total=1.53"
+    },
+    {
+     "url": "/rdp/data/tables/firm_kpi",
+     "start": 4358,
+     "ms": 4.6,
+     "transfer": 1198,
+     "encoded": 898,
+     "decoded": 898,
+     "type": "fetch",
+     "server": "total=1.04"
+    },
+    {
+     "url": "/rdp/data/tables/firm_kpi/rows",
+     "start": 4365,
+     "ms": 4.6,
+     "transfer": 747,
+     "encoded": 447,
+     "decoded": 447,
+     "type": "fetch",
+     "server": "data=2.17 total=2.95"
+    },
+    {
+     "url": "/api/perf/last",
+     "start": 4693,
+     "ms": 2.5,
+     "transfer": 1382,
+     "encoded": 1082,
+     "decoded": 1082,
+     "type": "fetch",
+     "server": "total=0.47"
+    }
+   ],
+   "browser_compiles": 26,
+   "browser_compile_ms": {
+    "n": 26,
+    "min": 0.6,
+    "p50": 2.9,
+    "p95": 538,
+    "max": 746.9,
+    "mean": 184.5
+   },
+   "browser_compile_first_ms": 128.1,
+   "browser_compile_by_fn": {
+    "check": {
+     "n": 12,
+     "min": 240.8,
+     "p50": 404.5,
+     "p95": 538,
+     "max": 746.9,
+     "mean": 387.35
+    },
+    "docLint": {
+     "n": 14,
+     "min": 0.6,
+     "p50": 1.3,
+     "p95": 2.9,
+     "max": 128.1,
+     "mean": 10.62
+    }
+   },
+   "cached_ladder_ms": 197,
+   "cached_first_answer": {
+    "name": "ask",
+    "first_panel_ms": 3355.3,
+    "full_screen_ms": 3380.3,
+    "panels": 18,
+    "ask_response_ms": 2244.5,
+    "board_event_ms": 2247.9,
+    "ask_fetch_ms": 2244.5,
+    "data_reads": 8,
+    "data_read_ms": 462.7,
+    "data_bytes": 29342,
+    "server_data_ms": 325.13,
+    "timed_out": false
+   },
+   "cached_resources": {
+    "app static": {
+     "count": 20,
+     "ms": 32.5,
+     "transfer": 0,
+     "decoded": 588223
+    },
+    "vendor css/js/icons": {
+     "count": 2,
+     "ms": 1.7,
+     "transfer": 0,
+     "decoded": 82945
+    },
+    "elements.css": {
+     "count": 1,
+     "ms": 2.2,
+     "transfer": 0,
+     "decoded": 286666
+    },
+    "elements.js": {
+     "count": 1,
+     "ms": 5.3,
+     "transfer": 0,
+     "decoded": 3631220
+    },
+    "fonts": {
+     "count": 3,
+     "ms": 2.9,
+     "transfer": 0,
+     "decoded": 130296
+    },
+    "rachana js src": {
+     "count": 4,
+     "ms": 2.2,
+     "transfer": 0,
+     "decoded": 35157
+    },
+    "api": {
+     "count": 14,
+     "ms": 2307.9,
+     "transfer": 236610,
+     "decoded": 232410
+    },
+    "rachana tools (browser compile)": {
+     "count": 1,
+     "ms": 12.1,
+     "transfer": 300,
+     "decoded": 2517334
+    },
+    "libraries json": {
+     "count": 4,
+     "ms": 97.2,
+     "transfer": 884906,
+     "decoded": 883706
+    },
+    "rachana runtime": {
+     "count": 1,
+     "ms": 3.2,
+     "transfer": 300,
+     "decoded": 2345875
+    },
+    "data (rdp)": {
+     "count": 12,
+     "ms": 351.8,
+     "transfer": 33350,
+     "decoded": 29750
+    }
+   },
+   "cached_navigation": {
+    "dcl": 166,
+    "load": 166,
+    "ttfb": 2
+   },
+   "board_page_first_panel_since_navigation_ms": 1436.4,
+   "board_page_wall_ms": 1473,
+   "board_page_navigation": {
+    "dcl": 157,
+    "load": 157,
+    "ttfb": 3
+   },
+   "board_page_paints": {
+    "first-paint": 172,
+    "first-contentful-paint": 172
+   },
+   "board_page_timeline": [
+    {
+     "url": "/vendor/drishti-elements/3.6.0-dev/css/drishti_tokens.css",
+     "start": 6,
+     "ms": 1.2,
+     "transfer": 0,
+     "decoded": 25238
+    },
+    {
+     "url": "/vendor/drishti-elements/3.6.0-dev/drishti-elements.css",
+     "start": 6,
+     "ms": 2.9,
+     "transfer": 0,
+     "decoded": 286666
+    },
+    {
+     "url": "/vendor/drishti-elements/3.6.0-dev/drishti-elements.js",
+     "start": 6,
+     "ms": 8.6,
+     "transfer": 0,
+     "decoded": 3631220
+    },
+    {
+     "url": "/vendor/rachana/js/src/rachana_view.js",
+     "start": 152,
+     "ms": 1,
+     "transfer": 0,
+     "decoded": 14586
+    },
+    {
+     "url": "/vendor/rachana/js/src/rdp.js",
+     "start": 154,
+     "ms": 0.4,
+     "transfer": 0,
+     "decoded": 7807
+    },
+    {
+     "url": "/vendor/rachana/js/src/screen.js",
+     "start": 154,
+     "ms": 0.6,
+     "transfer": 0,
+     "decoded": 7988
+    },
+    {
+     "url": "/vendor/rachana/js/src/worker_screen.js",
+     "start": 154,
+     "ms": 0.6,
+     "transfer": 0,
+     "decoded": 4776
+    },
+    {
+     "url": "/libraries/banking-risk.json",
+     "start": 161,
+     "ms": 40.5,
+     "transfer": 287044,
+     "decoded": 286744
+    },
+    {
+     "url": "/libraries/market-risk.json",
+     "start": 204,
+     "ms": 38.5,
+     "transfer": 155409,
+     "decoded": 155109
+    },
+    {
+     "url": "/vendor/rachana/js/bundle/rachana.runtime.js",
+     "start": 245,
+     "ms": 9.4,
+     "transfer": 0,
+     "decoded": 2345875
+    },
+    {
+     "url": "/rdp/data",
+     "start": 873,
+     "ms": 2.5,
+     "transfer": 402,
+     "decoded": 102
+    },
+    {
+     "url": "/rdp/data/tables/firm_kpi",
+     "start": 873,
+     "ms": 3.8,
+     "transfer": 1198,
+     "decoded": 898
+    },
+    {
+     "url": "/rdp/data",
+     "start": 877,
+     "ms": 1.6,
+     "transfer": 402,
+     "decoded": 102
+    },
+    {
+     "url": "/rdp/data/tables/var_by_desk",
+     "start": 877,
+     "ms": 1.6,
+     "transfer": 1067,
+     "decoded": 767
+    },
+    {
+     "url": "/rdp/data",
+     "start": 879,
+     "ms": 1.4,
+     "transfer": 402,
+     "decoded": 102
+    },
+    {
+     "url": "/rdp/data/tables/var_trend",
+     "start": 879,
+     "ms": 1.4,
+     "transfer": 867,
+     "decoded": 567
+    },
+    {
+     "url": "/rdp/data",
+     "start": 881,
+     "ms": 1.6,
+     "transfer": 402,
+     "decoded": 102
+    },
+    {
+     "url": "/rdp/data/tables/limit_use",
+     "start": 881,
+     "ms": 1.6,
+     "transfer": 946,
+     "decoded": 646
+    },
+    {
+     "url": "/rdp/data/tables/firm_kpi/query",
+     "start": 905,
+     "ms": 210.9,
+     "transfer": 751,
+     "decoded": 451
+    },
+    {
+     "url": "/rdp/data/tables/var_by_desk/query",
+     "start": 1118,
+     "ms": 5.2,
+     "transfer": 1350,
+     "decoded": 1050
+    },
+    {
+     "url": "/rdp/data/tables/var_trend/query",
+     "start": 1123,
+     "ms": 147.6,
+     "transfer": 22798,
+     "decoded": 22498
+    },
+    {
+     "url": "/rdp/data/tables/limit_use/query",
+     "start": 1274,
+     "ms": 16.5,
+     "transfer": 2766,
+     "decoded": 2466
+    },
+    {
+     "url": "/vendor/drishti-elements/3.6.0-dev/elements/drishti-views/drishti_views-makers.js?v=3.6.0-dev",
+     "start": 1375,
+     "ms": 0.8,
+     "transfer": 0,
+     "decoded": 57707
+    }
+   ]
+  },
+  "sse_board_update": {
+   "name": "ask",
+   "first_panel_ms": 2024.7,
+   "full_screen_ms": 2060,
+   "panels": 18,
+   "ask_response_ms": 1771.9,
+   "board_event_ms": 1385.9,
+   "ask_fetch_ms": 1771.9,
+   "data_reads": 8,
+   "data_read_ms": 286.7,
+   "data_bytes": 30882,
+   "server_data_ms": 213.85,
+   "timed_out": false
+  },
+  "live_repaint": {
+   "chunks": 6,
+   "repaints": 6,
+   "chunk_to_repaint_ms": [
+    5.3,
+    0.6,
+    3,
+    5.5,
+    0.5,
+    7.6
+   ]
+  },
+  "errors": []
+ },
+ "browser_summary": {
+  "questions": [
+   {
+    "example": "firm-var-today",
+    "cold_first_panel_ms": 2385.5,
+    "cold_full_ms": 2385.5,
+    "warm_first_panel_p50_ms": 1271.9,
+    "warm_full_p50_ms": 1280.1,
+    "warm_ask_response_p50_ms": 1258.7,
+    "board_event_to_first_panel_p50_ms": 297.7,
+    "panels": 2,
+    "viewmodel_bytes": 739,
+    "data_reads": 2,
+    "data_bytes": 1345,
+    "server_data_ms": 2.56,
+    "browser_compile_calls": 4,
+    "browser_compile_ms_in_trace": 1048.9
+   },
+   {
+    "example": "var-dashboard",
+    "cold_first_panel_ms": 2530.4,
+    "cold_full_ms": 2679.3,
+    "warm_first_panel_p50_ms": 2540.5,
+    "warm_full_p50_ms": 2594.8,
+    "warm_ask_response_p50_ms": 2150,
+    "board_event_to_first_panel_p50_ms": 871.7,
+    "panels": 18,
+    "viewmodel_bytes": 19126,
+    "data_reads": 8,
+    "data_bytes": 29340,
+    "server_data_ms": 268.72,
+    "browser_compile_calls": 5,
+    "browser_compile_ms_in_trace": 938.2
+   },
+   {
+    "example": "intraday-monitor",
+    "cold_first_panel_ms": 1619.2,
+    "cold_full_ms": 1635.7,
+    "warm_first_panel_p50_ms": null,
+    "warm_full_p50_ms": 58565.6,
+    "warm_ask_response_p50_ms": null,
+    "board_event_to_first_panel_p50_ms": null,
+    "panels": 10,
+    "viewmodel_bytes": 5784,
+    "data_reads": 7,
+    "data_bytes": 4503,
+    "server_data_ms": 0.28,
+    "browser_compile_calls": 4,
+    "browser_compile_ms_in_trace": 501
+   }
+  ],
+  "rebind": {
+   "n": 2,
+   "min": 64.2,
+   "p50": 64.2,
+   "p95": 413.1,
+   "max": 413.1,
+   "mean": 238.65
+  },
+  "rebind_first_panel": {
+   "n": 1,
+   "min": 379.8,
+   "p50": 379.8,
+   "p95": 379.8,
+   "max": 379.8,
+   "mean": 379.8
+  },
+  "rebind_server_data_ms": {
+   "n": 2,
+   "min": 0,
+   "p50": 0,
+   "p95": 281.08,
+   "max": 281.08,
+   "mean": 140.54
+  }
+ }
+}

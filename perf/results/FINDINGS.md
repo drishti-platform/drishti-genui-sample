@@ -30,3 +30,11 @@ a repeated question is NOT near instant (no caching: the warm figure is the repe
    payloads: association-study 327 KB of data and 300 KB of ViewModel, trades-and-positions 158 KB of ViewModel.
 
 Next time, when optimising: look at 1 and 2 first (they are the user's wait), then 3 (re-bind), then 5.
+
+## Quick run after the re-vendor of Rachana 50b88a87 (`2026-12-04-quick-after-revendor.*`, three questions, one warm run)
+
+Measurement only again. The live monitor now follows `/rdp/data/changes` (the views carry `live`): 6 chunks, 6 repaints, 0.5 to 7.6 ms from a chunk to the DOM repaint, so the
+live repaint is measurable for the first time. Because the monitor never stops repainting, the bench's "settled" figure for it (58 s) is not a cost: it waits for a quiet
+page that no longer comes. Server side, the catalogue grew from 219 to 230 fragments and a question makes about the same number of tool calls (var-dashboard 19 against 18, intraday
+13 against 12); search per question is 38/217/135 ms warm against 34/167/93 before, i.e. up to a third more, with the questions and vocabulary read by the ranker. Browser times of the
+first panel are in the same band as before (firm-var-today 1.27 s against 1.13 s; var-dashboard 2.5 s against 2.0 s; the machine is shared, so differences under 30% are noise).

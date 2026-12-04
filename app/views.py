@@ -7,7 +7,9 @@ clicks, the Sutra's controls) arrives as a filter tree; the view applies it to t
 shares) before answering. The browser draws what it is given; it computes no figure. Live tables (key, SSE) tick in the background."""
 from __future__ import annotations
 
+import json
 import math
+import time
 import random
 import threading
 from dataclasses import dataclass, field
@@ -650,6 +652,17 @@ class BankHost(DataHost):
         self.publish("intraday_curve", {"add": [r for r in out if "minute" in r]})
 
     def _page(self, t, q: dict) -> dict:      # noqa: ANN001
+        from perf import hooks as perf_hooks         # measurement only: the time, rows and bytes of each dataset computation
+        t0 = time.perf_counter()
+        out = self._page_inner(t, q)
+        try:
+            perf_hooks.data_span(t.name, (time.perf_counter() - t0) * 1000, len(out.get("values") or out.get("rows") or []), len(json.dumps(out, default=str)),
+                                 bool(q.get("filter")))
+        except Exception:  # noqa: BLE001 - measuring never fails a read
+            pass
+        return out
+
+    def _page_inner(self, t, q: dict) -> dict:      # noqa: ANN001
         v = getattr(t, "view", None)
         if v is None:
             return super()._page(t, q)

@@ -4,6 +4,7 @@
 // repaints in place. The Sutra is data: the Rachana runtime bundle (vendored) compiles and checks it again here and the Drishti Elements
 // painter draws it. Tables are read from the backend's Data Protocol host; this page computes no figure. Host effects (a button a Sutra
 // declares, such as Acknowledge) are handed to the backend's mock action endpoint.
+import '/static/perf-marks.js';     // measurement only: marks and spans in window.__perf
 import '/vendor/rachana/js/src/rachana_view.js';
 
 import { installHost } from '/static/host.js';

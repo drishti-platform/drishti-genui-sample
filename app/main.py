@@ -49,6 +49,9 @@ rdp = RachanaRouter()
 rdp.host = HOST                       # the Data Protocol routes (/data, /data/tables/<t>/query, /data/changes) over the bank's views
 app.include_router(rdp, prefix="/rdp")
 
+from perf import hooks as perf_hooks  # noqa: E402  (measurement only: /api/perf/last and the Server-Timing header)
+perf_hooks.install(app)
+
 
 @app.middleware("http")
 async def gate(request: Request, call_next):

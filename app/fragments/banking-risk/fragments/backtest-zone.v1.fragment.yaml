@@ -1,0 +1,51 @@
+# Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved.
+# banking-risk: this application's own fragment library (Rachana library format).
+rachana: 1.4
+fragment: backtest-zone
+version: 1
+doc:
+  summary: 'The backtest verdict: how many exceptions in the window and the traffic-light zone, green, amber or red.'
+  description: 'Counts the days on which the loss exceeded the VaR and reads the Basel traffic-light zone for a 250-day window: green up to 4 exceptions, amber 5
+    to 9, red 10 or more. Give one row per day.'
+  category: market-risk
+  tags: [backtest, traffic light, exceptions, zone, basel]
+  use-when: ['The reader asks for the verdict on the VaR model. Example question: Is the VaR model in the green zone?']
+  avoid-when: ['The daily path is to be seen: use banking-risk/backtest-chart.']
+  data:
+    table: rows
+    in-words: 'One row per business day: the date, the P&L and the VaR (positive loss).'
+    sample-row: {date: '2026-12-03', pnl: -1200000, var: 14000000}
+  aggregates:
+  - {function: count, of: rows, in-words: counts the days on which the loss is larger than the VaR}
+  example:
+    use: banking-risk/backtest-zone@1
+    with: {rows: $.days}
+  see-also: [banking-risk/backtest-chart, banking-risk/stress-scenario-table]
+  keywords: [traffic light, zone, exceptions, backtest, green amber red, basel, model validation]
+params:
+  rows:
+    type: table
+    required: true
+    doc: One row per business day
+    columns:
+      date: {type: date, doc: The business day}
+      pnl: {type: number, doc: The day's P&L}
+      var: {type: number, doc: VaR as a positive loss}
+  span: {type: integer, min: 1, max: 12, optional: true, doc: The width in grid columns (1 to 12) on a wide screen}
+panels:
+- {id: n, kind: metric, label: Exceptions in the window, value: 'sum(map(arg.rows, if(@.pnl < 0 - @.var, 1, 0)))', fmt: amount0, span: arg.span}
+- id: green
+  kind: status
+  when: sum(map(arg.rows, if(@.pnl < 0 - @.var, 1, 0))) <= 4
+  fields:
+  - {label: Zone, bind: '''Green''', tone: ok}
+- id: amber
+  kind: status
+  when: sum(map(arg.rows, if(@.pnl < 0 - @.var, 1, 0))) > 4 && sum(map(arg.rows, if(@.pnl < 0 - @.var, 1, 0))) < 10
+  fields:
+  - {label: Zone, bind: '''Amber''', tone: warn}
+- id: red
+  kind: status
+  when: sum(map(arg.rows, if(@.pnl < 0 - @.var, 1, 0))) >= 10
+  fields:
+  - {label: Zone, bind: '''Red''', tone: bad}

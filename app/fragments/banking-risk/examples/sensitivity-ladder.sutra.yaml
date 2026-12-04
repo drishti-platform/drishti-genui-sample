@@ -1,0 +1,23 @@
+# Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved.
+# banking-risk: this application's own fragment library (Rachana library format).
+# Synthetic demo content.
+rachana: 1.4
+sutra: sensitivity-ladder-example
+version: 1
+libraries: [banking-risk@1]
+title: {id: '''sensitivity-ladder'''}
+data:
+  sens:
+    rows:
+    - {factor: USD rates, bucket: 1Y, value: 31000}
+    - {factor: USD rates, bucket: 5Y, value: -62000}
+    - {factor: USD rates, bucket: 10Y, value: 93000}
+    - {factor: EUR rates, bucket: 1Y, value: -124000}
+    - {factor: EUR rates, bucket: 5Y, value: 155000}
+    - {factor: EUR rates, bucket: 10Y, value: -186000}
+panels:
+- use: banking-risk/sensitivity-ladder@1
+  with: {rows: $.sens}
+- use: banking-risk/sensitivity-ladder@1
+  as: full
+  with: {rows: $.sens, title: Delta ladder, fmt: amount0, span: 8}

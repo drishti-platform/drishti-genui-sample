@@ -1,0 +1,24 @@
+# Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved.
+# banking-risk: this application's own fragment library (Rachana library format).
+# Synthetic demo content.
+rachana: 1.4
+sutra: pfe-profile-example
+version: 1
+libraries: [banking-risk@1]
+title: {id: '''pfe-profile'''}
+data:
+  profile:
+    rows:
+    - {date: '2027-01-28', expected: 98000000, potential: 201000000}
+    - {date: '2027-02-28', expected: 106000000, potential: 222000000}
+    - {date: '2027-03-28', expected: 114000000, potential: 243000000}
+    - {date: '2027-04-28', expected: 122000000, potential: 264000000}
+    - {date: '2027-05-28', expected: 130000000, potential: 285000000}
+    - {date: '2027-06-28', expected: 138000000, potential: 306000000}
+    - {date: '2027-07-28', expected: 146000000, potential: 327000000}
+panels:
+- use: banking-risk/pfe-profile@1
+  with: {rows: $.profile}
+- use: banking-risk/pfe-profile@1
+  as: full
+  with: {rows: $.profile, limit: 300000000, title: PFE of ACME Bank, span: 8}

@@ -1,0 +1,51 @@
+# Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved.
+# banking-risk: this application's own fragment library (Rachana library format).
+rachana: 1.4
+fragment: var-contributors
+version: 1
+doc:
+  summary: 'What makes up a VaR: positions by their contribution as bars, with component, stand-alone VaR and share.'
+  description: Bars of each position's component VaR, largest first, and a table with component, stand-alone VaR and share. Component VaRs add up to the portfolio
+    VaR, so the share is the component over their sum.
+  category: market-risk
+  tags: [var, contributors, component, decomposition, positions]
+  use-when: ['The reader asks what drives a VaR. Example question: Which positions contribute most to the Rates VaR?']
+  avoid-when: ['The change of VaR over time: use banking-risk/pnl-waterfall-bridge.', 'Risk factors rather than positions: use banking-risk/risk-factor-heat-map.']
+  data:
+    table: rows
+    in-words: 'One row per position: name, component VaR, stand-alone VaR, share and desk and book.'
+    sample-row: {name: USD 10Y swap, component: 1200000, standalone: 1800000, share: 0.13, desk: Rates, book: Swaps}
+  aggregates:
+  - {function: sum, of: rows.component, in-words: the share of a position is its component VaR over the sum of the components shown; component VaRs are additive}
+  example:
+    use: banking-risk/var-contributors@1
+    with: {rows: $.c}
+  see-also: [banking-risk/pnl-waterfall-bridge, banking-risk/risk-factor-heat-map, banking-risk/scenario-histogram]
+  keywords: [contributors, contribution, component var, decomposition, what drives, positions, drivers of var]
+params:
+  rows:
+    type: table
+    required: true
+    doc: One row per position
+    columns:
+      name: {type: text, doc: The position}
+      component: {type: number, doc: Component VaR}
+      standalone: {type: number, doc: Stand-alone VaR}
+      share: {type: number, doc: 'Share of the total, 0 to 1'}
+      desk: {type: text, doc: The desk, optional: true}
+      book: {type: text, doc: The book, optional: true}
+  title: {type: text, default: Biggest contributors to VaR, doc: The panel's title}
+  span: {type: integer, min: 1, max: 12, optional: true, doc: The width in grid columns (1 to 12) on a wide screen}
+panels:
+- {id: bars, kind: hbar, title: arg.title, rows: 'sort(arg.rows, @.component, true)', label: name, value: component, fmt: compact, span: arg.span}
+- id: table
+  kind: table
+  title: Contributors
+  rows: sort(arg.rows, @.component, true)
+  search: true
+  span: arg.span
+  columns:
+  - {label: Position, bind: '@.name'}
+  - {label: Component, bind: '@.component', fmt: amount0}
+  - {label: Stand-alone, bind: '@.standalone', fmt: amount0}
+  - {label: Share, bind: '@.share', fmt: pct0}

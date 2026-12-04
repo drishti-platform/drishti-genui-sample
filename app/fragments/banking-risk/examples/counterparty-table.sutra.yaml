@@ -1,0 +1,19 @@
+# Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved.
+# banking-risk: this application's own fragment library (Rachana library format).
+# Synthetic demo content.
+rachana: 1.4
+sutra: counterparty-table-example
+version: 1
+libraries: [banking-risk@1]
+title: {id: '''counterparty-table'''}
+data:
+  cp:
+    rows:
+    - {counterparty: ACME Bank, rating: A, country: United States, sector: Banks, exposure: 820000000, pfe: 1300000000, util: 0.87, status: Warning}
+    - {counterparty: Birch Energy, rating: BBB, country: Canada, sector: Energy, exposure: 310000000, pfe: 520000000, util: 0.41, status: OK}
+panels:
+- use: banking-risk/counterparty-table@1
+  with: {rows: $.cp}
+- use: banking-risk/counterparty-table@1
+  as: full
+  with: {rows: $.cp, title: Counterparties, limit: 10, span: 12}

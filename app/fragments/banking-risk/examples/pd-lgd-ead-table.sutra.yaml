@@ -1,0 +1,19 @@
+# Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved.
+# banking-risk: this application's own fragment library (Rachana library format).
+# Synthetic demo content.
+rachana: 1.4
+sutra: pd-lgd-ead-table-example
+version: 1
+libraries: [banking-risk@1]
+title: {id: '''pd-lgd-ead-table'''}
+data:
+  o:
+    rows:
+    - {obligor: Birch Energy, pd: 0.021, lgd: 0.45, ead: 310000000, stage: Stage 1}
+    - {obligor: Cedar Retail, pd: 0.085, lgd: 0.6, ead: 120000000, stage: Stage 2}
+panels:
+- use: banking-risk/pd-lgd-ead-table@1
+  with: {rows: $.o}
+- use: banking-risk/pd-lgd-ead-table@1
+  as: full
+  with: {rows: $.o, title: Credit parameters, fmt: amount0, span: 12}

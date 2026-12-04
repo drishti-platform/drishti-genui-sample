@@ -1,0 +1,52 @@
+# Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved.
+# banking-risk: this application's own fragment library (Rachana library format).
+rachana: 1.4
+fragment: desk-card-group
+version: 1
+doc:
+  summary: 'A card per desk: VaR, limit used and P&L, an alert matching its status and a written commentary.'
+  description: 'A group repeated from the rows, one card per desk: three tiles, an alert (over limit, close to limit, within limit) with the headroom, and the commentary
+    the backend wrote from the figures.'
+  category: market-risk
+  tags: [cards, desk, group, alert, commentary]
+  use-when: ['The reader wants one summary card per desk with its status and a few words. Example question: Give me a card per desk with a status and a commentary.']
+  avoid-when: ['Desks are compared in one chart: use banking-risk/var-by-desk-bars.', 'Only tabs of figures: use banking-risk/desk-tabs.']
+  data:
+    table: rows
+    in-words: 'One row per desk: desk, VaR, change on the day, share of limit, status, P&L, headroom and a commentary sentence.'
+    sample-row: {desk: Rates, var99: 9800000, change: -120000, util: 0.82, status: OK, pnl: 640000, headroom: 2200000, commentary: VaR fell as hedges were added.}
+  example:
+    use: banking-risk/desk-card-group@1
+    with: {rows: $.desks}
+  see-also: [banking-risk/desk-tabs, banking-risk/status-alert]
+  keywords: [card, cards, per desk, each desk, commentary, status, desk summary]
+params:
+  rows:
+    type: table
+    required: true
+    doc: One row per desk
+    columns:
+      desk: {type: text, doc: The desk}
+      var99: {type: number, doc: VaR 99% 1d}
+      change: {type: number, doc: VaR's change on the day}
+      util: {type: number, doc: 'Share of limit used, 1.0 is the limit'}
+      status: {type: text, doc: 'OK, Warning or Breach'}
+      pnl: {type: number, doc: P&L today}
+      headroom: {type: number, doc: Limit minus VaR}
+      commentary: {type: text, doc: A sentence about the desk}
+  span: {type: integer, min: 1, max: 12, optional: true, doc: The width in grid columns (1 to 12) on a wide screen}
+panels:
+- id: desks
+  kind: group
+  each: arg.rows
+  groupTitle: ${@.desk}
+  layout: grid
+  span: arg.span
+  panels:
+  - {id: c-var, kind: metric, span: 4, label: VaR 99% 1d, value: '@.var99', fmt: compact, delta: '@.change', deltaFmt: signed0}
+  - {id: c-util, kind: metric, span: 4, label: Limit used, value: '@.util', fmt: pct0}
+  - {id: c-pnl, kind: metric, span: 4, label: P&L today, value: '@.pnl', fmt: signed0, tone: sign}
+  - {id: c-br, kind: alert, is: error, when: '@.status == ''Breach''', heading: Over limit, text: 'Headroom ${@.headroom}', span: 12}
+  - {id: c-wa, kind: alert, is: unavailable, when: '@.status == ''Warning''', heading: Close to limit, text: 'Headroom ${@.headroom}', span: 12}
+  - {id: c-ok, kind: alert, is: info, when: '@.status == ''OK''', heading: Within limit, text: 'Headroom ${@.headroom}', span: 12}
+  - {id: c-say, kind: prose, text: '${@.commentary}', span: 12}

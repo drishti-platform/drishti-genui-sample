@@ -1,0 +1,53 @@
+# Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved.
+# banking-risk: this application's own fragment library (Rachana library format).
+rachana: 1.4
+fragment: limit-utilisation-gauge
+version: 1
+doc:
+  summary: 'One limit as a gauge: used against the limit, the headroom and a state of Within, Near or Over the limit.'
+  description: 'A gauge of used over limit with the three figures (used, limit, headroom) and a toned state: ok below the warning share, warn from it, bad above the
+    limit. Give the used amount and the limit; the warning share defaults to 85%.'
+  category: limits
+  tags: [limit, utilisation, gauge, headroom, breach]
+  use-when: ['The reader asks how close a desk, book or counterparty is to a limit, or whether a limit is breached. Example question: How much of the Rates desk VaR
+      limit is used?', A card or dashboard shows one limit and its headroom.]
+  avoid-when: ['Many limits are compared at once: use banking-risk/limit-utilisation-table.', 'The limits are listed with actions on each: use banking-risk/limit-breach-list.',
+    'The measure has a history to show: use banking-risk/var-trend-limit.']
+  data:
+    in-words: 'One limit: the amount used and the limit, in the same unit.'
+    sample-row: {used: 15600000, limit: 20000000}
+  example:
+    use: banking-risk/limit-utilisation-gauge@1
+    with: {used: 15600000, limit: 20000000}
+  see-also: [banking-risk/limit-utilisation-table, banking-risk/limit-breach-list, banking-risk/var-es-strip]
+  keywords: [limit, utilisation, utilization, headroom, breach, warning, gauge, capacity, used]
+params:
+  used: {type: number, required: true, doc: The amount used}
+  limit: {type: number, required: true, doc: 'The limit, in the same unit as the amount used'}
+  warn-at: {type: number, default: 0.85, min: 0, max: 1, doc: The share of the limit from which the state is Near the limit}
+  label: {type: text, default: Limit used, doc: What the gauge measures}
+  fmt: {type: format, default: amount0, doc: 'How the used amount, limit and headroom are written'}
+  span: {type: integer, min: 1, max: 12, optional: true, doc: The width in grid columns (1 to 12) on a wide screen}
+panels:
+- {id: gauge, kind: gauge, label: arg.label, value: arg.used, max: arg.limit, fmt: pct0, span: arg.span}
+- id: figures
+  kind: status
+  fields:
+  - {label: Used, bind: arg.used, fmt: '%{fmt}'}
+  - {label: Limit, bind: arg.limit, fmt: '%{fmt}'}
+  - {label: Headroom, bind: arg.limit - arg.used, fmt: '%{fmt}'}
+- id: over
+  kind: status
+  when: arg.used > arg.limit
+  fields:
+  - {label: Position, bind: '''Over the limit''', tone: bad}
+- id: near
+  kind: status
+  when: arg.used <= arg.limit && arg.used >= arg.warn-at * arg.limit
+  fields:
+  - {label: Position, bind: '''Near the limit''', tone: warn}
+- id: within
+  kind: status
+  when: arg.used < arg.warn-at * arg.limit
+  fields:
+  - {label: Position, bind: '''Within the limit''', tone: ok}

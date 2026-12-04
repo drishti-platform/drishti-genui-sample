@@ -1,0 +1,63 @@
+# Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved.
+# banking-risk: this application's own fragment library (Rachana library format).
+rachana: 1.4
+fragment: trade-table
+version: 1
+doc:
+  summary: 'Trades and positions in a searchable, sortable table: notional, market value, day P&L and VaR contribution.'
+  description: Every trade of the selection with a search box and sortable columns. The columns are fixed; give one row per trade. Market values and P&L are shown
+    as supplied, never revalued.
+  category: trading
+  tags: [trades, positions, table, search, blotter]
+  use-when: ['The reader wants the trades behind the figures. Example question: Show me the trades and positions with search and sort.']
+  avoid-when: ['Only the biggest movers: use banking-risk/top-movers-table.', 'Live updates are wanted: use banking-risk/live-desk-monitor.']
+  data:
+    table: rows
+    in-words: 'One row per trade: trade id, desk, book, product, counterparty, currency, notional, market value, day P&L, VaR contribution and trader.'
+    sample-row: {trade_id: T-10442, desk: Rates, book: Swaps, product: IRS, counterparty: ACME Bank, currency: USD, notional: 50000000, mtm: 1250000, pnl_day: 310000,
+      component_var: 150000, trader: A. Rao}
+  example:
+    use: banking-risk/trade-table@1
+    with: {rows: $.t}
+  see-also: [banking-risk/top-movers-table, banking-risk/live-desk-monitor]
+  keywords: [trades, positions, blotter, search, sort, notional, market value, trade list]
+params:
+  rows:
+    type: table
+    required: true
+    doc: One row per trade
+    columns:
+      trade_id: {type: text, doc: The trade id}
+      desk: {type: text, doc: The desk}
+      book: {type: text, doc: The book}
+      product: {type: text, doc: The product}
+      counterparty: {type: text, doc: The counterparty}
+      currency: {type: text, doc: The currency}
+      notional: {type: number, doc: The notional}
+      mtm: {type: number, doc: The market value as supplied}
+      pnl_day: {type: number, doc: P&L today}
+      component_var: {type: number, doc: The trade's contribution to VaR}
+      trader: {type: text, doc: The trader}
+  title: {type: text, default: Trades, doc: The panel's title}
+  limit: {type: integer, default: 400, min: 1, max: 5000, doc: The most rows drawn}
+  span: {type: integer, min: 1, max: 12, optional: true, doc: The width in grid columns (1 to 12) on a wide screen}
+panels:
+- id: trades
+  kind: table
+  title: arg.title
+  rows: arg.rows
+  search: true
+  limit: arg.limit
+  span: arg.span
+  columns:
+  - {label: Trade, bind: '@.trade_id'}
+  - {label: Desk, bind: '@.desk'}
+  - {label: Book, bind: '@.book'}
+  - {label: Product, bind: '@.product'}
+  - {label: Counterparty, bind: '@.counterparty'}
+  - {label: Ccy, bind: '@.currency'}
+  - {label: Notional, bind: '@.notional', fmt: amount0}
+  - {label: Market value, bind: '@.mtm', fmt: amount0}
+  - {label: P&L day, bind: '@.pnl_day', fmt: signed0, tone: sign}
+  - {label: VaR contribution, bind: '@.component_var', fmt: amount0}
+  - {label: Trader, bind: '@.trader'}

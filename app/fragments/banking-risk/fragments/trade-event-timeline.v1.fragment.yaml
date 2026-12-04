@@ -1,0 +1,36 @@
+# Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved.
+# banking-risk: this application's own fragment library (Rachana library format).
+rachana: 1.4
+fragment: trade-event-timeline
+version: 1
+doc:
+  summary: 'Dated events as a timeline: trades booked, limit changes, rating changes - each with a label, a detail and a status.'
+  description: A vertical timeline, newest first, one entry per row with its date, a label, a detail line and a status chip.
+  category: trading
+  tags: [timeline, events, history, rating, trades]
+  use-when: ['The reader asks what happened and when: trades booked, ratings changed. Example question: What changed in the rating of ACME Bank, and which trades
+      were booked?']
+  avoid-when: ['Numbers over time: use banking-risk/var-trend-limit.', 'News headlines with sources: use banking-risk/news-list.']
+  data:
+    table: rows
+    in-words: 'One row per event: date, label, detail and status.'
+    sample-row: {date: '2026-12-02', label: Rating action, detail: Outlook changed to negative, status: Warning}
+  example:
+    use: banking-risk/trade-event-timeline@1
+    with: {rows: $.ev}
+  see-also: [banking-risk/news-list, banking-risk/counterparty-card]
+  keywords: [timeline, events, history, rating history, trades booked, what happened, changes]
+params:
+  rows:
+    type: table
+    required: true
+    doc: One row per event
+    columns:
+      date: {type: date, doc: When it happened}
+      label: {type: text, doc: What it was}
+      detail: {type: text, doc: The detail line, optional: true}
+      status: {type: text, doc: A status word for the chip, optional: true}
+  title: {type: text, default: Events, doc: The panel's title}
+  span: {type: integer, min: 1, max: 12, optional: true, doc: The width in grid columns (1 to 12) on a wide screen}
+panels:
+- {id: tl, kind: timeline, title: arg.title, rows: 'sort(arg.rows, @.date, true)', date: date, label: label, detail: detail, status: status, span: arg.span}

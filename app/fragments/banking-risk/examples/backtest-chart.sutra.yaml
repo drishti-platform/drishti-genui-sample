@@ -1,0 +1,31 @@
+# Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved.
+# banking-risk: this application's own fragment library (Rachana library format).
+# Synthetic demo content.
+rachana: 1.4
+sutra: backtest-chart-example
+version: 1
+libraries: [banking-risk@1]
+title: {id: '''backtest-chart'''}
+data:
+  days:
+    rows:
+    - {date: '2026-11-01', pnl: -160000, var: 4000000}
+    - {date: '2026-11-02', pnl: 320000, var: 4000000}
+    - {date: '2026-11-03', pnl: -480000, var: 4000000}
+    - {date: '2026-11-04', pnl: 640000, var: 4000000}
+    - {date: '2026-11-05', pnl: -800000, var: 4000000}
+    - {date: '2026-11-06', pnl: 960000, var: 4000000}
+    - {date: '2026-11-07', pnl: -1120000, var: 4000000}
+    - {date: '2026-11-08', pnl: 1280000, var: 4000000}
+    - {date: '2026-11-09', pnl: -1440000, var: 4000000}
+    - {date: '2026-11-10', pnl: 1600000, var: 4000000}
+    - {date: '2026-11-11', pnl: -1760000, var: 4000000}
+    - {date: '2026-11-12', pnl: 1920000, var: 4000000}
+    - {date: '2026-11-13', pnl: -2080000, var: 4000000}
+    - {date: '2026-11-14', pnl: 2240000, var: 4000000}
+panels:
+- use: banking-risk/backtest-chart@1
+  with: {rows: $.days}
+- use: banking-risk/backtest-chart@1
+  as: full
+  with: {rows: $.days, title: 'Backtest, last 250 days', span: 8}

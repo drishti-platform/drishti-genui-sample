@@ -1,0 +1,45 @@
+# Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved.
+# banking-risk: this application's own fragment library (Rachana library format).
+rachana: 1.4
+fragment: lcr-gauge
+version: 1
+doc:
+  summary: 'The liquidity coverage ratio: HQLA over net outflows against the regulatory floor, with surplus or shortfall.'
+  description: The ratio of high-quality liquid assets (HQLA) to net cash outflows over 30 days, shown as a percentage toned by whether it meets the floor (100% by
+    default), with the HQLA, the outflows and the surplus or shortfall beside it.
+  category: liquidity
+  tags: [lcr, liquidity, hqla, regulatory, ratio]
+  use-when: ['The reader asks whether the bank meets its liquidity coverage requirement. Example question: Do we meet the LCR and how much buffer do we have?', A
+      liquidity dashboard needs its headline ratio.]
+  avoid-when: ['A funding profile by time bucket is needed: use a ladder of cash flows, not this.', 'A market-risk limit is the point: use banking-risk/limit-utilisation-gauge.']
+  data:
+    in-words: 'One entity and date: stock of HQLA and total net cash outflows over 30 days, in the same unit.'
+    sample-row: {hqla: 184000000000, net-outflows: 141000000000}
+  example:
+    use: banking-risk/lcr-gauge@1
+    with: {hqla: 184000000000, net-outflows: 141000000000}
+  see-also: [banking-risk/limit-utilisation-gauge, banking-risk/credit-stage-mix]
+  keywords: [lcr, liquidity coverage, hqla, liquidity, buffer, net outflows, basel, regulatory ratio]
+params:
+  hqla: {type: number, required: true, doc: Stock of high-quality liquid assets}
+  net-outflows: {type: number, required: true, doc: Total net cash outflows over the next 30 days; above zero}
+  floor: {type: number, default: 1.0, min: 0, doc: The regulatory minimum ratio; 1.0 is 100%}
+  fmt: {type: format, default: compact, doc: How the amounts are written}
+panels:
+- {id: ratio, kind: metric, label: Liquidity coverage ratio, value: arg.hqla / arg.net-outflows, fmt: pct0, span: 4}
+- id: ok
+  kind: status
+  when: arg.hqla / arg.net-outflows >= arg.floor
+  fields:
+  - {label: Requirement, bind: '''Met''', tone: ok}
+- id: short
+  kind: status
+  when: arg.hqla / arg.net-outflows < arg.floor
+  fields:
+  - {label: Requirement, bind: '''Shortfall''', tone: bad}
+- id: figures
+  kind: status
+  fields:
+  - {label: HQLA, bind: arg.hqla, fmt: '%{fmt}'}
+  - {label: Net outflows 30d, bind: arg.net-outflows, fmt: '%{fmt}'}
+  - {label: Surplus / shortfall, bind: arg.hqla - arg.floor * arg.net-outflows, fmt: '%{fmt}', tone: sign}

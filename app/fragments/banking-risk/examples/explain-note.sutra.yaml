@@ -1,0 +1,15 @@
+# Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved.
+# banking-risk: this application's own fragment library (Rachana library format).
+# Synthetic demo content.
+rachana: 1.4
+sutra: explain-note-example
+version: 1
+libraries: [banking-risk@1]
+title: {id: '''explain-note'''}
+panels:
+- use: banking-risk/explain-note@1
+  with: {headline: VaR rose 12% on new trades, text: New swaps added 0.9m to the desk's VaR.}
+- use: banking-risk/explain-note@1
+  as: full
+  with: {headline: VaR rose 12% on new trades, text: New swaps added 0.9m to the desk's VaR; market moves took 0.3m off., moved: true, detail: 'Rates desk, close
+      of business', span: 7}

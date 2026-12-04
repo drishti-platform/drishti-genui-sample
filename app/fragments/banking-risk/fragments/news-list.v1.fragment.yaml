@@ -1,0 +1,43 @@
+# Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved.
+# banking-risk: this application's own fragment library (Rachana library format).
+rachana: 1.4
+fragment: news-list
+version: 1
+doc:
+  summary: 'Latest headlines about a name: date, headline and source, newest first.'
+  description: A short list of news items, newest first. Give one row per item with its date and headline; the source is optional.
+  category: counterparty
+  tags: [news, headlines, counterparty]
+  use-when: ['The reader wants the latest news about a counterparty. Example question: Any news on ACME Bank?']
+  avoid-when: ['Internal events and ratings: use banking-risk/trade-event-timeline.']
+  data:
+    table: rows
+    in-words: 'One row per item: date, headline and optionally source.'
+    sample-row: {date: '2026-12-03', headline: ACME Bank reports quarterly results, source: Wire}
+  example:
+    use: banking-risk/news-list@1
+    with: {rows: $.n}
+  see-also: [banking-risk/trade-event-timeline, banking-risk/counterparty-card]
+  keywords: [news, headlines, latest, press, counterparty news]
+params:
+  rows:
+    type: table
+    required: true
+    doc: One row per item
+    columns:
+      date: {type: date, doc: When it was published}
+      headline: {type: text, doc: The headline}
+      source: {type: text, doc: Who published it, optional: true}
+  title: {type: text, default: News, doc: The panel's title}
+  span: {type: integer, min: 1, max: 12, optional: true, doc: The width in grid columns (1 to 12) on a wide screen}
+panels:
+- id: news
+  kind: table
+  title: arg.title
+  rows: sort(arg.rows, @.date, true)
+  search: false
+  span: arg.span
+  columns:
+  - {label: Date, bind: '@.date', fmt: date}
+  - {label: Headline, bind: '@.headline'}
+  - {label: Source, bind: '@.source'}

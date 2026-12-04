@@ -1,0 +1,44 @@
+# Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved.
+# banking-risk: this application's own fragment library (Rachana library format).
+rachana: 1.4
+fragment: stress-scenario-table
+version: 1
+doc:
+  summary: Stress scenarios with their P&L impact, the worst first, each with its description.
+  description: One row per scenario, sorted by P&L from the worst loss. Give the scenario name, the P&L and optionally a description. Stress results are supplied
+    by the risk engine and not combined here.
+  category: market-risk
+  tags: [stress, scenario, table, worst]
+  use-when: ['The reader asks what happens in a crisis. Example question: What are the stress test results, worst first?']
+  avoid-when: ['The distribution of many scenarios: use banking-risk/scenario-histogram.', 'The model verdict: use banking-risk/backtest-zone.']
+  data:
+    table: rows
+    in-words: 'One row per scenario: name, P&L impact and optionally a description.'
+    sample-row: {scenario: Rates +200bp, pnl: -48000000, description: Parallel shock of all rate curves}
+  example:
+    use: banking-risk/stress-scenario-table@1
+    with: {rows: $.st}
+  see-also: [banking-risk/scenario-histogram, banking-risk/backtest-zone]
+  keywords: [stress, stress test, scenario, shock, crisis, worst case, what if]
+params:
+  rows:
+    type: table
+    required: true
+    doc: One row per scenario
+    columns:
+      scenario: {type: text, doc: The scenario's name}
+      pnl: {type: number, doc: The P&L impact; losses negative}
+      description: {type: text, doc: What the scenario assumes, optional: true}
+  title: {type: text, default: Stress scenarios, doc: The panel's title}
+  span: {type: integer, min: 1, max: 12, optional: true, doc: The width in grid columns (1 to 12) on a wide screen}
+panels:
+- id: stress
+  kind: table
+  title: arg.title
+  rows: sort(arg.rows, @.pnl)
+  search: false
+  span: arg.span
+  columns:
+  - {label: Scenario, bind: '@.scenario'}
+  - {label: P&L, bind: '@.pnl', fmt: signed0, tone: sign}
+  - {label: Description, bind: '@.description'}

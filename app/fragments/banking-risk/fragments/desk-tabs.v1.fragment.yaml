@@ -1,0 +1,55 @@
+# Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved.
+# banking-risk: this application's own fragment library (Rachana library format).
+rachana: 1.4
+fragment: desk-tabs
+version: 1
+doc:
+  summary: One tab per desk, each showing the desk's VaR, limit, share used, status, change on the day and P&L.
+  description: Tabs repeated from the rows, one per desk, each a small sheet of figures. Use it to flip between desks without leaving the page.
+  category: market-risk
+  tags: [tabs, desk, kv, figures]
+  use-when: ['The reader flips between desks to read their figures. Example question: Give me a tab for each desk with its VaR and limit.']
+  avoid-when: ['A card with alerts for each desk: use banking-risk/desk-card-group.', 'Desks are compared side by side: use banking-risk/var-by-desk-bars.']
+  data:
+    table: rows
+    in-words: 'One row per desk: desk, VaR, limit, share used, status, change on the day, P&L.'
+    sample-row: {desk: Rates, var99: 9800000, limit: 12000000, util: 0.82, status: OK, var_change: -120000, pnl: 640000}
+  example:
+    use: banking-risk/desk-tabs@1
+    with: {rows: $.desks}
+  see-also: [banking-risk/desk-card-group, banking-risk/limit-hierarchy-tree]
+  keywords: [tabs, per desk, a tab for each desk, desk summary, flip, figures per desk]
+params:
+  rows:
+    type: table
+    required: true
+    doc: One row per desk
+    columns:
+      desk: {type: text, doc: The desk}
+      var99: {type: number, doc: VaR 99% 1d}
+      limit: {type: number, doc: The desk's VaR limit}
+      util: {type: number, doc: 'Share used, 1.0 is the limit'}
+      status: {type: text, doc: 'OK, Warning or Breach'}
+      var_change: {type: number, doc: VaR's change on the day}
+      pnl: {type: number, doc: P&L today}
+  title: {type: text, default: Desks, doc: The panel's title}
+  span: {type: integer, min: 1, max: 12, optional: true, doc: The width in grid columns (1 to 12) on a wide screen}
+panels:
+- id: tabs
+  kind: tabs
+  title: arg.title
+  each: arg.rows
+  tabTitle: '@.desk'
+  layout: tabs
+  span: arg.span
+  panels:
+  - id: tab-kv
+    kind: kv
+    title: ${@.desk}
+    columns:
+    - {label: VaR 99% 1d, bind: '@.var99', fmt: amount0}
+    - {label: Limit, bind: '@.limit', fmt: amount0}
+    - {label: Limit used, bind: '@.util', fmt: pct0}
+    - {label: Status, bind: '@.status', tone: status}
+    - {label: Change on the day, bind: '@.var_change', fmt: signed0, tone: sign}
+    - {label: P&L today, bind: '@.pnl', fmt: signed0, tone: sign}

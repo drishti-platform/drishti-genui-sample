@@ -1,0 +1,20 @@
+# Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved.
+# banking-risk: this application's own fragment library (Rachana library format).
+# Synthetic demo content.
+rachana: 1.4
+sutra: limit-utilisation-table-example
+version: 1
+libraries: [banking-risk@1]
+title: {id: '''limit-utilisation-table'''}
+data:
+  limits:
+    rows:
+    - {name: Rates / Swaps, used: 4200000, limit: 5000000, owner: A. Rao}
+    - {name: FX / Spot, used: 5600000, limit: 5000000, owner: B. Cole}
+    - {name: Credit / CDS, used: 1100000, limit: 4000000}
+panels:
+- use: banking-risk/limit-utilisation-table@1
+  with: {rows: $.limits}
+- use: banking-risk/limit-utilisation-table@1
+  as: full
+  with: {rows: $.limits, title: Limits by book, warn-at: 0.9, fmt: compact, span: 6}

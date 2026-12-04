@@ -1,0 +1,25 @@
+# Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved.
+# banking-risk: this application's own fragment library (Rachana library format).
+# Synthetic demo content.
+rachana: 1.4
+sutra: var-trend-limit-example
+version: 1
+libraries: [banking-risk@1]
+title: {id: '''var-trend-limit'''}
+data:
+  series:
+    rows:
+    - {date: '2026-11-01', var99: 17120000, limit: 25000000, es975: 22150000}
+    - {date: '2026-11-02', var99: 17240000, limit: 25000000, es975: 22300000}
+    - {date: '2026-11-03', var99: 17360000, limit: 25000000, es975: 22450000}
+    - {date: '2026-11-04', var99: 17480000, limit: 25000000, es975: 22600000}
+    - {date: '2026-11-05', var99: 17600000, limit: 25000000, es975: 22750000}
+    - {date: '2026-11-06', var99: 17720000, limit: 25000000, es975: 22900000}
+    - {date: '2026-11-07', var99: 17840000, limit: 25000000, es975: 23050000}
+    - {date: '2026-11-08', var99: 17960000, limit: 25000000, es975: 23200000}
+panels:
+- use: banking-risk/var-trend-limit@1
+  with: {rows: $.series}
+- use: banking-risk/var-trend-limit@1
+  as: full
+  with: {rows: $.series, title: Rates VaR against its limit}

@@ -1,0 +1,34 @@
+# Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved.
+# banking-risk: this application's own fragment library (Rachana library format).
+rachana: 1.4
+fragment: exposure-heat-map
+version: 1
+doc:
+  summary: 'Exposure by two dimensions as a heat map: rating down, sector across, the colour the exposure.'
+  description: A heat map cell per pair of values, such as rating by sector, shaded by exposure, so the concentrations stand out.
+  category: counterparty
+  tags: [heatmap, exposure, rating, sector, concentration]
+  use-when: ['The reader looks for the hot spots of credit exposure across two dimensions. Example question: Where is exposure concentrated by rating and sector?']
+  avoid-when: ['One dimension only: use banking-risk/exposure-by-group-bars.', 'Risk-factor sensitivities rather than exposure: use banking-risk/risk-factor-heat-map.']
+  data:
+    table: rows
+    in-words: 'One row per pair: the rating group, the sector and the exposure.'
+    sample-row: {rating: BBB, sector: Energy, exposure: 120000000}
+  example:
+    use: banking-risk/exposure-heat-map@1
+    with: {rows: $.cells}
+  see-also: [banking-risk/exposure-by-group-bars, banking-risk/counterparty-table]
+  keywords: [heat map, heatmap, rating by sector, concentration, hot spots, matrix, exposure]
+params:
+  rows:
+    type: table
+    required: true
+    doc: One row per pair
+    columns:
+      rating: {type: text, doc: 'Down the side: the rating group'}
+      sector: {type: text, doc: 'Across the top: the sector'}
+      exposure: {type: number, doc: The cell's exposure}
+  title: {type: text, default: 'Exposure: rating by sector', doc: The panel's title}
+  span: {type: integer, min: 1, max: 12, optional: true, doc: The width in grid columns (1 to 12) on a wide screen}
+panels:
+- {id: heat, kind: chart, type: heatmap, title: arg.title, rows: arg.rows, x: sector, by: rating, y: exposure, span: arg.span}

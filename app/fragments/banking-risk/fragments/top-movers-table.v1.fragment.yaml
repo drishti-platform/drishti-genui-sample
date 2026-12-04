@@ -1,0 +1,48 @@
+# Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved.
+# banking-risk: this application's own fragment library (Rachana library format).
+rachana: 1.4
+fragment: top-movers-table
+version: 1
+doc:
+  summary: 'The trades that moved P&L most today: trade, desk, product, counterparty and day P&L, biggest absolute move first.'
+  description: A short table of the largest day P&L movers. The order is the size of the move, gains or losses. Give one row per trade.
+  category: pnl
+  tags: [movers, pnl, trades, table]
+  use-when: ['The reader asks which trades drove today''s P&L. Example question: What were the top P&L movers today?']
+  avoid-when: ['All trades with search and sort: use banking-risk/trade-table.', 'P&L by desk: use banking-risk/pnl-by-desk-bars.']
+  data:
+    table: rows
+    in-words: 'One row per trade: trade id, desk, product, counterparty and day P&L.'
+    sample-row: {trade_id: T-10442, desk: Rates, product: IRS, counterparty: ACME Bank, pnl_day: 310000}
+  example:
+    use: banking-risk/top-movers-table@1
+    with: {rows: $.t}
+  see-also: [banking-risk/trade-table, banking-risk/pnl-by-desk-bars]
+  keywords: [top movers, movers, biggest, p&l, trades, drivers, winners and losers]
+params:
+  rows:
+    type: table
+    required: true
+    doc: One row per trade
+    columns:
+      trade_id: {type: text, doc: The trade id}
+      desk: {type: text, doc: The desk}
+      product: {type: text, doc: The product}
+      counterparty: {type: text, doc: The counterparty}
+      pnl_day: {type: number, doc: The trade's P&L today}
+  title: {type: text, default: Top movers, doc: The panel's title}
+  limit: {type: integer, default: 12, min: 1, max: 200, doc: The most rows shown}
+  span: {type: integer, min: 1, max: 12, optional: true, doc: The width in grid columns (1 to 12) on a wide screen}
+panels:
+- id: movers
+  kind: table
+  title: arg.title
+  rows: take(sort(arg.rows, abs(@.pnl_day), true), arg.limit)
+  search: true
+  span: arg.span
+  columns:
+  - {label: Trade, bind: '@.trade_id'}
+  - {label: Desk, bind: '@.desk'}
+  - {label: Product, bind: '@.product'}
+  - {label: Counterparty, bind: '@.counterparty'}
+  - {label: P&L day, bind: '@.pnl_day', fmt: signed0, tone: sign}

@@ -1,0 +1,19 @@
+# Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved.
+# banking-risk: this application's own fragment library (Rachana library format).
+# Synthetic demo content.
+rachana: 1.4
+sutra: trade-event-timeline-example
+version: 1
+libraries: [banking-risk@1]
+title: {id: '''trade-event-timeline'''}
+data:
+  ev:
+    rows:
+    - {date: '2026-12-02', label: Rating action, detail: Outlook changed to negative, status: Warning}
+    - {date: '2026-11-20', label: Trade booked, detail: IRS 50m 5Y, status: OK}
+panels:
+- use: banking-risk/trade-event-timeline@1
+  with: {rows: $.ev}
+- use: banking-risk/trade-event-timeline@1
+  as: full
+  with: {rows: $.ev, title: Rating history, span: 5}

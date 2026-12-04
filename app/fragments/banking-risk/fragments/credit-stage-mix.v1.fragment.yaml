@@ -1,0 +1,54 @@
+# Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved.
+# banking-risk: this application's own fragment library (Rachana library format).
+rachana: 1.4
+fragment: credit-stage-mix
+version: 1
+doc:
+  summary: Loans or exposure split by IFRS 9 impairment stage - stage 1, 2 and 3 - as a donut with the share of each.
+  description: A donut of the amount in each credit stage (performing, significant increase in credit risk, credit-impaired) with the amounts. A rising share of stage
+    2 or 3 is the early warning. Give one row per stage.
+  category: credit
+  tags: [credit, ifrs9, stage, donut, impairment]
+  use-when: ['The reader asks about credit quality of the loan book. Example question: What is the stage 1, 2 and 3 mix of the portfolio?']
+  avoid-when: ['Probability of default, loss given default and exposure at default are listed per obligor: use banking-risk/pd-lgd-ead-table.', 'A split by sector:
+      use banking-risk/exposure-by-group-bars.']
+  data:
+    table: rows
+    in-words: 'One row per stage: the stage (1, 2, 3 as text) and the gross amount.'
+    sample-row: {stage: Stage 2, amount: 3200000000}
+  aggregates:
+  - {function: sum, of: rows.amount, in-words: the share of each slice is its amount over the sum of all stages; amounts are additive}
+  example:
+    use: banking-risk/credit-stage-mix@1
+    with: {rows: $.mix}
+  see-also: [banking-risk/pd-lgd-ead-table, banking-risk/exposure-by-group-bars]
+  keywords: [stage, ifrs 9, ifrs9, stage 1, stage 2, stage 3, credit quality, impairment, donut, loan book]
+params:
+  rows:
+    type: table
+    required: true
+    doc: One row per stage
+    columns:
+      stage: {type: text, doc: 'The stage, for example Stage 1'}
+      amount: {type: number, doc: The gross carrying amount in that stage}
+  title: {type: text, default: Credit stage mix, doc: The panel's title}
+  fmt: {type: format, default: compact, doc: How the amounts are written}
+  span: {type: integer, min: 1, max: 12, optional: true, doc: The width in grid columns (1 to 12) on a wide screen}
+emits:
+- name: slice
+  payload: {stage: text}
+  doc: A stage was chosen
+panels:
+- id: donut
+  kind: hbar
+  shape: donut
+  title: arg.title
+  rows: 'map(arg.rows, {label: @.stage, value: @.amount})'
+  label: label
+  value: value
+  fmt: '%{fmt}'
+  span: arg.span
+  emits:
+  - name: slice
+    'on': bar-click
+    payload: {stage: '@.label'}

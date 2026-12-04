@@ -1,0 +1,54 @@
+# Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved.
+# banking-risk: this application's own fragment library (Rachana library format).
+rachana: 1.4
+fragment: collateral-summary
+version: 1
+doc:
+  summary: 'Collateral held and posted: totals by direction after haircut and the ledger of assets behind them.'
+  description: Two tiles - collateral received and collateral posted, after haircuts - and a table of the assets with nominal, haircut and value. Totals are sums
+    of the values by direction; values are as supplied, never revalued.
+  category: counterparty
+  tags: [collateral, haircut, margin, ledger]
+  use-when: ['The reader asks what collateral covers an exposure. Example question: What collateral do we hold from ACME Bank?']
+  avoid-when: ['Margin calls through time: use a ladder of calls, not this.', 'Exposure itself: use banking-risk/exposure-strip.']
+  data:
+    table: rows
+    in-words: 'One row per collateral asset: asset, direction (Held or Posted), nominal, currency, haircut and value after haircut.'
+    sample-row: {asset: US Treasury 2031, direction: Held, nominal: 100000000, currency: USD, haircut: 0.02, value: 98000000}
+  aggregates:
+  - {function: sum, of: rows.value, in-words: the two tiles add the value after haircut of the rows held and the rows posted; values are additive}
+  example:
+    use: banking-risk/collateral-summary@1
+    with: {rows: $.c}
+  see-also: [banking-risk/counterparty-card, banking-risk/pfe-profile]
+  keywords: [collateral, held, posted, haircut, margin, csa, ledger]
+params:
+  rows:
+    type: table
+    required: true
+    doc: One row per collateral asset
+    columns:
+      asset: {type: text, doc: The asset}
+      direction: {type: text, doc: Held or Posted}
+      nominal: {type: number, doc: Nominal amount}
+      currency: {type: text, doc: Currency}
+      haircut: {type: number, doc: 'Haircut, 0 to 1'}
+      value: {type: number, doc: Value after haircut}
+  title: {type: text, default: Collateral, doc: The panel's title}
+  span: {type: integer, min: 1, max: 12, optional: true, doc: The width in grid columns (1 to 12) on a wide screen}
+panels:
+- {id: held, kind: metric, label: Held, value: 'sum(map(arg.rows, if(@.direction == ''Held'', @.value, 0)))', fmt: compact, span: 6}
+- {id: posted, kind: metric, label: Posted, value: 'sum(map(arg.rows, if(@.direction == ''Posted'', @.value, 0)))', fmt: compact, span: 6}
+- id: ledger
+  kind: table
+  title: arg.title
+  rows: arg.rows
+  search: false
+  span: arg.span
+  columns:
+  - {label: Asset, bind: '@.asset'}
+  - {label: Direction, bind: '@.direction'}
+  - {label: Nominal, bind: '@.nominal', fmt: amount0}
+  - {label: Ccy, bind: '@.currency'}
+  - {label: Haircut, bind: '@.haircut', fmt: pct0}
+  - {label: Value, bind: '@.value', fmt: amount0}

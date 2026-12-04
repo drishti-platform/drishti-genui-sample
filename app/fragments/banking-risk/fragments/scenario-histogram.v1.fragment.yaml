@@ -1,0 +1,35 @@
+# Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved.
+# banking-risk: this application's own fragment library (Rachana library format).
+rachana: 1.4
+fragment: scenario-histogram
+version: 1
+doc:
+  summary: 'The distribution of scenario P&L as a histogram: how many scenarios fall in each P&L bucket, with the tail on the left.'
+  description: A histogram of the P&L values of the historical or simulated scenarios behind a VaR. The left tail is where the VaR and ES come from. Give one row
+    per scenario with its P&L.
+  category: market-risk
+  tags: [histogram, scenario, distribution, var, tail]
+  use-when: ['The reader asks how the P&L distribution looks or how heavy the tail is. Example question: Show the scenario P&L distribution behind the VaR.']
+  avoid-when: ['The scenarios are listed by date with the worst first: use finance/var-path.', 'A time series is wanted: use banking-risk/var-trend-limit.']
+  data:
+    table: rows
+    in-words: 'One row per scenario: its P&L, and optionally the date it replays.'
+    sample-row: {pnl: -1250000, date: '2025-03-14'}
+  example:
+    use: banking-risk/scenario-histogram@1
+    with: {rows: $.scen}
+  see-also: [banking-risk/var-contributors, banking-risk/pnl-waterfall-bridge]
+  keywords: [histogram, distribution, scenario, scenarios, tail, historical simulation, pnl vector]
+params:
+  rows:
+    type: table
+    required: true
+    doc: One row per scenario
+    columns:
+      pnl: {type: number, doc: The scenario's P&L}
+      date: {type: date, doc: The historical day the scenario replays, optional: true}
+  bins: {type: integer, default: 24, min: 5, max: 100, doc: How many buckets}
+  title: {type: text, default: Scenario P&L, doc: The panel's title}
+  span: {type: integer, min: 1, max: 12, optional: true, doc: The width in grid columns (1 to 12) on a wide screen}
+panels:
+- {id: hist, kind: histogram, title: arg.title, rows: arg.rows, value: pnl, bins: arg.bins, fmt: compact, span: arg.span}

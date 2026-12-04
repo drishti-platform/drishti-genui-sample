@@ -1,0 +1,32 @@
+# Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved.
+# banking-risk: this application's own fragment library (Rachana library format).
+rachana: 1.4
+fragment: exposure-strip
+version: 1
+doc:
+  summary: 'Counterparty credit exposure in one row: current exposure, PFE, collateral held and the top-five share.'
+  description: 'Four tiles: current exposure, potential future exposure (PFE), collateral held and the concentration of the five largest counterparties. Give the
+    figures of the selection; they are not summed here.'
+  category: counterparty
+  tags: [exposure, pfe, collateral, concentration, kpi, credit]
+  use-when: ['The reader asks how big the counterparty credit exposure is, how much collateral covers it and how concentrated it is. Example question: What is our
+      counterparty exposure and how much is collateralised?']
+  avoid-when: ['One counterparty is shown in detail: use banking-risk/counterparty-card.', 'The exposure is split by a dimension: use banking-risk/exposure-by-group-bars.']
+  data:
+    in-words: 'One selection: current exposure, PFE, collateral held and the top-five share (0 to 1).'
+    sample-row: {exposure: 4200000000, pfe: 6800000000, collateral: 1900000000, top5-share: 0.38}
+  example:
+    use: banking-risk/exposure-strip@1
+    with: {exposure: 4200000000, pfe: 6800000000, collateral: 1900000000, top5-share: 0.38}
+  see-also: [banking-risk/exposure-by-group-bars, banking-risk/counterparty-card, banking-risk/pfe-profile]
+  keywords: [exposure, counterparty, credit, pfe, collateral, concentration, top five, ccr]
+params:
+  exposure: {type: number, required: true, doc: Current counterparty exposure}
+  pfe: {type: number, required: true, doc: Potential future exposure}
+  collateral: {type: number, required: true, doc: Collateral held}
+  top5-share: {type: number, required: true, min: 0, max: 1, doc: 'The share of exposure held by the five largest counterparties, 0 to 1'}
+panels:
+- {id: exp, kind: metric, label: Current exposure, value: arg.exposure, fmt: compact, span: 3}
+- {id: pfe, kind: metric, label: Potential future exposure, value: arg.pfe, fmt: compact, span: 3}
+- {id: coll, kind: metric, label: Collateral held, value: arg.collateral, fmt: compact, span: 3}
+- {id: top5, kind: metric, label: Top 5 share, value: arg.top5-share, fmt: pct0, span: 3}

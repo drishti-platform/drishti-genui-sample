@@ -1,0 +1,18 @@
+# Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved.
+# banking-risk: this application's own fragment library (Rachana library format).
+# Synthetic demo content.
+rachana: 1.4
+sutra: news-list-example
+version: 1
+libraries: [banking-risk@1]
+title: {id: '''news-list'''}
+data:
+  n:
+    rows:
+    - {date: '2026-12-03', headline: ACME Bank reports quarterly results, source: Wire}
+panels:
+- use: banking-risk/news-list@1
+  with: {rows: $.n}
+- use: banking-risk/news-list@1
+  as: full
+  with: {rows: $.n, title: Latest news, span: 12}

@@ -1,0 +1,16 @@
+# Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved.
+# banking-risk: this application's own fragment library (Rachana library format).
+# Synthetic demo content.
+rachana: 1.4
+sutra: desk-card-group-example
+version: 1
+libraries: [banking-risk@1]
+title: {id: '''desk-card-group'''}
+data:
+  desks:
+    rows:
+    - {desk: Rates, var99: 9800000, change: -120000, util: 0.82, status: OK, pnl: 640000, headroom: 2200000, commentary: VaR fell as hedges were added.}
+    - {desk: FX, var99: 5400000, change: 90000, util: 1.08, status: Breach, pnl: -220000, headroom: -400000, commentary: EURUSD options pushed VaR over the limit.}
+panels:
+- use: banking-risk/desk-card-group@1
+  with: {rows: $.desks}

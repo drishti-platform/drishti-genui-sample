@@ -1,0 +1,20 @@
+# Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved.
+# banking-risk: this application's own fragment library (Rachana library format).
+# Synthetic demo content.
+rachana: 1.4
+sutra: credit-stage-mix-example
+version: 1
+libraries: [banking-risk@1]
+title: {id: '''credit-stage-mix'''}
+data:
+  mix:
+    rows:
+    - {stage: Stage 1, amount: 41000000000}
+    - {stage: Stage 2, amount: 3200000000}
+    - {stage: Stage 3, amount: 900000000}
+panels:
+- use: banking-risk/credit-stage-mix@1
+  with: {rows: $.mix}
+- use: banking-risk/credit-stage-mix@1
+  as: full
+  with: {rows: $.mix, title: Loan book by stage, fmt: amount0, span: 4}

@@ -1,0 +1,44 @@
+# Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved.
+# banking-risk: this application's own fragment library (Rachana library format).
+rachana: 1.4
+fragment: var-trend-limit
+version: 1
+doc:
+  summary: VaR (and optionally ES) over time as lines with the limit drawn across, one point per business day.
+  description: A line chart of VaR 99% per business day with the limit as a second line, so a breach is the day the VaR line crosses it. Give one row per date with
+    the VaR and the limit; ES is optional and, when given, is a third line.
+  category: market-risk
+  tags: [var, trend, history, limit, line]
+  use-when: ['The reader asks how VaR has moved over time and where it stands against its limit. Example question: Show VaR history for the last 250 days against
+      the limit.']
+  avoid-when: ['Only today''s figures are wanted: use banking-risk/var-es-strip.', 'The history is P&L against VaR to test the model: use banking-risk/backtest-chart.']
+  data:
+    table: rows
+    in-words: 'One row per business day: date, VaR 99%, the limit and optionally ES 97.5%.'
+    sample-row: {date: '2026-12-03', var99: 18400000, limit: 25000000, es975: 24100000}
+  example:
+    use: banking-risk/var-trend-limit@1
+    with: {rows: $.series}
+  see-also: [banking-risk/var-es-strip, banking-risk/backtest-chart, banking-risk/var-by-desk-bars]
+  keywords: [var, history, trend, over time, limit, line chart, 250 days, value at risk, time series]
+params:
+  rows:
+    type: table
+    required: true
+    doc: One row per business day
+    columns:
+      date: {type: date, doc: The business day}
+      var99: {type: number, doc: 'VaR 99% 1d, positive'}
+      limit: {type: number, doc: The VaR limit}
+      es975: {type: number, doc: 'ES 97.5%, positive', optional: true}
+  title: {type: text, default: VaR over time, doc: The panel's title}
+  span: {type: integer, min: 1, max: 12, optional: true, doc: The width in grid columns (1 to 12) on a wide screen}
+panels:
+- id: trend
+  kind: chart
+  type: line
+  title: arg.title
+  rows: 'map(sort(arg.rows, @.date), {date: @.date, VaR: @.var99, Limit: @.limit, ES: @.es975})'
+  x: date
+  y: [VaR, ES, Limit]
+  span: arg.span

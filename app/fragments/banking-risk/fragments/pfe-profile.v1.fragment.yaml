@@ -1,0 +1,47 @@
+# Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved.
+# banking-risk: this application's own fragment library (Rachana library format).
+rachana: 1.4
+fragment: pfe-profile
+version: 1
+doc:
+  summary: Expected and potential future exposure through time as areas, with the counterparty limit drawn across.
+  description: 'Exposure against a counterparty over future dates: the expected exposure and, optionally, the potential future exposure at a high percentile, with
+    the limit as a horizontal line. The peak is the headline above the chart.'
+  category: counterparty
+  tags: [pfe, exposure, profile, counterparty, limit]
+  use-when: ['The reader asks how counterparty exposure will develop and whether it will exceed the limit. Example question: What is the PFE profile of ACME Bank
+      against its limit?']
+  avoid-when: ['Current exposure only: use banking-risk/exposure-strip.', 'The exposure is split by sector or rating: use banking-risk/exposure-by-group-bars.']
+  data:
+    table: rows
+    in-words: 'One row per future date: expected exposure and optionally PFE.'
+    sample-row: {date: '2027-06-30', expected: 120000000, potential: 310000000}
+  example:
+    use: banking-risk/pfe-profile@1
+    with: {rows: $.profile}
+  see-also: [banking-risk/counterparty-card, banking-risk/collateral-summary, banking-risk/exposure-strip]
+  keywords: [pfe, potential future exposure, expected exposure, profile, ee, epe, counterparty, limit]
+params:
+  rows:
+    type: table
+    required: true
+    doc: One row per future date
+    columns:
+      date: {type: date, doc: The future date}
+      expected: {type: number, doc: Expected exposure}
+      potential: {type: number, doc: Potential future exposure, optional: true}
+  limit: {type: number, optional: true, doc: A limit drawn across the profile}
+  title: {type: text, default: Potential future exposure, doc: The panel's title}
+  span: {type: integer, min: 1, max: 12, optional: true, doc: The width in grid columns (1 to 12) on a wide screen}
+panels:
+- id: profile
+  kind: area
+  title: arg.title
+  rows: 'map(sort(arg.rows, @.date), {date: @.date, expected: @.expected, potential: @.potential})'
+  x: date
+  series:
+  - {label: Expected, value: expected}
+  - {label: Potential, value: potential}
+  limit: arg.limit
+  limitLabel: Limit
+  span: arg.span

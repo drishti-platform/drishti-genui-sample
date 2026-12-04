@@ -1,0 +1,56 @@
+# Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved.
+# banking-risk: this application's own fragment library (Rachana library format).
+rachana: 1.4
+fragment: pd-lgd-ead-table
+version: 1
+doc:
+  summary: PD, LGD and EAD per obligor with the expected loss of each and the total expected loss.
+  description: A table of obligors with PD, LGD and EAD and the expected loss (PD times LGD times EAD) for each, with the stage if given. The total expected loss
+    and total EAD are shown above; both are additive across obligors, the PD and LGD are not.
+  category: credit
+  tags: [pd, lgd, ead, expected loss, credit, ifrs9, basel]
+  use-when: ['The reader asks for the credit risk parameters and expected loss. Example question: Show PD, LGD and EAD by obligor and the expected loss.']
+  avoid-when: ['Only the stage split: use banking-risk/credit-stage-mix.', 'Counterparty trading exposure: use banking-risk/counterparty-table.']
+  data:
+    table: rows
+    in-words: 'One row per obligor: name, PD (0 to 1), LGD (0 to 1), EAD and optionally the stage.'
+    sample-row: {obligor: Birch Energy, pd: 0.021, lgd: 0.45, ead: 310000000, stage: Stage 1}
+  aggregates:
+  - {function: sum, of: rows.ead, in-words: the total EAD adds the exposures at default of the obligors}
+  - {function: sum, of: rows.pd * rows.lgd * rows.ead, in-words: the total expected loss adds the expected losses of the obligors; PD and LGD themselves are never
+      added}
+  example:
+    use: banking-risk/pd-lgd-ead-table@1
+    with: {rows: $.o}
+  see-also: [banking-risk/credit-stage-mix, banking-risk/counterparty-table]
+  keywords: [pd, lgd, ead, expected loss, ecl, credit risk, probability of default, loss given default, obligor]
+params:
+  rows:
+    type: table
+    required: true
+    doc: One row per obligor
+    columns:
+      obligor: {type: text, doc: The obligor}
+      pd: {type: number, doc: 'Probability of default, 0 to 1'}
+      lgd: {type: number, doc: 'Loss given default, 0 to 1'}
+      ead: {type: number, doc: Exposure at default}
+      stage: {type: text, doc: The IFRS 9 stage, optional: true}
+  title: {type: text, default: 'PD, LGD and EAD', doc: The panel's title}
+  fmt: {type: format, default: compact, doc: How EAD and expected loss are written}
+  span: {type: integer, min: 1, max: 12, optional: true, doc: The width in grid columns (1 to 12) on a wide screen}
+panels:
+- {id: ead, kind: metric, label: Total EAD, value: 'sum(map(arg.rows, @.ead))', fmt: '%{fmt}', span: 6}
+- {id: el, kind: metric, label: Expected loss, value: 'sum(map(arg.rows, @.pd * @.lgd * @.ead))', fmt: '%{fmt}', span: 6}
+- id: table
+  kind: table
+  title: arg.title
+  search: true
+  span: arg.span
+  rows: 'map(sort(arg.rows, @.pd * @.lgd * @.ead, true), {obligor: @.obligor, stage: @.stage, pd: @.pd, lgd: @.lgd, ead: @.ead, el: @.pd * @.lgd * @.ead})'
+  columns:
+  - {label: Obligor, bind: '@.obligor'}
+  - {label: Stage, bind: '@.stage'}
+  - {label: PD, bind: '@.pd', fmt: pct2}
+  - {label: LGD, bind: '@.lgd', fmt: pct0}
+  - {label: EAD, bind: '@.ead', fmt: '%{fmt}'}
+  - {label: Expected loss, bind: '@.el', fmt: '%{fmt}'}

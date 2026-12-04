@@ -1,0 +1,55 @@
+# Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved.
+# banking-risk: this application's own fragment library (Rachana library format).
+rachana: 1.4
+fragment: counterparty-table
+version: 1
+doc:
+  summary: Counterparties in a searchable table with rating, country, sector, exposure, PFE, share of limit used and status.
+  description: One row per counterparty, searchable, with the status as a chip. Exposure and PFE are shown as supplied; they are not summed here.
+  category: counterparty
+  tags: [counterparty, table, exposure, rating, search]
+  use-when: ['The reader scans the counterparties behind the exposure. Example question: List the counterparties with their exposure and status.']
+  avoid-when: ['One counterparty in detail: use banking-risk/counterparty-card.', 'Only by group: use banking-risk/exposure-by-group-bars.']
+  data:
+    table: rows
+    in-words: 'One row per counterparty: name, rating, country, sector, exposure, PFE, share of limit used, status.'
+    sample-row: {counterparty: ACME Bank, rating: A, country: United States, sector: Banks, exposure: 820000000, pfe: 1300000000, util: 0.87, status: Warning}
+  example:
+    use: banking-risk/counterparty-table@1
+    with: {rows: $.cp}
+  see-also: [banking-risk/counterparty-card, banking-risk/exposure-by-group-bars, banking-risk/exposure-heat-map]
+  keywords: [counterparties, table, list, exposure, rating, status, search]
+params:
+  rows:
+    type: table
+    required: true
+    doc: One row per counterparty
+    columns:
+      counterparty: {type: text, doc: The counterparty}
+      rating: {type: text, doc: The rating}
+      country: {type: text, doc: The country}
+      sector: {type: text, doc: The sector}
+      exposure: {type: number, doc: Current exposure}
+      pfe: {type: number, doc: Potential future exposure}
+      util: {type: number, doc: 'Share of limit used, 1.0 is the limit'}
+      status: {type: text, doc: 'OK, Warning or Breach'}
+  title: {type: text, default: Counterparties, doc: The panel's title}
+  limit: {type: integer, default: 30, min: 1, max: 2000, doc: The most rows drawn}
+  span: {type: integer, min: 1, max: 12, optional: true, doc: The width in grid columns (1 to 12) on a wide screen}
+panels:
+- id: table
+  kind: table
+  title: arg.title
+  rows: arg.rows
+  search: true
+  limit: arg.limit
+  span: arg.span
+  columns:
+  - {label: Counterparty, bind: '@.counterparty'}
+  - {label: Rating, bind: '@.rating'}
+  - {label: Country, bind: '@.country'}
+  - {label: Sector, bind: '@.sector'}
+  - {label: Exposure, bind: '@.exposure', fmt: amount0}
+  - {label: PFE, bind: '@.pfe', fmt: amount0}
+  - {label: Limit used, bind: '@.util', fmt: pct0}
+  - {label: Status, bind: '@.status', tone: status}

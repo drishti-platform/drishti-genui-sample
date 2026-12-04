@@ -1,0 +1,26 @@
+# Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved.
+# banking-risk: this application's own fragment library (Rachana library format).
+# Synthetic demo content.
+rachana: 1.4
+sutra: exposure-heat-map-example
+version: 1
+libraries: [banking-risk@1]
+title: {id: '''exposure-heat-map'''}
+data:
+  cells:
+    rows:
+    - {rating: AA, sector: Banks, exposure: 50000000}
+    - {rating: AA, sector: Energy, exposure: 57000000}
+    - {rating: AA, sector: Utilities, exposure: 64000000}
+    - {rating: A, sector: Banks, exposure: 71000000}
+    - {rating: A, sector: Energy, exposure: 78000000}
+    - {rating: A, sector: Utilities, exposure: 85000000}
+    - {rating: BBB, sector: Banks, exposure: 92000000}
+    - {rating: BBB, sector: Energy, exposure: 99000000}
+    - {rating: BBB, sector: Utilities, exposure: 106000000}
+panels:
+- use: banking-risk/exposure-heat-map@1
+  with: {rows: $.cells}
+- use: banking-risk/exposure-heat-map@1
+  as: full
+  with: {rows: $.cells, title: Where the exposure sits, span: 8}

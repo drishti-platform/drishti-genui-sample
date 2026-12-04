@@ -1,0 +1,19 @@
+# Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved.
+# banking-risk: this application's own fragment library (Rachana library format).
+# Synthetic demo content.
+rachana: 1.4
+sutra: collateral-summary-example
+version: 1
+libraries: [banking-risk@1]
+title: {id: '''collateral-summary'''}
+data:
+  c:
+    rows:
+    - {asset: US Treasury 2031, direction: Held, nominal: 100000000, currency: USD, haircut: 0.02, value: 98000000}
+    - {asset: Cash EUR, direction: Posted, nominal: 20000000, currency: EUR, haircut: 0.0, value: 20000000}
+panels:
+- use: banking-risk/collateral-summary@1
+  with: {rows: $.c}
+- use: banking-risk/collateral-summary@1
+  as: full
+  with: {rows: $.c, title: Collateral ledger, span: 12}

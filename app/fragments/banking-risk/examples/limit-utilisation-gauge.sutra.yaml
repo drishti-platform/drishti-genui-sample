@@ -1,0 +1,14 @@
+# Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved.
+# banking-risk: this application's own fragment library (Rachana library format).
+# Synthetic demo content.
+rachana: 1.4
+sutra: limit-utilisation-gauge-example
+version: 1
+libraries: [banking-risk@1]
+title: {id: '''limit-utilisation-gauge'''}
+panels:
+- use: banking-risk/limit-utilisation-gauge@1
+  with: {used: 15600000, limit: 20000000}
+- use: banking-risk/limit-utilisation-gauge@1
+  as: full
+  with: {used: 21500000, limit: 20000000, warn-at: 0.9, label: Rates VaR limit, fmt: compact}

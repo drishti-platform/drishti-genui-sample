@@ -1,0 +1,62 @@
+# Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved.
+# banking-risk: this application's own fragment library (Rachana library format).
+rachana: 1.4
+fragment: limit-breach-list
+version: 1
+doc:
+  summary: Limits over their warning level with row actions (acknowledge, raise to the risk manager).
+  description: 'A table of the limits that are in warning or breach: VaR, limit, share used, how far over, the status chip and the owner. The row actions (typically
+    Acknowledge, and for a breach Raise to risk manager with a confirmation) are given by the Sutra that uses the fragment, which decides what they do: a fragment
+    never calls the host itself.'
+  category: limits
+  tags: [breach, limits, actions, acknowledge, escalate, record-list]
+  use-when: ['The reader must act on the limits that are breached or close. Example question: Which limits are breached? Let me acknowledge or raise them.']
+  avoid-when: ['Only to read, with no action: use banking-risk/limit-utilisation-table.', 'A generic list of records with other actions: use core/record-list.']
+  data:
+    table: rows
+    in-words: 'One row per limit in warning or breach: name, level, VaR, limit, share used, amount over, status and owner.'
+    sample-row: {name: Rates desk, level: Desk, var99: 21500000, limit: 20000000, util: 1.075, excess: 1500000, status: Breach, owner: A. Rao}
+  example:
+    use: banking-risk/limit-breach-list@1
+    with:
+      rows: $.brk
+      actions:
+      - id: ack
+        label: Acknowledge
+        icon: check
+        do:
+        - set: {state: picked, to: '@.name'}
+  see-also: [banking-risk/status-alert, banking-risk/limit-utilisation-table, core/record-list]
+  keywords: [breach, breached, limit breach, acknowledge, raise, escalate, actions, risk manager, excess]
+params:
+  rows:
+    type: table
+    required: true
+    doc: One row per limit in warning or breach
+    columns:
+      name: {type: text, doc: The limit's name}
+      level: {type: text, doc: 'Firm, Desk or Book'}
+      var99: {type: number, doc: VaR in use}
+      limit: {type: number, doc: The limit}
+      util: {type: number, doc: 'Share of the limit used, 1.0 is the limit'}
+      excess: {type: number, doc: 'How far over the limit, 0 when not over'}
+      status: {type: text, doc: Breach or Warning}
+      owner: {type: text, doc: Who owns the limit}
+  title: {type: text, default: Limits over their warning level, doc: The panel's title}
+  actions: {type: emits, required: true, doc: 'The row actions, as a panel writes row-actions: [{ id, label, icon, tone, confirm, when, do: [effects] }], for example
+      acknowledge and raise to the risk manager; the Sutra decides what they do'}
+  span: {type: integer, min: 1, max: 12, optional: true, doc: The width in grid columns (1 to 12) on a wide screen}
+panels:
+- id: breaches
+  kind: table
+  title: arg.title
+  rows: arg.rows
+  span: arg.span
+  columns:
+  - {label: Limit, bind: '@.name', sub: '${@.level} · owner ${@.owner}'}
+  - {label: VaR, bind: '@.var99', fmt: amount0}
+  - {label: Limit, bind: '@.limit', fmt: amount0}
+  - {label: Used, bind: '@.util', fmt: pct0}
+  - {label: Over by, bind: '@.excess', fmt: amount0}
+  - {label: Status, bind: '@.status', tone: status}
+  row-actions: '%{actions}'

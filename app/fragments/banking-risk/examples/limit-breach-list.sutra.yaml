@@ -1,0 +1,44 @@
+# Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved.
+# banking-risk: this application's own fragment library (Rachana library format).
+# Synthetic demo content.
+rachana: 1.4
+sutra: limit-breach-list-example
+version: 1
+libraries: [banking-risk@1]
+title: {id: '''limit-breach-list'''}
+data:
+  brk:
+    rows:
+    - {name: Rates desk, level: Desk, var99: 21500000, limit: 20000000, util: 1.075, excess: 1500000, status: Breach, owner: A. Rao}
+    - {name: FX desk, level: Desk, var99: 9400000, limit: 10000000, util: 0.94, excess: 0, status: Warning, owner: B. Cole}
+state:
+  picked: {type: text}
+panels:
+- use: banking-risk/limit-breach-list@1
+  with:
+    rows: $.brk
+    actions:
+    - id: ack
+      label: Acknowledge
+      icon: check
+      do:
+      - set: {state: picked, to: '@.name'}
+- use: banking-risk/limit-breach-list@1
+  as: full
+  with:
+    rows: $.brk
+    title: Breaches today
+    span: 12
+    actions:
+    - id: ack
+      label: Acknowledge
+      icon: check
+      do:
+      - set: {state: picked, to: '@.name'}
+    - id: raise
+      label: Raise to risk manager
+      tone: bad
+      when: '@.status == ''Breach'''
+      confirm: Raise ${@.name}?
+      do:
+      - set: {state: picked, to: '@.name'}

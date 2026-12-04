@@ -1,0 +1,57 @@
+# Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved.
+# banking-risk: this application's own fragment library (Rachana library format).
+# Synthetic demo content.
+rachana: 1.4
+sutra: scenario-histogram-example
+version: 1
+libraries: [banking-risk@1]
+title: {id: '''scenario-histogram'''}
+data:
+  scen:
+    rows:
+    - {pnl: 0, date: '2025-01-10'}
+    - {pnl: -41000, date: '2025-02-11'}
+    - {pnl: 82000, date: '2025-03-12'}
+    - {pnl: -123000, date: '2025-04-13'}
+    - {pnl: 164000, date: '2025-05-14'}
+    - {pnl: -205000, date: '2025-06-15'}
+    - {pnl: 246000, date: '2025-07-16'}
+    - {pnl: -287000, date: '2025-08-17'}
+    - {pnl: 328000, date: '2025-09-18'}
+    - {pnl: -369000, date: '2025-01-10'}
+    - {pnl: 410000, date: '2025-02-11'}
+    - {pnl: -451000, date: '2025-03-12'}
+    - {pnl: 492000, date: '2025-04-13'}
+    - {pnl: -533000, date: '2025-05-14'}
+    - {pnl: 574000, date: '2025-06-15'}
+    - {pnl: -615000, date: '2025-07-16'}
+    - {pnl: 656000, date: '2025-08-17'}
+    - {pnl: -697000, date: '2025-09-18'}
+    - {pnl: 738000, date: '2025-01-10'}
+    - {pnl: -779000, date: '2025-02-11'}
+    - {pnl: 820000, date: '2025-03-12'}
+    - {pnl: -861000, date: '2025-04-13'}
+    - {pnl: 2000, date: '2025-05-14'}
+    - {pnl: -43000, date: '2025-06-15'}
+    - {pnl: 84000, date: '2025-07-16'}
+    - {pnl: -125000, date: '2025-08-17'}
+    - {pnl: 166000, date: '2025-09-18'}
+    - {pnl: -207000, date: '2025-01-10'}
+    - {pnl: 248000, date: '2025-02-11'}
+    - {pnl: -289000, date: '2025-03-12'}
+    - {pnl: 330000, date: '2025-04-13'}
+    - {pnl: -371000, date: '2025-05-14'}
+    - {pnl: 412000, date: '2025-06-15'}
+    - {pnl: -453000, date: '2025-07-16'}
+    - {pnl: 494000, date: '2025-08-17'}
+    - {pnl: -535000, date: '2025-09-18'}
+    - {pnl: 576000, date: '2025-01-10'}
+    - {pnl: -617000, date: '2025-02-11'}
+    - {pnl: 658000, date: '2025-03-12'}
+    - {pnl: -699000, date: '2025-04-13'}
+panels:
+- use: banking-risk/scenario-histogram@1
+  with: {rows: $.scen}
+- use: banking-risk/scenario-histogram@1
+  as: full
+  with: {rows: $.scen, bins: 12, title: 500 scenarios, span: 6}

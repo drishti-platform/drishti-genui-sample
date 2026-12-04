@@ -1,0 +1,35 @@
+# Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved.
+# banking-risk: this application's own fragment library (Rachana library format).
+rachana: 1.4
+fragment: risk-factor-heat-map
+version: 1
+doc:
+  summary: 'Sensitivities to market risk factors as a heat map: factor down, maturity bucket across, the colour the sensitivity.'
+  description: One cell per factor and bucket (for example USD rates by 5 years, EUR credit spread by 1 year), shaded by the sensitivity so the dominant risk factors
+    stand out.
+  category: market-risk
+  tags: [heatmap, sensitivity, risk factor, greeks, delta]
+  use-when: ['The reader asks which risk factors drive the risk. Example question: Which risk factors is the Rates desk most sensitive to?']
+  avoid-when: ['A numeric ladder with exact values is needed: use banking-risk/sensitivity-ladder.', 'Counterparty exposure: use banking-risk/exposure-heat-map.']
+  data:
+    table: rows
+    in-words: 'One row per factor and bucket: the factor, the bucket and the sensitivity.'
+    sample-row: {factor: USD rates, bucket: 5Y, value: -240000}
+  example:
+    use: banking-risk/risk-factor-heat-map@1
+    with: {rows: $.sens}
+  see-also: [banking-risk/sensitivity-ladder, banking-risk/var-contributors]
+  keywords: [risk factor, sensitivity, sensitivities, heat map, delta, pv01, dv01, buckets]
+params:
+  rows:
+    type: table
+    required: true
+    doc: One row per factor and bucket
+    columns:
+      factor: {type: text, doc: 'Down the side: the risk factor'}
+      bucket: {type: text, doc: 'Across the top: the maturity bucket'}
+      value: {type: number, doc: The sensitivity}
+  title: {type: text, default: Risk-factor sensitivities, doc: The panel's title}
+  span: {type: integer, min: 1, max: 12, optional: true, doc: The width in grid columns (1 to 12) on a wide screen}
+panels:
+- {id: heat, kind: chart, type: heatmap, title: arg.title, rows: arg.rows, x: bucket, by: factor, y: value, span: arg.span}

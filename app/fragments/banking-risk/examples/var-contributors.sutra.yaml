@@ -1,0 +1,19 @@
+# Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved.
+# banking-risk: this application's own fragment library (Rachana library format).
+# Synthetic demo content.
+rachana: 1.4
+sutra: var-contributors-example
+version: 1
+libraries: [banking-risk@1]
+title: {id: '''var-contributors'''}
+data:
+  c:
+    rows:
+    - {name: USD 10Y swap, component: 1200000, standalone: 1800000, share: 0.4, desk: Rates, book: Swaps}
+    - {name: EUR 5Y bond, component: 900000, standalone: 1100000, share: 0.3}
+panels:
+- use: banking-risk/var-contributors@1
+  with: {rows: $.c}
+- use: banking-risk/var-contributors@1
+  as: full
+  with: {rows: $.c, title: What makes up VaR, span: 6}

@@ -1,0 +1,18 @@
+# Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved.
+# banking-risk: this application's own fragment library (Rachana library format).
+# Synthetic demo content.
+rachana: 1.4
+sutra: live-desk-monitor-example
+version: 1
+libraries: [banking-risk@1]
+title: {id: '''live-desk-monitor'''}
+data:
+  d:
+    rows:
+    - {desk: Rates, asset_class: Rates, pnl: 640000, var_used: 9800000, limit: 12000000, util: 0.82, status: OK, updated: '09:41:07'}
+panels:
+- use: banking-risk/live-desk-monitor@1
+  with: {rows: $.d}
+- use: banking-risk/live-desk-monitor@1
+  as: full
+  with: {rows: $.d, title: Desk monitor, span: 12}

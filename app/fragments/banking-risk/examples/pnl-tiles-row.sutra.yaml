@@ -1,0 +1,14 @@
+# Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved.
+# banking-risk: this application's own fragment library (Rachana library format).
+# Synthetic demo content.
+rachana: 1.4
+sutra: pnl-tiles-row-example
+version: 1
+libraries: [banking-risk@1]
+title: {id: '''pnl-tiles-row'''}
+panels:
+- use: banking-risk/pnl-tiles-row@1
+  with: {pnl-day: 1250000, pnl-mtd: 9800000, pnl-ytd: 61400000}
+- use: banking-risk/pnl-tiles-row@1
+  as: full
+  with: {pnl-day: -410000, pnl-mtd: 2300000, pnl-ytd: 51000000, fmt: compact}

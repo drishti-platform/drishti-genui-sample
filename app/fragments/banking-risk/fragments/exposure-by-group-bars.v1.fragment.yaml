@@ -1,0 +1,51 @@
+# Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved.
+# banking-risk: this application's own fragment library (Rachana library format).
+rachana: 1.4
+fragment: exposure-by-group-bars
+version: 1
+doc:
+  summary: Exposure split by rating, sector, country or region as ranked bars; a click on a bar raises the group chosen.
+  description: 'One bar per group, ranked by exposure. The grouping is whatever the label column holds: rating bucket, sector, country or region. A click on a bar
+    raises the group chosen, so a page can filter the others by it.'
+  category: counterparty
+  tags: [exposure, concentration, rating, sector, country, bars]
+  use-when: ['The reader asks where counterparty exposure is concentrated. Example question: Show counterparty exposure by rating, sector and country.']
+  avoid-when: ['Two dimensions at once: use banking-risk/exposure-heat-map.', 'One counterparty: use banking-risk/counterparty-card.']
+  data:
+    table: rows
+    in-words: 'One row per group: its label (rating, sector, country, region) and its exposure.'
+    sample-row: {label: BBB, exposure: 540000000}
+  example:
+    use: banking-risk/exposure-by-group-bars@1
+    with: {rows: $.groups}
+  see-also: [banking-risk/exposure-heat-map, banking-risk/exposure-strip, banking-risk/counterparty-table]
+  keywords: [exposure by rating, exposure by sector, exposure by country, concentration, split, breakdown, bars, group]
+params:
+  rows:
+    type: table
+    required: true
+    doc: One row per group
+    columns:
+      label: {type: text, doc: 'The group: a rating, sector, country or region'}
+      exposure: {type: number, doc: The group's exposure}
+  title: {type: text, default: Exposure by group, doc: The panel's title}
+  limit: {type: integer, default: 8, min: 1, max: 50, doc: The most bars drawn}
+  fmt: {type: format, default: compact, doc: How the exposure is written}
+  span: {type: integer, min: 1, max: 12, optional: true, doc: The width in grid columns (1 to 12) on a wide screen}
+emits:
+- name: group
+  payload: {label: text}
+  doc: A bar (a group) was chosen
+panels:
+- id: bars
+  kind: hbar
+  title: arg.title
+  rows: take(sort(arg.rows, @.exposure, true), arg.limit)
+  label: label
+  value: exposure
+  fmt: '%{fmt}'
+  span: arg.span
+  emits:
+  - name: group
+    'on': bar-click
+    payload: {label: '@.label'}

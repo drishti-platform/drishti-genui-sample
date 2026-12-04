@@ -46,7 +46,7 @@ def setup(port: Optional[int] = None) -> None:
     if port:
         CONFIG["port"] = port
     s = Settings.load({})
-    s.libraries = [str(VENDOR / "rachana" / "libraries")]
+    s.libraries = [str(VENDOR / "rachana" / "libraries"), str(ROOT / "app" / "fragments")]     # the vendored libraries and the app's own banking-risk
     s.allowed_libraries = []        # every library found: the vendored ones and banking-risk
     s.data_origins = [public_url()]
     s.host, s.port, s.public_url = CONFIG["host"], int(CONFIG["port"]), public_url()

@@ -1,0 +1,30 @@
+# Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved.
+# banking-risk: this application's own fragment library (Rachana library format).
+rachana: 1.4
+fragment: pnl-tiles-row
+version: 1
+doc:
+  summary: P&L for the day, the month to date and the year to date as three tiles in one row, toned by sign.
+  description: Three metric tiles side by side, each a P&L amount toned green for a gain and red for a loss. Give the three amounts of one selection; nothing is added
+    up here.
+  category: pnl
+  tags: [pnl, profit, loss, tiles, kpi]
+  use-when: ['The reader asks how the firm or a desk did today, this month or this year. Example question: What is our P&L today, month to date and year to date?']
+  avoid-when: ['P&L is ranked by desk: use banking-risk/pnl-by-desk-bars.', 'P&L is explained effect by effect: use banking-risk/pnl-waterfall-bridge.']
+  data:
+    in-words: 'One selection: P&L for the day, month to date and year to date; gains positive.'
+    sample-row: {pnl-day: 1250000, pnl-mtd: 9800000, pnl-ytd: 61400000}
+  example:
+    use: banking-risk/pnl-tiles-row@1
+    with: {pnl-day: 1250000, pnl-mtd: 9800000, pnl-ytd: 61400000}
+  see-also: [banking-risk/pnl-by-desk-bars, banking-risk/pnl-waterfall-bridge, banking-risk/var-es-strip]
+  keywords: [pnl, p&l, profit and loss, today, month to date, year to date, performance, desk result]
+params:
+  pnl-day: {type: number, required: true, doc: P&L of the day; gains positive}
+  pnl-mtd: {type: number, required: true, doc: P&L month to date}
+  pnl-ytd: {type: number, required: true, doc: P&L year to date}
+  fmt: {type: format, default: signed0, doc: How the amounts are written}
+panels:
+- {id: day, kind: metric, label: P&L today, value: arg.pnl-day, fmt: '%{fmt}', tone: sign, unit: USD, span: 4}
+- {id: mtd, kind: metric, label: P&L month to date, value: arg.pnl-mtd, fmt: '%{fmt}', tone: sign, unit: USD, span: 4}
+- {id: ytd, kind: metric, label: P&L year to date, value: arg.pnl-ytd, fmt: '%{fmt}', tone: sign, unit: USD, span: 4}

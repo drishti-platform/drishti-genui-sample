@@ -1,0 +1,30 @@
+# Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved.
+# banking-risk: this application's own fragment library (Rachana library format).
+rachana: 1.4
+fragment: status-alert
+version: 1
+doc:
+  summary: 'A banner that says the state of a limit or a measure in words and takes the tone of its status: Breach, Warning or OK.'
+  description: 'One alert across the screen, shown for the status given: an error for a breach, a warning for a warning, information when all is well. Give the status,
+    a heading and a sentence.'
+  category: limits
+  tags: [alert, status, breach, warning, banner]
+  use-when: ['The page should state in words whether a limit is breached, close or fine. Example question: Are we in breach of any limit today?']
+  avoid-when: ['The condition is a bare true or false with no status word: use core/alert-banner.', 'The text is long: use core/article.']
+  data:
+    in-words: A status word (Breach, Warning or OK), a heading and a sentence.
+    sample-row: {status: Breach, heading: Rates desk is over its VaR limit, text: VaR is 108% of the limit.}
+  example:
+    use: banking-risk/status-alert@1
+    with: {status: Breach, heading: Rates desk is over its VaR limit, text: VaR is 108% of the limit.}
+  see-also: [banking-risk/limit-breach-list, banking-risk/limit-utilisation-gauge, core/alert-banner]
+  keywords: [alert, breach, warning, status, banner, limit status, notice]
+params:
+  status: {type: text, required: true, doc: 'Breach, Warning or OK'}
+  heading: {type: text, required: true, doc: The alert's heading}
+  text: {type: text, required: true, doc: The sentence under the heading}
+  span: {type: integer, min: 1, max: 12, optional: true, doc: The width in grid columns (1 to 12) on a wide screen}
+panels:
+- {id: breach, kind: alert, is: error, when: arg.status == 'Breach', heading: '${arg.heading}', text: '${arg.text}', icon: shield, span: arg.span}
+- {id: warn, kind: alert, is: unavailable, when: arg.status == 'Warning', heading: '${arg.heading}', text: '${arg.text}', icon: bell, span: arg.span}
+- {id: ok, kind: alert, is: info, when: arg.status == 'OK', heading: '${arg.heading}', text: '${arg.text}', icon: check, span: arg.span}

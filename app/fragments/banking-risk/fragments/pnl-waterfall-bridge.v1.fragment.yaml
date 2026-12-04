@@ -1,0 +1,57 @@
+# Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved.
+# banking-risk: this application's own fragment library (Rachana library format).
+rachana: 1.4
+fragment: pnl-waterfall-bridge
+version: 1
+doc:
+  summary: 'A waterfall bridge from one value to another through its effects: P&L attribution or the change in VaR since yesterday.'
+  description: 'Steps in order: an opening total, each effect up or down, and the closing figure. Give one row per step, with the amount and whether the row is a
+    total.'
+  category: pnl
+  tags: [waterfall, bridge, attribution, pnl, var]
+  use-when: ['The reader asks what moved a figure between two dates. Example question: What explains the change in VaR since yesterday?', P&L attribution by effect
+      is wanted.]
+  avoid-when: ['Parts of a whole are compared with no order: use banking-risk/credit-stage-mix.', 'A trend over many days is wanted: use banking-risk/var-trend-limit.']
+  data:
+    table: rows
+    in-words: 'One row per step in order: the effect, its amount and a flag on the totals.'
+    sample-row: {effect: New trades, amount: 420000, total: false}
+  aggregates:
+  - {function: sum, of: rows.amount, in-words: 'the closing bar is the opening total plus the effects, added up by the chart; effects must be additive'}
+  example:
+    use: banking-risk/pnl-waterfall-bridge@1
+    with: {rows: $.steps}
+  see-also: [banking-risk/var-contributors, banking-risk/var-trend-limit, banking-risk/pnl-by-desk-bars]
+  keywords: [bridge, waterfall, attribution, explain, change, walk, var change, pnl explain]
+params:
+  rows:
+    type: table
+    required: true
+    doc: One row per step, in order
+    columns:
+      effect: {type: text, doc: The step's name}
+      amount: {type: number, doc: The step's amount; increases positive}
+      total: {type: boolean, doc: True on a total such as the opening value, optional: true}
+  title: {type: text, default: Bridge, doc: The panel's title}
+  fmt: {type: format, default: compact, doc: How the amounts are written}
+  sum-label: {type: text, default: Close, doc: What the closing bar is called}
+  span: {type: integer, min: 1, max: 12, optional: true, doc: The width in grid columns (1 to 12) on a wide screen}
+emits:
+- name: step
+  payload: {effect: text}
+  doc: A step was chosen
+panels:
+- id: bridge
+  kind: waterfall
+  title: arg.title
+  rows: 'map(arg.rows, {label: @.effect, value: @.amount, total: @.total})'
+  label: label
+  value: value
+  total: total
+  sum: arg.sum-label
+  fmt: '%{fmt}'
+  span: arg.span
+  emits:
+  - name: step
+    'on': point-click
+    payload: {effect: '@.label'}

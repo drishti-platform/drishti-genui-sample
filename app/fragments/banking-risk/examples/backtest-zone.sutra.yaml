@@ -1,0 +1,31 @@
+# Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved.
+# banking-risk: this application's own fragment library (Rachana library format).
+# Synthetic demo content.
+rachana: 1.4
+sutra: backtest-zone-example
+version: 1
+libraries: [banking-risk@1]
+title: {id: '''backtest-zone'''}
+data:
+  days:
+    rows:
+    - {date: '2026-11-01', pnl: -400000, var: 3000000}
+    - {date: '2026-11-02', pnl: 800000, var: 3000000}
+    - {date: '2026-11-03', pnl: -1200000, var: 3000000}
+    - {date: '2026-11-04', pnl: 1600000, var: 3000000}
+    - {date: '2026-11-05', pnl: -2000000, var: 3000000}
+    - {date: '2026-11-06', pnl: 2400000, var: 3000000}
+    - {date: '2026-11-07', pnl: -2800000, var: 3000000}
+    - {date: '2026-11-08', pnl: 3200000, var: 3000000}
+    - {date: '2026-11-09', pnl: -3600000, var: 3000000}
+    - {date: '2026-11-10', pnl: 4000000, var: 3000000}
+    - {date: '2026-11-11', pnl: -4400000, var: 3000000}
+    - {date: '2026-11-12', pnl: 4800000, var: 3000000}
+    - {date: '2026-11-13', pnl: -5200000, var: 3000000}
+    - {date: '2026-11-14', pnl: 5600000, var: 3000000}
+panels:
+- use: banking-risk/backtest-zone@1
+  with: {rows: $.days}
+- use: banking-risk/backtest-zone@1
+  as: full
+  with: {rows: $.days, span: 4}

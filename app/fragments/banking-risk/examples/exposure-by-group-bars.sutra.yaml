@@ -1,0 +1,20 @@
+# Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved.
+# banking-risk: this application's own fragment library (Rachana library format).
+# Synthetic demo content.
+rachana: 1.4
+sutra: exposure-by-group-bars-example
+version: 1
+libraries: [banking-risk@1]
+title: {id: '''exposure-by-group-bars'''}
+data:
+  groups:
+    rows:
+    - {label: AA, exposure: 410000000}
+    - {label: A, exposure: 880000000}
+    - {label: BBB, exposure: 540000000}
+panels:
+- use: banking-risk/exposure-by-group-bars@1
+  with: {rows: $.groups}
+- use: banking-risk/exposure-by-group-bars@1
+  as: full
+  with: {rows: $.groups, title: Exposure by rating, limit: 5, span: 4}

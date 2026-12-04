@@ -1,0 +1,42 @@
+# Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved.
+# banking-risk: this application's own fragment library (Rachana library format).
+rachana: 1.4
+fragment: var-by-desk-bars
+version: 1
+doc:
+  summary: VaR and expected shortfall by desk as paired bars, one pair per desk.
+  description: 'A bar chart with a group per desk and two bars each: VaR 99% and ES 97.5%. Give one row per desk. VaR and ES are risk measures that do not add across
+    desks, so no total is drawn.'
+  category: market-risk
+  tags: [var, es, desk, bars, comparison]
+  use-when: ['The reader compares desks by value at risk. Example question: Which desk has the highest VaR and ES?']
+  avoid-when: ['Each desk is read against its limit: use banking-risk/limit-utilisation-table.', 'P&L by desk is wanted: use banking-risk/pnl-by-desk-bars.']
+  data:
+    table: rows
+    in-words: 'One row per desk: desk name, VaR 99% and ES 97.5%.'
+    sample-row: {desk: Rates, var99: 9800000, es975: 12800000}
+  example:
+    use: banking-risk/var-by-desk-bars@1
+    with: {rows: $.desks}
+  see-also: [banking-risk/limit-utilisation-table, banking-risk/pnl-by-desk-bars, banking-risk/var-es-strip]
+  keywords: [var by desk, desk, expected shortfall, es, bars, compare desks, value at risk]
+params:
+  rows:
+    type: table
+    required: true
+    doc: One row per desk
+    columns:
+      desk: {type: text, doc: The desk}
+      var99: {type: number, doc: VaR 99% 1d}
+      es975: {type: number, doc: ES 97.5% 1d}
+  title: {type: text, default: VaR and ES by desk, doc: The panel's title}
+  span: {type: integer, min: 1, max: 12, optional: true, doc: The width in grid columns (1 to 12) on a wide screen}
+panels:
+- id: bars
+  kind: chart
+  type: bar
+  title: arg.title
+  rows: 'map(arg.rows, {desk: @.desk, VaR: @.var99, ES: @.es975})'
+  x: desk
+  y: [VaR, ES]
+  span: arg.span

@@ -1,0 +1,19 @@
+# Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved.
+# banking-risk: this application's own fragment library (Rachana library format).
+# Synthetic demo content.
+rachana: 1.4
+sutra: desk-tabs-example
+version: 1
+libraries: [banking-risk@1]
+title: {id: '''desk-tabs'''}
+data:
+  desks:
+    rows:
+    - {desk: Rates, var99: 9800000, limit: 12000000, util: 0.82, status: OK, var_change: -120000, pnl: 640000}
+    - {desk: FX, var99: 5400000, limit: 5000000, util: 1.08, status: Breach, var_change: 90000, pnl: -220000}
+panels:
+- use: banking-risk/desk-tabs@1
+  with: {rows: $.desks}
+- use: banking-risk/desk-tabs@1
+  as: full
+  with: {rows: $.desks, title: Desk by desk, span: 12}

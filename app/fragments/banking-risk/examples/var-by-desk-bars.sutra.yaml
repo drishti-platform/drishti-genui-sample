@@ -1,0 +1,20 @@
+# Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved.
+# banking-risk: this application's own fragment library (Rachana library format).
+# Synthetic demo content.
+rachana: 1.4
+sutra: var-by-desk-bars-example
+version: 1
+libraries: [banking-risk@1]
+title: {id: '''var-by-desk-bars'''}
+data:
+  desks:
+    rows:
+    - {desk: Rates, var99: 9800000, es975: 12800000}
+    - {desk: FX, var99: 5400000, es975: 7100000}
+    - {desk: Credit, var99: 7700000, es975: 9900000}
+panels:
+- use: banking-risk/var-by-desk-bars@1
+  with: {rows: $.desks}
+- use: banking-risk/var-by-desk-bars@1
+  as: full
+  with: {rows: $.desks, title: Desk risk, span: 6}

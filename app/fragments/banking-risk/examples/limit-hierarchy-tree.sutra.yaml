@@ -1,0 +1,20 @@
+# Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved.
+# banking-risk: this application's own fragment library (Rachana library format).
+# Synthetic demo content.
+rachana: 1.4
+sutra: limit-hierarchy-tree-example
+version: 1
+libraries: [banking-risk@1]
+title: {id: '''limit-hierarchy-tree'''}
+data:
+  nodes:
+    rows:
+    - {id: firm, parent: '', name: Firm, level: Firm, var99: 18400000, limit: 25000000, util: 0.74, status: OK}
+    - {id: 'desk:Rates', parent: firm, name: Rates, level: Desk, var99: 9800000, limit: 12000000, util: 0.82, status: OK}
+    - {id: 'desk:FX', parent: firm, name: FX, level: Desk, var99: 5400000, limit: 5000000, util: 1.08, status: Breach}
+panels:
+- use: banking-risk/limit-hierarchy-tree@1
+  with: {rows: $.nodes}
+- use: banking-risk/limit-hierarchy-tree@1
+  as: full
+  with: {rows: $.nodes, title: 'Limits: firm, desk, book', span: 12}

@@ -1,0 +1,43 @@
+# Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved.
+# banking-risk: this application's own fragment library (Rachana library format).
+rachana: 1.4
+fragment: counterparty-card
+version: 1
+doc:
+  summary: 'A counterparty at a glance: rating, country, sector, exposure, PFE, collateral, limit and the share used.'
+  description: A sheet of the counterparty's key figures with a status chip. Give the counterparty as a record with the fields you have; missing fields are left blank.
+  category: counterparty
+  tags: [counterparty, card, rating, exposure, limit]
+  use-when: ['The reader looks at one counterparty. Example question: Counterparty 360 for ACME Bank.']
+  avoid-when: ['Many counterparties: use banking-risk/counterparty-table.', 'Exposure through time: use banking-risk/pfe-profile.']
+  data:
+    table: counterparty
+    in-words: 'One counterparty: name, rating, country, sector, exposure, PFE, collateral, limit, share used, status.'
+    sample-row: {name: ACME Bank, rating: A, country: United States, sector: Banks, exposure: 820000000, pfe: 1300000000, collateral: 410000000, limit: 1500000000,
+      util: 0.87, status: Warning}
+  example:
+    use: banking-risk/counterparty-card@1
+    with: {counterparty: $.cp}
+  see-also: [banking-risk/pfe-profile, banking-risk/collateral-summary, banking-risk/news-list]
+  keywords: [counterparty, card, '360', name, rating, country, sector, exposure, limit used, profile]
+params:
+  counterparty: {type: 'record{name: text, rating: text, country: text, sector: text, exposure: number, pfe: number, collateral: number, limit: number, util: number,
+      status: text}', required: true, doc: 'The counterparty: name and, as you have them, rating, country, sector, exposure, pfe, collateral, limit, util (share of
+      limit used, 1.0 is the limit) and status'}
+  span: {type: integer, min: 1, max: 12, optional: true, doc: The width in grid columns (1 to 12) on a wide screen}
+panels:
+- id: card
+  kind: kv
+  title: ${arg.counterparty.name}
+  rows: arg.counterparty
+  span: arg.span
+  columns:
+  - {label: Rating, bind: '@.rating'}
+  - {label: Country, bind: '@.country'}
+  - {label: Sector, bind: '@.sector'}
+  - {label: Exposure, bind: '@.exposure', fmt: amount0}
+  - {label: PFE, bind: '@.pfe', fmt: amount0}
+  - {label: Collateral, bind: '@.collateral', fmt: amount0}
+  - {label: Limit, bind: '@.limit', fmt: amount0}
+  - {label: Limit used, bind: '@.util', fmt: pct0}
+  - {label: Status, bind: '@.status', tone: status}

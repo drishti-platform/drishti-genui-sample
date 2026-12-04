@@ -1,0 +1,30 @@
+# Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved.
+# banking-risk: this application's own fragment library (Rachana library format).
+rachana: 1.4
+fragment: explain-note
+version: 1
+doc:
+  summary: 'A written explanation of a figure: a heading as an alert when the figure moved, then the explanation text as prose.'
+  description: 'Shows the explanation the backend wrote from the figures: the headline as an alert (shown while a change flag is set) and the text as a paragraph
+    under it. Use it beside the bridge and the contributors.'
+  category: market-risk
+  tags: [explain, commentary, prose, alert, why]
+  use-when: ['The reader asks why a figure moved and wants it in words. Example question: Why did the Rates desk VaR jump yesterday?']
+  avoid-when: ['A long Markdown document: use core/article.', 'A bare status banner: use banking-risk/status-alert.']
+  data:
+    in-words: A headline, the explanation text and whether the figure moved up.
+    sample-row: {headline: VaR rose 12% on new trades, text: New swaps added 0.9m., moved: true}
+  example:
+    use: banking-risk/explain-note@1
+    with: {headline: VaR rose 12% on new trades, text: New swaps added 0.9m to the desk's VaR.}
+  see-also: [banking-risk/pnl-waterfall-bridge, banking-risk/var-contributors, core/article]
+  keywords: [explain, why, commentary, explanation, narrative, jump, moved, reason]
+params:
+  headline: {type: text, required: true, doc: The one-line headline}
+  text: {type: text, required: true, dynamic: true, doc: 'The explanation, a few sentences'}
+  moved: {type: boolean, default: true, doc: Whether the headline is shown as an alert (the figure moved)}
+  detail: {type: text, default: '', doc: A line under the alert's heading}
+  span: {type: integer, min: 1, max: 12, optional: true, doc: The width in grid columns (1 to 12) on a wide screen}
+panels:
+- {id: headline, kind: alert, is: unavailable, when: arg.moved, heading: '${arg.headline}', text: '${arg.detail}', icon: alert-triangle, span: 12}
+- {id: why, kind: prose, text: '${arg.text}', toc: false, span: arg.span}

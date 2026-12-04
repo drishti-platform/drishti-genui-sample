@@ -1,0 +1,14 @@
+# Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved.
+# banking-risk: this application's own fragment library (Rachana library format).
+# Synthetic demo content.
+rachana: 1.4
+sutra: status-alert-example
+version: 1
+libraries: [banking-risk@1]
+title: {id: '''status-alert'''}
+panels:
+- use: banking-risk/status-alert@1
+  with: {status: Breach, heading: Rates desk is over its VaR limit, text: VaR is 108% of the limit.}
+- use: banking-risk/status-alert@1
+  as: full
+  with: {status: Warning, heading: FX desk is close to its limit, text: VaR is 91% of the limit., span: 12}

@@ -1,0 +1,53 @@
+# Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved.
+# banking-risk: this application's own fragment library (Rachana library format).
+rachana: 1.4
+fragment: live-desk-monitor
+version: 1
+doc:
+  summary: 'A live table of desks: P&L, VaR in use, limit, share used and status, updated as changes arrive.'
+  description: One row per desk, kept by desk name, repainting as updates stream in. Status is a chip; the updated column shows when the row last changed.
+  category: market-risk
+  tags: [live, intraday, monitor, desks, streaming]
+  use-when: ['The reader watches P&L and limit use as it changes during the day. Example question: Monitor intraday P&L and limits live.']
+  avoid-when: ['A static end-of-day view: use banking-risk/limit-utilisation-table.', 'Trades rather than desks: use banking-risk/trade-table.']
+  data:
+    table: rows
+    in-words: 'One row per desk: desk, asset class, P&L, VaR in use, limit, share used, status and the update time.'
+    sample-row: {desk: Rates, asset_class: Rates, pnl: 640000, var_used: 9800000, limit: 12000000, util: 0.82, status: OK, updated: '09:41:07'}
+  example:
+    use: banking-risk/live-desk-monitor@1
+    with: {rows: $.d}
+  see-also: [banking-risk/limit-utilisation-table, banking-risk/trade-table]
+  keywords: [live, intraday, streaming, real time, monitor, desks, ticking]
+params:
+  rows:
+    type: table
+    required: true
+    doc: One row per desk, live
+    columns:
+      desk: {type: text, doc: 'The desk, the row''s key'}
+      asset_class: {type: text, doc: The asset class}
+      pnl: {type: number, doc: P&L so far today}
+      var_used: {type: number, doc: VaR in use}
+      limit: {type: number, doc: The desk's limit}
+      util: {type: number, doc: 'Share used, 1.0 is the limit'}
+      status: {type: text, doc: 'OK, Warning or Breach'}
+      updated: {type: text, doc: When the row last changed}
+    live: ok
+  title: {type: text, default: 'Desks, live', doc: The panel's title}
+  span: {type: integer, min: 1, max: 12, optional: true, doc: The width in grid columns (1 to 12) on a wide screen}
+panels:
+- id: monitor
+  kind: table
+  title: arg.title
+  rows: arg.rows
+  span: arg.span
+  columns:
+  - {label: Desk, bind: '@.desk'}
+  - {label: Asset class, bind: '@.asset_class'}
+  - {label: P&L, bind: '@.pnl', fmt: signed0, tone: sign}
+  - {label: VaR in use, bind: '@.var_used', fmt: amount0}
+  - {label: Limit, bind: '@.limit', fmt: amount0}
+  - {label: Used, bind: '@.util', fmt: pct0}
+  - {label: Status, bind: '@.status', tone: status}
+  - {label: Updated, bind: '@.updated'}

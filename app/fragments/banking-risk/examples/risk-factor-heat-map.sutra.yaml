@@ -1,0 +1,26 @@
+# Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved.
+# banking-risk: this application's own fragment library (Rachana library format).
+# Synthetic demo content.
+rachana: 1.4
+sutra: risk-factor-heat-map-example
+version: 1
+libraries: [banking-risk@1]
+title: {id: '''risk-factor-heat-map'''}
+data:
+  sens:
+    rows:
+    - {factor: USD rates, bucket: 1Y, value: 31000}
+    - {factor: USD rates, bucket: 5Y, value: -62000}
+    - {factor: USD rates, bucket: 10Y, value: 93000}
+    - {factor: EUR rates, bucket: 1Y, value: -124000}
+    - {factor: EUR rates, bucket: 5Y, value: 155000}
+    - {factor: EUR rates, bucket: 10Y, value: -186000}
+    - {factor: FX EURUSD, bucket: 1Y, value: 217000}
+    - {factor: FX EURUSD, bucket: 5Y, value: -248000}
+    - {factor: FX EURUSD, bucket: 10Y, value: 279000}
+panels:
+- use: banking-risk/risk-factor-heat-map@1
+  with: {rows: $.sens}
+- use: banking-risk/risk-factor-heat-map@1
+  as: full
+  with: {rows: $.sens, title: Rates sensitivities, span: 6}

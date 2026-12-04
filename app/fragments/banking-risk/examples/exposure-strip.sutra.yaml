@@ -1,0 +1,14 @@
+# Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved.
+# banking-risk: this application's own fragment library (Rachana library format).
+# Synthetic demo content.
+rachana: 1.4
+sutra: exposure-strip-example
+version: 1
+libraries: [banking-risk@1]
+title: {id: '''exposure-strip'''}
+panels:
+- use: banking-risk/exposure-strip@1
+  with: {exposure: 4200000000, pfe: 6800000000, collateral: 1900000000, top5-share: 0.38}
+- use: banking-risk/exposure-strip@1
+  as: full
+  with: {exposure: 3100000000, pfe: 5200000000, collateral: 2400000000, top5-share: 0.52}

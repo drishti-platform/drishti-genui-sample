@@ -1,0 +1,14 @@
+# Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved.
+# banking-risk: this application's own fragment library (Rachana library format).
+# Synthetic demo content.
+rachana: 1.4
+sutra: lcr-gauge-example
+version: 1
+libraries: [banking-risk@1]
+title: {id: '''lcr-gauge'''}
+panels:
+- use: banking-risk/lcr-gauge@1
+  with: {hqla: 184000000000, net-outflows: 141000000000}
+- use: banking-risk/lcr-gauge@1
+  as: full
+  with: {hqla: 120000000000, net-outflows: 131000000000, floor: 1.0, fmt: amount0}

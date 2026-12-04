@@ -1,0 +1,40 @@
+# Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved.
+# banking-risk: this application's own fragment library (Rachana library format).
+rachana: 1.4
+fragment: limit-hierarchy-tree
+version: 1
+doc:
+  summary: Limits as a tree - firm, desk, book - that opens level by level, each node with its VaR, limit, share used and status.
+  description: A drill from the firm to its desks to its books. Rows carry their id and their parent's id; the tree opens the first level and the reader opens the
+    rest. Statuses are toned.
+  category: limits
+  tags: [tree, hierarchy, drill, limits, firm desk book]
+  use-when: ['The reader wants to drill from firm to desk to book and see where a limit is used. Example question: Drill down the limit hierarchy from firm to book.']
+  avoid-when: ['A flat list of limits: use banking-risk/limit-utilisation-table.', 'Rows have no parent links: use core/drill-table.']
+  data:
+    table: rows
+    in-words: 'One row per node: id, parent id (blank for the root), name, level, VaR, limit, share used, status.'
+    sample-row: {id: 'desk:Rates', parent: firm, name: Rates, level: Desk, var99: 9800000, limit: 12000000, util: 0.82, status: OK}
+  example:
+    use: banking-risk/limit-hierarchy-tree@1
+    with: {rows: $.nodes}
+  see-also: [banking-risk/limit-utilisation-table, banking-risk/limit-breach-list, banking-risk/desk-tabs]
+  keywords: [hierarchy, tree, drill, firm, desk, book, limit tree, drill down]
+params:
+  rows:
+    type: table
+    required: true
+    doc: One row per node
+    columns:
+      id: {type: text, doc: The node's id}
+      parent: {type: text, doc: The parent's id; blank for the root}
+      name: {type: text, doc: The node's name}
+      level: {type: text, doc: 'Firm, Desk or Book'}
+      var99: {type: number, doc: VaR in use}
+      limit: {type: number, doc: The limit}
+      util: {type: number, doc: 'Share used, 1.0 is the limit'}
+      status: {type: text, doc: 'OK, Warning or Breach'}
+  title: {type: text, default: Limit hierarchy, doc: The panel's title}
+  span: {type: integer, min: 1, max: 12, optional: true, doc: The width in grid columns (1 to 12) on a wide screen}
+panels:
+- {id: tree, kind: tree, title: arg.title, rows: arg.rows, node: id, parent: parent, label: name, mode: grid, open: 1, span: arg.span}

@@ -1,0 +1,38 @@
+# Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved.
+# banking-risk: this application's own fragment library (Rachana library format).
+rachana: 1.4
+fragment: sensitivity-ladder
+version: 1
+doc:
+  summary: 'Sensitivities as a table of numbers: a row per risk factor, a column per bucket, with a heat shade and totals.'
+  description: A pivot with the factors down the side and the buckets across, the sensitivity in each cell, shaded by size, with row and column totals. Use it when
+    the exact numbers matter. The totals add the sensitivities, which are additive across buckets of one factor.
+  category: market-risk
+  tags: [pivot, sensitivity, ladder, risk factor, buckets]
+  use-when: ['The reader wants the sensitivity numbers by factor and bucket. Example question: Give me the delta ladder by risk factor and maturity.']
+  avoid-when: ['A quick visual of the hot spots is enough: use banking-risk/risk-factor-heat-map.']
+  data:
+    table: rows
+    in-words: 'One row per factor and bucket: factor, bucket and sensitivity.'
+    sample-row: {factor: USD rates, bucket: 5Y, value: -240000}
+  aggregates:
+  - {function: sum, of: rows.value, in-words: row and column totals add the sensitivities; only additive sensitivities (deltas) may be added}
+  example:
+    use: banking-risk/sensitivity-ladder@1
+    with: {rows: $.sens}
+  see-also: [banking-risk/risk-factor-heat-map, banking-risk/var-contributors]
+  keywords: [ladder, sensitivity ladder, delta ladder, pivot, buckets, totals, dv01, risk factors]
+params:
+  rows:
+    type: table
+    required: true
+    doc: One row per factor and bucket
+    columns:
+      factor: {type: text, doc: The risk factor}
+      bucket: {type: text, doc: The maturity bucket}
+      value: {type: number, doc: The sensitivity}
+  title: {type: text, default: Sensitivity ladder, doc: The panel's title}
+  fmt: {type: format, default: compact, doc: How the sensitivities are written}
+  span: {type: integer, min: 1, max: 12, optional: true, doc: The width in grid columns (1 to 12) on a wide screen}
+panels:
+- {id: ladder, kind: pivot, title: arg.title, rows: arg.rows, by: factor, across: bucket, value: value, agg: sum, heat: true, totals: true, fmt: '%{fmt}', span: arg.span}

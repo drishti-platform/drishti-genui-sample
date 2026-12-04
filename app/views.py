@@ -662,3 +662,6 @@ class BankHost(DataHost):
         with self._lock:                               # the table's rows are this request's rows
             t.source = lambda rows=rows: rows
             return super()._page(t, q)
+
+
+from . import genomics  # noqa: E402,F401  (registers the genomics views; at the end because it uses this module's decorator)

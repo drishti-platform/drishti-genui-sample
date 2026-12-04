@@ -92,13 +92,19 @@ class Tools:
         res = self.call("search_fragments", {"query": ask, "tables": tables, "limit": 10}, why=f"find a fragment for: {ask}")
         results = res.get("results", [])
         skipped, pick, rank = [], None, 0
+        results = prefer_domain(results, d.level, bool(entry), over or {}, record)
         for i, r in enumerate(results, 1):
-            if r["level"] != d.level:
+            if float(r["level"] or 0) > float(d.level):          # levels add: a Sutra uses fragments of its own level and below (Rachana 2.11.17)
                 skipped.append(f"{r['id']} (written for Rachana {r['level']}; this Sutra is {d.level})")
                 continue
-            if entry and r.get("fit", {}).get("coverage", 0) < 1.0:
+            if entry and not covered(r, over or {}, record):
                 skipped.append(f"{r['id']} (its parameters are not all covered by the columns of {view})")
                 continue
+            if on:                                            # the screen wires an event of the fragment: one that has no such event cannot serve
+                have = {x.get("name") for x in (self.get(r["id"]).get("emits") or [])}
+                if not set(on) <= have:
+                    skipped.append(f"{r['id']} (it has no event {', '.join(sorted(set(on) - have))} to wire)")
+                    continue
             pick, rank = r, i
             break
         if pick is None:
@@ -114,6 +120,9 @@ class Tools:
                 use["with"][k] = v
             else:
                 left.append(k)
+        if entry and record:
+            for k in record_params(pick["id"]):                 # a parameter that takes a whole record gets the entry's record
+                use["with"][k] = f"$.{entry}"
         if on:
             use["on"] = on
         if any(x.get("use") == use["use"] for x in d.panels):          # a fragment used again in one Sutra needs its own name for its panel ids
@@ -131,6 +140,49 @@ class Tools:
 
     def get(self, fid: str) -> dict:
         return self.call("get_fragment", {"id": fid, "include_source": False, "include_example": False}, why=f"read the interface of {fid}")
+
+
+DOMAIN_LIBRARIES = ("market-risk", "credit-risk", "liquidity", "regulatory", "treasury")   # the Rachana domain libraries; banking-risk is this app's incubator
+CLOSE = 0.88                                                                               # a domain fragment this close to the best score is preferred
+
+
+def prefer_domain(results: list[dict], level: str, with_table: bool, over: dict, record: bool) -> list[dict]:
+    """The domain libraries are the home of what they cover; banking-risk is where this app tries things first. Among the fragments that fit
+    (written at the Sutra's level or below, every parameter covered), a domain library's fragment whose score is within CLOSE of the best fit's is
+    taken before banking-risk's. A fragment of banking-risk wins when no domain fragment is that close: it covers the need alone."""
+    def fits(r: dict) -> bool:
+        return float(r["level"] or 0) <= float(level) and (not with_table or covered(r, over, record))
+    ok = [r for r in results if fits(r)]
+    if not ok:
+        return results
+    best = max(r["score"] for r in ok)
+    near = [r for r in ok if r["id"].split("/")[0] in DOMAIN_LIBRARIES and r["score"] >= CLOSE * best]
+    if not near or ok[0]["id"].split("/")[0] in DOMAIN_LIBRARIES:
+        return results
+    first = max(near, key=lambda r: r["score"])
+    return [first] + [r for r in results if r is not first]
+
+
+def record_params(fid: str) -> list[str]:
+    """The parameters of a fragment that take a whole record (``record{...}``), which the catalogue's fit does not count."""
+    from rachana_genui import catalogue as kit_catalogue
+    from rachana_genui.settings import settings
+    e = kit_catalogue.load(settings().libraries).find(fid)
+    return [n for n, p in (e.params if e else {}).items() if isinstance(p, dict) and str(p.get("type", "")).startswith("record")]
+
+
+def covered(r: dict, over: dict, record: bool = False) -> bool:
+    """Whether the columns of the entry cover the fragment's required parameters, the layout's own values (``over``: a trait, a label) counting as given;
+    a record entry covers a parameter that takes a whole record."""
+    fit = r.get("fit") or {}
+    shape = r.get("shape") or {}
+    if record and record_params(r["id"]):
+        return True
+    if fit.get("coverage", 0) >= 1.0:
+        return True
+    tables_ok = all((fit.get("tables", {}).get(n) or {}).get("coverage", 0) >= 1.0 for n, t in (shape.get("tables") or {}).items() if t.get("required"))
+    values_ok = all(n in fit.get("values", {}) or n in over for n, v in (shape.get("values") or {}).items() if v.get("required"))
+    return bool(shape) and tables_ok and values_ok and bool(fit.get("tables") or fit.get("values"))
 
 
 def summarize(name: str, out: dict) -> str:
@@ -190,6 +242,9 @@ def extract(q: str, example_id: Optional[str] = None) -> Params:
         p.status = "Breach"
     elif re.search(r"\bwarning", t):
         p.status = "Warning"
+    m = re.search(r"\b(onc-1|onc-2|card-1)\b", t)
+    if m:
+        p.cohort = m.group(1).upper()
     m = re.search(r"\btop\s+(\d+)", t)
     if m:
         p.top = int(m.group(1))

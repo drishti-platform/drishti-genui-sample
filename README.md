@@ -21,10 +21,16 @@ again. A click on a bar sets a control the same way (cross-filtering). Rows neve
 
 ## Run
 
+You need Python 3.10 or later with the packages of `requirements.txt` (fastapi, uvicorn, pyyaml, jsonschema, jinja2) in the Python you run it with; the app never
+installs anything. The libraries it paints with are vendored, so there is no build step and no network use.
+
 ```bash
-pip install -r requirements.txt     # fastapi, uvicorn, pyyaml, jsonschema, jinja2 (already there? skip it)
+pip install -r requirements.txt     # into the Python of your choice (already there? skip it)
 python run.py                       # http://127.0.0.1:8765/     --port 9000, --host, --compiler v8|browser|auto
 ```
+
+On Windows use `py -3.13 run.py`. Open the printed address, sign in (next section) and click an example. A line `mini-racer not installed ... falling back to the browser
+check` at start is normal: the page then compiles the Sutra itself (see "Where the compiler runs"). Stop with Ctrl-C.
 
 Settings are in `config.yaml` (product name, host, port, the mock business date, the seed, `compiler.server`); `GENUI_APP_PORT`,
 `GENUI_APP_HOST`, `GENUI_APP_AS_OF`, `GENUI_APP_COMPILER_SERVER` override them. The product name and every name on the page come from the config.
@@ -182,10 +188,14 @@ A trade id, a counterparty, a desk, a book, a legal entity, a limit, a gene or a
 2. **The link map** `GET /rdp/data/links` (named in the base document) says where a kind opens: the kit's `register_link` with the pattern of `config.yaml` `links.entity`
    (default `{base}/e/{kind}/{id}`), `ETag` (the version hash), `Cache-Control: private, max-age=300`, `304` on `If-None-Match`; `{base}` is the origin the reader used.
 3. **Without Drishti** every kind opens the app's own detail page `/e/<kind>/<id>`: the record from the mock data.
-4. **With Drishti**: set `drishti.data_protocol` in `config.yaml` (or `GENUI_APP_DRISHTI_DATA_PROTOCOL`) to the Drishti Data Protocol base. The server reads `{base}/links`, Drishti's own
-   link map (cached, revalidated with its ETag), and `GET /api/links` hands the page that map restricted to the kinds this host declares. The page resolves a link with Drishti's map first and this
-   app's map second, so each kind opens where Drishti says (a kind Drishti has no page for stays on the detail page). The app writes none of Drishti's address patterns. A map belongs to its
-   host (two maps are never merged into one document, PROTOCOL 4.1), so the merge is per kind in the resolver. If Drishti's `/links` is not available the sample pages are used and the cause is logged once.
+4. **With Drishti**: set `drishti.data_protocol` in `config.yaml` (or `GENUI_APP_DRISHTI_DATA_PROTOCOL`) to the Drishti Data Protocol base, `http://<drishti-server>:<port>/api/v1/rdp`
+   (the server's API port, not the console's). The server reads `{base}/links`, Drishti's own link map for an anonymous reader (cached, revalidated with its ETag), and `GET /api/links`
+   hands the page that map restricted to the kinds this host declares. Where a record opens is then Drishti's decision: on the Drishti server the one setting is
+   `drishti.links.entity` (default `{base}/v/{kind}/{id}`) over `drishti.links.base`, the console's address as other machines reach it (never `localhost` or `0.0.0.0`; see the
+   Drishti CONFIGURATION guide, "Entity links"). The page resolves a link with Drishti's map first and this app's map second, so each kind opens where Drishti says (a kind Drishti
+   has no page for stays on the detail page). The app writes none of Drishti's address patterns. A map belongs to its host (two maps are never merged into one document, PROTOCOL
+   4.1), so the merge is per kind in the resolver. If the map is not available (Drishti is down, or signs in readers who send no token) the sample's pages are used and the cause is
+   logged once. A person who follows a link to Drishti signs in on Drishti's own page and returns to the record; no token is ever put in an address.
 5. **In the page** `<rachana-view>` holds the resolver for its data host's map; `static/host.js` only adds Drishti's map as `view.linkResolver` and also feeds the sample's own map, so a
    board of inline rows (which carries no `ref`) resolves any link value it holds. A guard test fails on a `/v/` pattern or an `http` URL in app code.
 

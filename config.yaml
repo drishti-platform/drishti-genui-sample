@@ -29,7 +29,7 @@ auth:
 drishti:
   # The Drishti Data Protocol base (a reference host). Empty: no Drishti, every entity link opens this app's own detail page (/e/<kind>/<id>).
   # When set, the app reads {base}/links (Drishti's own link map) and links the kinds Drishti has pages for to Drishti, at the addresses
-  # Drishti publishes; it writes none of Drishti's address patterns. Example form: <scheme>://<drishti-host>:<port>/rdp/v1. A Drishti
+  # Drishti publishes; it writes none of Drishti's address patterns. Form: <scheme>://<drishti-server>:<port>/api/v1/rdp. A Drishti
   # that does not answer /links yet is logged and the sample pages are used.
   data_protocol: ""
   timeout_seconds: 3

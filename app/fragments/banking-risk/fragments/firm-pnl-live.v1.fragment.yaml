@@ -1,0 +1,41 @@
+# Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved.
+# banking-risk: this application's own fragment library (Rachana library format).
+rachana: 1.4
+fragment: firm-pnl-live
+version: 1
+doc:
+  summary: 'The firm''s P&L as it updates: the total with its last change, the trades booked, the best and the worst desk.'
+  description: 'Four figures that follow a live record of the firm: P&L (toned by its sign, with the last change beside it), trades booked, the best desk and the
+    worst desk. Give the firm''s live record.'
+  category: pnl
+  tags: [live, pnl, firm, total, headline]
+  use-when: ['The reader watches the firm''s P&L move. Example question: Show live P&L by desk with the firm total updating.']
+  avoid-when: ['P&L month and year to date: use banking-risk/pnl-tiles-row.']
+  data:
+    in-words: 'One live record of the firm: P&L, its last change, the trades booked and the best and worst desk.'
+    sample-row: {pnl: 1250000, day-change: 14000, trades: 83, best-desk: Rates, worst-desk: Credit}
+  example:
+    use: banking-risk/firm-pnl-live@1
+    with: {pnl: 1250000, day-change: 14000, trades: 83, best-desk: Rates, worst-desk: Credit}
+  see-also: [banking-risk/live-desk-pnl-bars, banking-risk/pnl-tiles-row]
+  questions: [Show live P&L with the firm total updating., 'What is the firm P&L right now?']
+  combines-with:
+  - {fragment: banking-risk/live-desk-pnl-bars, how: the desks behind the total}
+  keywords: [live, pnl, firm total, updating, best desk, worst desk, headline]
+params:
+  pnl: {type: number, required: true, doc: 'The firm''s P&L today, gains positive'}
+  day-change: {type: number, optional: true, doc: 'The last change, written beside the total'}
+  trades: {type: integer, optional: true, doc: The trades booked today}
+  best-desk: {type: text, optional: true, doc: The desk with the highest P&L}
+  worst-desk: {type: text, optional: true, doc: The desk with the lowest P&L}
+  title: {type: text, default: Firm P&L, doc: What the total is called}
+  span: {type: integer, min: 1, max: 12, optional: true, doc: The width in grid columns (1 to 12) on a wide screen}
+panels:
+- {id: total, kind: metric, label: arg.title, value: arg.pnl, fmt: signed0, tone: sign, delta: arg.day-change, deltaFmt: signed0, unit: USD, span: arg.span, title: ' '}
+- id: facts
+  kind: status
+  fields:
+  - {label: Trades booked, bind: arg.trades, fmt: amount0}
+  - {label: Best desk, bind: arg.best-desk, tone: ok}
+  - {label: Worst desk, bind: arg.worst-desk, tone: bad}
+  title: ' '

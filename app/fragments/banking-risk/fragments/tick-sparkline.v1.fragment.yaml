@@ -1,0 +1,39 @@
+# Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved.
+# banking-risk: this application's own fragment library (Rachana library format).
+rachana: 1.4
+fragment: tick-sparkline
+version: 1
+doc:
+  summary: A small line of the last ticks of one symbol, extending as new ticks arrive.
+  description: 'A line over the recent ticks (time and price) of the symbol the reader follows: new points are added on the right as they arrive and the oldest leave.
+    Give a live table of ticks already narrowed to one symbol.'
+  category: market-data
+  tags: [live, sparkline, ticks, line, prices]
+  use-when: ['The reader follows the last prices of a symbol as a line. Example question: line of the recent ticks of the selected symbol as a sparkline.']
+  avoid-when: ['A long history of closes: use core/series-line.', 'Many symbols at once: use banking-risk/live-price-table.']
+  data:
+    table: rows
+    in-words: 'One row per tick of one symbol: the time and the price, oldest first by time.'
+    sample-row: {t: '09:31:12', price: 1.0852}
+  example:
+    use: banking-risk/tick-sparkline@1
+    with: {rows: $.k}
+  see-also: [banking-risk/live-price-table, core/series-line]
+  questions: [Show the recent ticks of the selected symbol as a line., A sparkline of the last prices.]
+  combines-with:
+  - {fragment: banking-risk/live-price-table, how: all the symbols beside it}
+  keywords: [sparkline, ticks, recent prices, line, live, selected symbol, follow]
+params:
+  rows:
+    type: table
+    required: true
+    doc: One row per tick
+    columns:
+      t: {type: text, doc: The time of the tick}
+      price: {type: number, doc: The price}
+    live: ok
+  title: {type: text, default: Recent ticks, doc: The panel's title}
+  fmt: {type: format, default: price4, doc: How a price is written}
+  span: {type: integer, min: 1, max: 12, optional: true, doc: The width in grid columns (1 to 12) on a wide screen}
+panels:
+- {id: line, kind: line, title: arg.title, rows: arg.rows, x: t, y: price, fmt: '%{fmt}', span: arg.span}

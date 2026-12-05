@@ -18,6 +18,7 @@ from typing import Any, Optional
 
 import yaml
 
+from .config import CONFIG
 from . import compiler, mcp, mcpclient, mockdata as md, recipes
 from .recipes import BY_ID, EXAMPLES, Params
 from .sutra import Draft
@@ -67,9 +68,15 @@ class Tools:
         events = compiler.drain_events()
         self.trace.append({"n": len(self.trace) + 1, "kind": "tool", "tool": name, "why": why, "request": req, "response": out, "ms": ms,
                            "summary": summarize(name, out)})
+        cached = any(ev["where"] == "cache" for ev in events)
+        if cached:
+            self.trace[-1]["cached"] = True
+            self.trace[-1]["summary"] = f"{self.trace[-1]['summary']} (cached)"
         for ev in events:                              # the page compiled for check_sutra (compiler.server = browser): in the trace
-            self.trace.append({"n": len(self.trace) + 1, "kind": "compile", "where": ev["where"], "fn": ev["fn"], "ms": ev["ms"],
-                               "text": f"the page compiled on the vendored Rachana bundle ({ev['fn']}, {ev['ms']} ms) and posted the verdict back"})
+            text = (f"check_sutra cached: this exact Sutra, on this Rachana build and these libraries, was compiled before; the stored verdict was reused in "
+                    f"{ev['ms']} ms (the data is read fresh when the board paints)" if ev["where"] == "cache" else
+                    f"the page compiled on the vendored Rachana bundle ({ev['fn']}, {ev['ms']} ms) and posted the verdict back")
+            self.trace.append({"n": len(self.trace) + 1, "kind": "compile", "where": ev["where"], "fn": ev["fn"], "ms": ev["ms"], "text": text})
         return out
 
     def shape(self, view: str) -> dict:
@@ -356,11 +363,29 @@ def _answer(question: str, session_id: str, example_id: Optional[str] = None) ->
             return {"ok": False, "error": str(e), "trace": tools.trace, "example": ex.id}
 
 
+def prewarm() -> dict:
+    """Compile and check every gallery example once, as a click on it would, without publishing: the compiled results are kept (compiler.py), so the
+    first real click is a cache hit. Server V8 only (the browser fallback has no page to compile on at start-up). Returns what it did."""
+    t0, done, failed = time.perf_counter(), 0, []
+    if compiler.effective() != "v8" or not (CONFIG["compiler"].get("cache") or {}).get("enabled", True):
+        return {"done": 0, "skipped": True}
+    for ex in EXAMPLES:
+        try:
+            with _LOCK:
+                out = _build(Tools(), ex, extract(ex.question, ex.id), {"no_slip": True}, ex.question, False, dry=True)
+            done += bool(out.get("ok"))
+            if not out.get("ok"):
+                failed.append(ex.id)
+        except Exception as e:  # noqa: BLE001 - a pre-warm never stops the app
+            failed.append(f"{ex.id}: {e}")
+    return {"done": done, "failed": failed, "ms": round((time.perf_counter() - t0) * 1000)}
+
+
 def _plain(q: str) -> str:
     return " ".join(w for w in re.findall(r"[a-z0-9&]+", q.lower()) if w not in STOP)[:80]
 
 
-def _build(tools: Tools, ex, params: Params, sess: dict, question: str, refined: bool) -> dict:
+def _build(tools: Tools, ex, params: Params, sess: dict, question: str, refined: bool, dry: bool = False) -> dict:
     p = params
     # 1. what data is there?
     tools.say("First I look at what data I may read: names, columns and types, never rows.")
@@ -413,6 +438,8 @@ def _build(tools: Tools, ex, params: Params, sess: dict, question: str, refined:
         text = new
     if not verdict or not verdict.get("ok"):
         return {"ok": False, "error": "the Sutra did not pass the check", "trace": tools.trace, "sutra": text, "example": ex.id}
+    if dry:                                                  # the pre-warm: compiled and checked (so the result is kept), nothing published
+        return {"ok": True, "dry": True, "example": ex.id}
     # 4. publish with table SOURCES: the page reads rows from the backend
     base = mcp.public_url() + mcp.DATA_BASE
     sources = {n: {"protocol": base, "table": n} for n in verdict["plan"]["tables"]}

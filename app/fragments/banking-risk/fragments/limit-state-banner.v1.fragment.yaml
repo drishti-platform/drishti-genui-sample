@@ -1,0 +1,38 @@
+# Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved.
+# banking-risk: this application's own fragment library (Rachana library format).
+rachana: 1.4
+fragment: limit-state-banner
+version: 1
+doc:
+  summary: 'A banner that follows the state of all limits: red in breach, amber when near, green otherwise, with the latest alert.'
+  description: 'One banner of three: it shows the headline sentence under a heading that names how many limits are in breach or near their limit. Give the live summary
+    record of the limits.'
+  category: limits
+  tags: [live, limits, banner, alert, status]
+  use-when: ['The reader needs the limits'' state in words at the top of a screen. Example question: banner that says the state of the limits in words and follows
+      the status.']
+  avoid-when: ['One fixed statement: use banking-risk/status-alert.']
+  data:
+    in-words: 'One live record: how many limits are in breach and near the limit, and the headline sentence.'
+    sample-row: {breaches: 1, warnings: 2, headline: '1 limit in breach. Credit VaR rose to Breach at 101 percent of its limit (09:31:12).'}
+  example:
+    use: banking-risk/limit-state-banner@1
+    with: {breaches: 1, warnings: 2, headline: 1 limit in breach.}
+  see-also: [banking-risk/live-limit-table, banking-risk/live-alert-list, banking-risk/status-alert]
+  questions: [Say the state of the limits in words and follow the status., Alert me when a limit changes status.]
+  combines-with:
+  - {fragment: banking-risk/live-limit-table, how: the limits behind the banner}
+  - {fragment: banking-risk/live-alert-list, how: the alerts raised}
+  keywords: [banner, limits, state, words, follows, status, breach, warning, live]
+params:
+  breaches: {type: integer, required: true, doc: The limits in breach}
+  warnings: {type: integer, required: true, doc: The limits near their limit}
+  headline: {type: text, required: true, dynamic: true, doc: 'The sentence under the heading, with the latest alert'}
+  span: {type: integer, min: 1, max: 12, optional: true, doc: The width in grid columns (1 to 12) on a wide screen}
+panels:
+- {id: breach, kind: alert, is: error, when: arg.breaches > 0, heading: '${arg.breaches} in breach, ${arg.warnings} near the limit', text: '${arg.headline}', icon: shield,
+  span: arg.span}
+- {id: warn, kind: alert, is: unavailable, when: arg.breaches == 0 && arg.warnings > 0, heading: '${arg.warnings} near the limit', text: '${arg.headline}', icon: bell,
+  span: arg.span}
+- {id: ok, kind: alert, is: info, when: arg.breaches == 0 && arg.warnings == 0, heading: All limits are within their thresholds, text: '${arg.headline}', icon: check,
+  span: arg.span}

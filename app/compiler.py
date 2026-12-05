@@ -15,12 +15,13 @@ from __future__ import annotations
 import hashlib
 import json
 import queue
+from collections import OrderedDict
 import threading
 import time
 import uuid
 from typing import Any, Optional
 
-from .config import CONFIG, VENDOR
+from .config import CONFIG, ELEMENTS_VERSION, VENDOR
 
 MODES = ("v8", "browser", "auto")
 BUNDLE_DIR = VENDOR / "rachana" / "js" / "bundle"
@@ -40,29 +41,53 @@ _timing: dict = {"start_ms": None, "warm_ms": None}
 class SharedV8:
     """ONE V8 isolate for the whole process, loaded at start-up and warmed with a first compile (the bundle's first call is the slow one),
     then shared by every thread under a lock: a compile is some tens of milliseconds, so the lock costs far less than an isolate (and its
-    1-2 s start) per worker thread. The same two methods the kit's checker asks of an engine."""
+    1-2 s start) per worker thread. The same two methods the kit's checker asks of an engine.
 
-    def __init__(self, rachana: Any) -> None:
+    It also reuses compiled Sutras. The compile of a Sutra is a pure function of its text, its file name, the language level, the Rachana
+    build and the fragment libraries it reads, so the verdict (problems and plan) is kept under the SHA-256 of exactly those parts, in an LRU of
+    ``compiler.cache.max_entries``. A change to any part is a different key: the old entry is never found again and ages out. Only the compile
+    is kept: the data a board shows is read from the data host on every view and is never in the cache."""
+
+    def __init__(self, rachana: Any, max_entries: int = 256, enabled: bool = True) -> None:
         self._r = rachana
         self._lock = threading.Lock()
-        self._memo: dict[str, dict] = {}
+        self._memo: "OrderedDict[str, dict]" = OrderedDict()
+        self.max_entries, self.enabled = max(1, int(max_entries)), bool(enabled)
+        self.hits = self.misses = 0
+        self.salt = hashlib.sha256((str(rachana.version()) + json.dumps(rachana.levels(), sort_keys=True) + ELEMENTS_VERSION).encode()).hexdigest()
 
-    def check(self, sutra: str, file: str = "board.sutra.yaml", level: Optional[str] = None, files: Optional[dict] = None) -> dict:
-        """A compile is deterministic in (Sutra, file, level, libraries), so a repeat of the same check (a re-asked question, a republished
-        board) answers from a small memory instead of compiling every fragment of the libraries again."""
-        h = hashlib.sha1()
+    def key(self, sutra: str, file: str, level: Optional[str], files: Optional[dict]) -> str:
+        h = hashlib.sha256(self.salt.encode())
         for part in (sutra, file, level or ""):
             h.update(part.encode("utf-8", "replace") + b"\0")
         for k in sorted(files or {}):
-            h.update(k.encode() + b"\0" + files[k].encode("utf-8", "replace") + b"\0")
-        key = h.hexdigest()
+            h.update(k.encode() + b"\0" + hashlib.sha256(files[k].encode("utf-8", "replace")).digest())
+        return h.hexdigest()
+
+    def check(self, sutra: str, file: str = "board.sutra.yaml", level: Optional[str] = None, files: Optional[dict] = None) -> dict:
+        t0 = time.perf_counter()
+        key = self.key(sutra, file, level, files) if self.enabled else ""
         with self._lock:
-            hit = self._memo.get(key)
-            if hit is None:
-                hit = self._memo[key] = self._r.check(sutra, file, level, files)
-                while len(self._memo) > 64:
-                    self._memo.pop(next(iter(self._memo)))
+            hit = self._memo.get(key) if self.enabled else None
+            if hit is not None:
+                self._memo.move_to_end(key)
+                self.hits += 1
+                _events().append({"fn": "check", "ms": round((time.perf_counter() - t0) * 1000, 1), "where": "cache"})
+            else:
+                self.misses += 1
+                hit = self._r.check(sutra, file, level, files)
+                if self.enabled:
+                    self._memo[key] = hit
+                    while len(self._memo) > self.max_entries:
+                        self._memo.popitem(last=False)
         return json.loads(json.dumps(hit))
+
+    def stats(self) -> dict:
+        return {"enabled": self.enabled, "entries": len(self._memo), "max_entries": self.max_entries, "hits": self.hits, "misses": self.misses}
+
+    def clear(self) -> None:
+        with self._lock:
+            self._memo.clear()
 
     def doc_lint(self, *a: Any, **kw: Any) -> list:
         with self._lock:
@@ -184,7 +209,8 @@ def configure(mode: str, quiet: bool = False) -> dict:
                 try:
                     from drishti_rachana.engine import Rachana
                     t0 = time.perf_counter()
-                    _v8 = SharedV8(Rachana(bundle_dir=BUNDLE_DIR))
+                    c = CONFIG["compiler"].get("cache") or {}
+                    _v8 = SharedV8(Rachana(bundle_dir=BUNDLE_DIR), c.get("max_entries", 256), c.get("enabled", True))
                     t1 = time.perf_counter()
                     _v8.check(WARM_SUTRA, "warm-up.sutra.yaml", "1.4")          # warm: the first compile pays the isolate's one-time costs
                     _timing.update(start_ms=round((t1 - t0) * 1000), warm_ms=round((time.perf_counter() - t1) * 1000))
@@ -217,4 +243,5 @@ def status() -> dict:
     eff = effective()
     return {"requested": _requested, "effective": eff, "v8_available": v8_available(), "browser_pages": BROKER.count(),
             "v8_start_ms": _timing["start_ms"], "v8_warm_ms": _timing["warm_ms"],
+            "cache": _v8.stats() if _v8 is not None else None,
             "note": _v8_error or ("" if eff == "v8" else "the full compile check runs in the page on the vendored bundle"), "modes": list(MODES)}

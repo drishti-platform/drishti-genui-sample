@@ -1,0 +1,65 @@
+# Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved.
+# banking-risk: this application's own fragment library (Rachana library format).
+rachana: 1.4
+fragment: live-trade-blotter
+version: 1
+doc:
+  summary: 'A live trade blotter: new trades arrive on top and flash, and each trade''s status changes in place.'
+  description: 'A live window of trades kept by trade id: a new trade is added at the top, a changed status updates its cell, the oldest trades leave, and only the
+    rows that changed are repainted. Give a live table of trades; the columns are fixed.'
+  category: trading
+  tags: [live, trades, blotter, streaming, ticking]
+  use-when: ['The reader watches trades arrive and change status as they happen. Example question: Show me a live trade blotter with new trades streaming in.']
+  avoid-when: ['A fixed list of trades with search: use banking-risk/trade-table.', 'Desks rather than trades: use banking-risk/live-desk-monitor.']
+  data:
+    table: rows
+    in-words: 'One row per trade: id, time, desk, product, counterparty, side, notional, price, currency and status; new rows arrive, existing rows change.'
+    sample-row: {trade_id: T-100356, time: '09:31:12', desk: Rates, product: IRS, counterparty: ACME Bank, side: Buy, notional: 25000000, price: 98.4, ccy: USD, status: New}
+  example:
+    use: banking-risk/live-trade-blotter@1
+    with: {rows: $.t}
+  see-also: [banking-risk/trade-table, finance/live-blotter]
+  questions: [Show me a live trade blotter with new trades streaming in., Watch trades arrive and change status.]
+  combines-with:
+  - {fragment: banking-risk/live-desk-pnl-table, how: the desks the trades belong to}
+  keywords: [live, blotter, trades, streaming, new trades, ticking, real time, booked, confirmed]
+params:
+  rows:
+    type: table
+    required: true
+    doc: One row per trade, live
+    columns:
+      trade_id: {type: text, doc: 'The trade id, the row''s key'}
+      time: {type: text, doc: 'When the trade arrived, the order newest first'}
+      desk: {type: text, doc: The desk}
+      product: {type: text, doc: The product}
+      counterparty: {type: text, doc: The counterparty}
+      side: {type: text, doc: Buy or Sell}
+      notional: {type: number, doc: The notional}
+      price: {type: number, doc: The price}
+      ccy: {type: text, doc: The currency}
+      status: {type: text, doc: 'New, Booked or Confirmed'}
+    live: ok
+  title: {type: text, default: 'Trades, newest first', doc: The panel's title}
+  window: {type: integer, default: 60, min: 1, max: 500, doc: The trades followed at a time}
+  span: {type: integer, min: 1, max: 12, optional: true, doc: The width in grid columns (1 to 12) on a wide screen}
+panels:
+- id: blotter
+  kind: live
+  title: arg.title
+  rows: arg.rows
+  sort: time desc
+  top: true
+  window: arg.window
+  span: arg.span
+  columns:
+  - {label: Time, bind: '@.time'}
+  - {label: Trade, bind: '@.trade_id'}
+  - {label: Desk, bind: '@.desk'}
+  - {label: Product, bind: '@.product'}
+  - {label: Counterparty, bind: '@.counterparty'}
+  - {label: Side, bind: '@.side'}
+  - {label: Notional, bind: '@.notional', fmt: amount0}
+  - {label: Price, bind: '@.price', fmt: price2}
+  - {label: Ccy, bind: '@.ccy'}
+  - {label: Status, bind: '@.status', tone: status}

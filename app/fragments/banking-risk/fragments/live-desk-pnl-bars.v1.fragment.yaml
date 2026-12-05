@@ -1,0 +1,42 @@
+# Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved.
+# banking-risk: this application's own fragment library (Rachana library format).
+rachana: 1.4
+fragment: live-desk-pnl-bars
+version: 1
+doc:
+  summary: Live bars of P&L by desk, ranked, redrawn as the desks' P&L moves.
+  description: One bar per desk ranked from the highest P&L, gains and losses toned by sign. Give a live table of desks.
+  category: pnl
+  tags: [live, pnl, desks, bars, ranking]
+  use-when: ['The reader watches which desks make and lose money, ranked, as it moves. Example question: live bars of P&L by desk ranked.']
+  avoid-when: ['A static end-of-day ranking: use banking-risk/pnl-by-desk-bars.']
+  data:
+    table: rows
+    in-words: 'One row per desk: desk and P&L.'
+    sample-row: {desk: Rates, asset_class: Rates, pnl: 640000, day_change: 12000, trades: 17, updated: '09:31:12'}
+  example:
+    use: banking-risk/live-desk-pnl-bars@1
+    with: {rows: $.d}
+  see-also: [banking-risk/live-desk-pnl-table, banking-risk/pnl-by-desk-bars]
+  questions: [Show live P&L by desk ranked as bars., 'Which desks are making and losing money right now?']
+  combines-with:
+  - {fragment: banking-risk/live-desk-pnl-table, how: the figures under the bars}
+  keywords: [live, pnl, by desk, bars, ranked, updating, winners, losers]
+params:
+  rows:
+    type: table
+    required: true
+    doc: One row per desk, live
+    columns:
+      desk: {type: text, doc: 'The desk, the row''s key'}
+      asset_class: {type: text, doc: The asset class}
+      pnl: {type: number, doc: 'P&L today, gains positive'}
+      day_change: {type: number, doc: The last change}
+      trades: {type: integer, doc: Trades booked today}
+      updated: {type: text, doc: When the row last changed}
+    live: ok
+  title: {type: text, default: P&L by desk, doc: The panel's title}
+  fmt: {type: format, default: signed0, doc: How the P&L is written}
+  span: {type: integer, min: 1, max: 12, optional: true, doc: The width in grid columns (1 to 12) on a wide screen}
+panels:
+- {id: bars, kind: hbar, title: arg.title, rows: 'sort(arg.rows, @.pnl, true)', label: desk, value: pnl, tone: sign, fmt: '%{fmt}', span: arg.span}

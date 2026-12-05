@@ -1,0 +1,19 @@
+# Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved.
+# banking-risk: this application's own fragment library (Rachana library format).
+# Synthetic demo content.
+rachana: 1.4
+sutra: live-trade-blotter-example
+version: 1
+libraries: [banking-risk@1]
+title: {id: '''live-trade-blotter'''}
+data:
+  t:
+    table: live_trades
+    key: [trade_id]
+    live: true
+panels:
+- use: banking-risk/live-trade-blotter@1
+  with: {rows: $.t}
+- use: banking-risk/live-trade-blotter@1
+  as: full
+  with: {rows: $.t, title: Desk trades, window: 40, span: 12}

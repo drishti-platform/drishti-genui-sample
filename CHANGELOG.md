@@ -1,0 +1,17 @@
+# Changelog
+
+## 1.1.0
+
+- **Ticking data.** A seeded, deterministic generator and a ticker (`app/ticks.py`, `ticks:` in `config.yaml`) feed nine live tables of the mock Data
+  Protocol host; five new gallery examples (live blotter, FX and rates prices, P&L by desk, limit alerts, order book) use them through the standard live
+  mechanism (`live: true` data entries, keyed patches), with nine new `banking-risk` fragments (`tools/br_spec_d.py`). `describe_data`, the MCP
+  instructions and the live agent's prompt expose the live sources.
+- **One shared, warm V8 engine** loaded and warmed at start-up, shared by every thread (a lock), instead of a cold first compile; the page preloads its
+  compiler for the browser fallback.
+- **Compiled Sutras are reused** (SHA-256 of Sutra, Rachana build, level, libraries; LRU; pre-warmed gallery); the trace shows `check_sutra ... (cached)`.
+  Data is never cached.
+- The kit's catalogue is loaded once per run instead of on every tool call.
+
+## 1.0.0
+
+- The first release: mock MCP, mock agent, configurable live agent, the ladder of examples, the library, entity links, sign-in.

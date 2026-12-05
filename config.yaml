@@ -12,6 +12,16 @@ as_of: "2026-12-03"        # the mock business date (fixed, so every run answers
 seed: 20261203
 compiler:
   server: v8             # v8 | browser | auto: where check_sutra (the mock MCP) compiles a Sutra; the browser always compiles what it paints
+  cache:                 # compiled Sutras are reused: key = SHA-256 of Sutra text + Rachana build + level + the fragment libraries read (data is never cached)
+    enabled: true
+    max_entries: 256     # an LRU of this many compiled Sutras
+    prewarm: true        # at start-up compile the gallery examples in the background (server V8 only), so a first click is a cache hit
+ticks:                   # ticking data of the mock Data Protocol host (README: "Live data")
+  enabled: true          # false: the live tables keep their opening rows and do not tick
+  ticks_per_second: 5    # how often the generator steps (0.1 to 50); every step changes some rows of some tables
+  seed_offset: 31        # the generator's seed is seed + this: the same seed and rate replay the same ticks
+  trades_window: 40      # trades kept in the live blotter (older ones leave by key)
+  alerts_window: 30      # alerts kept in the alert list
 ui:
   default_theme: terminal   # the theme a browser starts with (terminal, light, wallstreet, blue, green, crimson, crimson-dark, terminal-green, terminal-crimson, terminal-blue)
 auth:

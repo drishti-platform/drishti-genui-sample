@@ -1,0 +1,19 @@
+# Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved.
+# banking-risk: this application's own fragment library (Rachana library format).
+# Synthetic demo content.
+rachana: 1.4
+sutra: live-desk-pnl-table-example
+version: 1
+libraries: [banking-risk@1]
+title: {id: '''live-desk-pnl-table'''}
+data:
+  d:
+    table: live_pnl_desks
+    key: [desk]
+    live: true
+panels:
+- use: banking-risk/live-desk-pnl-table@1
+  with: {rows: $.d}
+- use: banking-risk/live-desk-pnl-table@1
+  as: full
+  with: {rows: $.d, title: Desks, span: 12}

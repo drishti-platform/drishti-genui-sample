@@ -23,7 +23,11 @@ def load() -> dict:
     dr = cfg.get("drishti") or {}
     cfg["drishti"] = {"data_protocol": os.environ.get("GENUI_APP_DRISHTI_DATA_PROTOCOL", dr.get("data_protocol") or ""),
                       "timeout_seconds": float(dr.get("timeout_seconds", 3)), "cache_seconds": float(dr.get("cache_seconds", 60))}
-    cfg["compiler"] = {"server": os.environ.get("GENUI_APP_COMPILER_SERVER", comp.get("server", "v8"))}
+    cache = {"enabled": True, "max_entries": 256, "prewarm": True, **(comp.get("cache") or {})}
+    if os.environ.get("GENUI_APP_COMPILER_PREWARM") is not None:
+        cache["prewarm"] = os.environ["GENUI_APP_COMPILER_PREWARM"].lower() in ("1", "true", "yes")
+    cfg["compiler"] = {"server": os.environ.get("GENUI_APP_COMPILER_SERVER", comp.get("server", "v8")), "cache": cache}
+    cfg["ticks"] = dict(cfg.get("ticks") or {})
     cfg["agent"] = str(cfg.get("agent") or "mock")
     cfg["model"] = {"provider": "mock", **(cfg.get("model") or {})}
     cfg["mcp"] = {"mode": "builtin", "url": "", "headers": {}, "timeout": 30, "allowed_tools": [], "data_origins": [], **(cfg.get("mcp") or {})}

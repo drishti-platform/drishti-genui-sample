@@ -13,6 +13,7 @@ import sys
 import time
 from typing import Any, Optional
 
+from . import __version__
 from .config import CONFIG, ROOT, VENDOR, public_url as config_public_url
 
 for p in (VENDOR / "rachana" / "kit", VENDOR / "rachana" / "python"):
@@ -24,7 +25,7 @@ from rachana_genui.backends import standalone  # noqa: E402
 from rachana_genui.base import definition  # noqa: E402
 from rachana_genui.settings import Settings, use as use_settings  # noqa: E402
 
-from . import entities, views  # noqa: E402
+from . import entities, ticks, views  # noqa: E402
 from . import compiler  # noqa: E402
 
 TOOLS = ("search_fragments", "get_fragment", "describe_data", "check_sutra", "publish_ui")
@@ -108,6 +109,15 @@ def register_tables() -> None:
         standalone.register_table(name, [{"name": n, "type": "text" if t == "string" else "number"} for n, t in cols], title, title,
                                   {"protocol": public_url() + DATA_BASE, "table": name}, ref=entities.refs_for(name, [n for n, _ in cols]))
         standalone._TABLES[name]["live"] = True
+    for name, (cols, key, title) in ticks.TABLES.items():
+        words = (f"{title}. TICKING: this table changes while the reader watches (about {views.HOST_TICKS} a second). Use it as a live data entry: "
+                 f"{{table: {name}, live: true, key: [{', '.join(key)}]}}, with a fragment whose table parameter says `live: ok`. The page follows the "
+                 f"changes by key and repaints only the rows that changed; you never see or send rows.")
+        standalone.register_table(name, [{"name": n, "type": "text" if t == "string" else "number"} for n, t in cols], words, title,
+                                  {"protocol": public_url() + DATA_BASE, "table": name}, ref=entities.refs_for(name, [n for n, _ in cols]))
+        standalone._TABLES[name]["live"] = True
+        standalone._TABLES[name]["key"] = key
+        standalone._TABLES[name]["ticks_per_second"] = views.HOST_TICKS
 
 
 def domain_of(table: str, column: str) -> list[str]:
@@ -164,8 +174,9 @@ def handle_rpc(msg: Any) -> Optional[dict]:
     notification = "id" not in msg
     if method == "initialize":
         res = {"protocolVersion": PROTOCOL_VERSION, "capabilities": {"tools": {"listChanged": False}},
-               "serverInfo": {"name": "genui-sample-mcp", "version": "1.0.0", "title": CONFIG["product"] + " (mock MCP)"},
-               "instructions": "Five tools: describe_data, search_fragments, get_fragment, check_sutra, publish_ui. All data is synthetic."}
+               "serverInfo": {"name": "genui-sample-mcp", "version": __version__, "title": CONFIG["product"] + " (mock MCP)"},
+               "instructions": "Five tools: describe_data, search_fragments, get_fragment, check_sutra, publish_ui. All data is synthetic. "
+                               "describe_data marks the ticking tables with live: true and their key: a live board names them as {table, live: true, key}."}
     elif method == "ping":
         res = {}
     elif method == "tools/list":

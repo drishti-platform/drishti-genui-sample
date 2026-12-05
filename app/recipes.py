@@ -23,6 +23,7 @@ RATINGS = ["AAA", "AA", "A", "BBB", "BB", "B"]
 SECTORS = sorted({c[4] for c in md.COUNTERPARTIES})
 COUNTRIES = sorted({c[2] for c in md.COUNTERPARTIES})
 REGIONS = ["EMEA", "AMER", "APAC"]
+INSTRUMENT_NAMES = list(__import__('app.ticks', fromlist=['INSTRUMENTS']).INSTRUMENTS)
 CPTY_NAMES = [c[0] for c in md.COUNTERPARTIES]
 
 
@@ -243,6 +244,61 @@ def r_live(b) -> Draft:
     return d
 
 
+# ---- 9b. ticking data (live tables of app/ticks.py): five examples, simple to rich ----------------------------------------------------------------
+def r_tick_blotter(b) -> Draft:
+    p = b.p
+    d = Draft("live-trade-blotter", "Live trade blotter", "New trades streaming in, newest first, moving from New to Booked to Confirmed.",
+              "A live blotter: the backend books trades continuously and streams them by key; a new trade arrives on top and flashes, a status change updates its cell in place.")
+    d.control("desk", "Desk", DESK_NAMES, p.desk or ALL, "desk")
+    d.entry("trades", "live_trades", d.where(), key=["trade_id"], live=True)
+    b.part(d, "live trade blotter with new trades on top and statuses that change", "trades", over={"title": "Trades, newest first"}, span=12)
+    return d
+
+
+def r_tick_prices(b) -> Draft:
+    p = b.p
+    d = Draft("live-prices", "Live FX and rates prices", "Ticking FX and rates prices with up and down colour and a line of the selected pair.",
+              "Prices tick in place with their change coloured up or down; choose a symbol to follow its last prices as a line (the sparkline).")
+    d.control("kind", "Market", ["FX", "Rates"], p.asset_class if p.asset_class in ("FX", "Rates") else ALL, "kind")
+    d.control("pair", "Follow", list(INSTRUMENT_NAMES), "EURUSD", "symbol", with_all=False)
+    d.entry("prices", "live_prices", d.where(skip=("pair",)), key=["symbol"], live=True)
+    d.entry("ticks", "live_price_ticks", "@.symbol == (ctl.pair ?? 'EURUSD')", key=["tick_id"], live=True)
+    b.part(d, "live FX and rates prices ticking up and down with change and quotes", "prices", over={"title": "Prices, live"}, span=7)
+    b.part(d, "line of the recent ticks of the selected symbol as a sparkline", "ticks", over={"title": "Last prices of the selected symbol"}, span=5)
+    return d
+
+
+def r_tick_pnl(b) -> Draft:
+    d = Draft("live-pnl", "Live P&L by desk", "P&L by desk with the firm total, updating as trades are booked.",
+              "The firm total and each desk's P&L update continuously; bars rank the desks and flash as they move.")
+    d.entry("total", "live_pnl_total", record=True, key=["id"], live=True)
+    d.entry("desks", "live_pnl_desks", key=["desk"], live=True)
+    b.part(d, "firm P&L headline figure with the best and worst desk", "total", record=True, over={"title": "Firm P&L"}, span=4)
+    b.part(d, "live bars of P&L by desk ranked", "desks", over={"title": "P&L by desk"}, span=8)
+    b.part(d, "live table of desks with P&L, change and trades", "desks", over={"title": "Desks, live"}, span=12)
+    return d
+
+
+def r_tick_limits(b) -> Draft:
+    d = Draft("live-limit-alerts", "Live limit utilisation and alerts", "Limit use that crosses its thresholds, with a banner and an alert list.",
+              "Limits drift against their thresholds: a banner follows the worst status, the table shows each limit's use, and every change of status raises an alert at the top of the list.")
+    d.entry("sum", "live_limit_summary", record=True, key=["id"], live=True)
+    d.entry("limits", "live_limits", key=["limit_id"], live=True)
+    d.entry("alerts", "live_alerts", key=["alert_id"], live=True)
+    b.part(d, "banner that says the state of the limits in words and follows the status", "sum", record=True, span=12)
+    b.part(d, "live table of limits with used, limit, share used and status", "limits", over={"title": "Limits, live"}, span=7)
+    b.part(d, "live list of alerts newest first with the status change", "alerts", over={"title": "Alerts, newest first"}, span=5)
+    return d
+
+
+def r_tick_depth(b) -> Draft:
+    d = Draft("live-order-book", "Live order book", "Market depth of UST 10Y: bid and ask sizes by price level, ticking.",
+              "An order book ladder: the best bid, best ask and spread above, ten levels each side, sizes changing as orders arrive.")
+    d.entry("book", "live_depth", key=["level"], live=True)
+    b.part(d, "order book price ladder with bid and ask sizes and the spread", "book", over={"title": "UST 10Y depth"}, span=6)
+    return d
+
+
 # ---- 10. a full page: why did the VaR jump? (1.4) ----------------------------------------------------------------------------------------------------------------
 def r_explain(b) -> Draft:
     p = b.p
@@ -433,6 +489,21 @@ EXAMPLES: list[Example] = [
     Example("intraday-monitor", 9, "Live monitor", "Monitor intraday P&L and limits live", "Streaming desk monitor with status chips and filters.",
             [r"!\bintraday\b", r"\blive\b", r"\bmonitor", r"\breal.?time\b"], r_live, ["intraday_firm", "intraday_desks", "intraday_curve"],
             refine=["Only breaches", "Only FX"]),
+    Example("live-trade-blotter", 9, "Ticking: a trade blotter", "Show me a live trade blotter with new trades streaming in",
+            "New trades arrive on top and flash; statuses move New, Booked, Confirmed in place.", [r"!\bblotter\b", r"\btrades? (streaming|arriv)", r"\bnew trades\b", r"\bstreaming\b"],
+            r_tick_blotter, ["live_trades"], refine=["Only Rates", "Only FX"]),
+    Example("live-prices", 9, "Ticking: FX and rates prices", "Show live FX and rates prices ticking up and down",
+            "Prices tick with up and down colour; a line follows the selected symbol.", [r"!\bprices?\b", r"\bfx and rates\b", r"\bticking\b", r"\bquotes?\b"],
+            r_tick_prices, ["live_prices", "live_price_ticks"], refine=["Only rates", "Only FX"]),
+    Example("live-pnl", 9, "Ticking: P&L by desk", "Show live P&L by desk with the firm total updating",
+            "The firm total, ranked desk bars and a desk table, all updating.", [r"!\blive p&l\b", r"\bp&l by desk\b.*\blive\b", r"\bfirm total\b", r"\bupdating\b"],
+            r_tick_pnl, ["live_pnl_total", "live_pnl_desks"]),
+    Example("live-limit-alerts", 9, "Ticking: limit alerts", "Alert me when limits cross their thresholds, live",
+            "A status banner, limit use against thresholds and an alert list that grows as limits change status.", [r"!\balert me\b", r"!\bthresholds?\b", r"\blimit utili[sz]ation\b.*\blive\b", r"\bcross"],
+            r_tick_limits, ["live_limit_summary", "live_limits", "live_alerts"]),
+    Example("live-order-book", 9, "Ticking: an order book", "Show the live order book depth for the 10 year Treasury",
+            "A price ladder with bid and ask sizes, best bid, best ask and spread, ticking.", [r"!\border book\b", r"!\bmarket depth\b", r"\bdepth\b", r"\bladder\b"],
+            r_tick_depth, ["live_depth"], bonus=True),
     Example("var-explain", 10, "A full explain page", "Why did the Rates desk VaR jump yesterday?", "Bridge, contributors, scenarios, risk factors, trades and a written explanation.",
             [r"!\bwhy\b", r"!\bjump", r"\bexplain", r"\bdrop\b", r"\bwhat drove\b", r"\bchanged?\b"], r_explain,
             ["firm_kpi", "var_explain", "var_bridge", "var_contributors", "scenario_pnl", "risk_factor_sens", "trade_events", "var_trend"],

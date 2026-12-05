@@ -24,6 +24,7 @@ ROOT = HERE.parent
 sys.path.insert(0, str(HERE))
 import br_spec_a  # noqa: E402,F401
 import br_spec_b  # noqa: E402,F401
+import br_spec_d  # noqa: E402,F401
 from br_spec_c import EXTRA  # noqa: E402
 from br_spec_a import FRAGMENTS  # noqa: E402
 
@@ -65,6 +66,8 @@ def example_text(f: dict) -> str:
     data: dict = {}
     for k, rows in (f.get("example_rows") or {}).items():
         data[k] = {"rows": rows}
+    for k, spec in (f.get("example_live") or {}).items():          # a live panel names a live table of the host: {table, key, live}
+        data[k] = {"table": spec[0], "key": spec[1], "live": True}
     for k, rec in (f.get("example_data_record") or {}).items():
         data[k] = {"record": rec}
     top: dict = {"rachana": float(LEVEL), "sutra": f"{f['name']}-example", "version": 1, "libraries": ["banking-risk@1"], "title": {"id": f"'{f['name']}'"}}

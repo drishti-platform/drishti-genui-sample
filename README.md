@@ -76,6 +76,7 @@ The start page lists the examples as numbered cards, from one number to a full p
 | 7 | Tabs, drill, actions | Which limits are breached? Let me drill down and act on them | a tab per desk, firm-desk-book drill, acknowledge / raise actions, alert | 1.4 |
 | 8 | A card per desk | Give me a card per desk with a status and a commentary | `group` with `each`, `prose`, `alert` | 1.4 |
 | 9 | Live monitor | Monitor intraday P&L and limits live | desk monitor ticking over SSE, status chips, filters | 1.3 |
+| 9+ | Ticking data (five cards) | live blotter, FX and rates prices, P&L by desk, limit alerts, order book | see "Live data" | 1.4 |
 | 10 | A full explain page | Why did the Rates desk VaR jump yesterday? | KPIs, written explanation, bridge, contributors, scenario histogram, risk-factor heat map, trade timeline | 1.4 |
 | bonus | Counterparty 360 | Counterparty 360 for ACME Bank | card, PFE profile, collateral, limits, ratings, news (many fragments) | 1.3 |
 | bonus | Backtesting | How is the VaR model performing? Show backtesting and stress | exceptions, traffic-light zone, stress table | 1.3 |
@@ -118,6 +119,54 @@ the trace shows a failed check and the repair.
 **Use a real model instead:** keep `/mcp`, the boards, `/rdp` and the page; replace `planner.answer` with a model that is given `tools/list`
 and calls `tools/call` on the same endpoint (any MCP client works), then returns `{board: {id, ...}, sutra, trace}` from `/api/ask`. The tools
 refuse what they should (RGK codes) and say which names were expected, so a model repairs the same way the mock does.
+
+## Live data
+
+The mock Data Protocol host **ticks**. `app/ticks.py` holds a seeded, deterministic generator (`step()` is the n-th tick, computed from the seed and
+the rate alone, so a run replays exactly) and a ticker that calls it `ticks.ticks_per_second` times a second. Each step returns one keyed patch per
+table (`add`, `update`, `remove` by key, `top` for rows that go first); the host publishes them on `/rdp/data/changes` (Data Protocol 6 and 8).
+
+```yaml
+ticks:
+  enabled: true          # false: the live tables keep their opening rows and do not tick
+  ticks_per_second: 5    # 0.1 to 50 (env GENUI_APP_TICKS_PER_SECOND)
+  seed_offset: 31        # the generator's seed is seed + this
+  trades_window: 40      # trades kept in the blotter (older ones leave by key)
+  alerts_window: 30
+```
+
+(The agent's limits stay under `live:`, as before; ticking data is `ticks:`.)
+
+**The standard mechanism, no page script.** A Sutra names a live table as a data entry `{table: live_trades, live: true, key: [trade_id]}`; the
+fragments' table parameter says `live: ok`; the Rachana runtime and Drishti Elements follow the table by key, apply each patch as one grid
+transaction (only the changed cells repaint and flash green or red), put `top` rows first, keep a window and read again after a gap. `describe_data`
+marks the ticking tables (`live: true`, `key`, `ticks_per_second`, and a line in `in-words` saying how to use them) and the MCP `initialize`
+instructions and the live agent's system prompt say the same, so a model composes them with the same five tools.
+
+| Table | Key | What ticks |
+|---|---|---|
+| `live_trades` | `trade_id` | a new trade about every second, then New to Booked to Confirmed; old trades leave |
+| `live_prices` | `symbol` | six FX pairs and four rates (UST 2Y and 10Y, Bund 10Y, SOFR 3M): last, change, direction, bid, ask |
+| `live_price_ticks` | `tick_id` | the last 60 ticks of each symbol, for a line (the sparkline) |
+| `live_pnl_desks`, `live_pnl_total` | `desk`, `id` | P&L by desk, the firm total with best and worst desk |
+| `live_limits`, `live_alerts`, `live_limit_summary` | `limit_id`, `alert_id`, `id` | limit use that drifts across 85 percent (Warning) and 100 percent (Breach); every status change adds an alert on top; a sentence for the banner |
+| `live_depth` | `level` | an order book of UST 10Y: ten bid and ten ask levels |
+
+**Examples** (the gallery's ticking cards; each has its question, its Sutra at Rachana 1.4 and the doc text, and the mock planner answers them with
+fragments of `banking-risk`, `tools/br_spec_d.py`):
+
+| Example | Question | You see |
+|---|---|---|
+| Ticking: a trade blotter | Show me a live trade blotter with new trades streaming in | new trades on top with a flash, statuses changing in place, a desk filter |
+| Ticking: FX and rates prices | Show live FX and rates prices ticking up and down | prices with the change coloured up or down, a market filter, a line of the symbol you pick |
+| Ticking: P&L by desk | Show live P&L by desk with the firm total updating | the firm total with best and worst desk, ranked desk bars, a desk table |
+| Ticking: limit alerts | Alert me when limits cross their thresholds, live | a banner that follows the worst status, limit use with bars and status chips, an alert list newest first |
+| Ticking: an order book (bonus) | Show the live order book depth for the 10 year Treasury | a price ladder with best bid, best ask and spread |
+
+**Cost.** Only changed rows travel and repaint (the Elements grid applies a transaction per patch and paints on animation frames). Every table is
+bounded (the windows above), so the host's rows and its change log do not grow: a test runs ten minutes of ticks (3000 at 5 a second) and checks that
+the heap stops growing and that the patches, applied by key, reproduce the tables. With **no reader** on any ticking table the ticker generates
+nothing; a hidden or put-away page closes its stream and opens it again when shown, so a hidden tab costs the server nothing.
 
 ## Use a real model and MCP server
 
@@ -187,11 +236,22 @@ mock MCP's `check_sutra`, **one setting** (`compiler.server` in `config.yaml`, `
 
 The header chip shows the mode in use; Settings switches it at run time. Nothing is installed for you.
 
+**One shared, warm V8.** The bundle is loaded once at start-up into a single isolate, warmed with a first compile and shared by every thread under a
+lock (a compile is tens of milliseconds, so the lock costs less than an isolate and its 1 to 2 seconds per worker thread). The status shows
+`v8_start_ms` and `v8_warm_ms`. The browser fallback (no `mini-racer`) is pushed the compile request over the SSE stream at once, and the page loads its
+compiler as soon as it opens.
+
+**Compiled Sutras are reused.** The compile verdict (problems and plan) is kept under the SHA-256 of the Sutra text, file name, language level, the
+Rachana build, the Elements version and the content of the fragment libraries it reads; a change to any part is a different key. It is an LRU
+(`compiler.cache.max_entries`, default 256). On a hit the compile and check are skipped and the trace says `check_sutra ... (cached)` with the time;
+**data is never cached**: a board reads current rows from the data host every time. At start-up the gallery examples are compiled in the background
+(`compiler.cache.prewarm`; server V8 only), so a first click is a hit. Library recipes are not pre-compiled.
+
 ## The fragment library
 
-The agent composes every screen from **fragments**, never from a recipe that names them. The catalogue it searches is **230 fragments in eleven libraries**: the vendored
+The agent composes every screen from **fragments**, never from a recipe that names them. The catalogue it searches is **239 fragments in eleven libraries**: the vendored
 Rachana libraries `core` 1.5.0 (46), `finance` (57), `ops` (7), `ai` (5), the domain libraries `market-risk` (9), `credit-risk` (10), `liquidity` (7), `regulatory` (8),
-`treasury` (8) and `genomics` (35), and this app's own **`banking-risk`** (38, `app/fragments/banking-risk/`, language level 1.4):
+`treasury` (8) and `genomics` (35), and this app's own **`banking-risk`** (47, `app/fragments/banking-risk/`, language level 1.4):
 VaR/ES strip, limit gauge, VaR trend with its limit, VaR by desk, P&L bars and waterfall, top movers, backtest chart and traffic light, stress table, exposure by
 rating/sector/country and heat map, PFE profile, collateral summary, counterparty card and table, limit breach list with row actions, limit hierarchy, desk tabs
 and desk cards, risk-factor heat map and ladder, LCR, credit stage mix, PD/LGD/EAD, live desk monitor, explain note, and more. Each has a full `doc:` block (what it
@@ -295,7 +355,7 @@ Security of the page: strict Content-Security-Policy (`script-src 'self'`, no in
 ```
 run.py  config.yaml  requirements.txt  pytest.ini  LICENSE  README.md
 app/        main.py (routes) auth.py (sign-in) web.py (pages, themes, menus) fragments_api.py fragments/banking-risk/ (own library) mcp.py (JSON-RPC) planner.py (mock agent) agent.py (agent choice, live loop) llm.py (model providers) mcpclient.py (builtin / remote MCP) redact.py (secrets) recipes.py (examples) sutra.py (Sutra builder) views.py (computed tables, Data Protocol host)
-            entities.py (ref kinds, link registry, detail records, Drishti's map) mockdata.py (synthetic, seeded) genomics.py (synthetic genomics) expand.py (fragments written out) compiler.py (v8 / browser / auto) config.py
+            ticks.py (the ticking generator and ticker) entities.py (ref kinds, link registry, detail records, Drishti's map) mockdata.py (synthetic, seeded) genomics.py (synthetic genomics) expand.py (fragments written out) compiler.py (v8 / browser / auto) config.py
 templates/  base, topbar, footer, theme menu, login, index, board, fragments (Jinja)
 static/     app.js app.css chrome.js fragments.js board.js board-page.js compile-agent.js host.js raw.js
 tools/      build_banking_risk.py br_spec_a.py br_spec_b.py (write and gate the banking-risk library)

@@ -8,3 +8,5 @@ _VENDOR = Path(__file__).resolve().parents[1] / "vendor" / "rachana"
 for _p in (_VENDOR / "kit", _VENDOR / "python"):
     if str(_p) not in sys.path:
         sys.path.insert(0, str(_p))
+
+__version__ = "1.1.0"          # the release (CHANGELOG.md; vendor/VERSIONS.json "sample")

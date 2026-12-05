@@ -1,0 +1,53 @@
+# Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved.
+# banking-risk: this application's own fragment library (Rachana library format).
+rachana: 1.4
+fragment: live-desk-pnl-table
+version: 1
+doc:
+  summary: 'A live table of desks: P&L, last change and trades booked, repainting in place.'
+  description: One row per desk, kept by desk name. The P&L and its last change are toned by sign and flash as they tick. Give a live table of desks.
+  category: pnl
+  tags: [live, pnl, desks, table]
+  use-when: ['The reader watches each desk''s P&L and trades. Example question: live table of desks with P&L, change and trades.']
+  avoid-when: ['P&L with VaR and limits: use banking-risk/live-desk-monitor.']
+  data:
+    table: rows
+    in-words: 'One row per desk: desk, asset class, P&L, last change, trades and update time.'
+    sample-row: {desk: Rates, asset_class: Rates, pnl: 640000, day_change: 12000, trades: 17, updated: '09:31:12'}
+  example:
+    use: banking-risk/live-desk-pnl-table@1
+    with: {rows: $.d}
+  see-also: [banking-risk/live-desk-pnl-bars, banking-risk/live-desk-monitor]
+  questions: ['Show a live table of desks with P&L, last change and trades.', Watch each desk's P&L tick.]
+  combines-with:
+  - {fragment: banking-risk/live-desk-pnl-bars, how: the same P&L as bars}
+  keywords: [live, desks, pnl, table, trades booked, updating]
+params:
+  rows:
+    type: table
+    required: true
+    doc: One row per desk, live
+    columns:
+      desk: {type: text, doc: 'The desk, the row''s key'}
+      asset_class: {type: text, doc: The asset class}
+      pnl: {type: number, doc: 'P&L today, gains positive'}
+      day_change: {type: number, doc: The last change}
+      trades: {type: integer, doc: Trades booked today}
+      updated: {type: text, doc: When the row last changed}
+    live: ok
+  title: {type: text, default: 'Desks, live', doc: The panel's title}
+  span: {type: integer, min: 1, max: 12, optional: true, doc: The width in grid columns (1 to 12) on a wide screen}
+panels:
+- id: desks
+  kind: live
+  title: arg.title
+  rows: arg.rows
+  sort: desk asc
+  span: arg.span
+  columns:
+  - {label: Desk, bind: '@.desk'}
+  - {label: Asset class, bind: '@.asset_class'}
+  - {label: P&L, bind: '@.pnl', fmt: signed0, tone: sign}
+  - {label: Last change, bind: '@.day_change', fmt: signed0, tone: sign}
+  - {label: Trades, bind: '@.trades', fmt: amount0}
+  - {label: Updated, bind: '@.updated'}

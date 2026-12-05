@@ -1,0 +1,59 @@
+# Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved.
+# banking-risk: this application's own fragment library (Rachana library format).
+rachana: 1.4
+fragment: live-alert-list
+version: 1
+doc:
+  summary: 'A live list of alerts, newest first: every time a limit changes status a row appears at the top.'
+  description: 'A live window of alerts kept by alert id: a new alert is added at the top and flashes, older ones move down and the oldest leave. Give a live table
+    of alerts.'
+  category: limits
+  tags: [live, alerts, limits, feed, status change]
+  use-when: ['The reader wants to be told when a limit changes status. Example question: live list of alerts newest first with the status change.']
+  avoid-when: ['The current state only: use banking-risk/limit-state-banner.']
+  data:
+    table: rows
+    in-words: 'One row per alert: id, time, limit, desk, name, previous status, new status, share used and severity.'
+    sample-row: {alert_id: A-00007, time: '09:31:12', limit_id: L-CR-VAR, desk: Credit, name: Credit VaR, from_status: Warning, to_status: Breach, util: 1.01, severity: Breach}
+  example:
+    use: banking-risk/live-alert-list@1
+    with: {rows: $.a}
+  see-also: [banking-risk/limit-state-banner, banking-risk/live-limit-table]
+  questions: [Show the alerts newest first as limits change status., 'What limits changed status just now?']
+  combines-with:
+  - {fragment: banking-risk/live-limit-table, how: the limits behind the alerts}
+  keywords: [alerts, live, newest first, status change, limit crossed, feed, notify]
+params:
+  rows:
+    type: table
+    required: true
+    doc: One row per alert, live
+    columns:
+      alert_id: {type: text, doc: 'The alert id, the row''s key'}
+      time: {type: text, doc: When it was raised}
+      limit_id: {type: text, doc: The limit}
+      desk: {type: text, doc: The desk}
+      name: {type: text, doc: The limit's name}
+      from_status: {type: text, doc: The status before}
+      to_status: {type: text, doc: The status now}
+      util: {type: number, doc: The share used}
+      severity: {type: text, doc: 'Info, Warning or Breach'}
+    live: ok
+  title: {type: text, default: 'Alerts, newest first', doc: The panel's title}
+  span: {type: integer, min: 1, max: 12, optional: true, doc: The width in grid columns (1 to 12) on a wide screen}
+panels:
+- id: alerts
+  kind: live
+  title: arg.title
+  rows: arg.rows
+  sort: alert_id desc
+  top: true
+  window: 30
+  span: arg.span
+  columns:
+  - {label: Time, bind: '@.time'}
+  - {label: Limit, bind: '@.name'}
+  - {label: From, bind: '@.from_status'}
+  - {label: To, bind: '@.to_status', tone: status}
+  - {label: Share used, bind: '@.util', fmt: pct0}
+  - {label: Severity, bind: '@.severity', tone: status}

@@ -19,8 +19,9 @@ from typing import Any, Callable, Optional
 from drishti_rachana.server import DataHost, _eval, _refs
 from drishti_rachana.protocol import ProtocolError
 
-from . import entities, mockdata as md
+from . import entities, mockdata as md, ticks as tk
 
+HOST_TICKS = float(tk.settings(md.CONFIG)["ticks_per_second"])
 RHO = 0.35        # diversification between books in the mock aggregation
 
 
@@ -645,6 +646,21 @@ class BankHost(DataHost):
         self.add_table("intraday_curve", lambda: [dict(r) for r in LIVE.curve], ["t"], "Intraday P&L curve",
                        {"columns": [{"name": n, "type": t} for n, t in CURVE_COLUMNS], "key": ["t"],
                         "can": ["page", "sort", "filter", "offset", "count", "changes", "replay"]})
+
+        cfg = tk.settings(md.CONFIG)
+        self.ticks_cfg = cfg
+        self.gen = tk.TickGenerator(md.CONFIG["seed"] + int(cfg["seed_offset"]), cfg["ticks_per_second"], cfg["trades_window"], cfg["alerts_window"])
+        snap = self.gen.snapshot()
+        for name, (cols, key, title) in tk.TABLES.items():
+            rows = snap[name]
+            self.add_table(name, rows, key, title,
+                           {"columns": [{"name": n, "type": t} for n, t in cols], "key": key,
+                            "can": ["page", "sort", "filter", "offset", "count", "changes", "replay", "changes.filter"]})
+        self.ticker = tk.Ticker(self.gen, self.publish, self.watched)
+
+    def watched(self) -> bool:
+        """Whether any reader follows one of the ticking tables: with none, the ticker generates nothing."""
+        return any(self.tables[n].subs for n in tk.TABLES)
 
     def tick(self) -> None:
         out = LIVE.advance()

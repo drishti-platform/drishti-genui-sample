@@ -1,0 +1,59 @@
+# Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved.
+# banking-risk: this application's own fragment library (Rachana library format).
+rachana: 1.4
+fragment: live-limit-table
+version: 1
+doc:
+  summary: 'Live limit utilisation: used, limit, share used with a bar and the status chip, repainting as the use moves.'
+  description: 'One row per limit kept by limit id: used and the share of the limit with a bar, and a status chip that changes from OK to Warning to Breach as the
+    share crosses the thresholds. Give a live table of limits.'
+  category: limits
+  tags: [live, limits, utilisation, status, table]
+  use-when: ['The reader watches limit use cross its thresholds. Example question: live table of limits with used, limit, share used and status.']
+  avoid-when: ['A fixed end-of-day view with actions: use banking-risk/limit-breach-list.']
+  data:
+    table: rows
+    in-words: 'One row per limit: id, desk, name, used, limit, share used (1.0 is the limit), status and update time.'
+    sample-row: {limit_id: L-RT-VAR, desk: Rates, name: Rates VaR, used: 9800000, limit: 12000000, util: 0.82, status: OK, updated: '09:31:12'}
+  example:
+    use: banking-risk/live-limit-table@1
+    with: {rows: $.l}
+  see-also: [banking-risk/limit-state-banner, banking-risk/live-alert-list]
+  questions: [Show limit utilisation live with the status., Watch limits cross their thresholds.]
+  combines-with:
+  - {fragment: banking-risk/limit-state-banner, how: a banner above the table}
+  - {fragment: banking-risk/live-alert-list, how: the alerts it raises}
+  keywords: [live, limits, utilisation, thresholds, status, breach, warning, share used]
+params:
+  rows:
+    type: table
+    required: true
+    doc: One row per limit, live
+    columns:
+      limit_id: {type: text, doc: 'The limit id, the row''s key'}
+      desk: {type: text, doc: The desk}
+      name: {type: text, doc: The limit's name}
+      used: {type: number, doc: The amount used}
+      limit: {type: number, doc: The limit}
+      util: {type: number, doc: 'The share used, 1.0 is the limit'}
+      status: {type: text, doc: 'OK, Warning or Breach'}
+      updated: {type: text, doc: When the row last changed}
+    live: ok
+  title: {type: text, default: 'Limits, live', doc: The panel's title}
+  span: {type: integer, min: 1, max: 12, optional: true, doc: The width in grid columns (1 to 12) on a wide screen}
+panels:
+- id: limits
+  kind: live
+  title: arg.title
+  rows: arg.rows
+  sort: limit_id asc
+  bars: [util]
+  span: arg.span
+  columns:
+  - {label: Limit, bind: '@.name'}
+  - {label: Desk, bind: '@.desk'}
+  - {label: Used, bind: '@.used', fmt: amount0}
+  - {label: Limit, bind: '@.limit', fmt: amount0}
+  - {label: Share used, bind: '@.util', fmt: pct0}
+  - {label: Status, bind: '@.status', tone: status}
+  - {label: Updated, bind: '@.updated'}

@@ -1,0 +1,59 @@
+# Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved.
+# banking-risk: this application's own fragment library (Rachana library format).
+rachana: 1.4
+fragment: live-price-table
+version: 1
+doc:
+  summary: 'Ticking FX and rates prices: last, change coloured up or down, bid, ask and the time of the last tick.'
+  description: 'One row per symbol, kept by symbol, repainting in place as prices tick: the changed cell flashes and the change is coloured green when up and red
+    when down. Give a live table of prices.'
+  category: market-data
+  tags: [live, prices, fx, rates, quotes, ticking]
+  use-when: ['The reader watches FX rates and yields tick. Example question: Show live FX and rates prices ticking up and down.']
+  avoid-when: ['One quote with its ranges: use finance/quote-card.', 'A history: use banking-risk/tick-sparkline.']
+  data:
+    table: rows
+    in-words: 'One row per symbol: symbol, market, last, change, change percent, direction, bid, ask and the update time.'
+    sample-row: {symbol: EURUSD, kind: FX, last: 1.0852, change: 0.0002, change_pct: 0.02, direction: Up, bid: 1.08518, ask: 1.08522, updated: '09:31:12'}
+  example:
+    use: banking-risk/live-price-table@1
+    with: {rows: $.p}
+  see-also: [banking-risk/tick-sparkline, finance/quote-card]
+  questions: [Show live FX and rates prices ticking up and down., 'Which prices are moving now?']
+  combines-with:
+  - {fragment: banking-risk/tick-sparkline, how: the last ticks of one symbol}
+  keywords: [live, prices, fx, rates, yields, quotes, ticking, up, down, real time]
+params:
+  rows:
+    type: table
+    required: true
+    doc: One row per symbol, live
+    columns:
+      symbol: {type: text, doc: 'The symbol, the row''s key'}
+      kind: {type: text, doc: FX or Rates}
+      last: {type: number, doc: The last price}
+      change: {type: number, doc: The change since the open}
+      change_pct: {type: number, doc: The change in percent}
+      direction: {type: text, doc: 'Up, Down or Flat'}
+      bid: {type: number, doc: The bid}
+      ask: {type: number, doc: The ask}
+      updated: {type: text, doc: The time of the last tick}
+    live: ok
+  title: {type: text, default: 'Prices, live', doc: The panel's title}
+  span: {type: integer, min: 1, max: 12, optional: true, doc: The width in grid columns (1 to 12) on a wide screen}
+panels:
+- id: prices
+  kind: live
+  title: arg.title
+  rows: arg.rows
+  sort: symbol asc
+  span: arg.span
+  columns:
+  - {label: Symbol, bind: '@.symbol'}
+  - {label: Market, bind: '@.kind'}
+  - {label: Last, bind: '@.last', fmt: price4}
+  - {label: Change, bind: '@.change', fmt: signed2, tone: sign}
+  - {label: Change %, bind: '@.change_pct', fmt: signed2, tone: sign}
+  - {label: Bid, bind: '@.bid', fmt: price4}
+  - {label: Ask, bind: '@.ask', fmt: price4}
+  - {label: Updated, bind: '@.updated'}

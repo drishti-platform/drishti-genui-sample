@@ -1,0 +1,14 @@
+# Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved.
+# banking-risk: this application's own fragment library (Rachana library format).
+# Synthetic demo content.
+rachana: 1.4
+sutra: limit-state-banner-example
+version: 1
+libraries: [banking-risk@1]
+title: {id: '''limit-state-banner'''}
+panels:
+- use: banking-risk/limit-state-banner@1
+  with: {breaches: 1, warnings: 2, headline: 1 limit in breach.}
+- use: banking-risk/limit-state-banner@1
+  as: full
+  with: {breaches: 0, warnings: 1, headline: 1 limit near the limit., span: 12}

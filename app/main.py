@@ -6,6 +6,7 @@ import asyncio
 import contextlib
 import json
 import queue
+import threading
 from pathlib import Path
 from urllib.parse import quote
 from typing import Any
@@ -14,7 +15,7 @@ from fastapi import FastAPI, Request
 from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse, Response, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 
-from . import agent, auth, compiler, entities, expand, fragments_api, mcp, web
+from . import __version__, ticks, agent, auth, compiler, entities, expand, fragments_api, mcp, web
 from .config import CONFIG, ELEMENTS_VERSION, ROOT, VENDOR
 
 mcp.setup()
@@ -38,9 +39,14 @@ async def lifespan(app: FastAPI):
         while True:
             await asyncio.sleep(2.0)
             HOST.tick()
-    task = asyncio.create_task(ticker())
+    tasks = [asyncio.create_task(ticker())]
+    if HOST.ticks_cfg["enabled"]:
+        tasks.append(asyncio.create_task(HOST.ticker.run()))            # the ticking tables (app/ticks.py), at ticks.ticks_per_second
+    if (CONFIG["compiler"].get("cache") or {}).get("prewarm", True):
+        threading.Thread(target=planner.prewarm, name="prewarm", daemon=True).start()     # compile the gallery examples in the background
     yield
-    task.cancel()
+    for t in tasks:
+        t.cancel()
 
 
 app = FastAPI(title=CONFIG["product"], lifespan=lifespan, docs_url=None, redoc_url=None)
@@ -183,9 +189,17 @@ async def healthz() -> dict:
 
 @app.get("/api/config")
 async def api_config(request: Request) -> dict:
-    return {"product": CONFIG["product"], "tagline": CONFIG["tagline"], "bank": CONFIG["bank"], "as_of": CONFIG["as_of"],
+    return {"product": CONFIG["product"], "version": __version__, "tagline": CONFIG["tagline"], "bank": CONFIG["bank"], "as_of": CONFIG["as_of"],
             "elements": ELEMENTS_VERSION, "user": request.state.session["u"], "role": request.state.session.get("r", ""),
             "permissions": auth.permissions(request.state.session.get("r")), "compiler": compiler.status()}
+
+
+@app.get("/api/live")
+async def api_live() -> dict:
+    """The ticking data: whether it runs, its rate, the ticks generated so far and how many readers follow the ticking tables right now."""
+    h = HOST
+    return {"enabled": bool(h.ticks_cfg["enabled"]), "ticks_per_second": h.ticks_cfg["ticks_per_second"], "ticks": h.ticker.count,
+            "readers": sum(len(h.tables[n].subs) for n in ticks.TABLES), "tables": list(ticks.TABLES)}
 
 
 @app.get("/api/compiler")

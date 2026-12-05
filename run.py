@@ -26,7 +26,15 @@ def main() -> int:
     from app.config import CONFIG, public_url
     import uvicorn
     print(f"{CONFIG['product']}: {public_url()}/  (Ctrl-C to stop)", flush=True)
-    uvicorn.run("app.main:app", host=str(CONFIG["host"]), port=int(CONFIG["port"]), log_level="warning")
+    from app.main import app, SHUTDOWN
+
+    class Server(uvicorn.Server):
+        def handle_exit(self, sig, frame):          # SIGTERM / Ctrl-C: end the open SSE streams first, or uvicorn waits on them
+            SHUTDOWN.set()
+            super().handle_exit(sig, frame)
+
+    Server(uvicorn.Config(app, host=str(CONFIG["host"]), port=int(CONFIG["port"]), log_level="warning",
+                          timeout_graceful_shutdown=int(CONFIG.get("shutdown_timeout", 5)))).run()
     return 0
 
 

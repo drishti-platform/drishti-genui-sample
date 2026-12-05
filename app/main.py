@@ -34,6 +34,9 @@ CSP = ("default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline';
        "connect-src 'self'; worker-src 'self' blob:; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; object-src 'none'")
 
 
+SHUTDOWN = threading.Event()             # set when the process is told to stop: every SSE generator ends at its next turn (run.py sets it from the signal)
+
+
 @contextlib.asynccontextmanager
 async def lifespan(app: FastAPI):
     async def ticker() -> None:
@@ -46,6 +49,7 @@ async def lifespan(app: FastAPI):
     if (CONFIG["compiler"].get("cache") or {}).get("prewarm", True):
         threading.Thread(target=planner.prewarm, name="prewarm", daemon=True).start()     # compile the gallery examples in the background
     yield
+    SHUTDOWN.set()
     for t in tasks:
         t.cancel()
 
@@ -227,9 +231,9 @@ async def api_compiler_requests(request: Request) -> Response:
         loop = asyncio.get_running_loop()
         try:
             yield ": ready\n\n"
-            while not await request.is_disconnected():
+            while not SHUTDOWN.is_set() and not await request.is_disconnected():
                 try:
-                    msg = await loop.run_in_executor(None, lambda: q.get(timeout=5))
+                    msg = await loop.run_in_executor(None, lambda: q.get(timeout=1))
                     yield f"event: compile\ndata: {json.dumps(msg)}\n\n"
                 except queue.Empty:
                     yield ": keep-alive\n\n"
@@ -286,12 +290,12 @@ async def api_ask(request: Request) -> JSONResponse:
 async def api_ask_events(ask_id: str, request: Request) -> Response:
     """Server-Sent Events: each step of the agent for this question, the moment it happens (activity.py); ends with a `done` event."""
     ask_id = re.sub(r"[^A-Za-z0-9_-]", "", ask_id)[:40]
-    it = activity.HUB.stream(ask_id)
+    it = activity.HUB.stream(ask_id, stop=SHUTDOWN.is_set, heartbeat=1.0)
 
     async def frames():
         loop = asyncio.get_running_loop()
         try:
-            while not await request.is_disconnected():
+            while not SHUTDOWN.is_set() and not await request.is_disconnected():
                 frame = await loop.run_in_executor(None, next, it, None)
                 if frame is None:
                     return
@@ -393,9 +397,9 @@ async def board_events(board_id: str, request: Request) -> Response:
     async def frames():
         loop = asyncio.get_running_loop()
         try:
-            while not await request.is_disconnected():
+            while not SHUTDOWN.is_set() and not await request.is_disconnected():
                 try:
-                    msg = await loop.run_in_executor(None, lambda: q.get(timeout=5))
+                    msg = await loop.run_in_executor(None, lambda: q.get(timeout=1))
                     yield f"event: board\nid: {msg['version']}\ndata: {json.dumps(msg)}\n\n"
                 except queue.Empty:
                     yield ": keep-alive\n\n"

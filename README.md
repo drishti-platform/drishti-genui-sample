@@ -157,7 +157,7 @@ fragments of `banking-risk`, `tools/br_spec_d.py`):
 
 | Example | Question | You see |
 |---|---|---|
-| Ticking: a trade blotter | Show me a live trade blotter with new trades streaming in | new trades on top with a flash, statuses changing in place, a desk filter |
+| Ticking: a trade blotter | Show me a live trade blotter with new trades streaming in | new trades on top, the fill climbing (flashing as it ticks) and the status changing in place, a desk filter |
 | Ticking: FX and rates prices | Show live FX and rates prices ticking up and down | prices with the change coloured up or down, a market filter, a line of the symbol you pick |
 | Ticking: P&L by desk | Show live P&L by desk with the firm total updating | the firm total with best and worst desk, ranked desk bars, a desk table |
 | Ticking: limit alerts | Alert me when limits cross their thresholds, live | a banner that follows the worst status, limit use with bars and status chips, an alert list newest first |
@@ -167,6 +167,24 @@ fragments of `banking-risk`, `tools/br_spec_d.py`):
 bounded (the windows above), so the host's rows and its change log do not grow: a test runs ten minutes of ticks (3000 at 5 a second) and checks that
 the heap stops growing and that the patches, applied by key, reproduce the tables. With **no reader** on any ticking table the ticker generates
 nothing; a hidden or put-away page closes its stream and opens it again when shown, so a hidden tab costs the server nothing.
+
+## Agent activity sidebar
+
+A column on the right of the ask page (a drawer at the bottom on a phone) shows what the agent does **while it does it**, for the mock agent and the live
+model loop alike. The page names each question (`ask_id`), opens `GET /api/ask/<id>/events` (Server-Sent Events) and posts the question; every step is
+published the moment it happens (`app/activity.py`):
+
+- "Understanding the question..." and "Publishing board..." stages;
+- each tool call with its name and a short argument summary and a spinner, then a tick or cross, its time and a one-line result
+  (`check_sutra ... (cached) 8 ms`, `describe_data ... 12 sources`);
+- a failed check as a repair line ("The check found 1 problem(s) ... I change only the lines named"), then the repeated check;
+- the final line, "Done: <title>" or "Stopped: <reason>".
+
+The newest entry scrolls into view; if you scroll up, the list stays put and **Jump to latest (n new)** appears. Each tool entry opens to its arguments,
+a result excerpt and its time. Secrets are scrubbed from every event before it is stored or sent. **One event model:** an event is a trace entry plus a
+`phase` (`start`, `end`), and the answer's **Agent trace** tab is the persisted copy of the same entries. `activity.mock_step_delay_ms` (default 120)
+makes the mock agent pause before each tool call so its steps can be watched; the page is plain DOM in the app's own style (Drishti Elements has no
+activity-list component yet: **Elements roadmap request**, an `activity-list` with running, ok and failed entries, collapsible details and a follow-the-newest scroll).
 
 ## Use a real model and MCP server
 
@@ -342,7 +360,7 @@ Everything the page loads comes from this folder (no CDN): see [vendor/VENDOR.md
 pytest                        # from this folder
 ```
 
-`tests/`: each example's question produces a Sutra that passes `check_sutra`, compiles and publishes; the MCP JSON-RPC contract; the data
+`tests/`: ticking data (`test_ticks.py`: generator determinism, rate, ten-minute bounds, host tables, the five examples, the compile cache; `test_browser_ticks.py`: ticks arrive, flash, in-place updates, a frozen tab, heap and DOM growth; `GENUI_SOAK_SECONDS=600` for a ten-minute soak), the activity stream (`test_activity.py`, `test_browser_activity.py`); each example's question produces a Sutra that passes `check_sutra`, compiles and publishes; the MCP JSON-RPC contract; the data
 endpoints (filters computed on the server, live ticks); both compiler modes (`v8` tests skip with a reason when `mini-racer` is missing; the
 `browser` mode runs with a stand-in page); the guard (no reference to Drishti server code or URLs outside `vendor/`, no CDN, no inline script,
 headers, size cap); entity links (`ref` in schemas and `describe_data`, the link map and its ETag/304, the detail pages, Drishti's map merged per kind against a fake Drishti, RGK-135, and a browser test that a trade id is a link and follows the setting; the guard forbids address patterns in app code); sign-in (good and bad, protected routes, sign-out, cookie flags, CSRF); the fragment library (doc quality of every fragment, hashes, the Rachana gate when the jars are at hand, every example compiles, each example's fragments found by search and ranked at the top); and Playwright tests that sign in, check the Drishti top bar and footer, switch every theme, ask questions, check the panels paint and render the library page, with no console errors or CSP violations. Node.js (used by the tests to stand in for the page's compile) and Playwright with a browser are
@@ -357,7 +375,7 @@ run.py  config.yaml  requirements.txt  pytest.ini  LICENSE  README.md
 app/        main.py (routes) auth.py (sign-in) web.py (pages, themes, menus) fragments_api.py fragments/banking-risk/ (own library) mcp.py (JSON-RPC) planner.py (mock agent) agent.py (agent choice, live loop) llm.py (model providers) mcpclient.py (builtin / remote MCP) redact.py (secrets) recipes.py (examples) sutra.py (Sutra builder) views.py (computed tables, Data Protocol host)
             ticks.py (the ticking generator and ticker) entities.py (ref kinds, link registry, detail records, Drishti's map) mockdata.py (synthetic, seeded) genomics.py (synthetic genomics) expand.py (fragments written out) compiler.py (v8 / browser / auto) config.py
 templates/  base, topbar, footer, theme menu, login, index, board, fragments (Jinja)
-static/     app.js app.css chrome.js fragments.js board.js board-page.js compile-agent.js host.js raw.js
+static/     activity.js (the activity sidebar) app.js app.css chrome.js fragments.js board.js board-page.js compile-agent.js host.js raw.js
 tools/      build_banking_risk.py br_spec_a.py br_spec_b.py (write and gate the banking-risk library)
 vendor/     drishti-console-look/  drishti-elements/<version>/  rachana/{js,python,kit,libraries,spec}  VENDOR.md  VERSIONS.json  refresh.py
 tests/      pytest suite (test_live.py: the live agent against a fake model server and a fake MCP server)

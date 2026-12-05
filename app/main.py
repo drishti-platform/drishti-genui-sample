@@ -6,6 +6,7 @@ import asyncio
 import contextlib
 import json
 import queue
+import re
 import threading
 from pathlib import Path
 from urllib.parse import quote
@@ -15,7 +16,7 @@ from fastapi import FastAPI, Request
 from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse, Response, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 
-from . import __version__, ticks, agent, auth, compiler, entities, expand, fragments_api, mcp, web
+from . import __version__, activity, ticks, agent, auth, compiler, entities, expand, fragments_api, mcp, web
 from .config import CONFIG, ELEMENTS_VERSION, ROOT, VENDOR
 
 mcp.setup()
@@ -199,7 +200,7 @@ async def api_live() -> dict:
     """The ticking data: whether it runs, its rate, the ticks generated so far and how many readers follow the ticking tables right now."""
     h = HOST
     return {"enabled": bool(h.ticks_cfg["enabled"]), "ticks_per_second": h.ticks_cfg["ticks_per_second"], "ticks": h.ticker.count,
-            "readers": sum(len(h.tables[n].subs) for n in ticks.TABLES), "tables": list(ticks.TABLES)}
+            "readers": sum(len(h.tables[n].subs) for n in ticks.TABLES), "by_table": {n: len(h.tables[n].subs) for n in ticks.TABLES if h.tables[n].subs}}
 
 
 @app.get("/api/compiler")
@@ -268,8 +269,36 @@ async def api_ask(request: Request) -> JSONResponse:
     q = str(body.get("question", "")).strip()[:500]
     if not q:
         return JSONResponse({"error": "ask a question"}, status_code=400)
-    out = await asyncio.to_thread(agent.ask, q, str(body.get("session", "default"))[:64], body.get("example"))
+    ask_id = re.sub(r"[^A-Za-z0-9_-]", "", str(body.get("ask_id") or ""))[:40] or None       # the page's id for this question: its activity stream is /api/ask/<id>/events
+    if ask_id:
+        activity.HUB.start(ask_id)
+    activity.HUB.emit(ask_id, {"kind": "stage", "text": "Understanding the question\u2026"})
+    try:
+        out = await asyncio.to_thread(agent.ask, q, str(body.get("session", "default"))[:64], body.get("example"), ask_id)
+    except Exception as e:  # noqa: BLE001 - the stream must end
+        activity.HUB.finish(ask_id, False, error=str(e))
+        raise
+    activity.HUB.finish(ask_id, bool(out.get("ok")), str(out.get("title") or ""), str(out.get("error") or ""))
     return JSONResponse(out)
+
+
+@app.get("/api/ask/{ask_id}/events")
+async def api_ask_events(ask_id: str, request: Request) -> Response:
+    """Server-Sent Events: each step of the agent for this question, the moment it happens (activity.py); ends with a `done` event."""
+    ask_id = re.sub(r"[^A-Za-z0-9_-]", "", ask_id)[:40]
+    it = activity.HUB.stream(ask_id)
+
+    async def frames():
+        loop = asyncio.get_running_loop()
+        try:
+            while not await request.is_disconnected():
+                frame = await loop.run_in_executor(None, next, it, None)
+                if frame is None:
+                    return
+                yield frame
+        finally:
+            it.close()
+    return StreamingResponse(frames(), media_type="text/event-stream", headers={"Cache-Control": "no-store"})
 
 
 def _admin_only(request: Request) -> bool:

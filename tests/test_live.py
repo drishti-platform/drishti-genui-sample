@@ -379,3 +379,26 @@ def test_viewer_cannot_open_admin(served):
     with httpx.Client(base_url=served) as c:
         sign_in(c, "viewer", "viewer123")
         assert c.get("/api/admin/status").status_code == 403
+
+
+# ---- the activity stream: the live agent's steps are events too, scrubbed of secrets -----------------------------------------------------------
+def test_live_agent_steps_stream_as_events_and_match_the_trace(fakes):
+    from app import activity
+    use_model(fakes, happy)
+    out = agent.ask("What is firm VaR?", "s-act", None, "live-act-1")
+    evs = list(activity.HUB.runs["live-act-1"].events)
+    starts = [e for e in evs if e["kind"] == "tool" and e.get("phase") == "start"]
+    ends = [e for e in evs if e["kind"] == "tool" and e.get("phase") == "end"]
+    assert [e["tool"] for e in starts] == [e["tool"] for e in ends] == tools_of(out)
+    assert [e["n"] for e in ends] == [s["n"] for s in out["trace"] if s["kind"] == "tool"]          # the trace is the persisted copy of the same events
+    first_start, first_end = evs.index(starts[0]), evs.index(ends[0])
+    assert first_start < first_end and all(e["t"] > 0 for e in evs)
+
+
+def test_secrets_never_reach_the_activity_stream(fakes):
+    from app import activity, redact
+    redact.remember("sk-test-secret-value-123")
+    activity.HUB.emit("redact-1", {"kind": "say", "text": "the key is sk-test-secret-value-123", "tone": None})
+    activity.HUB.emit("redact-1", {"kind": "tool", "phase": "end", "tool": "x", "n": 1, "ms": 1, "summary": "s", "request": "Bearer sk-test-secret-value-123", "result": "ok"})
+    text = json.dumps(activity.HUB.runs["redact-1"].events)
+    assert "sk-test-secret-value-123" not in text and redact.MASK in text

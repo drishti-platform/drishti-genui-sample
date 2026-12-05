@@ -16,6 +16,8 @@ compiler:
     enabled: true
     max_entries: 256     # an LRU of this many compiled Sutras
     prewarm: true        # at start-up compile the gallery examples in the background (server V8 only), so a first click is a cache hit
+activity:                # the agent-activity sidebar streams each step as it happens
+  mock_step_delay_ms: 120   # the mock agent pauses this long before each tool call so the steps can be watched (0: none; env GENUI_APP_ACTIVITY_DELAY_MS)
 ticks:                   # ticking data of the mock Data Protocol host (README: "Live data")
   enabled: true          # false: the live tables keep their opening rows and do not tick
   ticks_per_second: 5    # how often the generator steps (0.1 to 50); every step changes some rows of some tables

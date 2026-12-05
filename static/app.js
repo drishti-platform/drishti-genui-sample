@@ -5,6 +5,7 @@
 // in the page with textContent. The page computes no figure: the backend answers every table (and every filter change).
 import { mountBoard } from '/static/board.js';
 import { startCompileAgent } from '/static/compile-agent.js';
+import { createActivity } from '/static/activity.js';
 import { anatomy, datasets, renderSets, controlValues, installPanelMenu, download } from '/static/raw.js';
 
 const $ = (id) => document.getElementById(id);
@@ -12,6 +13,7 @@ const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls)
 const store = { get: (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* private mode */ } } };
 const session = (() => { let s = store.get('genui-session'); if (!s) { s = Math.random().toString(36).slice(2) + Date.now().toString(36); store.set('genui-session', s); } return s; })();
 
+const activity = createActivity($('activity'));
 let mounted = null;      // {id, close}
 let examples = [];
 let last = null;
@@ -77,8 +79,10 @@ function chip(text, fn) { const b = el('button', 'chip chip-btn', text); b.type 
 async function ask(question, example) {
   $('q').value = question;
   $('busy').hidden = false; $('ask-btn').disabled = true;
+  const askId = Math.random().toString(36).slice(2, 12) + Date.now().toString(36);        // names this question's activity stream
+  activity.begin(askId);
   try {
-    const res = await fetch('/api/ask', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question, session, example: example || null }) });
+    const res = await fetch('/api/ask', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question, session, example: example || null, ask_id: askId }) });
     const out = await res.json();
     last = out;
     renderResult(out);

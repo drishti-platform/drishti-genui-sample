@@ -2,6 +2,7 @@
 """Ticking data: the deterministic generator (determinism, rate, bounds, delta correctness), the live tables on the Data Protocol host, the live
 examples answered by the mock planner and the live sources in the MCP catalogue, and the reuse of compiled Sutras (hit, miss, fresh data)."""
 import asyncio
+import threading
 import json
 import time
 import tracemalloc
@@ -159,7 +160,9 @@ def v8():
     old = compiler.status()["requested"]
     compiler.configure("v8", quiet=True)
     compiler._v8.clear()
+    compiler._v8.max_entries = 256
     yield compiler._v8
+    compiler._v8.max_entries = 256
     compiler.configure(old, quiet=True)
 
 
@@ -226,3 +229,41 @@ def test_prewarm_compiles_the_gallery_into_the_cache(v8, client):
     assert out["done"] == len(EXAMPLES) and not out["failed"], out
     hit = planner.answer(EXAMPLES[0].question, "pw")
     assert [s for s in hit["trace"] if s.get("tool") == "check_sutra"][-1].get("cached")      # the first check of this example is the draft with a slip: it fails, the repaired one is the hit
+
+
+@pytest.mark.parametrize("body", [{"table": "live_prices"},
+                                  {"table": "live_price_ticks", "filter": {"op": "==", "args": [{"col": "symbol"}, {"lit": "EURUSD"}]}},
+                                  {"table": "live_price_ticks", "conflate": {"everyMs": 100}}])
+def test_a_closed_stream_releases_its_reader_and_the_ticker_stops(client, served, body):
+    """The page's table stream closes when the tab is hidden: the server must see the reader go, so that nothing is generated for nobody."""
+    import httpx
+    from app.main import HOST
+    ticker_on = threading.Event()
+    stop = threading.Event()
+
+    def pump():                                              # the ticker as the app runs it: ticks while a reader follows
+        while not stop.is_set():
+            HOST.ticker.tick()
+            time.sleep(0.05)
+    t = threading.Thread(target=pump, daemon=True)
+    t.start()
+    try:
+        before = HOST.ticker.count
+        with httpx.Client(base_url=served, cookies=client.cookies, timeout=10) as c:
+            with c.stream("POST", "/rdp/data/changes", json=body) as r:
+                got = 0
+                for _ in r.iter_lines():
+                    got += 1
+                    if got > 8:
+                        break
+                assert HOST.tables[body["table"]].subs, "no reader was registered"
+        end = time.time() + 10
+        while time.time() < end and HOST.tables[body["table"]].subs:
+            time.sleep(0.1)
+        assert not HOST.tables[body["table"]].subs, "the closed stream's reader is still registered"
+        mid = HOST.ticker.count
+        time.sleep(1)
+        assert HOST.ticker.count == mid and mid > before, "the ticker kept generating with no reader"
+    finally:
+        stop.set()
+        t.join(timeout=3)

@@ -87,7 +87,7 @@ def status(ping: bool = True) -> dict:
 
 
 # ---- entry ---------------------------------------------------------------------------------------------------------------------------------
-def ask(question: str, session_id: str, example_id: Optional[str] = None) -> dict:
+def ask(question: str, session_id: str, example_id: Optional[str] = None, ask_id: Optional[str] = None) -> dict:
     try:
         kind = agent_kind()
         cl = client()
@@ -97,14 +97,14 @@ def ask(question: str, session_id: str, example_id: Optional[str] = None) -> dic
         if cl.mode != "builtin":
             return _fail("The mock agent builds its screens from this app's own mock tables, so it needs the builtin MCP tools. "
                          "Set mcp.mode: builtin, or agent: live to use the remote MCP server.")
-        return planner.answer(question, session_id, example_id)
+        return planner.answer(question, session_id, example_id, ask_id)
     try:
         mdl = model()
     except (ValueError, redact.SecretError) as e:
         return _fail(str(e))
     with planner._LOCK:
         try:
-            return redact.scrub(_live(question, session_id, mdl, cl))
+            return redact.scrub(_live(question, session_id, mdl, cl, ask_id))
         except (llm.LLMError, redact.SecretError, mcpclient.McpError) as e:
             return _fail(str(e))
 
@@ -128,10 +128,10 @@ def _clip(text: str, n: int) -> str:
     return text if len(text) <= n else text[:n] + f"... [{len(text) - n} more characters cut]"
 
 
-def _live(question: str, session_id: str, mdl: llm.LLMModel, cl: mcpclient.Client) -> dict:
+def _live(question: str, session_id: str, mdl: llm.LLMModel, cl: mcpclient.Client, ask_id: Optional[str] = None) -> dict:
     lim = limits()
     hist = _HISTORY.setdefault(session_id, {"board": None, "messages": []})
-    tools = Tools(client=cl)
+    tools = Tools(client=cl, ask_id=ask_id)
     defs = _tool_defs(cl)
     names = {d["name"] for d in defs}
     system = SYSTEM + (f"\nA board is already published in this conversation: {hist['board']}. For a refinement, pass it as \"board\" to publish_ui to update it." if hist["board"] else "")
@@ -169,8 +169,8 @@ def _live(question: str, session_id: str, mdl: llm.LLMModel, cl: mcpclient.Clien
         for c in reply.calls:
             if c.name not in names:
                 out, is_err = {"error": {"message": f"unknown tool {c.name}; the tools are: {', '.join(sorted(names))}"}}, True
-                tools.trace.append({"n": len(tools.trace) + 1, "kind": "tool", "tool": c.name, "why": "the model asked for a tool that does not exist", "request": {"arguments": c.args},
-                                    "response": out, "ms": 0, "summary": "unknown tool"})
+                tools.add({"kind": "tool", "tool": c.name, "why": "the model asked for a tool that does not exist", "request": {"params": {"arguments": c.args}},
+                           "response": out, "ms": 0, "summary": "unknown tool"})
             else:
                 args = dict(c.args)
                 if c.name == "publish_ui" and hist["board"] and "board" not in args:

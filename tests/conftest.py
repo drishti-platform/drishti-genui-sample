@@ -22,6 +22,7 @@ def _free_port() -> int:
 
 PORT = _free_port()
 os.environ["GENUI_APP_PORT"] = str(PORT)
+os.environ.setdefault("GENUI_APP_ACTIVITY_DELAY_MS", "0")          # no pause between the mock agent's steps (a test of the sidebar sets planner.STEP_DELAY)
 os.environ.setdefault("GENUI_APP_COMPILER_PREWARM", "false")      # no background compile of the gallery in tests (a test that wants it calls planner.prewarm)
 os.environ.setdefault("GENUI_APP_COMPILER_SERVER", "browser")      # the default interpreter has no mini-racer; v8 tests skip themselves
 

@@ -50,5 +50,9 @@ export function mountBoard(view, id, hooks = {}) {
   es.addEventListener('open', () => say('state', 'live'));
   es.addEventListener('board', (e) => { draw(JSON.parse(e.data)).catch((err) => say('error', String((err && err.message) || err))); });
   es.addEventListener('error', () => say('state', es.readyState === EventSource.CLOSED ? 'closed' : 'reconnecting'));
-  return { close: () => es.close(), version: () => version };
+  // A hidden tab does no work: the live tables' streams are closed (the view is disposed: the server stops generating ticks when nobody follows
+  // them) and are opened again, with a fresh read, when the tab is shown. The vendored view's own dispose() and refresh().
+  const visibility = () => { if (document.hidden) { if (view.dispose) view.dispose(); } else if (view.refresh) view.refresh(); };
+  document.addEventListener('visibilitychange', visibility);
+  return { close: () => { es.close(); document.removeEventListener('visibilitychange', visibility); }, version: () => version };
 }

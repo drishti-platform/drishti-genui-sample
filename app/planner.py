@@ -19,7 +19,7 @@ from typing import Any, Optional
 import yaml
 
 from .config import CONFIG
-from . import compiler, mcp, mcpclient, mockdata as md, recipes
+from . import activity, compiler, mcp, mcpclient, mockdata as md, recipes
 from .recipes import BY_ID, EXAMPLES, Params
 from .sutra import Draft
 
@@ -44,8 +44,12 @@ def record_action(name: str, body: dict) -> dict:
 
 
 # ---- the tool client: JSON-RPC to the mock MCP server, in process, traced ---------------------------------------------------------------
+STEP_DELAY = float(CONFIG.get("activity", {}).get("mock_step_delay_ms", 0)) / 1000.0          # seconds the mock agent pauses before each tool call (config activity.mock_step_delay_ms), so the sidebar can be watched
+
+
 class Tools:
-    def __init__(self, client=None) -> None:
+    def __init__(self, client=None, ask_id: Optional[str] = None) -> None:
+        self.ask_id = ask_id                   # the question's activity stream (activity.py): each step is published as it happens
         self.client = client                    # the MCP client (mcpclient.py); None = this app's own tools, in process
         self.trace: list[dict] = []
         self.shapes: dict[str, dict] = {}
@@ -54,29 +58,45 @@ class Tools:
         self.partners: dict[str, str] = {}      # fragment (no major) -> why it is wanted: a chosen fragment's combines-with, a page template's slot suggestion
         self._id = 0
 
+    def add(self, entry: dict) -> dict:
+        """One step of the trace (the persisted copy) and, at the same moment, the same step as an event of the live stream."""
+        entry = {"n": len(self.trace) + 1, **entry}
+        self.trace.append(entry)
+        if entry["kind"] == "tool":
+            ev = {k: entry[k] for k in ("n", "kind", "tool", "why", "ms", "summary") if k in entry}
+            ev.update(phase="end", ok=activity.ok_of(entry["tool"], entry.get("response")), cached=bool(entry.get("cached")),
+                      args=activity.args_line(entry["tool"], (entry.get("request") or {}).get("params", {}).get("arguments", {})),
+                      request=activity.clip((entry.get("request") or {}).get("params", {}).get("arguments", {})), result=activity.clip(entry.get("response")))
+        else:
+            ev = {k: v for k, v in entry.items() if k != "response"}
+        activity.HUB.emit(self.ask_id, ev)
+        return entry
+
     def say(self, text: str) -> None:
         self.said.append(text)
-        self.trace.append({"n": len(self.trace) + 1, "kind": "say", "text": text})
+        self.add({"kind": "say", "text": text, **({"tone": "repair"} if text.startswith("The check found") else {})})
 
     def call(self, name: str, args: dict, why: str = "", local: bool = False) -> dict:
         self._id += 1
         req = {"jsonrpc": "2.0", "id": self._id, "method": "tools/call", "params": {"name": name, "arguments": args}}
+        if name == "publish_ui":
+            activity.HUB.emit(self.ask_id, {"kind": "stage", "text": "Publishing board\u2026"})
+        activity.HUB.emit(self.ask_id, {"n": len(self.trace) + 1, "kind": "tool", "phase": "start", "tool": name, "why": why, "args": activity.args_line(name, args)})
+        if STEP_DELAY > 0:
+            time.sleep(STEP_DELAY)
         t0 = time.perf_counter()
         res = self.client.rpc(req) if (self.client is not None and not local) else mcp.handle_rpc(req)
         ms = round((time.perf_counter() - t0) * 1000, 1)
         out = mcpclient.structured(res)
         events = compiler.drain_events()
-        self.trace.append({"n": len(self.trace) + 1, "kind": "tool", "tool": name, "why": why, "request": req, "response": out, "ms": ms,
-                           "summary": summarize(name, out)})
         cached = any(ev["where"] == "cache" for ev in events)
-        if cached:
-            self.trace[-1]["cached"] = True
-            self.trace[-1]["summary"] = f"{self.trace[-1]['summary']} (cached)"
+        summary = summarize(name, out) + (" (cached)" if cached else "")
+        self.add({"kind": "tool", "tool": name, "why": why, "request": req, "response": out, "ms": ms, "summary": summary, **({"cached": True} if cached else {})})
         for ev in events:                              # the page compiled for check_sutra (compiler.server = browser): in the trace
             text = (f"check_sutra cached: this exact Sutra, on this Rachana build and these libraries, was compiled before; the stored verdict was reused in "
                     f"{ev['ms']} ms (the data is read fresh when the board paints)" if ev["where"] == "cache" else
                     f"the page compiled on the vendored Rachana bundle ({ev['fn']}, {ev['ms']} ms) and posted the verdict back")
-            self.trace.append({"n": len(self.trace) + 1, "kind": "compile", "where": ev["where"], "fn": ev["fn"], "ms": ev["ms"], "text": text})
+            self.add({"kind": "compile", "where": ev["where"], "fn": ev["fn"], "ms": ev["ms"], "text": text})
         return out
 
     def shape(self, view: str) -> dict:
@@ -324,15 +344,15 @@ RESET = re.compile(r"\b(reset|clear|all desks|every desk|everything|no filter|re
 
 
 # ---- the answer ---------------------------------------------------------------------------------------------------------------------------------------------------
-def answer(question: str, session_id: str, example_id: Optional[str] = None) -> dict:
+def answer(question: str, session_id: str, example_id: Optional[str] = None, ask_id: Optional[str] = None) -> dict:
     from perf import hooks as perf_hooks         # measurement only (perf/hooks.py): records the spans of this question
-    return perf_hooks.timed_answer(_answer, question, session_id, example_id)
+    return perf_hooks.timed_answer(_answer, question, session_id, example_id, ask_id)
 
 
-def _answer(question: str, session_id: str, example_id: Optional[str] = None) -> dict:
+def _answer(question: str, session_id: str, example_id: Optional[str] = None, ask_id: Optional[str] = None) -> dict:
     with _LOCK:                                  # one agent run at a time (the kit's attempt counters and boards are per process)
         sess = SESSIONS.setdefault(session_id, {"board": None, "example": None, "params": Params()})
-        tools = Tools()
+        tools = Tools(ask_id=ask_id)
         ex = BY_ID.get(example_id) if example_id else None
         refined = False
         ranked = score(question)

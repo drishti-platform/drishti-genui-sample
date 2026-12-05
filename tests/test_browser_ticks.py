@@ -40,7 +40,7 @@ def watch_for(page, seconds, probe, every=0.25):
     return last
 
 
-def live_info(client_page_url, page):
+def live_info(url, page):
     return page.evaluate("() => fetch('/api/live').then(r => r.json())")
 
 
@@ -147,28 +147,30 @@ def test_order_book_ticks(board):
     assert not errors, errors
 
 
-def test_a_frozen_tab_stops_the_servers_ticking_and_resuming_restarts_it(served):
+def test_a_hidden_tab_stops_the_servers_ticking_and_showing_it_restarts_it(served, client):
+    HIDE = """(hidden) => { Object.defineProperty(document, 'hidden', { configurable: true, get: () => hidden });
+        Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => (hidden ? 'hidden' : 'visible') });
+        document.dispatchEvent(new Event('visibilitychange')); }"""
     with playwright.sync_playwright() as p:
         browser, page, errors = _page(p, served)
         _ask(page, QUESTIONS["prices"])
         watch_for(page, 20, lambda: "EURUSD" in deep(page))
-        a = live_info(served, page)["ticks"]
+        read = lambda: client.get("/api/live").json()                           # the server's counter, read outside the page   # noqa: E731
+        a = read()
         time.sleep(2)
-        b = live_info(served, page)
-        assert b["ticks"] > a + 3 and b["readers"] >= 1, (a, b)
-        cdp = page.context.new_cdp_session(page)
-        cdp.send("Page.setWebLifecycleState", {"state": "frozen"})          # a tab put away: its page closes its streams
+        b = read()
+        assert b["ticks"] > a["ticks"] + 3 and b["readers"] >= 1, (a, b)
+        page.evaluate(HIDE, True)                                              # the tab is put away
+        c = watch_for(page, 10, lambda: (lambda x: x if x["readers"] == 0 else None)(read()))
+        assert c is not None, f"the server still has readers for a hidden tab: {read()}"
         time.sleep(3)
-        reader = playwright.sync_playwright  # noqa: F841
-        probe = browser.new_page()                                          # a second page of the same context reads the server's counter
-        probe.goto(served + "/login")
-        c = probe.evaluate("() => fetch('/api/live').then(r => r.json())")
-        time.sleep(3)
-        d = probe.evaluate("() => fetch('/api/live').then(r => r.json())")
-        assert d["readers"] == 0 and d["ticks"] - c["ticks"] <= 1, f"the server kept ticking for a frozen tab: {c} {d}"
-        cdp.send("Page.setWebLifecycleState", {"state": "active"})
-        e = watch_for(page, 20, lambda: (lambda x: x if x["ticks"] > d["ticks"] + 5 else None)(probe.evaluate("() => fetch('/api/live').then(r => r.json())")))
-        assert e and e["readers"] >= 1, f"ticking did not resume: {e}"
+        d = read()
+        assert d["ticks"] - c["ticks"] <= 1, f"the server kept ticking for a hidden tab: {c} {d}"
+        page.evaluate(HIDE, False)                                             # shown again
+        e = watch_for(page, 20, lambda: (lambda x: x if x["ticks"] > d["ticks"] + 5 and x["readers"] >= 1 else None)(read()))
+        assert e, f"ticking did not resume: {read()}"
+        assert len({deep(page) for _ in range(6) if not time.sleep(0.4)}) >= 3, "the painted prices do not move after the tab is shown"
+        assert not errors, errors
         browser.close()
 
 

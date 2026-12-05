@@ -7,10 +7,10 @@ from br_spec_a import SPAN, col, frag, table  # noqa: F401
 from br_spec_c import x
 
 TRADE_ROW = {"trade_id": "T-100356", "time": "09:31:12", "desk": "Rates", "product": "IRS", "counterparty": "ACME Bank", "side": "Buy", "notional": 25000000,
-             "price": 98.4, "ccy": "USD", "status": "New"}
+             "price": 98.4, "ccy": "USD", "status": "New", "filled": 0.25}
 TRADE_COLS = {"trade_id": col("text", "The trade id, the row's key"), "time": col("text", "When the trade arrived, the order newest first"), "desk": col("text", "The desk"),
               "product": col("text", "The product"), "counterparty": col("text", "The counterparty"), "side": col("text", "Buy or Sell"), "notional": col("number", "The notional"),
-              "price": col("number", "The price"), "ccy": col("text", "The currency"), "status": col("text", "New, Booked or Confirmed")}
+              "price": col("number", "The price"), "ccy": col("text", "The currency"), "status": col("text", "New, Booked or Confirmed"), "filled": col("number", "The share filled, 1.0 is done")}
 
 frag(name="live-trade-blotter", category="trading",
      summary="A live trade blotter: new trades arrive on top and flash, and each trade's status changes in place.",
@@ -23,10 +23,10 @@ frag(name="live-trade-blotter", category="trading",
      keywords=["live", "blotter", "trades", "streaming", "new trades", "ticking", "real time", "booked", "confirmed"],
      params={"rows": table("One row per trade, live", TRADE_COLS, live=True), "title": {"type": "text", "default": "Trades, newest first", "doc": "The panel's title"},
              "window": {"type": "integer", "default": 60, "min": 1, "max": 500, "doc": "The trades followed at a time"}, "span": SPAN},
-     panels=[{"id": "blotter", "kind": "live", "title": "arg.title", "rows": "arg.rows", "sort": "time desc", "top": True, "window": "arg.window", "span": "arg.span",
+     panels=[{"id": "blotter", "kind": "live", "title": "arg.title", "rows": "arg.rows", "sort": "time desc", "top": True, "window": "arg.window", "bars": ["filled"], "span": "arg.span",
               "columns": [{"label": "Time", "bind": "@.time"}, {"label": "Trade", "bind": "@.trade_id"}, {"label": "Desk", "bind": "@.desk"}, {"label": "Product", "bind": "@.product"},
                           {"label": "Counterparty", "bind": "@.counterparty"}, {"label": "Side", "bind": "@.side"}, {"label": "Notional", "bind": "@.notional", "fmt": "amount0"},
-                          {"label": "Price", "bind": "@.price", "fmt": "price2"}, {"label": "Ccy", "bind": "@.ccy"}, {"label": "Status", "bind": "@.status", "tone": "status"}]}],
+                          {"label": "Price", "bind": "@.price", "fmt": "price2"}, {"label": "Ccy", "bind": "@.ccy"}, {"label": "Filled", "bind": "@.filled", "fmt": "pct0"}, {"label": "Status", "bind": "@.status", "tone": "status"}]}],
      example_live={"t": ("live_trades", ["trade_id"])}, example_min={"rows": "$.t"}, example_full={"rows": "$.t", "title": "Desk trades", "window": 40, "span": 12})
 
 PRICE_ROW = {"symbol": "EURUSD", "kind": "FX", "last": 1.0852, "change": 0.0002, "change_pct": 0.02, "direction": "Up", "bid": 1.08518, "ask": 1.08522, "updated": "09:31:12"}

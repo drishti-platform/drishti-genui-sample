@@ -28,6 +28,10 @@ def load() -> dict:
         cache["prewarm"] = os.environ["GENUI_APP_COMPILER_PREWARM"].lower() in ("1", "true", "yes")
     cfg["compiler"] = {"server": os.environ.get("GENUI_APP_COMPILER_SERVER", comp.get("server", "v8")), "cache": cache}
     cfg["ticks"] = dict(cfg.get("ticks") or {})
+    act = {"mock_step_delay_ms": 120, **(cfg.get("activity") or {})}
+    if os.environ.get("GENUI_APP_ACTIVITY_DELAY_MS") is not None:
+        act["mock_step_delay_ms"] = float(os.environ["GENUI_APP_ACTIVITY_DELAY_MS"])
+    cfg["activity"] = act
     cfg["agent"] = str(cfg.get("agent") or "mock")
     cfg["model"] = {"provider": "mock", **(cfg.get("model") or {})}
     cfg["mcp"] = {"mode": "builtin", "url": "", "headers": {}, "timeout": 30, "allowed_tools": [], "data_origins": [], **(cfg.get("mcp") or {})}

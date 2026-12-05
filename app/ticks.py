@@ -31,7 +31,7 @@ from typing import Any, Callable, Optional
 S, N, I = "string", "number", "integer"
 
 TRADE_COLUMNS = [("trade_id", S), ("time", S), ("desk", S), ("product", S), ("counterparty", S), ("side", S), ("notional", N), ("price", N),
-                 ("ccy", S), ("status", S)]
+                 ("ccy", S), ("status", S), ("filled", N)]
 PRICE_COLUMNS = [("symbol", S), ("kind", S), ("last", N), ("change", N), ("change_pct", N), ("direction", S), ("bid", N), ("ask", N), ("updated", S)]
 TICK_COLUMNS = [("tick_id", S), ("symbol", S), ("n", I), ("t", S), ("price", N)]
 PNL_COLUMNS = [("desk", S), ("asset_class", S), ("pnl", N), ("day_change", N), ("trades", I), ("updated", S)]
@@ -129,18 +129,24 @@ class TickGenerator:
             side = self.rng.choice(["Buy", "Sell"])
             row = {"trade_id": tid, "time": self.clock(), "desk": desk, "product": self.rng.choice(PRODUCTS[desk]),
                    "counterparty": self.rng.choice(COUNTERPARTIES), "side": side, "notional": self.rng.choice([1, 2, 5, 10, 25, 50]) * 1_000_000,
-                   "price": round(self.rng.uniform(90, 110), 3), "ccy": CCY[desk], "status": "New"}
+                   "price": round(self.rng.uniform(90, 110), 3), "ccy": CCY[desk], "status": "New", "filled": 0.0}
             self.trades[tid] = row
             self.trade_born[tid] = self.n
             add.append(dict(row))
             top.append(tid)
             self.pnl[desk]["trades"] += 1
         for tid, row in self.trades.items():
+            if tid in top:
+                continue
+            change: dict = {}
             after = STATUS_AFTER.get(row["status"])
-            if after and self.n - self.trade_born[tid] >= after and tid not in top:
+            if after and self.n - self.trade_born[tid] >= after:
                 self.trade_born[tid] = self.n
-                row["status"] = STATUS_FLOW[row["status"]]
-                update.append({"trade_id": tid, "status": row["status"]})
+                row["status"] = change["status"] = STATUS_FLOW[row["status"]]
+            if row["filled"] < 1.0 and (self.n + int(tid[-1])) % 2 == 0:          # the fill climbs until the trade is done: a number that ticks up
+                row["filled"] = change["filled"] = round(min(1.0, row["filled"] + self.rng.choice([0.1, 0.2, 0.25])), 2)
+            if change:
+                update.append({"trade_id": tid, **change})
         while len(self.trades) > self.trades_window:
             old = next(iter(self.trades))
             del self.trades[old], self.trade_born[old]

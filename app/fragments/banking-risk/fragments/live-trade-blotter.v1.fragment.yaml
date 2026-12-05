@@ -14,7 +14,8 @@ doc:
   data:
     table: rows
     in-words: 'One row per trade: id, time, desk, product, counterparty, side, notional, price, currency and status; new rows arrive, existing rows change.'
-    sample-row: {trade_id: T-100356, time: '09:31:12', desk: Rates, product: IRS, counterparty: ACME Bank, side: Buy, notional: 25000000, price: 98.4, ccy: USD, status: New}
+    sample-row: {trade_id: T-100356, time: '09:31:12', desk: Rates, product: IRS, counterparty: ACME Bank, side: Buy, notional: 25000000, price: 98.4, ccy: USD, status: New,
+      filled: 0.25}
   example:
     use: banking-risk/live-trade-blotter@1
     with: {rows: $.t}
@@ -39,6 +40,7 @@ params:
       price: {type: number, doc: The price}
       ccy: {type: text, doc: The currency}
       status: {type: text, doc: 'New, Booked or Confirmed'}
+      filled: {type: number, doc: 'The share filled, 1.0 is done'}
     live: ok
   title: {type: text, default: 'Trades, newest first', doc: The panel's title}
   window: {type: integer, default: 60, min: 1, max: 500, doc: The trades followed at a time}
@@ -51,6 +53,7 @@ panels:
   sort: time desc
   top: true
   window: arg.window
+  bars: [filled]
   span: arg.span
   columns:
   - {label: Time, bind: '@.time'}
@@ -62,4 +65,5 @@ panels:
   - {label: Notional, bind: '@.notional', fmt: amount0}
   - {label: Price, bind: '@.price', fmt: price2}
   - {label: Ccy, bind: '@.ccy'}
+  - {label: Filled, bind: '@.filled', fmt: pct0}
   - {label: Status, bind: '@.status', tone: status}

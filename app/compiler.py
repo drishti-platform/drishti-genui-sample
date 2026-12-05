@@ -12,6 +12,8 @@ The browser always compiles and paints with it. For the mock MCP's check_sutra t
 """
 from __future__ import annotations
 
+import hashlib
+import json
 import queue
 import threading
 import time
@@ -30,6 +32,44 @@ _requested = "v8"
 _v8: Any = None
 _v8_error: Optional[str] = None
 _local = threading.local()
+WARM_SUTRA = ("rachana: 1.4\nsutra: warm-up\nversion: 1\ndoc: {summary: warm-up, description: warm-up of the compiler, category: ops}\n"
+              "title: {id: \"'Warm-up'\"}\npanels:\n  - {id: a, kind: prose, text: ready, title: Ready}\n")
+_timing: dict = {"start_ms": None, "warm_ms": None}
+
+
+class SharedV8:
+    """ONE V8 isolate for the whole process, loaded at start-up and warmed with a first compile (the bundle's first call is the slow one),
+    then shared by every thread under a lock: a compile is some tens of milliseconds, so the lock costs far less than an isolate (and its
+    1-2 s start) per worker thread. The same two methods the kit's checker asks of an engine."""
+
+    def __init__(self, rachana: Any) -> None:
+        self._r = rachana
+        self._lock = threading.Lock()
+        self._memo: dict[str, dict] = {}
+
+    def check(self, sutra: str, file: str = "board.sutra.yaml", level: Optional[str] = None, files: Optional[dict] = None) -> dict:
+        """A compile is deterministic in (Sutra, file, level, libraries), so a repeat of the same check (a re-asked question, a republished
+        board) answers from a small memory instead of compiling every fragment of the libraries again."""
+        h = hashlib.sha1()
+        for part in (sutra, file, level or ""):
+            h.update(part.encode("utf-8", "replace") + b"\0")
+        for k in sorted(files or {}):
+            h.update(k.encode() + b"\0" + files[k].encode("utf-8", "replace") + b"\0")
+        key = h.hexdigest()
+        with self._lock:
+            hit = self._memo.get(key)
+            if hit is None:
+                hit = self._memo[key] = self._r.check(sutra, file, level, files)
+                while len(self._memo) > 64:
+                    self._memo.pop(next(iter(self._memo)))
+        return json.loads(json.dumps(hit))
+
+    def doc_lint(self, *a: Any, **kw: Any) -> list:
+        with self._lock:
+            return self._r.doc_lint(*a, **kw)
+
+    def __getattr__(self, name: str) -> Any:
+        return getattr(self._r, name)
 
 
 def v8_available() -> bool:
@@ -143,7 +183,11 @@ def configure(mode: str, quiet: bool = False) -> dict:
             else:
                 try:
                     from drishti_rachana.engine import Rachana
-                    _v8 = Rachana(bundle_dir=BUNDLE_DIR)
+                    t0 = time.perf_counter()
+                    _v8 = SharedV8(Rachana(bundle_dir=BUNDLE_DIR))
+                    t1 = time.perf_counter()
+                    _v8.check(WARM_SUTRA, "warm-up.sutra.yaml", "1.4")          # warm: the first compile pays the isolate's one-time costs
+                    _timing.update(start_ms=round((t1 - t0) * 1000), warm_ms=round((time.perf_counter() - t1) * 1000))
                 except Exception as e:  # noqa: BLE001 - reported in the status, the browser check stands in
                     _v8_error = f"the V8 compiler could not start ({e}); falling back to the browser check"
                     if not quiet:
@@ -172,4 +216,5 @@ def label() -> str:
 def status() -> dict:
     eff = effective()
     return {"requested": _requested, "effective": eff, "v8_available": v8_available(), "browser_pages": BROKER.count(),
+            "v8_start_ms": _timing["start_ms"], "v8_warm_ms": _timing["warm_ms"],
             "note": _v8_error or ("" if eff == "v8" else "the full compile check runs in the page on the vendored bundle"), "modes": list(MODES)}

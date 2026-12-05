@@ -24,6 +24,7 @@ async function filesOf(names) {
 }
 
 export function startCompileAgent(onEvent) {
+  tools().catch(() => {});                       // load and initialise the compiler now, so the first request finds it ready
   const es = new EventSource('/api/compiler/requests');
   es.addEventListener('compile', async (e) => {
     const msg = JSON.parse(e.data);

@@ -56,11 +56,26 @@ def setup(port: Optional[int] = None) -> None:
     s.require_engine = False
     ENGINE = compiler.effective() == "v8"
     use_settings(s)
+    _memoize_catalogue()
     boards.ensure_server = lambda loader: public_url()           # boards are served by this FastAPI app, not the kit's stdlib server
     standalone.boards = boards
     entities.register_links()
     register_tables()
     _ready = True
+
+
+def _memoize_catalogue() -> None:
+    """The libraries on disk do not change while the app runs, but the kit's catalogue.load reads and hashes every library file on every
+    call (about 0.1 s, and a question makes dozens of calls). Load once per library path list and answer the rest from memory."""
+    from rachana_genui import catalogue
+    original, memo = catalogue.load, {}
+
+    def load(paths: list[str]):
+        k = tuple(str(p) for p in paths)
+        if k not in memo:
+            memo[k] = original(paths)
+        return memo[k]
+    catalogue.load = load
 
 
 def register_tables() -> None:

@@ -63,3 +63,44 @@ def test_v8_mode_compiles_on_the_server(client):
     assert not check(BAD)["ok"]
     assert client.post("/api/compiler", json={"server": "auto"}).json()["effective"] == "v8"
     client.post("/api/compiler", json={"server": "browser"})
+
+
+# ---- one shared, warm V8; the browser fallback when mini-racer is absent -------------------------------------------------------------------
+@needs_v8
+def test_one_shared_warm_v8_is_fast_after_start_up(client):
+    import threading
+    import time
+    s = client.post("/api/compiler", json={"server": "v8"}).json()
+    assert s["effective"] == "v8" and s["v8_start_ms"] is not None and s["v8_warm_ms"] is not None      # loaded and warmed at start-up
+    eng = compiler.current_engine()
+    assert isinstance(eng, compiler.SharedV8)
+    tiny = compiler.WARM_SUTRA.replace("warm-up", "warm-two")
+    times = []
+    for _ in range(3):
+        t0 = time.perf_counter()
+        assert eng.check(tiny + "#" + str(len(times)), "t.sutra.yaml", "1.4")["ok"]          # a different text each time: no memo, a real compile
+        times.append((time.perf_counter() - t0) * 1000)
+    assert min(times) < 100, f"a compile on the warm engine took {times} ms"
+    seen = []                                                       # a new worker thread uses the same isolate: no start-up cost of its own
+
+    def worker():
+        t0 = time.perf_counter()
+        eng.check(tiny + "#thread", "t.sutra.yaml", "1.4")
+        seen.append((time.perf_counter() - t0) * 1000)
+    th = threading.Thread(target=worker)
+    th.start()
+    th.join()
+    assert seen and seen[0] < 500, f"a new thread's first compile took {seen} ms (an isolate of its own would take 1-2 s)"
+    t0 = time.perf_counter()
+    again = eng.check(tiny + "#thread", "t.sutra.yaml", "1.4")      # the same check again: answered from memory
+    assert again["ok"] and (time.perf_counter() - t0) * 1000 < 100
+
+
+@needs_node
+def test_browser_fallback_when_mini_racer_is_absent(client, fake_page, monkeypatch):
+    monkeypatch.setattr(compiler, "v8_available", lambda: False)
+    monkeypatch.setattr(compiler, "_v8", None)
+    s = compiler.configure("auto", quiet=True)
+    assert s["effective"] == "browser" and s["v8_available"] is False
+    res = check(GOOD)
+    assert res["engine"] == "browser" and res["ok"] and "check" in fake_page.seen

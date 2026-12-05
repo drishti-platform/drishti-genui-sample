@@ -1,17 +1,17 @@
 {
-  "date": "2026-12-04",
+  "date": "2026-12-05",
   "rachana": {
     "repository": "drishti-rachana",
-    "path_given": "rachana-domain-libs",
-    "branch": "i9d/domain-libs",
-    "commit": "d190fcb8d82c78ae6a03e79216988dc916f5c5d1",
-    "python_package_version": "1.4.2"
+    "path_given": "vend-rachana",
+    "branch": "HEAD",
+    "commit": "7aa1ee9385c9d5893f0bea5a70d6cd8fa7ad43af",
+    "python_package_version": "1.5.0"
   },
   "elements": {
     "repository": "drishti-elements",
-    "version": "3.6.0-dev",
-    "branch": "i9d/elements-parity",
-    "commit": "d3be1a3787ce4dc7490a9d609a8ead9467de98da"
+    "version": "3.6.0",
+    "branch": "HEAD",
+    "commit": "a9200525813c21f63a5a1b8b8a4f16b95bcc5427"
   },
   "console_look": {
     "repository": "drishti (console)",

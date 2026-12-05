@@ -66,7 +66,7 @@ live:
   max_repairs: 3            # failed checks (and "stopped without a board" nudges) before it gives up
 # mcp: where the tools come from. Independent of agent: any live model works with either.
 #   mode          builtin (this app's five mock tools, in process: default) | remote (an external MCP server, streamable HTTP)
-#   url           remote only: the server's MCP endpoint, e.g. http://localhost:3000/mcp
+#   url           remote only: the server's MCP endpoint, e.g. http://localhost:3002/mcp (SAJHA server.port)
 #   headers       remote only: header name -> a value naming environment variables as ${VAR}, e.g. Authorization: "Bearer ${SAJHA_TOKEN}"
 #   allowed_tools remote only: if not empty, only these tools are offered and callable
 #   data_origins  remote only: data hosts the page may read (the origins of the table sources the remote's tools return)

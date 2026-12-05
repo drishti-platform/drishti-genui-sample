@@ -165,10 +165,10 @@ agent: live
 model: {provider: anthropic, model: claude-sonnet-5-5, api_key_env: ANTHROPIC_API_KEY}
 mcp:
   mode: remote
-  url: "http://localhost:3000/mcp"
+  url: "http://localhost:3002/mcp"
   headers: {Authorization: "Bearer ${SAJHA_TOKEN}"}
   allowed_tools: [describe_data, search_fragments, get_fragment, check_sutra, publish_ui]
-  data_origins: ["http://localhost:3000"]       # where its tables' Data Protocol hosts answer
+  data_origins: ["http://localhost:3002"]       # where its tables' Data Protocol hosts answer
 ```
 
 `GENUI_APP_AGENT=live` switches the agent without editing the file. Small models write weaker Sutras; the check and repair loop is what makes them usable,

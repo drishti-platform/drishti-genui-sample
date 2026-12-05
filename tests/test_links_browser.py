@@ -76,3 +76,21 @@ def test_with_drishti_configured_the_link_points_at_its_address(served, drishti_
         browser.close()
         p.stop()
     assert not errors, errors
+
+
+def test_links_kinds_entry_wins_over_drishti_and_the_sample_page(served, drishti_set):
+    from app.config import CONFIG, check_link_kinds
+    fake = drishti_set()
+    old = dict(CONFIG["links"])
+    CONFIG["links"] = {**old, "kinds": check_link_kinds({"trade": "https://trading.example.com/deal/{id}"})}
+    p, browser, page, errors = _session(served)
+    try:
+        ask(page, "Show me the trades and positions with search and sort")
+        wait_for_text(page, r"T10\d{5}")
+        trade = anchors(page, r"^T10\d{5}$")[0]
+        assert trade["href"] == f"https://trading.example.com/deal/{trade['text']}"      # the entry, not Drishti's map and not the sample page
+        assert any(a["href"].startswith(f"{fake.origin}/dr/counterparty/") for a in anchors(page, r"^[A-Z][a-z]+ [A-Z]"))   # other kinds: Drishti's map
+    finally:
+        CONFIG["links"] = old
+        browser.close()
+        p.stop()

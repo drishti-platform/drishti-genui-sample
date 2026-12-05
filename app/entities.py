@@ -15,13 +15,12 @@ import json
 import logging
 import threading
 import time
-import urllib.error
-import urllib.request
 from urllib.parse import urlsplit
 from typing import Any, Optional
 
 from rachana_genui import links as kit_links
 
+from . import data, dpclient
 from . import mockdata as md
 from .config import CONFIG
 
@@ -54,8 +53,21 @@ def refs_for(table: str, columns: list[str]) -> dict[str, dict]:
     return out
 
 
+def link_overrides(origin: str) -> dict[str, str]:
+    """links.kinds of the config, ready for the page: {kind: template of {kind} and {id}}, {base} filled with this app's own ``origin``. An entry
+    wins over Drishti's map for its kind (the page asks these first, then Drishti's map, then this app's own page)."""
+    out = {}
+    for kind, tpl in ((CONFIG.get("links") or {}).get("kinds") or {}).items():
+        if kind in KINDS:
+            out[kind] = tpl.replace("{base}", origin.rstrip("/"))
+    return out
+
+
 def register_links() -> None:
     """The kit's link registry: every kind opens at this app's own detail page, by the pattern of the setting `links.entity`."""
+    unknown = sorted(set((CONFIG.get("links") or {}).get("kinds") or {}) - set(KINDS))
+    if unknown:
+        raise ValueError(f"links.kinds: unknown kind {', '.join(unknown)}; the kinds are {', '.join(sorted(KINDS))}")
     pattern = str((CONFIG.get("links") or {}).get("entity") or "")
     for kind, title in KINDS.items():
         kit_links.register_link(kind, pattern, title)
@@ -68,15 +80,23 @@ def _latest_rows(**eq: str) -> list[dict]:
 
 
 def record(kind: str, ident: str) -> Optional[dict]:
-    """{title, kind, id, fields: [(label, value)], rows: {title, columns, rows}?} for a record of the mock data, or None."""
+    """The detail page's record (see :func:`_record`), with ``source``: "sample" for a mock record, "drishti" for a row read from Drishti."""
+    rec = _record(kind, ident)
+    if rec is not None:
+        rec["source"] = "drishti" if data.from_drishti() and kind in ("trade", "counterparty") else "sample"
+    return rec
+
+
+def _record(kind: str, ident: str) -> Optional[dict]:
+    """{title, fields: [(label, value)], rows: {title, columns, rows}?} for a record of the data, or None."""
     from . import genomics, views
-    pos = md.positions()
+    pos = data.positions()
     if kind == "trade":
         r = next((x for x in pos if x["trade_id"] == ident), None)
         if r:
             return {"title": f"Trade {ident}", "fields": [(k.replace("_", " ").capitalize(), v) for k, v in r.items()]}
     elif kind == "counterparty":
-        r = next((x for x in md.counterparties() if x["counterparty"] == ident), None)
+        r = next((x for x in data.counterparties() if x["counterparty"] == ident), None)
         if r:
             held = [x for x in pos if x["counterparty"] == ident]
             return {"title": ident, "fields": [(k.replace("_", " ").capitalize(), v) for k, v in r.items()],
@@ -121,12 +141,8 @@ _HELD: dict[str, Any] = {"url": None, "doc": None, "etag": None, "at": 0.0, "war
 
 
 def _fetch(url: str, etag: Optional[str], timeout: float) -> tuple[int, Optional[dict], Optional[str]]:
-    req = urllib.request.Request(url, headers={"Accept": "application/json", **({"If-None-Match": etag} if etag else {})})
-    try:
-        with urllib.request.urlopen(req, timeout=timeout) as r:     # noqa: S310 - the operator's own setting (http or https only, checked below)
-            return r.status, json.loads(r.read().decode("utf-8")), r.headers.get("ETag")
-    except urllib.error.HTTPError as e:
-        return e.code, None, None
+    """GET {base}/links with the bearer token (see dpclient.py): (status, document, ETag)."""
+    return dpclient.call("GET", "/links", etag=etag)
 
 
 def drishti_map() -> Optional[dict]:
@@ -149,14 +165,17 @@ def drishti_map() -> Optional[dict]:
                 status, got, tag = _fetch(url, etag, float((CONFIG.get("drishti") or {}).get("timeout_seconds", 3)))
             except Exception as e:  # noqa: BLE001 - an unreachable Drishti is a fall-back, never an error page
                 _warn(url, f"not reachable ({e.__class__.__name__}); using the sample's own pages")
+                dpclient.note_failure(f"not reachable ({e.__class__.__name__})")
                 _HELD.update(url=url, doc=None, etag=None)
                 return None
             if status == 304 and _HELD["doc"] is not None and _HELD["url"] == url:
                 _HELD["at"] = time.monotonic()
             elif status == 200 and isinstance(got, dict) and got.get("links") == 1 and isinstance(got.get("kinds"), dict):
                 _HELD.update(url=url, doc=got, etag=tag, at=time.monotonic(), warned=None)
+                dpclient.note_ok()
             else:
                 _warn(url, f"answered {status} and no usable link map; using the sample's own pages")
+                dpclient.note_failure(dpclient.explain(status, got))
                 _HELD.update(url=url, doc=None, etag=None)
                 return None
             doc = _HELD["doc"]
@@ -171,5 +190,6 @@ def _warn(what: str, why: str) -> None:
 
 
 def reset_cache() -> None:
+    dpclient.reset()
     with _LOCK:
         _HELD.update(url=None, doc=None, etag=None, at=0.0, warned=None)

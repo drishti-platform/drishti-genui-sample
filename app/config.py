@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import os
+import re
 from pathlib import Path
+from urllib.parse import urlsplit
 
 import yaml
 
@@ -22,7 +24,9 @@ def load() -> dict:
     comp = cfg.get("compiler") or {}
     dr = cfg.get("drishti") or {}
     cfg["drishti"] = {"data_protocol": os.environ.get("GENUI_APP_DRISHTI_DATA_PROTOCOL", dr.get("data_protocol") or ""),
-                      "timeout_seconds": float(dr.get("timeout_seconds", 3)), "cache_seconds": float(dr.get("cache_seconds", 60))}
+                      "timeout_seconds": float(dr.get("timeout_seconds", 3)), "cache_seconds": float(dr.get("cache_seconds", 60)),
+                      "token_env": str(dr.get("token_env") or "GENUI_APP_DRISHTI_TOKEN"), "max_rows": int(dr.get("max_rows", 500)),
+                      "tables": dict(dr.get("tables") or {})}
     cache = {"enabled": True, "max_entries": 256, "prewarm": True, **(comp.get("cache") or {})}
     if os.environ.get("GENUI_APP_COMPILER_PREWARM") is not None:
         cache["prewarm"] = os.environ["GENUI_APP_COMPILER_PREWARM"].lower() in ("1", "true", "yes")
@@ -37,7 +41,38 @@ def load() -> dict:
     cfg["mcp"] = {"mode": "builtin", "url": "", "headers": {}, "timeout": 30, "allowed_tools": [], "data_origins": [], **(cfg.get("mcp") or {})}
     cfg["providers"] = dict(cfg.get("providers") or {})
     cfg["live"] = dict(cfg.get("live") or {})
+    cfg["links"] = {**(cfg.get("links") or {}), "kinds": check_link_kinds((cfg.get("links") or {}).get("kinds"))}
     return cfg
+
+
+_PLACEHOLDER = re.compile(r"\{([^{}]*)\}")
+_APP = "http" + ":" + "//app.invalid"      # stands for {base} while a template is checked
+_KIND_NAME = re.compile(r"^[a-z][a-z0-9_.-]{0,63}$")
+
+
+def check_link_kinds(kinds: object) -> dict:
+    """links.kinds: {kind: address template}. A template is an http(s) address with only {kind}, {id} and {base} (this app's own address) in it;
+    anything else is refused with a message naming the entry (the app does not start)."""
+    if kinds in (None, {}):
+        return {}
+    if not isinstance(kinds, dict):
+        raise ValueError("links.kinds: give a map of kind -> address template, for example trade: \"<scheme>://<host>/deal/{id}\"")
+    out = {}
+    for kind, tpl in kinds.items():
+        what = f"links.kinds.{kind}"
+        if not isinstance(kind, str) or not _KIND_NAME.match(kind):
+            raise ValueError(f"links.kinds: '{kind}' is not a kind name (lower case letters, digits, - _ .)")
+        if not isinstance(tpl, str) or not tpl.strip():
+            raise ValueError(f"{what}: give an address template such as \"<scheme>://<host>/path/{{id}}\"")
+        for name in _PLACEHOLDER.findall(tpl):
+            if name not in ("kind", "id", "base"):
+                raise ValueError(f"{what}: the placeholder {{{name}}} is not allowed; only {{kind}}, {{id}} and {{base}}")
+        filled = _PLACEHOLDER.sub(lambda m: _APP if m.group(1) == "base" else "x", tpl.strip())
+        probe = urlsplit(filled)
+        if probe.scheme not in ("http", "https") or not probe.netloc or re.search(r"[{}\s]", filled):
+            raise ValueError(f"{what}: the template must be an http or https address (<scheme>://<host>/path/{{id}}); {{base}} is this app's own address")
+        out[kind] = tpl.strip()
+    return out
 
 
 CONFIG = load()

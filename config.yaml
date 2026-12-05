@@ -25,6 +25,7 @@ ticks:                   # ticking data of the mock Data Protocol host (README: 
   trades_window: 40      # trades kept in the live blotter (older ones leave by key)
   alerts_window: 30      # alerts kept in the alert list
 ui:
+  brand_path: /static/brand   # folder of the brand files (drishti_framework-mark.svg, drishti_mark-on-dark.svg, drishti_mark-on-light.svg, drishti_favicon.svg and drishti_favicon-16/32/180.png): the Drishti framework mark (orbit)
   default_theme: terminal   # the theme a browser starts with (terminal, light, wallstreet, blue, green, crimson, crimson-dark, terminal-green, terminal-crimson, terminal-blue)
 auth:
   # DEMO CREDENTIAL: admin / admin123 ships so the sample runs at once. Change it (or remove it) before anyone else can reach this app.
@@ -39,14 +40,31 @@ auth:
   secret: ""                # signs the session cookie; empty = a random one per start (sessions end when the app restarts)
   secure_cookie: false      # true behind HTTPS: adds the Secure flag
 drishti:
-  # The Drishti Data Protocol base (a reference host). Empty: no Drishti, every entity link opens this app's own detail page (/e/<kind>/<id>).
-  # When set, the app reads {base}/links (Drishti's own link map) and links the kinds Drishti has pages for to Drishti, at the addresses
-  # Drishti publishes; it writes none of Drishti's address patterns. Form: <scheme>://<drishti-server>:<port>/api/v1/rdp. A Drishti
-  # that does not answer /links yet is logged and the sample pages are used.
+  # The Drishti Data Protocol base. Empty: no Drishti; every entity link opens this app's own detail page (/e/<kind>/<id>) and every record is
+  # sample data. When set: the entity rows (trades, counterparties, books, desks) are read from Drishti through the Data Protocol, and the app reads
+  # {base}/links (Drishti's own link map) so each kind opens Drishti's own page, at the address Drishti publishes (this app writes none).
+  # Form: <scheme>://<drishti-server>:<port>/api/v1/rdp   (the server's API port, not the console's).
+  # If Drishti is set but does not answer (no token, a refused token, unreachable), the page says so in a banner and uses sample data.
   data_protocol: ""
+  # AUTH: a Drishti personal API token (My account -> API tokens in the Drishti console, scope `read`), sent as `Authorization: Bearer <token>` on
+  # every call. Give the NAME of the environment variable that holds it, never the token: the token is never in this file, a log, a trace or a page.
+  token_env: GENUI_APP_DRISHTI_TOKEN
   timeout_seconds: 3
   cache_seconds: 60
+  max_rows: 500            # rows read per table (Drishti caps a page at 5000)
+  # Which Drishti table gives which of this app's columns: {this app's column: Drishti's column}. A column Drishti does not give stays empty or 0
+  # (the sample never invents a number for a real record). Change a name here if your Drishti's contract differs.
+  tables:
+    trade:        {table: trade, columns: {trade_id: TRADE_ID, entity: LEGAL_ENTITY, book: PORTFOLIO, product: PRODUCT_TYPE, counterparty: COUNTERPARTY, currency: CURRENCY, notional: NOTIONAL, trader: TRADER_ID, trade_date: TRADE_DATE, maturity: MATURITY_DATE}}
+    counterparty: {table: counterparty, columns: {counterparty: COUNTERPARTY_ID, rating: RATING, sector: SECTOR, country: COUNTRY}}
+    book:         {table: book, columns: {book: BOOK_ID, desk: DESK_NAME}}
+    desk:         {table: desk, columns: {desk: DESK_ID, name: NAME}}
 links:
+  # kinds: where a kind opens, per kind. An entry wins over Drishti's link map and over this app's own page (resolution: this entry, then Drishti's
+  # map when connected, then the sample's page). A template is an http(s) address with only {kind}, {id} (URL-encoded) and {base} (this app's own
+  # address) in it; a bad entry stops the start with a message. The kinds: trade, counterparty, desk, book, legal-entity, limit, gene, variant.
+  kinds: {}
+  #  trade: "https://trading.example.com/deal/{id}"
   entity: "{base}/e/{kind}/{id}"   # where a record opens in THIS app (its detail page); only {base}, {kind} and {id}. Drishti's own pages come from its link map
 
 # ---- the agent, the model and the MCP server: three independent choices (README: "Use a real model and MCP server") ----------------------------

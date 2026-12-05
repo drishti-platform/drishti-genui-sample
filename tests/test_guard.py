@@ -31,7 +31,7 @@ def test_no_drishti_server_code_or_url_anywhere_but_vendor():
 
 def test_the_page_loads_nothing_from_outside():
     bad = []
-    for p in list((ROOT / "static").glob("*")) + list((ROOT / "templates").glob("*")):
+    for p in [q for q in list((ROOT / "static").glob("*")) + list((ROOT / "templates").glob("*")) if q.is_file()]:
         for m in re.finditer(r"""(?:src|href)\s*=\s*["'](https?:)?//[^"']+|url\(\s*["']?https?://|import\s*\(?\s*["']https?://|fetch\(\s*["']https?://""", p.read_text(encoding="utf-8")):
             bad.append(f"{p.name}: {m.group(0)}")
     assert not bad, bad

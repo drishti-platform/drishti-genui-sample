@@ -19,7 +19,7 @@ from typing import Any, Callable, Optional
 from drishti_rachana.server import DataHost, _eval, _refs
 from drishti_rachana.protocol import ProtocolError
 
-from . import entities, mockdata as md, ticks as tk
+from . import data, entities, mockdata as md, ticks as tk
 
 HOST_TICKS = float(tk.settings(md.CONFIG)["ticks_per_second"])
 RHO = 0.35        # diversification between books in the mock aggregation
@@ -91,10 +91,10 @@ class Ctx:
         return [r for r in md.var_facts() if r["date"] <= sel and self.ok(r)]
 
     def positions(self) -> list[dict]:
-        return [r for r in md.positions() if self.ok(r)]
+        return [r for r in data.positions() if self.ok(r)]
 
     def cpties(self) -> list[dict]:
-        return [r for r in md.counterparties() if self.ok(r)]
+        return [r for r in data.counterparties() if self.ok(r)]
 
 
 @dataclass
@@ -157,7 +157,7 @@ def firm_kpi(c: Ctx) -> list[dict]:
     return [{"date": d, "var99": round(v), "es975": round(sum(r["es975"] for r in cur) * v / max(1, sum(r["var99"] for r in cur))),
              "var_prev": round(vp), "var_change": round(v - vp), "var_limit": round(lim), "util": round(v / lim, 4) if lim else 0, "util_pct": round(v / lim * 100, 1) if lim else 0,
              "status": status_of(v / lim) if lim else "OK", "pnl_day": sum(r["pnl"] for r in cur), "pnl_mtd": mtd, "pnl_ytd": ytd,
-             "positions": len([p for p in md.positions() if c.ok(p)])}]
+             "positions": len([p for p in data.positions() if c.ok(p)])}]
 
 
 @view("var_by_desk", "VaR and ES by desk", [("desk", S), ("asset_class", S), ("var99", N), ("es975", N), ("limit", N), ("util", N),
@@ -437,7 +437,7 @@ def cpty_heat(c: Ctx) -> list[dict]:
 def cpty_top(c: Ctx) -> list[dict]:
     out = []
     for r in sorted(c.cpties(), key=lambda r: -r["exposure"]):
-        u = r["pfe"] / r["limit"]
+        u = r["pfe"] / (r["limit"] or 1)
         out.append({**{k: r[k] for k in ("counterparty", "rating", "country", "sector", "exposure", "pfe", "collateral", "net_exposure", "limit", "trades")},
                     "util": round(u, 4), "status": status_of(u)})
     return out
@@ -445,15 +445,16 @@ def cpty_top(c: Ctx) -> list[dict]:
 
 def _cp_name(c: Ctx) -> str:
     n = find_lit(c.flt, "counterparty") if c.flt else None
-    return n if any(x["counterparty"] == n for x in md.counterparties()) else "ACME Bank"
+    cps = data.counterparties()
+    return n if any(x["counterparty"] == n for x in cps) else ("ACME Bank" if not data.from_drishti() else (cps[0]["counterparty"] if cps else ""))
 
 
 @view("cpty_card", "Counterparty card", [("name", S), ("counterparty", S), ("rating", S), ("country", S), ("sector", S), ("exposure", N), ("pfe", N),
       ("collateral", N), ("net_exposure", N), ("limit", N), ("util", N), ("status", S), ("netting_sets", I), ("trades", I), ("outlook", S)], CP_DIMS)
 def cpty_card(c: Ctx) -> list[dict]:
     n = _cp_name(c)
-    r = next(x for x in md.counterparties() if x["counterparty"] == n)
-    u = r["pfe"] / r["limit"]
+    r = next((x for x in data.counterparties() if x["counterparty"] == n), None) or {k: 0 for k in ("exposure","pfe","collateral","net_exposure","limit","netting_sets","trades")} | {"counterparty": n, "rating": "", "country": "", "sector": ""}
+    u = r["pfe"] / (r["limit"] or 1)
     return [{**{k: r[k] for k in ("counterparty", "rating", "country", "sector", "exposure", "pfe", "collateral", "net_exposure", "limit",
                                    "netting_sets", "trades")}, "name": r["counterparty"], "util": round(u, 4), "status": status_of(u), "outlook": "Stable"}]
 
@@ -461,14 +462,14 @@ def cpty_card(c: Ctx) -> list[dict]:
 @view("pfe_profile", "Potential future exposure", [("date", D), ("expected", N), ("potential", N), ("limit", N)], CP_DIMS)
 def pfe_profile(c: Ctx) -> list[dict]:
     n = _cp_name(c)
-    lim = next(x["limit"] for x in md.counterparties() if x["counterparty"] == n)
+    lim = next((x["limit"] for x in data.counterparties() if x["counterparty"] == n), 0)
     return [{**p, "limit": lim} for p in md.pfe_profile(n)]
 
 
 @view("collateral_ledger", "Collateral", [("asset", S), ("direction", S), ("nominal", N), ("currency", S), ("haircut", N), ("value", N)], CP_DIMS)
 def collateral_ledger(c: Ctx) -> list[dict]:
     n = _cp_name(c)
-    cp = next(x for x in md.counterparties() if x["counterparty"] == n)
+    cp = next((x for x in data.counterparties() if x["counterparty"] == n), {"rating": "A", "collateral": 0, "exposure": 0})
     rng = random.Random(md.hash_text(n))
     out = []
     parts = [("US Treasury 2Y", "Received", "USD", 0.02), ("Bund 10Y", "Received", "EUR", 0.04), ("Cash", "Received", "USD", 0.0),
@@ -482,8 +483,8 @@ def collateral_ledger(c: Ctx) -> list[dict]:
 @view("rating_history", "Rating history", [("date", D), ("label", S), ("detail", S), ("status", S)], CP_DIMS)
 def rating_history(c: Ctx) -> list[dict]:
     n = _cp_name(c)
-    cp = next(x for x in md.counterparties() if x["counterparty"] == n)
-    i = md.RATING_ORDER.index(cp["rating"])
+    cp = next((x for x in data.counterparties() if x["counterparty"] == n), {"rating": "A", "collateral": 0, "exposure": 0})
+    i = md.RATING_ORDER.index(cp["rating"]) if cp["rating"] in md.RATING_ORDER else 0
     prev = md.RATING_ORDER[min(len(md.RATING_ORDER) - 1, i + 1)]
     nxt = md.RATING_ORDER[min(len(md.RATING_ORDER) - 1, i + 2)]
     d = md.as_of()

@@ -1,10 +1,12 @@
 {# Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved. #}
 {% extends "base.html" %}
+{% from "_macros.html" import brand_mark with context %}
 {% block title %}Sign in · {{ product }}{% endblock %}
 {% block screen %}login{% endblock %}
 {% block content %}
 <div class="login">
   <form method="post" action="/login" class="login-box" autocomplete="on">
+    <p class="login-mark">{{ brand_mark("login-mark-img", "light") }}</p>
     <h1>Sign in</h1>
     {% if error %}<p class="pnl-err" role="alert">{{ error }}</p>{% endif %}
     <p class="pnl-note" data-demo-note>Demo credential: user <b>admin</b>, password <b>admin123</b>. It is a sample login in <code>config.yaml</code> (<code>auth.users</code>): change it before anyone else can reach this app.</p>

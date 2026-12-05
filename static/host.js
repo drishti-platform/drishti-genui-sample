@@ -10,11 +10,11 @@
 //   overlay(id, ctx)   the panels of an overlay a Sutra opens (the painter asks each time one opens): the ones the ViewModel holds.
 //   view.linkResolver  entity links ({kind, id} of a `ref` column): the maps the hosts publish decide, never this file. Drishti's own map (when the
 //                      server has one: GET /api/links) is asked first, the sample's own map (GET <data base>/links, for boards of inline rows too)
-//                      second; a kind in neither is plain text. <rachana-view> holds the resolver for its data host's map; no address is written here.
+//                      second (a per-kind entry of links.kinds in config.yaml, GET /api/links/kinds, is asked before both); a kind in neither is plain text. <rachana-view> holds the resolver for its data host's map; no address is written here.
 // The vendored <rachana-view> hands the painter only bind, check, confirm, allowed, notify and run; the rest is added to the painter's own options
 // object when the view is ready (the painter reads every hook when it uses it). Text from the server is only ever set with textContent.
 
-import { LinkMap } from '/vendor/rachana/js/src/links.js';
+import { LinkMap, fillTemplate } from '/vendor/rachana/js/src/links.js';
 
 let session = null;
 export function whoami() {
@@ -28,19 +28,28 @@ export function can(permissions, name) {
   return (permissions || []).some((p) => p === '*' || p === n || (p.endsWith('.*') && n.startsWith(p.slice(0, -1))));
 }
 
-const MAPS = { drishti: new LinkMap(), own: new LinkMap(), at: 0, pending: null };
+const MAPS = { drishti: new LinkMap(), own: new LinkMap(), kinds: {}, at: 0, pending: null };
 
 /** Loads (or revalidates, with If-None-Match) the two link maps; resolves when both are held. Never rejects: a missing map is an empty one. */
 export function linksReady() {
   if (MAPS.pending) return MAPS.pending;
   if (MAPS.at && Date.now() - MAPS.at < 30000) return Promise.resolve();
-  MAPS.pending = Promise.all([MAPS.drishti.load('/api/links'), MAPS.own.load('/rdp/data/links')])
+  MAPS.pending = Promise.all([MAPS.drishti.load('/api/links'), MAPS.own.load('/rdp/data/links'),
+    fetch('/api/links/kinds').then((r) => (r.ok ? r.json() : {})).then((k) => { MAPS.kinds = k && typeof k === 'object' ? k : {}; })])
     .catch(() => null).then(() => { MAPS.at = Date.now(); MAPS.pending = null; });
   return MAPS.pending;
 }
 
 /** The address of an entity link: Drishti's page when its map has the kind, else this app's own page, else null (the painter draws text). */
-export function entityAddress(link) { return MAPS.drishti.href(link) || MAPS.own.href(link); }
+export function entityAddress(link) { return overrideAddress(link) || MAPS.drishti.href(link) || MAPS.own.href(link); }
+
+/** links.kinds of the config (GET /api/links/kinds): the per-kind target that wins over both maps; {id} and {kind} are encoded as one path segment. */
+function overrideAddress(link) {
+  const t = link && typeof link.kind === 'string' && Object.prototype.hasOwnProperty.call(MAPS.kinds, link.kind) ? MAPS.kinds[link.kind] : null;
+  if (!t || link.id === undefined || link.id === null || link.id === '') return null;
+  const a = fillTemplate(t, { base: location.origin, id: link.id, kind: link.kind });
+  return a && /^https?:\/\//.test(a) ? a : null;
+}
 
 const ROUTES = {
   home: () => '/',

@@ -1,10 +1,5 @@
 {# Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved. #}
-{% macro brand_mark(cls="brand-mark") -%}
-<svg class="{{ cls }}" viewBox="0 0 200 120" aria-hidden="true" focusable="false">
-  <path d="M40 18c-12 0-14 6-14 16v14c0 8-4 12-10 12 6 0 10 4 10 12v14c0 10 2 16 14 16" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round"/>
-  <path d="M160 18c12 0 14 6 14 16v14c0 8 4 12 10 12-6 0-10 4-10 12v14c0 10-2 16-14 16" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round"/>
-  <path class="eye" d="M58 60c26-26 58-26 84 0-26 26-58 26-84 0z" fill="none" stroke-width="8" stroke-linejoin="round"/>
-  <circle cx="100" cy="60" r="15" fill="none" stroke="currentColor" stroke-width="8"/>
-  <circle cx="106" cy="54" r="4" fill="currentColor"/>
-</svg>
+{% macro brand_mark(cls="brand-mark", on="auto") -%}
+{# The Drishti framework mark (orbit): the on-dark file on dark grounds, the on-light file on light ones (app.css picks by theme). Files and folder: ui.brand_path. #}
+<span class="{{ cls }} brand-mark-pair{% if on == 'light' %} brand-on-light-page{% endif %}" aria-hidden="true"><img class="bm-dark" src="{{ brand_path }}/drishti_mark-on-dark.svg" alt="" width="34" height="34"><img class="bm-light" src="{{ brand_path }}/drishti_mark-on-light.svg" alt="" width="34" height="34"></span>
 {%- endmacro %}

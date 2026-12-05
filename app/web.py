@@ -28,6 +28,14 @@ MENUS = (
 _ENV = Environment(loader=FileSystemLoader(ROOT / "templates"), autoescape=select_autoescape(("html",)))
 
 
+def _banner() -> str:
+    from . import dpclient
+    try:
+        return dpclient.banner()
+    except Exception:  # noqa: BLE001 - the banner never breaks a page
+        return ""
+
+
 def render(name: str, session: dict | None, **extra) -> str:
     ui = CONFIG.get("ui") or {}
     default = ui.get("default_theme") or "terminal"
@@ -37,6 +45,6 @@ def render(name: str, session: dict | None, **extra) -> str:
         user = {"name": session["u"], "display": display, "initial": display[:1].upper()}
     ctx = {"product": CONFIG["product"], "tagline": CONFIG["tagline"], "copyright": CONFIG["copyright"], "as_of": CONFIG["as_of"],
            "elements": ELEMENTS_VERSION, "default_theme": default, "themes": [{"id": i, "label": lab} for i, lab in THEMES], "menus": MENUS,
-           "footer_links": ui.get("footer_links") or [], "user": user, "ask": False}
+           "footer_links": ui.get("footer_links") or [], "user": user, "ask": False, "drishti_banner": _banner(), "brand_path": str(ui.get("brand_path") or "/static/brand").rstrip("/")}
     ctx.update(extra)
     return _ENV.get_template(name).render(**ctx)

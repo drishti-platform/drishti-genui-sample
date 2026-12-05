@@ -151,3 +151,17 @@ details.frag > summary { cursor: pointer; padding: .5rem .8rem; display: flex; g
   .activity { top: auto; left: 0; right: 0; width: auto; height: 62vh; border-left: 0; border-top: 1px solid var(--d-border); border-radius: 14px 14px 0 0; }
   .toasts { bottom: 4rem; }
 }
+
+.drishti-banner { margin: 0; border-radius: 0; padding: .4rem 1rem; text-align: center; }
+.activity-drishti { margin: .25rem .75rem; padding: .25rem .5rem; border-left: 3px solid var(--bs-warning, #d9a400); font-size: .85rem; }
+
+/* the Drishti framework mark: the on-dark file on dark grounds, the on-light file on light ones */
+.brand-mark-pair { display: inline-flex; align-items: center; line-height: 0; }
+.brand-mark-pair img { width: 34px; height: 34px; }
+.brand-mark-pair .bm-light { display: none; }
+:root[data-theme="light"] .tbar .brand-mark-pair .bm-dark { display: none; }
+:root[data-theme="light"] .tbar .brand-mark-pair .bm-light { display: inline; }
+:root:is([data-theme="light"], [data-theme="blue"], [data-theme="green"], [data-theme="crimson"]) .brand-on-light-page .bm-dark { display: none; }
+:root:is([data-theme="light"], [data-theme="blue"], [data-theme="green"], [data-theme="crimson"]) .brand-on-light-page .bm-light { display: inline; }
+.login-mark { text-align: center; margin: 0 0 .25rem; }
+.login-mark img { width: 64px; height: 64px; }

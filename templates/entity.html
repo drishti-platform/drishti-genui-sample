@@ -7,7 +7,7 @@
   <div class="entity-page" data-kind="{{ kind }}" data-id="{{ ident }}">
     <p class="muted"><a href="/">Back to the examples</a></p>
     <h1 id="entity-title">{{ rec.title }}</h1>
-    <p class="muted">{{ kind_title }} · the mock data's own record (no other system is configured to open it)</p>
+    <p class="muted">{{ kind_title }} · {% if rec.source == 'drishti' %}read from Drishti{% else %}sample data: a mock record of the sample bank (no other system opens it){% endif %}</p>
     <table class="entity-fields">
       {% for label, value in rec.fields %}<tr><th scope="row">{{ label }}</th><td>{{ show(value) }}</td></tr>
       {% endfor %}

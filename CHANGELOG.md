@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.1.1
+
+- **Links to Drishti work.** The sample sends a Drishti personal API token (`Authorization: Bearer`, the environment variable named by
+  `drishti.token_env`, default `GENUI_APP_DRISHTI_TOKEN`) on every Drishti call; before, Drishti's `/links` answered `401 DRS-5010` and the sample silently
+  used its own pages. The token is never logged, traced or shown.
+- **Real data when connected.** With `drishti.data_protocol` set, trades, counterparties, books and desks are read from Drishti through the Data
+  Protocol (`drishti.tables` maps the columns), so a link opens a record Drishti has. The mock data and the mock planner are unchanged without Drishti.
+- **Never silent.** A refused token or an unreachable Drishti shows the banner "Drishti not reachable: using sample data" (page and activity sidebar,
+  `GET /api/drishti/status`); the sample's detail page says "sample data" on a mock record.
+- **`links.kinds`**: a per-kind link target (for example trades to a trading system) that wins over Drishti's map and the sample's page; validated at start.
+
 ## 1.1.0
 
 - **Ticking data.** A seeded, deterministic generator and a ticker (`app/ticks.py`, `ticks:` in `config.yaml`) feed nine live tables of the mock Data

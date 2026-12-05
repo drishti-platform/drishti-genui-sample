@@ -321,16 +321,30 @@ A trade id, a counterparty, a desk, a book, a legal entity, a limit, a gene or a
 2. **The link map** `GET /rdp/data/links` (named in the base document) says where a kind opens: the kit's `register_link` with the pattern of `config.yaml` `links.entity`
    (default `{base}/e/{kind}/{id}`), `ETag` (the version hash), `Cache-Control: private, max-age=300`, `304` on `If-None-Match`; `{base}` is the origin the reader used.
 3. **Without Drishti** every kind opens the app's own detail page `/e/<kind>/<id>`: the record from the mock data.
-4. **With Drishti**: set `drishti.data_protocol` in `config.yaml` (or `GENUI_APP_DRISHTI_DATA_PROTOCOL`) to the Drishti Data Protocol base, `http://<drishti-server>:<port>/api/v1/rdp`
-   (the server's API port, not the console's). The server reads `{base}/links`, Drishti's own link map for an anonymous reader (cached, revalidated with its ETag), and `GET /api/links`
-   hands the page that map restricted to the kinds this host declares. Where a record opens is then Drishti's decision: on the Drishti server the one setting is
-   `drishti.links.entity` (default `{base}/v/{kind}/{id}`) over `drishti.links.base`, the console's address as other machines reach it (never `localhost` or `0.0.0.0`; see the
-   Drishti CONFIGURATION guide, "Entity links"). The page resolves a link with Drishti's map first and this app's map second, so each kind opens where Drishti says (a kind Drishti
-   has no page for stays on the detail page). The app writes none of Drishti's address patterns. A map belongs to its host (two maps are never merged into one document, PROTOCOL
-   4.1), so the merge is per kind in the resolver. If the map is not available (Drishti is down, or signs in readers who send no token) the sample's pages are used and the cause is
-   logged once. A person who follows a link to Drishti signs in on Drishti's own page and returns to the record; no token is ever put in an address.
+4. **With Drishti**: see "Connect to Drishti" below: the link map and the entity rows both come from Drishti, with a token.
 5. **In the page** `<rachana-view>` holds the resolver for its data host's map; `static/host.js` only adds Drishti's map as `view.linkResolver` and also feeds the sample's own map, so a
    board of inline rows (which carries no `ref`) resolves any link value it holds. A guard test fails on a `/v/` pattern or an `http` URL in app code.
+
+### Connect to Drishti
+
+1. **Make a token.** In the Drishti console open **My account -> API tokens** and make a personal API token with the scope `read` (nothing else is
+   needed). It is sent as `Authorization: Bearer drk_<id>_<secret>` and acts as its owner, with the owner's roles and masks; revoke it there to cut the
+   sample off. Without a token the server answers `401 DRS-5010 missing bearer token`.
+2. **Give it to the app as an environment variable**, never in a file: `export GENUI_APP_DRISHTI_TOKEN=drk_...` (the name is the setting
+   `drishti.token_env`; the app reads the variable named there). The token is sent on every Drishti call and is never logged, traced or shown.
+3. **Point the app at Drishti**: `drishti.data_protocol: http://<drishti-server>:<api port>/api/v1/rdp` in `config.yaml`, or
+   `GENUI_APP_DRISHTI_DATA_PROTOCOL` (the server's API port, not the console's).
+4. **What changes.** The entity rows of the app's tables (trades, counterparties, books and desks, the tables named under `drishti.tables`, each a
+   `POST {base}/tables/<table>/query`) come from Drishti, so the ids are real and Drishti's link map applies: a trade opens Drishti's trade page.
+   Columns Drishti does not carry (VaR, exposure, P&L) are 0 on those rows; the app never invents a number for a real record. Change
+   `drishti.tables` if your Drishti's columns have other names. With no Drishti set, everything is the sample data and nothing changes.
+5. **Never silent.** If Drishti is set but refuses the token, does not answer or has no usable data, the page shows a banner (and the activity
+   sidebar a line) "Drishti not reachable: using sample data" with the cause (for example `Drishti refused the token (401 ...)`), `GET /api/drishti/status`
+   answers `{configured, ok, message}`, and the app falls back to the sample data. The sample's own detail page says "sample data" on a mock record.
+6. **Per-kind targets.** `links.kinds` in `config.yaml` sends a kind anywhere, for example trades to a trading system:
+   `trade: "https://trading.example.com/deal/{id}"`. A template is an http(s) address with only `{kind}`, `{id}` (URL-encoded as one path segment) and
+   `{base}` (this app's own address) in it; a bad entry or an unknown kind stops the start with a message. An entry wins over Drishti's link map,
+   which wins over the sample's own page.
 
 ## Raw views of an answer
 

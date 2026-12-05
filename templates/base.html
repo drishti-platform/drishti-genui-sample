@@ -11,8 +11,10 @@
   <meta name="description" content="{{ product }}: {{ tagline }}">
   <meta name="drishti-me" content="{{ user.name if user else 'anonymous' }}">
   <title>{% block title %}{{ product }}{% endblock %}</title>
-  <link rel="icon" href="/static/vendor/img/icons/drishti_favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="/static/vendor/img/icons/drishti_apple-touch-icon.png">
+  <link rel="icon" href="{{ brand_path }}/drishti_favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="{{ brand_path }}/drishti_favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="{{ brand_path }}/drishti_favicon-16.png" type="image/png" sizes="16x16">
+  <link rel="apple-touch-icon" href="{{ brand_path }}/drishti_favicon-180.png">
   <script src="/static/vendor/js/drishti_theme-init.js"></script>
   <link rel="stylesheet" href="/vendor/drishti-elements/{{ elements }}/css/drishti_tokens.css">
   <link rel="stylesheet" href="/static/vendor/bootstrap/css/bootstrap.min.css">
@@ -24,6 +26,7 @@
 <body class="{% block body_class %}{% endblock %}" data-product="{{ product }}" data-screen="{% block screen %}home{% endblock %}">
   <a class="skip-link" href="#main">Skip to content</a>
   {% block nav %}{% if user %}{% include "_topbar.html" %}{% else %}{% include "_nav_public.html" %}{% endif %}{% endblock %}
+  {% if drishti_banner %}<div id="drishti-banner" class="alert alert-warning drishti-banner" role="status" data-drishti-banner>{{ drishti_banner }}</div>{% endif %}
   <main id="main">{% block content %}{% endblock %}</main>
   {% include "_footer.html" %}
   <script src="/static/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>

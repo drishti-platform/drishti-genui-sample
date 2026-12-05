@@ -1,6 +1,6 @@
 {# Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved. #}
 {# The top bar, after the console's: the brand, the question box where the command line is, the business date and compiler chips, menus as mega-panels, quiet tools (theme, person). #}
-{% from "_macros.html" import brand_mark %}
+{% from "_macros.html" import brand_mark with context %}
 <header class="tbar" role="banner">
  <div class="tbar-row1">
   <a class="tbar-brand" href="/" aria-label="{{ product }} home">{{ brand_mark("brand-mark") }}

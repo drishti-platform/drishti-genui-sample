@@ -16,7 +16,7 @@ from fastapi import FastAPI, Request
 from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse, Response, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 
-from . import __version__, activity, ticks, agent, auth, compiler, entities, expand, fragments_api, mcp, web
+from . import __version__, activity, dpclient, ticks, agent, auth, compiler, entities, expand, fragments_api, mcp, web
 from .config import CONFIG, ELEMENTS_VERSION, ROOT, VENDOR
 
 mcp.setup()
@@ -81,6 +81,19 @@ async def api_links(request: Request) -> Response:
     if doc is None:
         doc = {"links": 1, "version": "none", "base": origin_of(request), "kinds": {}}
     return JSONResponse(doc, headers={"Cache-Control": "private, max-age=60"})
+
+
+@app.get("/api/links/kinds")
+async def api_link_kinds(request: Request) -> Response:
+    """links.kinds of the config: {kind: address template}, the per-kind targets that win over Drishti's map and this app's own pages."""
+    return JSONResponse(entities.link_overrides(origin_of(request)), headers={"Cache-Control": "private, max-age=60"})
+
+
+@app.get("/api/drishti/status")
+async def drishti_status() -> Response:
+    """{configured, ok, message}: whether the configured Drishti answers (the token is never in it)."""
+    await asyncio.to_thread(dpclient.banner)
+    return JSONResponse(dpclient.status(), headers={"Cache-Control": "no-store"})
 
 
 @app.get("/e/{kind}/{ident:path}")

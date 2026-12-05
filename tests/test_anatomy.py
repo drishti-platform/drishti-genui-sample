@@ -101,7 +101,7 @@ def test_genomics_data_is_synthetic_and_stable():
 
 def test_no_stopgap_painters_remain():
     assert not (ROOT / "static" / "stopgap-kinds.js").exists()
-    for p in list((ROOT / "static").glob("*")) + list((ROOT / "templates").glob("*")):
+    for p in [q for q in list((ROOT / "static").glob("*")) + list((ROOT / "templates").glob("*")) if q.is_file()]:
         t = p.read_text(encoding="utf-8")
         assert "stopgap" not in t and "gk-" not in t, p.name
     versions = json.loads((ROOT / "vendor" / "VERSIONS.json").read_text())

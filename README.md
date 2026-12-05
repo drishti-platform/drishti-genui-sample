@@ -119,6 +119,61 @@ the trace shows a failed check and the repair.
 and calls `tools/call` on the same endpoint (any MCP client works), then returns `{board: {id, ...}, sutra, trace}` from `/api/ask`. The tools
 refuse what they should (RGK codes) and say which names were expected, so a model repairs the same way the mock does.
 
+## Use a real model and MCP server
+
+Three independent choices in `config.yaml`: the **agent**, the **model** behind it and the **MCP server** that supplies the tools. The defaults
+(`agent: mock`, `mcp.mode: builtin`) need no model, no key and no network, exactly as before.
+
+| Setting | Values | Meaning |
+|---|---|---|
+| `agent` | `mock` (default), `live` | `mock`: the built-in planner (`app/planner.py`). `live`: a tool-using model loop (`app/agent.py`): the model gets the question and the MCP tools, calls them, writes a Sutra, checks it with `check_sutra`, repairs it from the problems named, and publishes it with `publish_ui`. The trace shows every real step. |
+| `model.provider` | `anthropic`, `openai`, `openai_compatible`, `mock` | One provider abstraction (`app/llm.py`, after sajhamcpserver's `LLMProvider` / `LLMModel`). `openai_compatible` covers Ollama, LM Studio, OpenRouter, Groq and vLLM. |
+| `model.model`, `base_url`, `max_tokens`, `temperature`, `timeout` | | Anthropic defaults to `claude-sonnet-5-5` (`claude-opus-5-5`, `claude-haiku-5-5` also work). |
+| `model.api_key_env` | an environment variable NAME | The key is read from that variable. A key written in the file is refused; keys and header values are scrubbed from every trace, error and the admin page. |
+| `live.max_steps`, `max_tokens`, `max_repairs` | 14, 60000, 3 | The budget of one question; the agent stops with a clear message when one is spent. |
+| `mcp.mode` | `builtin` (default), `remote` | `builtin`: this app's five mock tools in process. `remote`: an external MCP server over streamable HTTP (JSON or event-stream answers, session id kept). |
+| `mcp.url`, `headers`, `timeout`, `allowed_tools`, `data_origins` | | `headers` values name environment variables: `Authorization: "Bearer ${SAJHA_TOKEN}"`. `allowed_tools` limits what the model sees. `data_origins` lists the data hosts a remote's table sources point to. |
+
+The agent and the MCP server are independent: a live model works with the builtin tools or a remote server. The **mock agent needs the builtin tools**
+(it builds screens from this app's own mock tables), so `agent: mock` with `mcp.mode: remote` is refused with a message that says so.
+With a remote server the Sutra it publishes is checked and published here as well, so the screen is always painted by this app's vendored Rachana
+and Elements; the app still needs no Drishti. **Agent, model and MCP** (Settings menu, `/admin`, administrators) shows the active agent, model and
+MCP with a health ping that spends no tokens and shows no secret.
+
+**Anthropic**
+
+```yaml
+agent: live
+model: {provider: anthropic, model: claude-sonnet-5-5, api_key_env: ANTHROPIC_API_KEY}
+```
+```bash
+export ANTHROPIC_API_KEY=...        # set it in your shell, never in the file
+python run.py
+```
+
+**A local Ollama** (no key; pull a model that supports tools first, for example `ollama pull llama3.1`)
+
+```yaml
+agent: live
+model: {provider: openai_compatible, model: llama3.1, base_url: "http://localhost:11434/v1", timeout: 300}
+```
+
+**sajhamcpserver with the Rachana GenUI tool pack** (tools served at its MCP endpoint)
+
+```yaml
+agent: live
+model: {provider: anthropic, model: claude-sonnet-5-5, api_key_env: ANTHROPIC_API_KEY}
+mcp:
+  mode: remote
+  url: "http://localhost:3000/mcp"
+  headers: {Authorization: "Bearer ${SAJHA_TOKEN}"}
+  allowed_tools: [describe_data, search_fragments, get_fragment, check_sutra, publish_ui]
+  data_origins: ["http://localhost:3000"]       # where its tables' Data Protocol hosts answer
+```
+
+`GENUI_APP_AGENT=live` switches the agent without editing the file. Small models write weaker Sutras; the check and repair loop is what makes them usable,
+and `live.max_repairs` bounds it.
+
 ## Where the compiler runs
 
 The Sutra compiler is the vendored Rachana JavaScript bundle (TeaVM build). The **browser** always compiles and paints with it. For the
@@ -160,7 +215,7 @@ panels share an id (both have a `note`) get an `as:` name. The live monitor's vi
 
 ## Level 1.4 and the painter
 
-The vendored Drishti Elements (3.6.0-dev, `i9d/elements-parity`) paints all of Sutra contract 1.5: `group`, `prose`, `alert`, images and page states, **row actions**, a cell's
+The vendored Drishti Elements (3.6.0) paints all of Sutra contract 1.5: `group`, `prose`, `alert`, images and page states, **row actions**, a cell's
 **`sub`**, icons, route links, overlays, the new form fields and the form answer. There is **no stopgap painter** any more. Example 7 uses real row actions
 (Acknowledge on every limit, Raise to risk manager on the breached ones, both `requires: limits.act`), a `sub` line under each limit and a form that posts to the mock backend.
 
@@ -239,11 +294,11 @@ Security of the page: strict Content-Security-Policy (`script-src 'self'`, no in
 
 ```
 run.py  config.yaml  requirements.txt  pytest.ini  LICENSE  README.md
-app/        main.py (routes) auth.py (sign-in) web.py (pages, themes, menus) fragments_api.py fragments/banking-risk/ (own library) mcp.py (JSON-RPC) planner.py (agent) recipes.py (examples) sutra.py (Sutra builder) views.py (computed tables, Data Protocol host)
+app/        main.py (routes) auth.py (sign-in) web.py (pages, themes, menus) fragments_api.py fragments/banking-risk/ (own library) mcp.py (JSON-RPC) planner.py (mock agent) agent.py (agent choice, live loop) llm.py (model providers) mcpclient.py (builtin / remote MCP) redact.py (secrets) recipes.py (examples) sutra.py (Sutra builder) views.py (computed tables, Data Protocol host)
             entities.py (ref kinds, link registry, detail records, Drishti's map) mockdata.py (synthetic, seeded) genomics.py (synthetic genomics) expand.py (fragments written out) compiler.py (v8 / browser / auto) config.py
 templates/  base, topbar, footer, theme menu, login, index, board, fragments (Jinja)
 static/     app.js app.css chrome.js fragments.js board.js board-page.js compile-agent.js host.js raw.js
 tools/      build_banking_risk.py br_spec_a.py br_spec_b.py (write and gate the banking-risk library)
 vendor/     drishti-console-look/  drishti-elements/<version>/  rachana/{js,python,kit,libraries,spec}  VENDOR.md  VERSIONS.json  refresh.py
-tests/      pytest suite
+tests/      pytest suite (test_live.py: the live agent against a fake model server and a fake MCP server)
 ```

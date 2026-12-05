@@ -127,7 +127,7 @@ function renderResult(out) {
     $('r-open').hidden = true; $('refine').replaceChildren(); $('sutra-src').textContent = out.sutra || ''; showTab('trace'); return;
   }
   $('r-title').textContent = out.title; $('r-summary').textContent = out.summary;
-  $('r-level').textContent = out.level ? `Level ${out.level} · Rachana ${out.rachana}` : 'help';
+  $('r-level').textContent = out.agent === 'live' ? `Live agent · Rachana ${out.rachana}` : out.level ? `Level ${out.level} · Rachana ${out.rachana}` : 'help';
   $('r-open').hidden = false; $('r-open').href = out.board.url;
   $('sutra-src').textContent = out.sutra;
   $('sutra-meta').textContent = `Rachana ${out.rachana} · ${out.fragments.length} fragments · tables: ${out.tables.join(', ')}`;

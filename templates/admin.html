@@ -1,0 +1,13 @@
+{# Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved. #}
+{% extends "base.html" %}
+{% block title %}Agent, model and MCP · {{ product }}{% endblock %}
+{% block screen %}admin{% endblock %}
+{% block content %}
+<div class="page">
+  <h2>Agent, model and MCP</h2>
+  <p class="muted lede">What answers a question, the model behind it and the tools it uses, from <code>config.yaml</code>. Health is a ping that spends no model tokens. Keys are named by environment variable and never shown.</p>
+  <div id="admin-body" class="admin-grid"><p class="muted">Reading the settings...</p></div>
+  <p><button type="button" class="btn" id="admin-refresh">Check again</button></p>
+</div>
+{% endblock %}
+{% block scripts %}<script type="module" src="/static/admin.js"></script>{% endblock %}

@@ -107,3 +107,12 @@ details.frag > summary { cursor: pointer; padding: .5rem .8rem; display: flex; g
 .entity-fields th { text-align: left; padding: 2px 16px 2px 0; font-weight: 600; white-space: nowrap; }
 .entity-fields td, .entity-rows td, .entity-rows th { padding: 2px 12px 2px 0; }
 .entity-rows { margin-bottom: 2rem; }
+
+/* admin page: agent, model and MCP */
+.admin-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); gap: 1rem; margin: 1rem 0; }
+.admin-card { border: 1px solid var(--border, #3a4660); border-radius: 6px; padding: .8rem 1rem; }
+.admin-dl { display: grid; grid-template-columns: max-content 1fr; gap: .2rem .8rem; margin: 0 0 .6rem; }
+.admin-dl dt { opacity: .7; }
+.admin-dl dd { margin: 0; overflow-wrap: anywhere; }
+.admin-card .chip[data-health="ok"] { color: var(--ok, #3fb68b); }
+.admin-card .chip[data-health="bad"] { color: var(--bad, #e5534b); }

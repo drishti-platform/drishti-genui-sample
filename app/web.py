@@ -21,7 +21,8 @@ MENUS = (
         {"href": "#", "icon": "code-slash", "label": "Sutra", "desc": "The source the agent wrote", "action": "tab-sutra"},
         {"href": "#", "icon": "diagram-3", "label": "Agent trace", "desc": "Every MCP call, request and result", "action": "tab-trace"})},
     {"label": "Settings", "icon": "sliders", "title": "Sample", "items": (
-        {"href": "#", "icon": "gear", "label": "Settings", "desc": "Compiler for check_sutra, host actions received", "action": "settings"},)},
+        {"href": "#", "icon": "gear", "label": "Settings", "desc": "Compiler for check_sutra, host actions received", "action": "settings"},
+        {"href": "/admin", "icon": "cpu", "label": "Agent, model and MCP", "desc": "Which agent answers, the model behind it, the MCP server, and their health"},)},
 )
 
 _ENV = Environment(loader=FileSystemLoader(ROOT / "templates"), autoescape=select_autoescape(("html",)))

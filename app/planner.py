@@ -18,7 +18,7 @@ from typing import Any, Optional
 
 import yaml
 
-from . import compiler, mcp, mockdata as md, recipes
+from . import compiler, mcp, mcpclient, mockdata as md, recipes
 from .recipes import BY_ID, EXAMPLES, Params
 from .sutra import Draft
 
@@ -44,7 +44,8 @@ def record_action(name: str, body: dict) -> dict:
 
 # ---- the tool client: JSON-RPC to the mock MCP server, in process, traced ---------------------------------------------------------------
 class Tools:
-    def __init__(self) -> None:
+    def __init__(self, client=None) -> None:
+        self.client = client                    # the MCP client (mcpclient.py); None = this app's own tools, in process
         self.trace: list[dict] = []
         self.shapes: dict[str, dict] = {}
         self.said: list[str] = []
@@ -56,15 +57,13 @@ class Tools:
         self.said.append(text)
         self.trace.append({"n": len(self.trace) + 1, "kind": "say", "text": text})
 
-    def call(self, name: str, args: dict, why: str = "") -> dict:
+    def call(self, name: str, args: dict, why: str = "", local: bool = False) -> dict:
         self._id += 1
         req = {"jsonrpc": "2.0", "id": self._id, "method": "tools/call", "params": {"name": name, "arguments": args}}
         t0 = time.perf_counter()
-        res = mcp.handle_rpc(req)
+        res = self.client.rpc(req) if (self.client is not None and not local) else mcp.handle_rpc(req)
         ms = round((time.perf_counter() - t0) * 1000, 1)
-        out = (res or {}).get("result", {}).get("structuredContent")
-        if out is None:
-            out = {"error": json.loads(json.dumps((res or {}).get("result") or (res or {}).get("error")))}
+        out = mcpclient.structured(res)
         events = compiler.drain_events()
         self.trace.append({"n": len(self.trace) + 1, "kind": "tool", "tool": name, "why": why, "request": req, "response": out, "ms": ms,
                            "summary": summarize(name, out)})
@@ -224,6 +223,13 @@ def covered(r: dict, over: dict, record: bool = False) -> bool:
 
 
 def summarize(name: str, out: dict) -> str:
+    try:
+        return _summarize(name, out)
+    except (KeyError, TypeError, AttributeError):       # a remote server's answer may be shaped a little differently
+        return ""
+
+
+def _summarize(name: str, out: dict) -> str:
     if "error" in out:
         return "error"
     if name == "describe_data":
@@ -233,7 +239,7 @@ def summarize(name: str, out: dict) -> str:
     if name == "get_fragment":
         return f"{out.get('id')}: " + ", ".join(list(out.get("params", {}))[:6]) if out.get("found") else "not found"
     if name == "check_sutra":
-        return ("OK" if out.get("ok") else f"{len([p for p in out.get('problems', []) if p.get('severity') == 'error'])} errors") + f" (attempt {out['attempt']['n']})"
+        return ("OK" if out.get("ok") else f"{len([p for p in out.get('problems', []) if p.get('severity') == 'error'])} errors") + f" (attempt {(out.get('attempt') or {}).get('n', '?')})"
     if name == "publish_ui":
         return f"board {out.get('board')} v{out.get('version')}" if out.get("published") else "refused: " + out.get("error", {}).get("code", "")
     return ""

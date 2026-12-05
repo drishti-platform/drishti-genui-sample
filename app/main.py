@@ -14,7 +14,7 @@ from fastapi import FastAPI, Request
 from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse, Response, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 
-from . import auth, compiler, entities, expand, fragments_api, mcp, web
+from . import agent, auth, compiler, entities, expand, fragments_api, mcp, web
 from .config import CONFIG, ELEMENTS_VERSION, ROOT, VENDOR
 
 mcp.setup()
@@ -254,8 +254,27 @@ async def api_ask(request: Request) -> JSONResponse:
     q = str(body.get("question", "")).strip()[:500]
     if not q:
         return JSONResponse({"error": "ask a question"}, status_code=400)
-    out = await asyncio.to_thread(planner.answer, q, str(body.get("session", "default"))[:64], body.get("example"))
+    out = await asyncio.to_thread(agent.ask, q, str(body.get("session", "default"))[:64], body.get("example"))
     return JSONResponse(out)
+
+
+def _admin_only(request: Request) -> bool:
+    return (request.state.session.get("r") or "") == "admin"
+
+
+@app.get("/admin")
+async def admin_page(request: Request) -> Response:
+    if not _admin_only(request):
+        return JSONResponse({"error": "administrators only"}, status_code=403)
+    return render(request, "admin.html")
+
+
+@app.get("/api/admin/status")
+async def api_admin_status(request: Request) -> JSONResponse:
+    """The active agent, model and MCP server and their health (a ping; no model call). Names of environment variables, never their values."""
+    if not _admin_only(request):
+        return JSONResponse({"error": "administrators only"}, status_code=403)
+    return JSONResponse(await asyncio.to_thread(agent.status))
 
 
 @app.post("/api/actions/{name}")

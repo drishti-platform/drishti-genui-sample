@@ -48,7 +48,7 @@ def setup(port: Optional[int] = None) -> None:
     s = Settings.load({})
     s.libraries = [str(VENDOR / "rachana" / "libraries"), str(ROOT / "app" / "fragments")]     # the vendored libraries and the app's own banking-risk
     s.allowed_libraries = []        # every library found: the vendored ones and banking-risk
-    s.data_origins = [public_url()]
+    s.data_origins = [public_url()] + [str(o).rstrip("/") for o in (CONFIG.get("mcp") or {}).get("data_origins") or []]     # a remote MCP's data hosts are listed, never implied
     s.host, s.port, s.public_url = CONFIG["host"], int(CONFIG["port"]), public_url()
     s.max_attempts = 6
     compiler.configure(CONFIG["compiler"]["server"])

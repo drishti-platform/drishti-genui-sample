@@ -36,3 +36,44 @@ drishti:
   cache_seconds: 60
 links:
   entity: "{base}/e/{kind}/{id}"   # where a record opens in THIS app (its detail page); only {base}, {kind} and {id}. Drishti's own pages come from its link map
+
+# ---- the agent, the model and the MCP server: three independent choices (README: "Use a real model and MCP server") ----------------------------
+# agent: mock | live
+#   mock  the built-in planner: deterministic, no model, no network (default). It needs the builtin MCP tools.
+#   live  a tool-using model loop: the model gets the question and the MCP tools, calls them, writes and checks a Sutra, repairs it, publishes it.
+agent: mock
+# model: the provider behind the live agent (one abstraction after sajhamcpserver's LLMProvider / LLMModel). Used only when agent: live.
+#   provider      anthropic | openai | openai_compatible | mock   (openai_compatible: Ollama, LM Studio, OpenRouter, Groq, vLLM ...)
+#   model         anthropic: claude-sonnet-5-5 (default), claude-opus-5-5, claude-haiku-5-5; openai_compatible: the name your server lists
+#   base_url      empty = the provider's own address; Ollama: http://localhost:11434/v1; LM Studio: http://localhost:1234/v1
+#   api_key_env   the NAME of the environment variable that holds the key (never the key itself; empty for a local server)
+model:
+  provider: mock
+  model: ""
+  base_url: ""
+  api_key_env: ""
+  max_tokens: 4096
+  temperature: 0.2
+  timeout: 60               # seconds for one model call
+# providers: where each hosted provider lives when model.base_url is empty (the app's code holds no address)
+providers:
+  anthropic: {base_url: "https://api.anthropic.com"}
+  openai: {base_url: "https://api.openai.com/v1"}
+# live: the limits of one question (the agent stops with a clear message when one is reached)
+live:
+  max_steps: 14             # model calls
+  max_tokens: 60000         # input + output tokens across the question
+  max_repairs: 3            # failed checks (and "stopped without a board" nudges) before it gives up
+# mcp: where the tools come from. Independent of agent: any live model works with either.
+#   mode          builtin (this app's five mock tools, in process: default) | remote (an external MCP server, streamable HTTP)
+#   url           remote only: the server's MCP endpoint, e.g. http://localhost:3000/mcp
+#   headers       remote only: header name -> a value naming environment variables as ${VAR}, e.g. Authorization: "Bearer ${SAJHA_TOKEN}"
+#   allowed_tools remote only: if not empty, only these tools are offered and callable
+#   data_origins  remote only: data hosts the page may read (the origins of the table sources the remote's tools return)
+mcp:
+  mode: builtin
+  url: ""
+  headers: {}
+  timeout: 30
+  allowed_tools: []
+  data_origins: []

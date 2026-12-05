@@ -24,6 +24,11 @@ def load() -> dict:
     cfg["drishti"] = {"data_protocol": os.environ.get("GENUI_APP_DRISHTI_DATA_PROTOCOL", dr.get("data_protocol") or ""),
                       "timeout_seconds": float(dr.get("timeout_seconds", 3)), "cache_seconds": float(dr.get("cache_seconds", 60))}
     cfg["compiler"] = {"server": os.environ.get("GENUI_APP_COMPILER_SERVER", comp.get("server", "v8"))}
+    cfg["agent"] = str(cfg.get("agent") or "mock")
+    cfg["model"] = {"provider": "mock", **(cfg.get("model") or {})}
+    cfg["mcp"] = {"mode": "builtin", "url": "", "headers": {}, "timeout": 30, "allowed_tools": [], "data_origins": [], **(cfg.get("mcp") or {})}
+    cfg["providers"] = dict(cfg.get("providers") or {})
+    cfg["live"] = dict(cfg.get("live") or {})
     return cfg
 
 

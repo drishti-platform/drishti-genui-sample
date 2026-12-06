@@ -11,11 +11,12 @@ FORBIDDEN = [
     r"\b(18480|18791|18792|17480)\b", r"drishti\.py", r"drishti\.(com|io|net|org|finance|ai)\b", r"localhost:8080", r"IdeaProjects",
 ]
 SELF = Path(__file__).name
+OTHER_GUARDS = {"test_no_machine_paths.py"}        # a guard that must name what it forbids
 
 
 def own_files():
     for p in ROOT.rglob("*"):
-        if p.is_file() and not (set(p.relative_to(ROOT).parts) & SKIP) and p.suffix in (".py", ".js", ".mjs", ".html", ".css", ".yaml", ".md", ".txt") and p.name != SELF:
+        if p.is_file() and not (set(p.relative_to(ROOT).parts) & SKIP) and p.suffix in (".py", ".js", ".mjs", ".html", ".css", ".yaml", ".md", ".txt") and p.name != SELF and p.name not in OTHER_GUARDS:
             yield p
 
 
@@ -109,6 +110,7 @@ def test_no_file_names_a_dev_vendor_path_and_every_named_version_is_vendored():
         if p.suffix not in (".py", ".js", ".mjs", ".html", ".css", ".yaml", ".md", ".txt", ".json"):
             continue
         for m in pat.finditer(p.read_text(encoding="utf-8", errors="replace")):
-            if "-dev" in m.group(1) or not (ROOT / "vendor" / "drishti-elements" / m.group(1)).is_dir():
+            history = "perf" in parts and "results" in parts       # a recorded run names the folder it was served from then
+            if "-dev" in m.group(1) or (not history and not (ROOT / "vendor" / "drishti-elements" / m.group(1)).is_dir()):
                 bad.append(f"{p.relative_to(ROOT)}: {m.group(0)}")
     assert not bad, sorted(set(bad))[:20]

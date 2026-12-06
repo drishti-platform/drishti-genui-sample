@@ -19,7 +19,7 @@ from typing import Any, Optional
 import yaml
 
 from .config import CONFIG
-from . import activity, compiler, mcp, mcpclient, mockdata as md, recipes
+from . import activity, compiler, mcp, mcpclient, mockdata as md, recipes, stream
 from .recipes import BY_ID, EXAMPLES, Params
 from .sutra import Draft
 
@@ -79,6 +79,8 @@ class Tools:
     def call(self, name: str, args: dict, why: str = "", local: bool = False) -> dict:
         self._id += 1
         req = {"jsonrpc": "2.0", "id": self._id, "method": "tools/call", "params": {"name": name, "arguments": args}}
+        if name == "check_sutra" and isinstance(args.get("sutra"), str):
+            stream.announce(self.ask_id, args["sutra"], stream.expand_doc)          # the places of the panels, as soon as the screen is known (once per question)
         if name == "publish_ui":
             activity.HUB.emit(self.ask_id, {"kind": "stage", "text": "Publishing board\u2026"})
         activity.HUB.emit(self.ask_id, {"n": len(self.trace) + 1, "kind": "tool", "phase": "start", "tool": name, "why": why, "args": activity.args_line(name, args)})

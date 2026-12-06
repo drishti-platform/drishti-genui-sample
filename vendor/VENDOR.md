@@ -6,12 +6,12 @@ the commits.
 
 | Item | Where | Source repository, branch, commit | Version | Licence |
 |---|---|---|---|---|
-| **Drishti Elements**: the complete release tree (`cli.py dist`): the libraries `drishti-core`, `-inputs`, `-grid`, `-chart` (and maps), `-data`, `-views` (the painter), `-events`, `-graph`, `-tree`, `-designer`, their parts and workers, type declarations, fixtures | `drishti-elements/3.6.0/elements/` | drishti-elements, tag `v3.6.0`, `a9200525813c21f63a5a1b8b8a4f16b95bcc5427` | 3.6.0 | Proprietary, Ashutosh Sinha (`LICENSE` in the folder) |
-| Elements CSS: the design tokens with every theme (light, dark `terminal`, blue, green, wallstreet, crimson ...), the component sheets, the theme files | `drishti-elements/3.6.0/css/`, `themes/`, and the one-file sheet `drishti-elements.css` | same | 3.6.0 | same |
-| Elements one-file pack: `drishti-elements.js` (all libraries + ECharts, `cli.py pack --libs all --maps --data`) and `drishti-elements-pack.json` (SRI hashes) | `drishti-elements/3.6.0/` | same | 3.6.0 | same |
-| Elements brand, shared data tables (`data/`), config, tools, gallery (the demos; not loaded by the app), fixtures | `brand/`, `data/`, `config/`, `tools/`, `gallery/`, `fixtures/` | same | 3.6.0 | same |
+| **Drishti Elements**: the complete release tree (`cli.py dist`): the libraries `drishti-core`, `-inputs`, `-grid`, `-chart` (and maps), `-data`, `-views` (the painter), `-events`, `-graph`, `-tree`, `-designer`, their parts and workers, type declarations, fixtures | `drishti-elements/3.7.0/elements/` | drishti-elements, **branch `3.7.0/finish`, `4ad3478cd7425f41cc6728f2b9ec76135a333d30` (tag `v3.7.0` pending; the build still numbers itself 3.6.0)** | 3.7.0 | Proprietary, Ashutosh Sinha (`LICENSE` in the folder) |
+| Elements CSS: the design tokens with every theme (light, dark `terminal`, blue, green, wallstreet, crimson ...), the component sheets, the theme files | `drishti-elements/3.7.0/css/`, `themes/`, and the one-file sheet `drishti-elements.css` | same | 3.7.0 | same |
+| Elements one-file pack: `drishti-elements.js` (all libraries + ECharts, `cli.py pack --libs all --maps --data`) and `drishti-elements-pack.json` (SRI hashes) | `drishti-elements/3.7.0/` | same | 3.7.0 | same |
+| Elements brand, shared data tables (`data/`), config, tools, gallery (the demos; not loaded by the app), fixtures | `brand/`, `data/`, `config/`, `tools/`, `gallery/`, `fixtures/` | same | 3.7.0 | same |
 | Fonts and icons: Elements ships no font files (system fonts); its icon set is drawn by the painter (inline SVG) and the brand SVGs are in `brand/` | | same | | same |
-| Apache ECharts | `drishti-elements/3.6.0/vendor/echarts/` | bundled in Elements | 6.1.0 | Apache-2.0 (`LICENSE`, `NOTICE`; `LICENSE-d3` for the d3 code inside) |
+| Apache ECharts | `drishti-elements/3.7.0/vendor/echarts/` | bundled in Elements | 6.1.0 | Apache-2.0 (`LICENSE`, `NOTICE`; `LICENSE-d3` for the d3 code inside) |
 | ECharts GL (one local change, `PATCHED.md`) | `.../vendor/echarts-gl/` | bundled in Elements | 2.1.0 | BSD-3-Clause |
 | Natural Earth country and admin-1 boundaries, world regions | `.../vendor/echarts/maps/` | bundled in Elements | 5.1 | Public domain |
 | Apache Arrow JS | `.../vendor/apache-arrow/21.1.0/` | bundled in Elements | 21.1.0 | Apache-2.0 (`LICENSE`, `NOTICE`) |

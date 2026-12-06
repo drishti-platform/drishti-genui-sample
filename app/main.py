@@ -16,7 +16,7 @@ from fastapi import FastAPI, Request
 from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse, Response, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 
-from . import __version__, activity, dpclient, ticks, agent, auth, compiler, entities, expand, fragments_api, mcp, web
+from . import __version__, activity, dpclient, ticks, agent, auth, compiler, entities, expand, fragments_api, mcp, stream, web
 from .config import CONFIG, ELEMENTS_VERSION, ROOT, VENDOR
 
 mcp.setup()
@@ -32,6 +32,10 @@ HOST = views.BankHost()
 
 CSP = ("default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; "
        "connect-src 'self'; worker-src 'self' blob:; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; object-src 'none'")
+
+
+TRUSTED_TYPES = str((CONFIG.get("security") or {}).get("trusted_types", "report")).lower()      # enforce | report | off (config.yaml security.trusted_types)
+TT_DIRECTIVE = "require-trusted-types-for 'script'; trusted-types drishti-elements"        # Drishti Elements' one policy name (TRUSTED_POLICY of drishti-kernel)
 
 
 SHUTDOWN = threading.Event()             # set when the process is told to stop: every SSE generator ends at its next turn (run.py sets it from the signal)
@@ -138,7 +142,9 @@ async def headers(request: Request, call_next):
     resp.headers.setdefault("Referrer-Policy", "same-origin")
     ctype = resp.headers.get("content-type", "")
     if ctype.startswith("text/html"):
-        resp.headers["Content-Security-Policy"] = CSP
+        resp.headers["Content-Security-Policy"] = CSP + ("; " + TT_DIRECTIVE if TRUSTED_TYPES == "enforce" else "")      # Elements 3.7.0: every HTML sink goes through its one policy
+        if TRUSTED_TYPES == "report":
+            resp.headers["Content-Security-Policy-Report-Only"] = TT_DIRECTIVE
         resp.headers["Cache-Control"] = "no-store"
     return resp
 
@@ -293,8 +299,11 @@ async def api_ask(request: Request) -> JSONResponse:
     try:
         out = await asyncio.to_thread(agent.ask, q, str(body.get("session", "default"))[:64], body.get("example"), ask_id)
     except Exception as e:  # noqa: BLE001 - the stream must end
+        stream.fail(ask_id, str(e))
         activity.HUB.finish(ask_id, False, error=str(e))
         raise
+    if not out.get("ok"):
+        stream.fail(ask_id, str(out.get("error") or ""))                         # the words of the failure, drawn in the stream's place
     activity.HUB.finish(ask_id, bool(out.get("ok")), str(out.get("title") or ""), str(out.get("error") or ""))
     return JSONResponse(out)
 

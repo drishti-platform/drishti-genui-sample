@@ -4,7 +4,7 @@
 and only through the paths you give it):
 
     python vendor/refresh.py --rachana PATH_TO_RACHANA_CHECKOUT --elements PATH_TO_ELEMENTS_CHECKOUT [--elements-dist DIST_FOLDER]
-                             [--console-look PATH_TO_CONSOLE_CHECKOUT]
+                             [--console-look PATH_TO_CONSOLE_CHECKOUT] [--as-version X.Y.Z]
 
   --rachana         a checkout of the Rachana repository: its JavaScript bundles, runtime sources, Python package, GenUI kit, libraries
                     (core, finance, ops) and the language tables are copied under vendor/rachana/
@@ -78,7 +78,7 @@ def vendor_rachana(r: Path) -> dict:
             "python_package_version": next((ln.split('"')[1] for ln in (r / "python/pyproject.toml").read_text().splitlines() if ln.startswith("version")), "")}
 
 
-def vendor_elements(e: Path | None, dist: Path | None) -> dict:
+def vendor_elements(e: Path | None, dist: Path | None, as_version: str = "") -> dict:
     scratch = Path(tempfile.mkdtemp(prefix="genui-elements-"))
     try:
         if dist is None:
@@ -87,13 +87,14 @@ def vendor_elements(e: Path | None, dist: Path | None) -> dict:
                 sys.exit(f"not an Elements checkout: {cli} is missing")
             subprocess.run([sys.executable, str(cli), "dist", "--out", str(scratch / "dist")], check=True)
             dist = scratch / "dist"
-            version = next(d for d in dist.iterdir() if d.is_dir()).name.replace("drishti-elements-", "")
+            version = as_version or next(d for d in dist.iterdir() if d.is_dir()).name.replace("drishti-elements-", "")
             subprocess.run([sys.executable, str(cli), "pack", "--libs", "all", "--maps", "--data", "--label", version, "--out", str(scratch / "pack")], check=True)
             pack = scratch / "pack"
         else:
             pack = dist.parent / "pack"
         tree = next(d for d in dist.iterdir() if d.is_dir() and d.name.startswith("drishti-elements-"))
-        version = tree.name.replace("drishti-elements-", "")
+        built_says = tree.name.replace("drishti-elements-", "")
+        version = as_version or built_says         # --as-version: the folder (and the pack's label) of a build the train has not yet numbered; see README "Maintainer notes"
         target = HERE / "drishti-elements"
         if target.exists():
             shutil.rmtree(target)
@@ -102,7 +103,8 @@ def vendor_elements(e: Path | None, dist: Path | None) -> dict:
             if (pack / f).is_file():
                 shutil.copy2(pack / f, target / version / f)
         return {"repository": "drishti-elements", "version": version, "branch": git(e, "rev-parse", "--abbrev-ref", "HEAD") if e else "",
-                "commit": git(e, "rev-parse", "HEAD") if e else ""}
+                "commit": git(e, "rev-parse", "HEAD") if e else "",
+                **({"built_says": built_says, "pending_tag": "v" + version} if as_version and as_version != built_says else {})}
     finally:
         shutil.rmtree(scratch, ignore_errors=True)
 
@@ -141,6 +143,7 @@ def main() -> int:
     ap.add_argument("--elements", type=Path)
     ap.add_argument("--elements-dist", type=Path)
     ap.add_argument("--console-look", type=Path)
+    ap.add_argument("--as-version", default="", help="name the Elements folder (and the pack's label) this version, for a build the train has not numbered yet (3.7.0 before its tag)")
     a = ap.parse_args()
     if not (a.rachana or a.elements or a.elements_dist or a.console_look):
         ap.error("give --rachana, --elements and/or --console-look")
@@ -148,7 +151,7 @@ def main() -> int:
     if a.rachana:
         record["rachana"] = vendor_rachana(a.rachana.resolve())
     if a.elements or a.elements_dist:
-        record["elements"] = vendor_elements(a.elements.resolve() if a.elements else None, a.elements_dist.resolve() if a.elements_dist else None)
+        record["elements"] = vendor_elements(a.elements.resolve() if a.elements else None, a.elements_dist.resolve() if a.elements_dist else None, a.as_version)
     if a.console_look:
         record["console_look"] = vendor_console_look(a.console_look.resolve())
     path = HERE / "VERSIONS.json"

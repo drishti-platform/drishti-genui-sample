@@ -1,6 +1,6 @@
 {
   "sample": "1.1.1",
-  "date": "2026-12-05",
+  "date": "2026-12-06",
   "rachana": {
     "repository": "drishti-rachana",
     "path_given": "vend-rachana",
@@ -10,9 +10,11 @@
   },
   "elements": {
     "repository": "drishti-elements",
-    "version": "3.6.0",
-    "branch": "HEAD",
-    "commit": "a9200525813c21f63a5a1b8b8a4f16b95bcc5427"
+    "version": "3.7.0",
+    "branch": "3.7.0/finish",
+    "commit": "4ad3478cd7425f41cc6728f2b9ec76135a333d30",
+    "built_says": "3.6.0",
+    "pending_tag": "v3.7.0"
   },
   "console_look": {
     "repository": "drishti (console)",

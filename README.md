@@ -299,7 +299,7 @@ panels share an id (both have a `note`) get an `as:` name. The live monitor's vi
 
 ## Level 1.4 and the painter
 
-The vendored Drishti Elements (3.6.0) paints all of Sutra contract 1.5: `group`, `prose`, `alert`, images and page states, **row actions**, a cell's
+The vendored Drishti Elements (3.7.0, built from its `3.7.0/finish` branch; tag pending) paints all of Sutra contract 1.5: `group`, `prose`, `alert`, images and page states, **row actions**, a cell's
 **`sub`**, icons, route links, overlays, the new form fields and the form answer. There is **no stopgap painter** any more. Example 7 uses real row actions
 (Acknowledge on every limit, Raise to risk manager on the breached ones, both `requires: limits.act`), a `sub` line under each limit and a form that posts to the mock backend.
 
@@ -369,10 +369,50 @@ Like the Drishti screens, every answer has, beside **Answer** and **Agent trace*
 Three more questions use the `genomics` library, with synthetic data (`app/genomics.py`: invented gene symbols, plausible figures, no real person or study), each ending with the
 library's research-use note: a **cohort overview**, an **association study** (Manhattan plot and top hits) and **sequencing quality** (call-set metrics, coverage, read depth).
 
+## Streaming the answer (Elements 3.7.0, G02)
+
+**Needs Elements 3.7.0 (tag pending).** While the agent works, the answer is drawn by the painter's own streaming ops (`STREAM_OPS` of `drishti-views-spec`):
+
+| Step | Who | Op |
+|---|---|---|
+| The Sutra is being checked and its panels are known | the server (`app/stream.py`, from `check_sutra`, once per question) | `skeleton`: a place per panel, with the height of its kind (`config.yaml` `stream.heights`), so nothing below moves |
+| The board is bound and the view is ready | the page (`static/stream.js`) | `panel-add` for each panel of the ViewModel, in order |
+| All panels are drawn | the page | `done` (places nobody filled go, the busy mark clears), then the settled screen takes the stage's place |
+| The agent fails, or the request fails | the server, or the page | `error`: the words as text (`role="alert"`) in the place of the stream |
+
+The ops travel on the question's activity stream (`/api/ask/<id>/events`) as events of kind `screen`. **Limits** are the contract's: 200 panels, 500 ops per
+frame, a place up to 4,000 pixels, an error up to 500 characters; the server cuts words to them, and the page asks the library's own `streamProblems` before
+it sends an op to the painter and reports a refusal in words (`#problem`). `config.yaml` `stream` holds them (a test compares them with the vendored
+library); `stream.enabled: false` paints the answer at once, as before.
+
+**Links intact, embedded in place.** A streamed panel is the painter's own frame: the stage takes the host hooks and the link resolver of the settled screen,
+so a link in a streamed panel goes where the settled screen's goes. The stage is part of the answer pane; no window opens. The settled `<rachana-view>` is laid
+out (not shown) while the stage draws, then replaces it.
+
+The sample's mock agent assembles a whole Sutra in one step, so the panels are bound together; a live agent that streams a Sutra (Rachana 1.6.0's streaming
+prefix rule) sends `panel-add` per panel the same way. **Grids and live tables** set no row model: Elements 3.7.0's default (columnar) applies, and Rachana
+1.6.0 will write the `rowModel` option from the panel key `rows:` (a test keeps the fragments from pinning one).
+
+**Trusted Types.** Elements 3.7.0 has one policy, `drishti-elements`, for every HTML sink. `config.yaml` `security.trusted_types` is `report` (default: the
+header `Content-Security-Policy-Report-Only: require-trusted-types-for 'script'; trusted-types drishti-elements`, violations are `securitypolicyviolation`
+events, which the browser tests turn into failures), `enforce` (the same directive added to the page's policy) or `off`.
+
+### Maintainer notes: from the branch build to the 3.7.0 tag
+
+The folder `vendor/drishti-elements/3.7.0/` is already named for the tag, so no path changes when the tag exists. Until then it holds a build of the Elements branch
+`3.7.0/finish` (commit in `vendor/VERSIONS.json`, with `built_says: 3.6.0` and `pending_tag: v3.7.0`: the train is numbered at the tag). To switch the pin:
+
+1. In the Elements checkout, `git checkout v3.7.0` (the tag; never the branch).
+2. `python vendor/refresh.py --elements <elements checkout>` (no `--as-version`: the tag numbers itself 3.7.0). It rebuilds the release tree and the one-file pack
+   into `vendor/drishti-elements/3.7.0/` and records the tag's commit; `built_says` and `pending_tag` disappear from `vendor/VERSIONS.json`.
+3. Update the Elements rows of `vendor/VENDOR.md` (commit, "tag `v3.7.0`"), remove "(tag pending)" and "Needs Elements 3.7.0 (tag pending)" from this README and the
+   CHANGELOG, and the `3.7.0/finish` words in `vendor/VENDOR.md`.
+4. Run the tests, then the browser tests through `$DRISHTI_HEAVY` (`$DRISHTI_HEAVY pytest tests/test_browser.py tests/test_browser_stream.py`).
+
 ## Vendored libraries (`vendor/`)
 
 Everything the page loads comes from this folder (no CDN): see [vendor/VENDOR.md](vendor/VENDOR.md) (each item, source, commit, licence).
-`vendor/refresh.py --rachana <checkout> --elements <checkout> --console-look <checkout>` re-vendors them mechanically (every library of the Rachana checkout is taken).
+`vendor/refresh.py --rachana <checkout> --elements <checkout> --console-look <checkout> [--as-version X.Y.Z]` re-vendors them mechanically (every library of the Rachana checkout is taken; `--as-version` names the Elements folder for a build the train has not numbered yet).
 
 ## Tests
 
@@ -380,7 +420,7 @@ Everything the page loads comes from this folder (no CDN): see [vendor/VENDOR.md
 pytest                        # from this folder
 ```
 
-`tests/`: ticking data (`test_ticks.py`: generator determinism, rate, ten-minute bounds, host tables, the five examples, the compile cache; `test_browser_ticks.py`: ticks arrive, flash, in-place updates, a frozen tab, heap and DOM growth; `GENUI_SOAK_SECONDS=600` for a ten-minute soak), the activity stream (`test_activity.py`, `test_browser_activity.py`); each example's question produces a Sutra that passes `check_sutra`, compiles and publishes; the MCP JSON-RPC contract; the data
+`tests/`: ticking data (`test_ticks.py`: generator determinism, rate, ten-minute bounds, host tables, the five examples, the compile cache; `test_browser_ticks.py`: ticks arrive, flash, in-place updates, a frozen tab, heap and DOM growth; `GENUI_SOAK_SECONDS=600` for a ten-minute soak), the activity stream (`test_activity.py`, `test_browser_activity.py`); the screen stream (`test_stream.py`: limits equal the vendored library's, every op passes its `streamProblems` in Node, one skeleton per question, no HTML sinks; `test_browser_stream.py`: skeleton, panels, done, error, no layout jump, no Trusted Types violation); each example's question produces a Sutra that passes `check_sutra`, compiles and publishes; the MCP JSON-RPC contract; the data
 endpoints (filters computed on the server, live ticks); both compiler modes (`v8` tests skip with a reason when `mini-racer` is missing; the
 `browser` mode runs with a stand-in page); the guard (no reference to Drishti server code or URLs outside `vendor/`, no CDN, no inline script,
 headers, size cap); entity links (`ref` in schemas and `describe_data`, the link map and its ETag/304, the detail pages, Drishti's map merged per kind against a fake Drishti, RGK-135, and a browser test that a trade id is a link and follows the setting; the guard forbids address patterns in app code); sign-in (good and bad, protected routes, sign-out, cookie flags, CSRF); the fragment library (doc quality of every fragment, hashes, the Rachana gate when the jars are at hand, every example compiles, each example's fragments found by search and ranked at the top); and Playwright tests that sign in, check the Drishti top bar and footer, switch every theme, ask questions, check the panels paint and render the library page, with no console errors or CSP violations. Node.js (used by the tests to stand in for the page's compile) and Playwright with a browser are

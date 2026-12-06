@@ -165,3 +165,8 @@ details.frag > summary { cursor: pointer; padding: .5rem .8rem; display: flex; g
 :root:is([data-theme="light"], [data-theme="blue"], [data-theme="green"], [data-theme="crimson"]) .brand-on-light-page .bm-light { display: inline; }
 .login-mark { text-align: center; margin: 0 0 .25rem; }
 .login-mark img { width: 64px; height: 64px; }
+
+/* the screen stream: the stage draws the answer while it arrives; the settled screen waits beside it, laid out but not seen */
+.pane { position: relative; }
+.stage { min-height: 2rem; }
+rachana-view.settling { position: absolute; inset: 0 auto auto 0; width: 100%; visibility: hidden; pointer-events: none; height: 0; overflow: hidden; }

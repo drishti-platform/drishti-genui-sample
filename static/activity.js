@@ -10,7 +10,7 @@ const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls)
 
 const LABEL = { describe_data: 'describe_data', search_fragments: 'search_fragments', get_fragment: 'get_fragment', check_sutra: 'check_sutra', publish_ui: 'publish_ui' };
 
-export function createActivity(root) {
+export function createActivity(root, hooks = {}) {
   const list = root.querySelector('[data-activity-list]'), jump = root.querySelector('[data-activity-jump]');
   const toggle = document.getElementById('activity-toggle'), close = root.querySelector('[data-activity-close]'), status = root.querySelector('[data-activity-status]');
   let source = null, running = null, tools = new Map(), unseen = 0, count = 0;
@@ -80,6 +80,7 @@ export function createActivity(root) {
     else if (ev.kind === 'tool' && ev.phase === 'start') toolStart(ev);
     else if (ev.kind === 'tool') toolEnd(ev);
     else if (ev.kind === 'say' || ev.kind === 'compile') note(ev);
+    else if (ev.kind === 'screen') { if (hooks.screen) hooks.screen(ev.ops || []); }       // the screen stream's ops (static/stream.js draws them)
     else if (ev.kind === 'done') done(ev);
   }
 

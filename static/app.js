@@ -6,6 +6,7 @@
 import { mountBoard } from '/static/board.js';
 import { startCompileAgent } from '/static/compile-agent.js';
 import { createActivity } from '/static/activity.js';
+import { createStage } from '/static/stream.js';
 import { anatomy, datasets, renderSets, controlValues, installPanelMenu, download } from '/static/raw.js';
 
 const $ = (id) => document.getElementById(id);
@@ -13,7 +14,9 @@ const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls)
 const store = { get: (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* private mode */ } } };
 const session = (() => { let s = store.get('genui-session'); if (!s) { s = Math.random().toString(36).slice(2) + Date.now().toString(36); store.set('genui-session', s); } return s; })();
 
-const activity = createActivity($('activity'));
+const stage = createStage($('stage'), (words) => { $('problem').textContent = words; $('problem').hidden = false; });
+const activity = createActivity($('activity'), { screen: (ops) => stage.apply(ops) });
+let awaiting = false;    // an answer is being drawn by the stream: the settled screen waits, hidden but laid out, until `done`
 let mounted = null;      // {id, close}
 let examples = [];
 let last = null;
@@ -80,6 +83,8 @@ async function ask(question, example) {
   $('q').value = question;
   $('busy').hidden = false; $('ask-btn').disabled = true;
   const askId = Math.random().toString(36).slice(2, 12) + Date.now().toString(36);        // names this question's activity stream
+  stage.destroy(); awaiting = true; $('view').classList.add('settling'); $('problem').hidden = true;
+  $('start').hidden = true; $('result').hidden = false; showTab('answer'); $('r-title').textContent = 'Working\u2026'; $('r-summary').textContent = '';
   activity.begin(askId);
   try {
     const res = await fetch('/api/ask', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question, session, example: example || null, ask_id: askId }) });
@@ -88,6 +93,7 @@ async function ask(question, example) {
     renderResult(out);
   } catch (e) {
     toast(`Could not ask: ${e}`, 'bad');
+    stage.apply([{ op: 'error', message: `Could not ask: ${e}` }, { op: 'done' }], 'Answer'); awaiting = false; $('view').classList.remove('settling');
   } finally { $('busy').hidden = true; $('ask-btn').disabled = false; }
 }
 
@@ -128,7 +134,8 @@ function renderResult(out) {
   renderTrace(out.trace || []);
   if (!out.ok) {
     $('r-title').textContent = 'The agent could not finish'; $('r-summary').textContent = out.error || ''; $('r-level').textContent = ''; $('r-state').textContent = '';
-    $('r-open').hidden = true; $('refine').replaceChildren(); $('sutra-src').textContent = out.sutra || ''; showTab('trace'); return;
+    $('r-open').hidden = true; $('refine').replaceChildren(); $('sutra-src').textContent = out.sutra || '';
+    stage.apply([{ op: 'done' }]); awaiting = false; $('view').classList.remove('settling'); showTab('trace'); return;
   }
   $('r-title').textContent = out.title; $('r-summary').textContent = out.summary;
   $('r-level').textContent = out.agent === 'live' ? `Live agent · Rachana ${out.rachana}` : out.level ? `Level ${out.level} · Rachana ${out.rachana}` : 'help';
@@ -140,16 +147,34 @@ function renderResult(out) {
   $('problem').hidden = true;
   const view = $('view');
   if (!view.dataset.rawMenu) { view.dataset.rawMenu = '1'; installPanelMenu({ view, board: () => current() || { id: out.board.id, version: out.board.version } }); }
-  if (mounted && mounted.id === out.board.id) { if (!$('pane-expanded').hidden || !$('pane-data').hidden || !$('pane-viewmodel').hidden) setTimeout(() => showTab(TABS.find((t) => !$('pane-' + t).hidden)), 1200); return; }           // the same board: its new version repaints in place over SSE
+  if (mounted && mounted.id === out.board.id) { settle(); if (!$('pane-expanded').hidden || !$('pane-data').hidden || !$('pane-viewmodel').hidden) setTimeout(() => showTab(TABS.find((t) => !$('pane-' + t).hidden)), 1200); return; }           // the same board: its new version repaints in place over SSE
   if (mounted) mounted.close();
   view.controls = {};
   mounted = { id: out.board.id, ...mountBoard(view, out.board.id, {
     state: (s) => { $('r-state').textContent = s; $('r-state').dataset.state = s; },
-    error: (m) => { $('problem').textContent = m; $('problem').hidden = false; },
     board: () => { view.controls = {}; $('problem').hidden = true; },
+    ready: (d) => streamPanels(d && d.viewModel),
+    error: (m) => { $('problem').textContent = m; $('problem').hidden = false; settle(); },
     notify: (e) => toast(String(e.text || e.message || e), e.tone),
     action: (d) => { toast(d.message, 'ok'); refreshActions(); },
   }) };
+}
+
+// ---- the screen stream: skeleton (from the server) -> panels as they are bound -> done; then the settled screen takes the place --------------------------
+function settle() {
+  awaiting = false;
+  $('view').classList.remove('settling');
+  if (stage.state() !== 'streaming') return;                                  // nothing was reserved (the stream is off, or no panels were known): the screen is already there
+  stage.apply([{ op: 'done' }]);
+  requestAnimationFrame(() => requestAnimationFrame(() => { if (!awaiting) stage.destroy(); }));
+}
+function streamPanels(vm) {
+  if (!awaiting) return;
+  if (stage.state() !== 'streaming' || !vm) { settle(); return; }
+  const p = $('view').painter;
+  if (p && p.options) stage.options({ host: p.options.host, links: p.options.links });    // streamed panels' links go where the settled screen's go
+  stage.apply(stage.panelOps(vm), vm.title && vm.title.id);
+  requestAnimationFrame(() => settle());
 }
 
 function renderTrace(steps) {

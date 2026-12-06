@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- **Needs Elements 3.7.0 (tag pending).** Vendored from the Elements branch `3.7.0/finish` into `vendor/drishti-elements/3.7.0/` (see README, "Maintainer notes", for the switch to the tag).
+- **Streaming the answer (G02).** The answer is drawn while the agent works: a `skeleton` of the panels as soon as the Sutra is checked (server, `app/stream.py`), `panel-add` for each panel once the board is bound, `done`, and `error` in words on a failure (`static/stream.js`); the contract's limits and `streamProblems` are respected; links stay intact and the stage is part of the answer pane. `config.yaml` `stream`.
+- **Columnar grid default.** The grids and live tables take Elements 3.7.0's default row model; no fragment pins one (tested).
+- **Trusted Types.** `security.trusted_types` (`report` by default, `enforce`, `off`) with Elements' one policy, `drishti-elements`.
+- **Fix: the perf results named a `-dev` Elements folder** the app never served; they name the released folder. A guard test fails on any `-dev` vendor path or a version folder that is not vendored.
+- `vendor/refresh.py --as-version` names the Elements folder for a build the train has not numbered yet.
 - Guides: `docs/DEPLOYMENT_GUIDE.md`, `docs/QA_GUIDE.md`, `docs/IDE_GUIDE.md` (and PDFs); IDE launchers in `run-configs/` and `drishti-genui-sample.code-workspace`.
 
 ## 1.1.1

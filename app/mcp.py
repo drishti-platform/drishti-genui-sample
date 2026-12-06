@@ -25,7 +25,7 @@ from rachana_genui.backends import standalone  # noqa: E402
 from rachana_genui.base import definition  # noqa: E402
 from rachana_genui.settings import Settings, use as use_settings  # noqa: E402
 
-from . import entities, ticks, views  # noqa: E402
+from . import entities, streams, streamtools, ticks, views  # noqa: E402
 from . import compiler  # noqa: E402
 
 TOOLS = ("search_fragments", "get_fragment", "describe_data", "check_sutra", "publish_ui")
@@ -57,12 +57,23 @@ def setup(port: Optional[int] = None) -> None:
     s.require_engine = False
     ENGINE = compiler.effective() == "v8"
     use_settings(s)
+    setup_streams()
     _memoize_catalogue()
     boards.ensure_server = lambda loader: public_url()           # boards are served by this FastAPI app, not the kit's stdlib server
     standalone.boards = boards
     entities.register_links()
     register_tables()
     _ready = True
+
+
+def setup_streams() -> None:
+    """Live feeds (mcp.streams.enabled, off by default): in builtin mode the offline mock streaming tools become the kit's data tools, so describe_data lists
+    them first (source order) and the app can follow them; with the switch off nothing is registered and no feed is listed. Idempotent."""
+    from rachana_genui.settings import settings as kit_settings
+    on = streams.enabled() and (CONFIG.get("mcp") or {}).get("mode", "builtin") == "builtin"
+    for n in streamtools.NAMES:
+        (kit_rows.register_tool(n, lambda a, n=n: streamtools.call(n, a)) if on else kit_rows.unregister_tool(n))
+    kit_settings().stream_tools = streams.allowed_tools() if on else []
 
 
 def _memoize_catalogue() -> None:
@@ -148,12 +159,24 @@ def call_tool(name: str, args: dict) -> dict:
             out["engine"] = compiler.label()
         return out
     if name == "publish_ui":
-        return b.publish(args)
+        try:
+            tables, followed = streams.follow_sources(args.get("tables") or {})
+        except streams.StreamError as e:
+            return {"published": False, "error": {"code": e.code, "message": str(e), **({"table": e.table} if e.table else {})}}
+        out = b.publish({**args, "tables": tables} if followed else args)
+        if followed and out.get("published"):
+            streams.BOARD_FEEDS[out["board"]] = followed
+            out["tables"] = {n: ({**t, "stream": {"following": True}} if n in followed else t) for n, t in (out.get("tables") or {}).items()}
+        return out
+    if name in streamtools.NAMES and streams.enabled():
+        return streamtools.call(name, args)
     raise KeyError(name)
 
 
 def tool_list() -> list[dict]:
     out = []
+    if streams.enabled() and (CONFIG.get("mcp") or {}).get("mode", "builtin") == "builtin":
+        out = [{"name": n, **streamtools.DEFINITIONS[n]} for n in streamtools.NAMES]
     for n in TOOLS:
         d = definition(n)
         out.append({"name": d["name"], "description": d["description"], "inputSchema": d["inputSchema"],
@@ -176,20 +199,22 @@ def handle_rpc(msg: Any) -> Optional[dict]:
         res = {"protocolVersion": PROTOCOL_VERSION, "capabilities": {"tools": {"listChanged": False}},
                "serverInfo": {"name": "genui-sample-mcp", "version": __version__, "title": CONFIG["product"] + " (mock MCP)"},
                "instructions": "Five tools: describe_data, search_fragments, get_fragment, check_sutra, publish_ui. All data is synthetic. "
-                               "describe_data marks the ticking tables with live: true and their key: a live board names them as {table, live: true, key}."}
+                               "describe_data marks the ticking tables with live: true and their key: a live board names them as {table, live: true, key}. "
+                               "With mcp.streams on, describe_data lists live feeds (source-kind sajha-stream) first: prefer a feed, then a ticking table, then a snapshot; a feed is published as {stream, arguments?}."}
     elif method == "ping":
         res = {}
     elif method == "tools/list":
         res = {"tools": tool_list()}
     elif method == "tools/call":
         name, args = params.get("name"), params.get("arguments") or {}
-        if name not in TOOLS:
+        mock = name in streamtools.NAMES and streams.enabled()
+        if name not in TOOLS and not mock:
             return _err(id_, -32602, f"Unknown tool: {name}")
         if not isinstance(args, dict):
             return _err(id_, -32602, "arguments must be an object")
         try:
             import jsonschema
-            jsonschema.validate(args, definition(name)["inputSchema"])
+            jsonschema.validate(args, streamtools.DEFINITIONS[name]["inputSchema"] if mock else definition(name)["inputSchema"])
         except Exception as e:  # noqa: BLE001 - a bad argument is a tool error the model can read
             m = getattr(e, "message", str(e))
             return {"jsonrpc": "2.0", "id": id_, "result": {"isError": True, "content": [{"type": "text", "text": f"invalid arguments: {m}"}]}}
@@ -199,6 +224,8 @@ def handle_rpc(msg: Any) -> Optional[dict]:
             is_err = False
         except Exception as e:  # noqa: BLE001
             out, is_err = {"error": {"code": "RGK-500", "message": str(e)}}, True
+            if mock:
+                return {"jsonrpc": "2.0", "id": id_, "result": {"isError": True, "content": [{"type": "text", "text": str(e)}]}}
         res = {"content": [{"type": "text", "text": json.dumps(out)}], "structuredContent": out, "isError": is_err,
                "_meta": {"ms": round((time.perf_counter() - t0) * 1000, 1)}}
     elif notification or method.startswith("notifications/"):

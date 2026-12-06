@@ -102,9 +102,9 @@ def test_the_grids_leave_the_row_model_to_the_librarys_default():
     assert not bad, bad
 
 
-def test_trusted_types_header_follows_the_setting(client):
+def test_trusted_types_header_follows_the_setting(anon):
     from app import main
-    r = client.get("/login")
+    r = anon.get("/login")
     assert main.TT_DIRECTIVE == "require-trusted-types-for 'script'; trusted-types drishti-elements"
     mode = main.TRUSTED_TYPES
     if mode == "report":

@@ -152,6 +152,7 @@ function renderResult(out) {
   view.controls = {};
   mounted = { id: out.board.id, ...mountBoard(view, out.board.id, {
     state: (s) => { $('r-state').textContent = s; $('r-state').dataset.state = s; },
+    feed: (f) => { const c = $('r-feed'); c.hidden = !f; c.textContent = f ? f.text : ''; c.dataset.state = f ? f.state : ''; },
     board: () => { view.controls = {}; $('problem').hidden = true; },
     ready: (d) => streamPanels(d && d.viewModel),
     error: (m) => { $('problem').textContent = m; $('problem').hidden = false; settle(); },

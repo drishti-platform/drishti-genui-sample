@@ -174,6 +174,54 @@ bounded (the windows above), so the host's rows and its change log do not grow: 
 the heap stops growing and that the patches, applied by key, reproduce the tables. With **no reader** on any ticking table the ticker generates
 nothing; a hidden or put-away page closes its stream and opens it again when shown, so a hidden tab costs the server nothing.
 
+## Live feeds from MCP streaming tools
+
+An MCP streaming tool is not push: it is a bounded event log on the server, read with a signed cursor through ordinary `tools/call`s
+(open the tool, `sajha_stream_read`, `sajha_stream_close`). It suits ones to tens of changes a second, 0.25 s to about 1 s late: never tick-grade. This app
+follows such a feed as **a live table**, with the one live path it already has: the page reads the table from `/rdp/data` (snapshot, then keyed changes);
+nothing in the Sutra or the page names the tool. **The app holds the subscription** (the host, with its own credential), never the browser: one upstream
+subscription per table, shared by every reader, opened when the first reader reads and closed `linger` seconds after the last
+(`drishti_rachana.live.mcp_stream`, the design is in Rachana's `docs/DESIGN.md`, "Live tables from MCP streams").
+
+```yaml
+mcp:
+  streams:
+    enabled: true            # off by default (env GENUI_APP_STREAMS=1)
+    allowed_tools: []        # the tools it may follow; builtin: the offline mock feed fx_quotes_stream when empty
+    max_feeds: 16            # upstream subscriptions (the server allows 20 per identity)
+    max_stream_tables: 4     # on one board
+    max_waiting: 4           # long-polling reads at once; over it, timed reads every `poll` seconds
+    poll: 1.0
+    linger: 30
+    stale_after: 30
+```
+
+**Offline (builtin MCP).** With `enabled: true` the mock MCP serves three streaming tools of a real MCP server's shape over the existing ticker's data: `fx_quotes_stream`
+(open: the state view, one row per symbol), `sajha_stream_read` and `sajha_stream_close` (and `sajha_stream_describe`). They run in this process on a private
+seeded generator stepped by the clock: no thread, no network.
+
+**Remote (an MCP server with streams on, SAJHA 8.22.0 or later, and the Rachana tool pack 0.4.0).** Set `mcp.mode: remote` as before and list the feeds:
+`mcp.streams.allowed_tools: [hazards_earthquakes_stream]`. The app reaches them with a client of its own (its own session, so a long wait never holds the agent's
+calls) and `mcp.allowed_tools` need not list them: the streaming tools and `sajha_stream_*` are never offered to the model, which only sees `describe_data`.
+
+**The order of sources.** `describe_data` lists a feed first (`source-kind: sajha-stream`, `live: true`, `key`, `columns`; a shape, never an event), then a
+live table, then a snapshot. An agent takes the first that answers the need: a streaming tool if one is found, otherwise a Data Protocol live table
+(here the ticking `live_*` tables), otherwise a snapshot with no live. The mock planner does this (the example "Ticking: FX and rates prices" reads the feed
+when one has the columns of `live_prices`, and says so in its trace), and the live agent's instructions say the same.
+
+**Publishing.** The table source is `{stream: "<tool>", arguments?: {...}}`; the app makes it a live table of its host under the table's name (the same
+name for the same feed and arguments; another feed under a name already taken is refused) and publishes the board with that table read from `/rdp/data`.
+Refusals: `RGK-190` off or not allowed, `RGK-191` too many feeds or stream tables, `RGK-193` the feed could not be described or read, `RGK-110` a wrong source.
+`GET /api/streams[?board=<id>]` answers each feed's `state`: **live**, **waiting** (with the reason: the source is down; the rows are kept), **stale** (no
+message for `stale_after` seconds) or **off** (not configured, or not allowed), with `since`, `epoch` (how often it was read again from the state view after a gap
+or an expired cursor) and `readers`. The board page and the main page show it as a calm chip ("feed: waiting: the source is not reachable"). A feed with more keys
+than one server answer holds (200 rows by default) is refused with words, never shown in part. A table that is off, unknown or unreachable exists and is empty or
+holds its last rows; the app still starts.
+
+**Progress.** A remote tool that reports progress (`check_sutra` and `publish_ui` of the tool pack 0.4.0: "table limit_use fetched: 8 rows") sends it as
+`notifications/progress` on a streamed answer; the app asks for it with a progress token and shows each step in the activity sidebar and keeps it in the tool's trace
+entry (`progress`). A number and words, never a row.
+
 ## Agent activity sidebar
 
 A column on the right of the ask page (a drawer at the bottom on a phone) shows what the agent does **while it does it**, for the mock agent and the live
@@ -420,7 +468,7 @@ Everything the page loads comes from this folder (no CDN): see [vendor/VENDOR.md
 pytest                        # from this folder
 ```
 
-`tests/`: ticking data (`test_ticks.py`: generator determinism, rate, ten-minute bounds, host tables, the five examples, the compile cache; `test_browser_ticks.py`: ticks arrive, flash, in-place updates, a frozen tab, heap and DOM growth; `GENUI_SOAK_SECONDS=600` for a ten-minute soak), the activity stream (`test_activity.py`, `test_browser_activity.py`); the screen stream (`test_stream.py`: limits equal the vendored library's, every op passes its `streamProblems` in Node, one skeleton per question, no HTML sinks; `test_browser_stream.py`: skeleton, panels, done, error, no layout jump, no Trusted Types violation); each example's question produces a Sutra that passes `check_sutra`, compiles and publishes; the MCP JSON-RPC contract; the data
+`tests/`: live feeds (`test_streams.py`: the mock streaming tools, the follower, source order, publish, progress; no network); ticking data (`test_ticks.py`: generator determinism, rate, ten-minute bounds, host tables, the five examples, the compile cache; `test_browser_ticks.py`: ticks arrive, flash, in-place updates, a frozen tab, heap and DOM growth; `GENUI_SOAK_SECONDS=600` for a ten-minute soak), the activity stream (`test_activity.py`, `test_browser_activity.py`); the screen stream (`test_stream.py`: limits equal the vendored library's, every op passes its `streamProblems` in Node, one skeleton per question, no HTML sinks; `test_browser_stream.py`: skeleton, panels, done, error, no layout jump, no Trusted Types violation); each example's question produces a Sutra that passes `check_sutra`, compiles and publishes; the MCP JSON-RPC contract; the data
 endpoints (filters computed on the server, live ticks); both compiler modes (`v8` tests skip with a reason when `mini-racer` is missing; the
 `browser` mode runs with a stand-in page); the guard (no reference to Drishti server code or URLs outside `vendor/`, no CDN, no inline script,
 headers, size cap); entity links (`ref` in schemas and `describe_data`, the link map and its ETag/304, the detail pages, Drishti's map merged per kind against a fake Drishti, RGK-135, and a browser test that a trade id is a link and follows the setting; the guard forbids address patterns in app code); sign-in (good and bad, protected routes, sign-out, cookie flags, CSRF); the fragment library (doc quality of every fragment, hashes, the Rachana gate when the jars are at hand, every example compiles, each example's fragments found by search and ranked at the top); and Playwright tests that sign in, check the Drishti top bar and footer, switch every theme, ask questions, check the panels paint and render the library page, with no console errors or CSP violations. Node.js (used by the tests to stand in for the page's compile) and Playwright with a browser are
@@ -434,6 +482,7 @@ Security of the page: strict Content-Security-Policy (`script-src 'self'`, no in
 run.py  config.yaml  requirements.txt  pytest.ini  LICENSE  README.md  drishti-genui-sample.code-workspace
 run-configs/ the IDE launchers (PyCharm and IntelliJ)   docs/ the deployment, QA and IDE guides (and PDFs)
 app/        main.py (routes) auth.py (sign-in) web.py (pages, themes, menus) fragments_api.py fragments/banking-risk/ (own library) mcp.py (JSON-RPC) planner.py (mock agent) agent.py (agent choice, live loop) llm.py (model providers) mcpclient.py (builtin / remote MCP) redact.py (secrets) recipes.py (examples) sutra.py (Sutra builder) views.py (computed tables, Data Protocol host)
+            streams.py (live feeds from MCP streaming tools) streamtools.py (the offline mock streaming tools)
             ticks.py (the ticking generator and ticker) entities.py (ref kinds, link registry, detail records, Drishti's map) mockdata.py (synthetic, seeded) genomics.py (synthetic genomics) expand.py (fragments written out) compiler.py (v8 / browser / auto) config.py
 templates/  base, topbar, footer, theme menu, login, index, board, fragments (Jinja)
 static/     activity.js (the activity sidebar) app.js app.css chrome.js fragments.js board.js board-page.js compile-agent.js host.js raw.js

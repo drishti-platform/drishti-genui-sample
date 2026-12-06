@@ -15,6 +15,13 @@ from urllib.parse import urlsplit
 from . import redact
 
 PROTOCOL_VERSION = "2025-06-18"
+_local = threading.local()
+
+
+def set_progress_sink(fn) -> None:
+    """For the calling thread: ``fn(progress, total, message)`` receives each ``notifications/progress`` of a streamed tools/call answer (the call carries a
+    progress token only while a sink is set). A number and words about a step, never a row. None: drop them."""
+    _local.sink = fn
 
 
 class McpError(Exception):
@@ -75,6 +82,8 @@ class Remote(Client):
             raise McpError("mcp.url: give the address of the MCP server (an http or https address) when mcp.mode is remote")
         self.timeout = float(cfg.get("timeout") or 30)
         self.allowed = [str(t) for t in cfg.get("allowed_tools") or []]
+        from . import streams
+        self.internal = set(streams.internal_tools())      # the feeds and the stream plumbing: this app's own follower may call them, the model never sees them
         self.header_templates = dict(cfg.get("headers") or {})
         self.session: str = ""
         self.ready = False
@@ -92,7 +101,7 @@ class Remote(Client):
             h["Mcp-Session-Id"] = self.session
         return h
 
-    def _post(self, msg: dict) -> tuple[Optional[dict], dict]:
+    def _post(self, msg: dict, sink=None) -> tuple[Optional[dict], dict]:
         req = urllib.request.Request(self.url, data=json.dumps(msg).encode("utf-8"), method="POST", headers=self._headers())
         try:
             with urllib.request.urlopen(req, timeout=self.timeout) as r:      # noqa: S310 - the operator's configured server
@@ -101,7 +110,7 @@ class Remote(Client):
                 if "id" not in msg:
                     return None, info
                 if "text/event-stream" in ctype:
-                    return self._read_sse(r, msg["id"]), info
+                    return self._read_sse(r, msg["id"], sink), info
                 raw = r.read()
         except urllib.error.HTTPError as e:
             detail = e.read().decode("utf-8", "replace")[:300] if e.fp else ""
@@ -119,7 +128,7 @@ class Remote(Client):
         return body, info
 
     @staticmethod
-    def _read_sse(r, want_id) -> Optional[dict]:
+    def _read_sse(r, want_id, sink=None) -> Optional[dict]:
         data: list[str] = []
         for line in r:
             line = line.decode("utf-8", "replace").rstrip("\r\n")
@@ -132,6 +141,12 @@ class Remote(Client):
                     data = []
                     if isinstance(m, dict) and m.get("id") == want_id and ("result" in m or "error" in m):
                         return m
+                    if sink and isinstance(m, dict) and m.get("method") == "notifications/progress":
+                        p = m.get("params") or {}
+                        try:
+                            sink(p.get("progress"), p.get("total"), str(p.get("message") or ""))
+                        except Exception:  # noqa: BLE001 - a sink never breaks the call
+                            pass
             elif line.startswith("data:"):
                 data.append(line[5:].lstrip())
         if data:
@@ -152,20 +167,24 @@ class Remote(Client):
         self.ready = True
 
     def rpc(self, req):
-        with self._lock:
-            try:
+        try:
+            with self._lock:                                  # one initialise at a time; a long wait of one call never holds the others
                 if not self.ready:
                     self._init()
-                if req.get("method") == "tools/call" and self.allowed and (req.get("params") or {}).get("name") not in self.allowed:
-                    return {"jsonrpc": "2.0", "id": req.get("id"), "error": {"code": -32602, "message": f"tool not allowed by mcp.allowed_tools: {(req.get('params') or {}).get('name')}"}}
-                res, _ = self._post(req)
-                if res is None and "id" in req:
-                    raise McpError("no answer")
-                if res is not None and "error" in res and "id" in req and self.session and res["error"].get("code") in (-32001, 404):
-                    self.ready = False
-                return res
-            except McpError as e:
-                return {"jsonrpc": "2.0", "id": req.get("id"), "error": {"code": -32000, "message": str(e)}}
+            name = (req.get("params") or {}).get("name")
+            if req.get("method") == "tools/call" and self.allowed and name not in self.allowed and name not in self.internal:
+                return {"jsonrpc": "2.0", "id": req.get("id"), "error": {"code": -32602, "message": f"tool not allowed by mcp.allowed_tools: {name}"}}
+            sink = getattr(_local, "sink", None)
+            if sink and req.get("method") == "tools/call":
+                req = {**req, "params": {**req["params"], "_meta": {**(req["params"].get("_meta") or {}), "progressToken": f"genui-{req.get('id')}"}}}
+            res, _ = self._post(req, sink if (sink and req.get("method") == "tools/call") else None)
+            if res is None and "id" in req:
+                raise McpError("no answer")
+            if res is not None and "error" in res and "id" in req and self.session and res["error"].get("code") in (-32001, 404):
+                self.ready = False
+            return res
+        except McpError as e:
+            return {"jsonrpc": "2.0", "id": req.get("id"), "error": {"code": -32000, "message": str(e)}}
 
     def tools(self) -> list[dict]:
         ts = super().tools()

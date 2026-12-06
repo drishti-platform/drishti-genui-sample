@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- **Live feeds from MCP streaming tools** (`mcp.streams`, off by default). A table source `{stream, arguments?}` becomes a live table of the app's Data Protocol host
+  that the app follows (one upstream subscription per table, shared by readers) through `drishti_rachana.live.mcp_stream`; the page reads it as any live table.
+  Builtin mode serves three offline mock streaming tools of the MCP server's shape; remote mode follows an MCP server of SAJHA 8.22.0 or later (tool pack 0.4.0). `describe_data` lists feeds
+  first, then live tables, then snapshots; the mock planner and the live agent follow that order. `GET /api/streams` and a feed chip on the board and main page
+  say live, waiting, stale or off. Codes `RGK-190` to `RGK-193`. Vendored Rachana: branch `stream/r1` of drishti-rachana (the adapter, the kit 0.4.0), to be
+  re-vendored from the Rachana release that carries it.
+- **Progress from tools.** The remote client asks for `notifications/progress` on a tool call and shows each step in the activity sidebar and the trace.
+- The remote client no longer holds one lock across a whole call (only the initialise), so a long wait of a feed never blocks the agent's other calls.
 - **Needs Elements 3.7.0 (tag pending).** Vendored from the Elements branch `3.7.0/finish` into `vendor/drishti-elements/3.7.0/` (see README, "Maintainer notes", for the switch to the tag).
 - **Streaming the answer (G02).** The answer is drawn while the agent works: a `skeleton` of the panels as soon as the Sutra is checked (server, `app/stream.py`), `panel-add` for each panel once the board is bound, `done`, and `error` in words on a failure (`static/stream.js`); the contract's limits and `streamProblems` are respected; links stay intact and the stage is part of the answer pane. `config.yaml` `stream`.
 - **Columnar grid default.** The grids and live tables take Elements 3.7.0's default row model; no fragment pins one (tested).

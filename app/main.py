@@ -25,10 +25,22 @@ from drishti_rachana.adapters.fastapi import RachanaRouter  # noqa: E402
 from rachana_genui import boards as kit_boards, catalogue as kit_catalogue, links as kit_links  # noqa: E402
 from rachana_genui.settings import settings as kit_settings  # noqa: E402
 
-from . import planner, views  # noqa: E402
+from . import planner, streams, views  # noqa: E402
 
 STATIC = ROOT / "static"
 HOST = views.BankHost()
+
+
+def _stream_rpc():
+    """The MCP function the live feeds are read through: this app's own mock tools (builtin), or a client of its own to the remote MCP server (its own
+    session, so a long wait of a feed never holds the agent's calls)."""
+    from . import mcpclient
+    c = CONFIG.get("mcp") or {}
+    return mcp.handle_rpc if c.get("mode", "builtin") == "builtin" else mcpclient.build(c).rpc
+
+
+if streams.enabled():
+    streams.setup(HOST, _stream_rpc())
 
 CSP = ("default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; "
        "connect-src 'self'; worker-src 'self' blob:; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; object-src 'none'")
@@ -54,6 +66,8 @@ async def lifespan(app: FastAPI):
         threading.Thread(target=planner.prewarm, name="prewarm", daemon=True).start()     # compile the gallery examples in the background
     yield
     SHUTDOWN.set()
+    if streams.FEEDS is not None:
+        streams.FEEDS.stop()                                            # close the upstream subscriptions
     for t in tasks:
         t.cancel()
 
@@ -224,6 +238,12 @@ async def api_live() -> dict:
     h = HOST
     return {"enabled": bool(h.ticks_cfg["enabled"]), "ticks_per_second": h.ticks_cfg["ticks_per_second"], "ticks": h.ticker.count,
             "readers": sum(len(h.tables[n].subs) for n in ticks.TABLES), "by_table": {n: len(h.tables[n].subs) for n in ticks.TABLES if h.tables[n].subs}}
+
+
+@app.get("/api/streams")
+async def api_streams(board: str = "") -> dict:
+    """The live feeds this app follows from MCP streaming tools (all, or one board's): state live / waiting / stale / off with the reason, readers."""
+    return streams.status(board or None)
 
 
 @app.get("/api/compiler")

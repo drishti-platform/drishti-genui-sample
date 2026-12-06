@@ -19,7 +19,7 @@ from typing import Any, Optional
 import yaml
 
 from .config import CONFIG
-from . import activity, compiler, mcp, mcpclient, mockdata as md, recipes, stream
+from . import activity, compiler, mcp, mcpclient, mockdata as md, recipes, stream, streams, ticks
 from .recipes import BY_ID, EXAMPLES, Params
 from .sutra import Draft
 
@@ -55,6 +55,7 @@ class Tools:
         self.shapes: dict[str, dict] = {}
         self.said: list[str] = []
         self.parts: list[dict] = []
+        self.kinds: dict[str, str] = {}         # table -> where it comes from (describe_data's source-kind): sajha-stream, live-table, snapshot
         self.partners: dict[str, str] = {}      # fragment (no major) -> why it is wanted: a chosen fragment's combines-with, a page template's slot suggestion
         self._id = 0
 
@@ -86,14 +87,27 @@ class Tools:
         activity.HUB.emit(self.ask_id, {"n": len(self.trace) + 1, "kind": "tool", "phase": "start", "tool": name, "why": why, "args": activity.args_line(name, args)})
         if STEP_DELAY > 0:
             time.sleep(STEP_DELAY)
+        steps: list[dict] = []
+
+        def progress(n: Any, total: Any, message: str) -> None:        # a step of a long tool call, as it happens (a number and words; the trace keeps them)
+            steps.append({"progress": n, "total": total, "message": message})
+            activity.HUB.emit(self.ask_id, {"kind": "stage", "text": f"{name}: {message or 'working'}" + (f" ({n}/{total})" if n is not None and total else "")})
         t0 = time.perf_counter()
-        res = self.client.rpc(req) if (self.client is not None and not local) else mcp.handle_rpc(req)
+        remote = self.client is not None and not local
+        if remote:
+            mcpclient.set_progress_sink(progress)
+        try:
+            res = self.client.rpc(req) if remote else mcp.handle_rpc(req)
+        finally:
+            if remote:
+                mcpclient.set_progress_sink(None)
         ms = round((time.perf_counter() - t0) * 1000, 1)
         out = mcpclient.structured(res)
         events = compiler.drain_events()
         cached = any(ev["where"] == "cache" for ev in events)
         summary = summarize(name, out) + (" (cached)" if cached else "")
-        self.add({"kind": "tool", "tool": name, "why": why, "request": req, "response": out, "ms": ms, "summary": summary, **({"cached": True} if cached else {})})
+        self.add({"kind": "tool", "tool": name, "why": why, "request": req, "response": out, "ms": ms, "summary": summary, **({"cached": True} if cached else {}),
+                  **({"progress": steps} if steps else {})})
         for ev in events:                              # the page compiled for check_sutra (compiler.server = browser): in the trace
             text = (f"check_sutra cached: this exact Sutra, on this Rachana build and these libraries, was compiled before; the stored verdict was reused in "
                     f"{ev['ms']} ms (the data is read fresh when the board paints)" if ev["where"] == "cache" else
@@ -414,11 +428,27 @@ def _build(tools: Tools, ex, params: Params, sess: dict, question: str, refined:
     found = tools.call("describe_data", {"query": _plain(ex.title + " " + ex.question)[:60], "limit": 20}, why="which tables could answer this?")
     for t in found.get("tables", []):
         tools.shapes[t["name"]] = {"columns": [{"name": c["name"], "type": c["type"]} for c in t["columns"]]}
+        tools.kinds[t["name"]] = t.get("source-kind", "")
     for name in ex.tables:
         if name not in tools.shapes:
             r = tools.call("describe_data", {"table": name}, why=f"I need the columns of {name}")
             for t in r.get("tables", []):
                 tools.shapes[t["name"]] = {"columns": [{"name": c["name"], "type": c["type"]} for c in t["columns"]]}
+    # 1a. the order of sources: a live feed (an MCP streaming tool) first, then a Data Protocol live table, then a snapshot
+    swap: dict[str, str] = {}
+    if streams.enabled() and any(n in ticks.TABLES for n in ex.tables):
+        got = tools.call("describe_data", {"query": "live feed", "limit": 10}, why="is a live feed (a streaming tool) available? Feeds are preferred to live tables, live tables to snapshots")
+        for t in got.get("tables", []):
+            if t.get("source-kind") != "sajha-stream":
+                continue
+            tools.shapes[t["name"]] = {"columns": [{"name": c["name"], "type": c["type"]} for c in t["columns"]]}
+            tools.kinds[t["name"]] = "sajha-stream"
+            have = {c["name"] for c in t["columns"]}
+            for name in ex.tables:
+                want = {c["name"] for c in tools.shapes.get(name, {}).get("columns", [])}
+                if name in ticks.TABLES and want and want <= have and name not in swap:
+                    swap[name] = t["name"]
+                    tools.say(f"A live feed, {t['name']}, has the columns of {name}; a feed comes before a live table, so I use the feed for it.")
     # 1b. a page-shaped request: ask for a page template (a recipe) first; its slots' suggestions are the fragments to look at first
     if PAGE_SHAPED.search(question + " " + ex.title):
         rec = tools.call("search_fragments", {"query": question, "kind": "recipe", "limit": 3}, why="the request is page-shaped: is there a page template?")
@@ -436,6 +466,7 @@ def _build(tools: Tools, ex, params: Params, sess: dict, question: str, refined:
     tools.say("Now I search the fragment catalogue for each part of the screen, with the shape of the table it would show.")
     b = type("Build", (), {})()
     b.p, b.part, b.say = p, tools.part, tools.say
+    b.table = lambda name: swap.get(name, name)             # the table to read for a need: the feed when one answers it
     draft: Draft = ex.build(b)
     text = draft.text()
     tools.say(f"I assemble a Sutra (Rachana {draft.level}): {len(draft.panels)} panels, {len(draft.controls)} dropdown controls, {len(draft.data)} data entries.")
@@ -464,7 +495,7 @@ def _build(tools: Tools, ex, params: Params, sess: dict, question: str, refined:
         return {"ok": True, "dry": True, "example": ex.id}
     # 4. publish with table SOURCES: the page reads rows from the backend
     base = mcp.public_url() + mcp.DATA_BASE
-    sources = {n: {"protocol": base, "table": n} for n in verdict["plan"]["tables"]}
+    sources = {n: ({"stream": n} if tools.kinds.get(n) == "sajha-stream" else {"protocol": base, "table": n}) for n in verdict["plan"]["tables"]}
     args: dict[str, Any] = {"sutra": text, "check_token": verdict["check_token"], "title": draft.title, "tables": sources}
     if sess.get("board"):
         args["board"] = sess["board"]

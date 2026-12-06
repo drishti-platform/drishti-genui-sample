@@ -39,6 +39,10 @@ def load() -> dict:
     cfg["agent"] = str(cfg.get("agent") or "mock")
     cfg["model"] = {"provider": "mock", **(cfg.get("model") or {})}
     cfg["mcp"] = {"mode": "builtin", "url": "", "headers": {}, "timeout": 30, "allowed_tools": [], "data_origins": [], **(cfg.get("mcp") or {})}
+    st = {"enabled": False, "allowed_tools": [], "max_feeds": 16, "max_stream_tables": 4, "max_waiting": 4, "poll": 1.0, "linger": 30.0, "stale_after": 30.0,
+          **((cfg["mcp"].get("streams") or {}))}
+    st["enabled"] = os.environ.get("GENUI_APP_STREAMS", str(st["enabled"])).strip().lower() in ("1", "true", "yes", "on")
+    cfg["mcp"]["streams"] = st
     cfg["providers"] = dict(cfg.get("providers") or {})
     cfg["live"] = dict(cfg.get("live") or {})
     cfg["links"] = {**(cfg.get("links") or {}), "kinds": check_link_kinds((cfg.get("links") or {}).get("kinds"))}

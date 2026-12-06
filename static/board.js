@@ -20,8 +20,26 @@ async function filesOf(names) {
   return out;
 }
 
+// The state of the board's live feeds (MCP streaming tools this app follows), as words for a calm chip: live, waiting with the reason, stale since a time, off.
+export function feedText(f) {
+  const at = f.at ? ` since ${f.at}` : '';
+  return f.state === 'live' ? 'feed: live' : f.state === 'waiting' ? `feed: waiting: ${f.reason || 'source not reachable'}` : f.state === 'stale' ? `feed: stale${at}` : `feed: off: ${f.reason || 'not configured'}`;
+}
+
 export function mountBoard(view, id, hooks = {}) {
   const say = (k, v) => { if (hooks[k]) hooks[k](v); };
+  let feedTimer = 0;
+  const pollFeeds = async () => {                          // one read of /api/streams for this board; with no feeds there is nothing to poll again
+    if (document.hidden) return;
+    try {
+      const r = await fetch(`/api/streams?board=${encodeURIComponent(id)}`);
+      const feeds = Object.values((await r.json()).feeds || {});
+      if (!feeds.length) { say('feed', ''); if (feedTimer) { clearInterval(feedTimer); feedTimer = 0; } return; }
+      const worst = ['off', 'waiting', 'stale', 'live'].find((s) => feeds.some((f) => f.state === s));
+      say('feed', { state: worst, text: feedText(feeds.find((f) => f.state === worst)) });
+      if (!feedTimer) feedTimer = setInterval(pollFeeds, 4000);
+    } catch (e) { /* the chip is a courtesy: never an error */ }
+  };
   view.host = {
     notify: (effect) => say('notify', effect),
     run: (effect, where) => {
@@ -36,6 +54,7 @@ export function mountBoard(view, id, hooks = {}) {
   async function draw(board) {
     version = board.version;
     say('board', board);
+    pollFeeds();
     view.files = await filesOf(board.libraries);
     await linksReady();                                    // the maps are held before the first paint, so the cells are links at once
     if (board.protocol) {
@@ -57,5 +76,5 @@ export function mountBoard(view, id, hooks = {}) {
     else if (view.refresh) view.refresh();
   };
   document.addEventListener('visibilitychange', visibility);
-  return { close: () => { es.close(); document.removeEventListener('visibilitychange', visibility); }, version: () => version };
+  return { close: () => { es.close(); if (feedTimer) clearInterval(feedTimer); document.removeEventListener('visibilitychange', visibility); }, version: () => version };
 }

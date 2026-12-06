@@ -7,5 +7,6 @@ const $ = (x) => document.getElementById(x);
 mountBoard($('view'), id, {
   board: (b) => { document.title = b.title || 'Board'; $('title').textContent = b.title || 'Board'; $('meta').textContent = `version ${b.version} · ${b.updated}`; $('problem').hidden = true; },
   state: (s) => { $('state').dataset.state = s; $('state').textContent = s; },
+  feed: (f) => { const c = $('feed'); c.hidden = !f; c.textContent = f ? f.text : ''; c.dataset.state = f ? f.state : ''; },
   error: (m) => { $('problem').textContent = m; $('problem').hidden = false; },
 });

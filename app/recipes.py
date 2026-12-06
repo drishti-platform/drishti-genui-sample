@@ -261,7 +261,7 @@ def r_tick_prices(b) -> Draft:
               "Prices tick in place with their change coloured up or down; choose a symbol to follow its last prices as a line (the sparkline).")
     d.control("kind", "Market", ["FX", "Rates"], p.asset_class if p.asset_class in ("FX", "Rates") else ALL, "kind")
     d.control("pair", "Follow", list(INSTRUMENT_NAMES), "EURUSD", "symbol", with_all=False)
-    d.entry("prices", "live_prices", d.where(skip=("pair",)), key=["symbol"], live=True)
+    d.entry("prices", b.table("live_prices"), d.where(skip=("pair",)), key=["symbol"], live=True)      # a live feed first, when one has these columns
     d.entry("ticks", "live_price_ticks", "@.symbol == (ctl.pair ?? 'EURUSD')", key=["tick_id"], live=True)
     b.part(d, "live FX and rates prices ticking up and down with change and quotes", "prices", over={"title": "Prices, live"}, span=7)
     b.part(d, "line of the recent ticks of the selected symbol as a sparkline", "ticks", over={"title": "Last prices of the selected symbol"}, span=5)

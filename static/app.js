@@ -145,6 +145,7 @@ function renderResult(out) {
   view.controls = {};
   mounted = { id: out.board.id, ...mountBoard(view, out.board.id, {
     state: (s) => { $('r-state').textContent = s; $('r-state').dataset.state = s; },
+    feed: (f) => { const c = $('r-feed'); c.hidden = !f; c.textContent = f ? f.text : ''; c.dataset.state = f ? f.state : ''; },
     error: (m) => { $('problem').textContent = m; $('problem').hidden = false; },
     board: () => { view.controls = {}; $('problem').hidden = true; },
     notify: (e) => toast(String(e.text || e.message || e), e.tone),

@@ -100,6 +100,13 @@ live:
 #   headers       remote only: header name -> a value naming environment variables as ${VAR}, e.g. Authorization: "Bearer ${SAJHA_TOKEN}"
 #   allowed_tools remote only: if not empty, only these tools are offered and callable
 #   data_origins  remote only: data hosts the page may read (the origins of the table sources the remote's tools return)
+#   streams       live feeds from SAJHA streaming tools (README: "Live feeds from SAJHA streaming tools"). Off by default.
+#                   enabled            true: a table source {stream: <tool>} becomes a live table this app follows (env GENUI_APP_STREAMS)
+#                   allowed_tools      the streaming tools it may follow (builtin: the offline mock feed fx_quotes_stream when empty)
+#                   max_feeds          most upstream subscriptions (one per table, shared by every reader; SAJHA allows 20 per identity)
+#                   max_stream_tables  most stream tables on one board
+#                   max_waiting        long-polling reads held at once; over it, timed reads every `poll` seconds
+#                   poll, linger, stale_after   seconds between timed reads; before an unread feed is closed; before a silent feed says stale
 mcp:
   mode: builtin
   url: ""
@@ -107,3 +114,12 @@ mcp:
   timeout: 30
   allowed_tools: []
   data_origins: []
+  streams:
+    enabled: false
+    allowed_tools: []
+    max_feeds: 16
+    max_stream_tables: 4
+    max_waiting: 4
+    poll: 1.0
+    linger: 30
+    stale_after: 30

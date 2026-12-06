@@ -4,7 +4,7 @@
 {% block body_class %}board-only{% endblock %}
 {% block screen %}board{% endblock %}
 {% block content %}
-  <div class="bar"><h1 id="title">Board</h1><span id="meta" class="muted"></span><span id="state" class="chip" data-state="connecting">connecting</span></div>
+  <div class="bar"><h1 id="title">Board</h1><span id="meta" class="muted"></span><span id="state" class="chip" data-state="connecting">connecting</span><span id="feed" class="chip" hidden></span></div>
   <p id="problem" class="problem" hidden></p>
   <div class="page"><rachana-view id="view" complete live runtime="/vendor/rachana/js/bundle/rachana.runtime.js"></rachana-view></div>
 {% endblock %}

@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased
+
+- **Live feeds from SAJHA streaming tools** (`mcp.streams`, off by default). A table source `{stream, arguments?}` becomes a live table of the app's Data Protocol host
+  that the app follows (one upstream subscription per table, shared by readers) through `drishti_rachana.live.mcp_stream`; the page reads it as any live table.
+  Builtin mode serves three offline mock streaming tools of SAJHA's shape; remote mode follows a SAJHA 8.22.0 or later (tool pack 0.4.0). `describe_data` lists feeds
+  first, then live tables, then snapshots; the mock planner and the live agent follow that order. `GET /api/streams` and a feed chip on the board and main page
+  say live, waiting, stale or off. Codes `RGK-190` to `RGK-193`. Vendored Rachana: branch `stream/r1` of drishti-rachana (the adapter, the kit 0.4.0), to be
+  re-vendored from the Rachana release that carries it.
+- **Progress from tools.** The remote client asks for `notifications/progress` on a tool call and shows each step in the activity sidebar and the trace.
+- The remote client no longer holds one lock across a whole call (only the initialise), so a long wait of a feed never blocks the agent's other calls.
+
 ## 1.1.1
 
 - **Links to Drishti work.** The sample sends a Drishti personal API token (`Authorization: Bearer`, the environment variable named by

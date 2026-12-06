@@ -32,7 +32,7 @@ screen under 3 s with streaming (future, real LLM); a repeated question near ins
 
 ## How to run
 
-    ~/.cache/drishti-lanes/heavy.sh $DRISHTI_PYTHON perf/bench.py            # the full run (several minutes), writes perf/results/<date>.json and .md
+    $DRISHTI_HEAVY $DRISHTI_PYTHON perf/bench.py            # the full run (several minutes), writes perf/results/<date>.json and .md
     $DRISHTI_PYTHON perf/bench.py --quick --out /some/dir                   # three questions, one warm run, two search runs
     $DRISHTI_PYTHON -m pytest tests/test_perf_smoke.py                      # the smoke test: numbers are produced, no thresholds
 

@@ -92,11 +92,11 @@ def test_banking_risk_manifest_hashes_match_the_files():
 
 
 def _jars() -> Path | None:
-    scratch = Path.home() / "drishti-bench-scratch" / "tmp"
-    # the jars must be of the domain-libraries build (the doc keys `questions` and `combines-with`): RACHANA_JARS, then the build of that name, then the older one
-    for d in [Path(os.environ["RACHANA_JARS"])] if os.environ.get("RACHANA_JARS") else [scratch / "rachana-jars-i9d", scratch / "rachana-jars"]:
-        if d.is_dir() and list(d.glob("rachana-cli*.jar")) and shutil.which("java"):
-            return d
+    # the jars must be of the domain-libraries build (the doc keys `questions` and `combines-with`): the folder RACHANA_JARS names, nothing else
+    given = os.environ.get("RACHANA_JARS")
+    d = Path(given).expanduser() if given else None
+    if d is not None and d.is_dir() and list(d.glob("rachana-cli*.jar")) and shutil.which("java"):
+        return d
     return None
 
 

@@ -288,16 +288,16 @@ Stop it with `Stop-ScheduledTask -TaskName 'GenUI Sample'`; check with `Get-Sche
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0"><dict>
   <key>Label</key><string>com.example.genui-sample</string>
-  <key>WorkingDirectory</key><string>/Users/you/genui-sample</string>
+  <key>WorkingDirectory</key><string><install folder></string>
   <key>ProgramArguments</key><array>
-    <string>/opt/homebrew/bin/python3.13</string><string>/Users/you/genui-sample/run.py</string>
+    <string>/opt/homebrew/bin/python3.13</string><string><install folder>/run.py</string>
   </array>
   <key>EnvironmentVariables</key><dict>
     <key>GENUI_APP_DRISHTI_TOKEN</key><string>...</string>
   </dict>
   <key>RunAtLoad</key><true/><key>KeepAlive</key><true/>
-  <key>StandardOutPath</key><string>/Users/you/genui-sample.log</string>
-  <key>StandardErrorPath</key><string>/Users/you/genui-sample.log</string>
+  <key>StandardOutPath</key><string><log file></string>
+  <key>StandardErrorPath</key><string><log file></string>
 </dict></plist>
 ```
 

@@ -114,7 +114,10 @@ def write() -> None:
 
 
 def jars() -> str:
-    return str(Path(os.environ.get("RACHANA_JARS", Path.home() / "drishti-bench-scratch/tmp/rachana-jars-i9d")) / "*")
+    given = os.environ.get("RACHANA_JARS")
+    if not given:
+        raise SystemExit("RACHANA_JARS is not set: name the folder holding the Rachana jars (an absolute path)")
+    return str(Path(given).expanduser() / "*")
 
 
 def run(*args: str) -> subprocess.CompletedProcess:

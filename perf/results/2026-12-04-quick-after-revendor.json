@@ -2010,7 +2010,7 @@
      "server": "total=9.78"
     },
     {
-     "url": "/vendor/drishti-elements/3.6.0-dev/css/drishti_tokens.css",
+     "url": "/vendor/drishti-elements/3.6.0/css/drishti_tokens.css",
      "start": 18,
      "ms": 0,
      "transfer": 0,
@@ -2120,7 +2120,7 @@
      "server": "total=5.3"
     },
     {
-     "url": "/vendor/drishti-elements/3.6.0-dev/drishti-elements.css",
+     "url": "/vendor/drishti-elements/3.6.0/drishti-elements.css",
      "start": 18,
      "ms": 10,
      "transfer": 286966,
@@ -2140,7 +2140,7 @@
      "server": "total=4.95"
     },
     {
-     "url": "/vendor/drishti-elements/3.6.0-dev/drishti-elements.js",
+     "url": "/vendor/drishti-elements/3.6.0/drishti-elements.js",
      "start": 18,
      "ms": 20.1,
      "transfer": 3631520,
@@ -2759,21 +2759,21 @@
    },
    "board_page_timeline": [
     {
-     "url": "/vendor/drishti-elements/3.6.0-dev/css/drishti_tokens.css",
+     "url": "/vendor/drishti-elements/3.6.0/css/drishti_tokens.css",
      "start": 6,
      "ms": 1.2,
      "transfer": 0,
      "decoded": 25238
     },
     {
-     "url": "/vendor/drishti-elements/3.6.0-dev/drishti-elements.css",
+     "url": "/vendor/drishti-elements/3.6.0/drishti-elements.css",
      "start": 6,
      "ms": 2.9,
      "transfer": 0,
      "decoded": 286666
     },
     {
-     "url": "/vendor/drishti-elements/3.6.0-dev/drishti-elements.js",
+     "url": "/vendor/drishti-elements/3.6.0/drishti-elements.js",
      "start": 6,
      "ms": 8.6,
      "transfer": 0,
@@ -2913,7 +2913,7 @@
      "decoded": 2466
     },
     {
-     "url": "/vendor/drishti-elements/3.6.0-dev/elements/drishti-views/drishti_views-makers.js?v=3.6.0-dev",
+     "url": "/vendor/drishti-elements/3.6.0/elements/drishti-views/drishti_views-makers.js?v=3.6.0",
      "start": 1375,
      "ms": 0.8,
      "transfer": 0,

@@ -96,3 +96,19 @@ def test_no_address_pattern_in_app_code():
             if re.search(r"""https?://|['"`(]/v/|/v/\{""", code):
                 bad.append(f"{p.relative_to(ROOT)}:{n}: {line.strip()[:80]}")
     assert not bad, bad
+
+
+def test_no_file_names_a_dev_vendor_path_and_every_named_version_is_vendored():
+    """A reference to /vendor/drishti-elements/<version>/ must name a released folder that exists: no `-dev` paths, in any text file (JSON results included)."""
+    pat = re.compile(r"drishti-elements/(\d+\.\d+\.\d+[A-Za-z0-9.\-]*)")
+    bad = []
+    for p in ROOT.rglob("*"):
+        parts = set(p.relative_to(ROOT).parts)
+        if not p.is_file() or "vendor" in parts or "__pycache__" in parts or ".git" in parts or p.name == SELF:
+            continue
+        if p.suffix not in (".py", ".js", ".mjs", ".html", ".css", ".yaml", ".md", ".txt", ".json"):
+            continue
+        for m in pat.finditer(p.read_text(encoding="utf-8", errors="replace")):
+            if "-dev" in m.group(1) or not (ROOT / "vendor" / "drishti-elements" / m.group(1)).is_dir():
+                bad.append(f"{p.relative_to(ROOT)}: {m.group(0)}")
+    assert not bad, sorted(set(bad))[:20]

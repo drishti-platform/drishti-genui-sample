@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Guides: `docs/DEPLOYMENT_GUIDE.md`, `docs/QA_GUIDE.md`, `docs/IDE_GUIDE.md` (and PDFs); IDE launchers in `run-configs/` and `drishti-genui-sample.code-workspace`.
+
 ## 1.1.1
 
 - **Links to Drishti work.** The sample sends a Drishti personal API token (`Authorization: Bearer`, the environment variable named by

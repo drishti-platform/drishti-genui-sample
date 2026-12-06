@@ -35,6 +35,12 @@ check` at start is normal: the page then compiles the Sutra itself (see "Where t
 Settings are in `config.yaml` (product name, host, port, the mock business date, the seed, `compiler.server`); `GENUI_APP_PORT`,
 `GENUI_APP_HOST`, `GENUI_APP_AS_OF`, `GENUI_APP_COMPILER_SERVER` override them. The product name and every name on the page come from the config.
 
+## Guides
+
+[Deployment](docs/DEPLOYMENT_GUIDE.md) (install, configure users, agent, model providers, MCP, the Drishti connection and per-kind links, run, verify, upgrade; Linux,
+Windows and macOS; systemd, scheduled task, launchd), [QA](docs/QA_GUIDE.md) (the test suites, what green looks like, the manual checks) and
+[IDE](docs/IDE_GUIDE.md) (PyCharm, IntelliJ IDEA and VS Code, with the launchers in `run-configs/` and `drishti-genui-sample.code-workspace`); each also as a PDF beside it.
+
 ## Sign in
 
 Everything but `/healthz` and the static assets needs a session (the pages, `/api/*`, `/mcp`, `/rdp`, the boards and their SSE). Open the app and sign in:
@@ -385,7 +391,8 @@ Security of the page: strict Content-Security-Policy (`script-src 'self'`, no in
 ## Layout
 
 ```
-run.py  config.yaml  requirements.txt  pytest.ini  LICENSE  README.md
+run.py  config.yaml  requirements.txt  pytest.ini  LICENSE  README.md  drishti-genui-sample.code-workspace
+run-configs/ the IDE launchers (PyCharm and IntelliJ)   docs/ the deployment, QA and IDE guides (and PDFs)
 app/        main.py (routes) auth.py (sign-in) web.py (pages, themes, menus) fragments_api.py fragments/banking-risk/ (own library) mcp.py (JSON-RPC) planner.py (mock agent) agent.py (agent choice, live loop) llm.py (model providers) mcpclient.py (builtin / remote MCP) redact.py (secrets) recipes.py (examples) sutra.py (Sutra builder) views.py (computed tables, Data Protocol host)
             ticks.py (the ticking generator and ticker) entities.py (ref kinds, link registry, detail records, Drishti's map) mockdata.py (synthetic, seeded) genomics.py (synthetic genomics) expand.py (fragments written out) compiler.py (v8 / browser / auto) config.py
 templates/  base, topbar, footer, theme menu, login, index, board, fragments (Jinja)

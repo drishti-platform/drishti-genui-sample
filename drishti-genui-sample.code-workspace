@@ -1,0 +1,40 @@
+// Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved.
+//
+// The GenUI sample in VS Code: File, Open Workspace from File. The tasks and launch configurations carry the SAME names as the JetBrains run
+// configurations in run-configs/. Python is py -3.13 on Windows and python3 elsewhere; choose the interpreter you prepared (Python: Select
+// Interpreter): nothing creates a virtual environment or installs a library. Build and run in the IDE: docs/IDE_GUIDE.md.
+{
+  "folders": [{"name": "genui-sample", "path": "."}],
+  "extensions": {"recommendations": ["ms-python.python", "ms-python.debugpy", "ms-python.vscode-pylance", "redhat.vscode-yaml"]},
+  "settings": {
+    "python.testing.pytestEnabled": true,
+    "python.testing.pytestArgs": ["-q", "tests"],
+    "files.exclude": {"**/__pycache__": true}
+  },
+  "tasks": {
+    "version": "2.0.0",
+    "tasks": [
+      {"label": "GenUI: run app", "type": "shell", "command": "python3 run.py", "options": {"cwd": "${workspaceFolder}"}, "problemMatcher": [], "windows": {"command": "py -3.13 run.py"}},
+      {"label": "GenUI: run app (port 9000, browser compiler)", "type": "shell", "command": "python3 run.py --port 9000 --compiler browser", "options": {"cwd": "${workspaceFolder}"}, "problemMatcher": [], "windows": {"command": "py -3.13 run.py --port 9000 --compiler browser"}},
+      {"label": "GenUI: run app (live agent)", "type": "shell", "command": "GENUI_APP_AGENT=live python3 run.py", "options": {"cwd": "${workspaceFolder}"}, "problemMatcher": [], "windows": {"command": "$env:GENUI_APP_AGENT='live'; py -3.13 run.py"}},
+      {"label": "GenUI: test (everything)", "type": "shell", "command": "python3 -m pytest -q", "options": {"cwd": "${workspaceFolder}"}, "problemMatcher": [], "windows": {"command": "py -3.13 -m pytest -q"}, "group": "test"},
+      {"label": "GenUI: test (quick: no browser)", "type": "shell", "command": "python3 -m pytest -q tests/test_guard.py tests/test_auth.py tests/test_links.py tests/test_mcp.py tests/test_data.py tests/test_examples.py", "options": {"cwd": "${workspaceFolder}"}, "problemMatcher": [], "windows": {"command": "py -3.13 -m pytest -q tests/test_guard.py tests/test_auth.py tests/test_links.py tests/test_mcp.py tests/test_data.py tests/test_examples.py"}, "group": "test"},
+      {"label": "GenUI: test (Drishti links)", "type": "shell", "command": "python3 -m pytest -q tests/test_drishti_live.py tests/test_links.py", "options": {"cwd": "${workspaceFolder}"}, "problemMatcher": [], "windows": {"command": "py -3.13 -m pytest -q tests/test_drishti_live.py tests/test_links.py"}, "group": "test"},
+      {"label": "GenUI: test (browser)", "type": "shell", "command": "python3 -m pytest -q tests/test_browser.py tests/test_browser_raw.py tests/test_browser_activity.py tests/test_browser_ticks.py tests/test_links_browser.py", "options": {"cwd": "${workspaceFolder}"}, "problemMatcher": [], "windows": {"command": "py -3.13 -m pytest -q tests/test_browser.py tests/test_browser_raw.py tests/test_browser_activity.py tests/test_browser_ticks.py tests/test_links_browser.py"}, "group": "test"},
+      {"label": "GenUI: perf smoke", "type": "shell", "command": "python3 -m pytest -q tests/test_perf_smoke.py", "options": {"cwd": "${workspaceFolder}"}, "problemMatcher": [], "windows": {"command": "py -3.13 -m pytest -q tests/test_perf_smoke.py"}, "group": "test"}
+    ]
+  },
+  "launch": {
+    "version": "0.2.0",
+    "configurations": [
+      {"name": "GenUI: run app", "type": "debugpy", "request": "launch", "cwd": "${workspaceFolder}", "console": "integratedTerminal", "program": "${workspaceFolder}/run.py"},
+      {"name": "GenUI: run app (port 9000, browser compiler)", "type": "debugpy", "request": "launch", "cwd": "${workspaceFolder}", "console": "integratedTerminal", "program": "${workspaceFolder}/run.py", "args": ["--port", "9000", "--compiler", "browser"]},
+      {"name": "GenUI: run app (live agent)", "type": "debugpy", "request": "launch", "cwd": "${workspaceFolder}", "console": "integratedTerminal", "program": "${workspaceFolder}/run.py", "env": {"GENUI_APP_AGENT": "live"}},
+      {"name": "GenUI: test (everything)", "type": "debugpy", "request": "launch", "cwd": "${workspaceFolder}", "console": "integratedTerminal", "module": "pytest", "args": ["-q"]},
+      {"name": "GenUI: test (quick: no browser)", "type": "debugpy", "request": "launch", "cwd": "${workspaceFolder}", "console": "integratedTerminal", "module": "pytest", "args": ["-q", "tests/test_guard.py", "tests/test_auth.py", "tests/test_links.py", "tests/test_mcp.py", "tests/test_data.py", "tests/test_examples.py"]},
+      {"name": "GenUI: test (Drishti links)", "type": "debugpy", "request": "launch", "cwd": "${workspaceFolder}", "console": "integratedTerminal", "module": "pytest", "args": ["-q", "tests/test_drishti_live.py", "tests/test_links.py"]},
+      {"name": "GenUI: test (browser)", "type": "debugpy", "request": "launch", "cwd": "${workspaceFolder}", "console": "integratedTerminal", "module": "pytest", "args": ["-q", "tests/test_browser.py", "tests/test_browser_raw.py", "tests/test_browser_activity.py", "tests/test_browser_ticks.py", "tests/test_links_browser.py"]},
+      {"name": "GenUI: perf smoke", "type": "debugpy", "request": "launch", "cwd": "${workspaceFolder}", "console": "integratedTerminal", "module": "pytest", "args": ["-q", "tests/test_perf_smoke.py"]}
+    ]
+  }
+}

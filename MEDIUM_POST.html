@@ -21,7 +21,7 @@ hr{border:0;border-top:1px solid #ddd;margin:2.4em 0}
 a{color:#1a5fb4}
 .li{background:#f3f6fb;border:1px solid #cfdcf0;border-radius:8px;padding:8px 24px;font:17px/1.55 Helvetica,Arial,sans-serif;margin-top:20px}
 .note{font:14px Helvetica,Arial,sans-serif;color:#777}
-</style></head><body><main>
+@media print{pre{white-space:pre-wrap;overflow:visible}body{font-size:15px}main{max-width:none;padding:0}img,pre,table,blockquote{break-inside:avoid}h1,h2,h3{break-after:avoid}h2{margin-top:1.2em}}@page{size:A4;margin:16mm}</style></head><body><main>
 <p class="note">Preview of MEDIUM_POST.md. Images are in medium/ (PNG for upload to Medium; SVG sources beside them).</p>
 <!-- Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved. -->
 <h1>Let the Agent Describe the Screen, Not Write It</h1>
@@ -97,7 +97,7 @@ panels:
 <h3>3.2 The components, by name</h3>
 <p><img alt="Components" src="medium/06-components.png" /></p>
 <p><strong>The GenUI app (<code>app/</code>).</strong> A FastAPI application with plain JavaScript on the page. <code>agent.py</code> and <code>planner.py</code> hold the agent loop: a tool-using model loop for the live agent, a deterministic planner for the mock. <code>llm.py</code> is one provider abstraction (Anthropic, OpenAI, and OpenAI-compatible servers such as Ollama or vLLM). <code>mcpclient.py</code> talks to the tools either in-process (<em>builtin</em>) or to a remote MCP server over streamable HTTP. <code>activity.py</code> publishes each agent step to the page as it happens. On the Elements 3.7.0 branch, <code>stream.py</code> adds the screen-stream ops (section 4). <code>static/host.js</code> gives the painter its hooks: roles, link resolution, form answers.</p>
-<p><strong>The MCP server and its Rachana tool pack.</strong> The tools are the Rachana GenUI kit's, served as plugins on the sajha MCP server: <code>describe_data</code>, <code>search_fragments</code>, <code>get_fragment</code>, <code>check_sutra</code>, <code>publish_ui</code> and <code>describe_links</code>. One MCP server, not a bespoke one per product. The sample ships a mock implementation of the first five, so you can run the whole loop without any server; point <code>mcp.mode: remote</code> at a real one when you have it.</p>
+<p><strong>The MCP server and its Rachana tool pack.</strong> The tools are the Rachana GenUI kit's, served as plugins on the MCP server: <code>describe_data</code>, <code>search_fragments</code>, <code>get_fragment</code>, <code>check_sutra</code>, <code>publish_ui</code> and <code>describe_links</code>. One MCP server, not a bespoke one per product. The sample ships a mock implementation of the first five, so you can run the whole loop without any server; point <code>mcp.mode: remote</code> at a real one when you have it.</p>
 <p><strong>The Sutra and its validation.</strong> Two layers. First the kit's own rules (<code>RGK-…</code> codes) about the <em>deployment</em>: sizes, which tables were offered, which libraries are allowed, no addresses, no markup, no data rows written into the Sutra. Then the Rachana compiler (<code>RCH-…</code> codes) about the <em>language</em>: parameters, types, expressions, layout. The compiler is a JavaScript bundle; in the sample it runs on V8 on the server when <code>mini-racer</code> is installed, and <em>always</em> in the browser, which compiles again before painting. A compile verdict is cached under the SHA-256 of the Sutra text and the library contents; data is never cached.</p>
 <p><strong>The Drishti server.</strong> It owns the data and the rules. Its Data Protocol serves tables, queries (the filter travels as a syntax tree, never as text) and live changes. Roles, masks and pack switches are applied per caller. A link map says where each <em>kind</em> of record opens. Entity columns carry their kind from the data host, so no agent ever writes a link.</p>
 <p><strong>Drishti Elements.</strong> The views painter in the browser. It draws the compiled ViewModel, applies live patches as grid transactions (only changed cells repaint), and in 3.7.0 adds streaming ops and a single Trusted Types policy for every HTML sink.</p>
@@ -312,27 +312,4 @@ panels:
 <li>Product documentation for v0 (Vercel), Power BI, Tableau and Apache Superset, and Airbnb Engineering's writing on its server-driven UI system: cited by name as categories; check each vendor's current documentation.</li>
 </ol>
 <p><em>Reference details are given from memory of the published works; please verify titles, years and author lists before quoting them.</em></p>
-<hr><h2>LinkedIn post (draft)</h2><div class="li"><!-- Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved. -->
-
-<p>Working in capital-markets risk technology, I keep meeting the same problem.
-Someone asks a question about counterparty exposure or limits, and what they want is a screen, not a number.
-That screen has to respect permissions, and it has to stay live.</p>
-<p>Dashboards take a backlog to build.
-A model that writes HTML is quick, but I would not want unreviewed code running beside risk data.</p>
-<p>So I have been trying a smaller hand-over.
-The agent writes a description of the screen, not code.
-A checker validates it and returns errors the agent can repair.
-The server keeps the data, roles and masks in charge, so rows never pass through the model.
-The browser then paints the live screen, with links intact.</p>
-<p>It follows the same instinct as my last piece: let the model do the flexible part, and keep the deterministic part deterministic.</p>
-<p>Honest limits: the quality of the reviewed building blocks matters more than the model, and some of the streaming work waits on releases that are not out yet. The write-up says which.</p>
-<p>Full write-up with architecture and related work: <MEDIUM_LINK></p>
-<p>My open question: how are you keeping LLM-generated interfaces deterministic and governed, especially over permissioned data? Where has this approach failed for you, or where would you draw the line differently?</p>
-<h1>GenerativeAI #RiskTechnology #SoftwareArchitecture #MCP</h1>
-<hr />
-<h2>Alternative opening lines</h2>
-<ol>
-<li>"A model can write a dashboard in seconds. Whether anyone can trust it over permissioned risk data is another matter."</li>
-<li>"What if the agent only described the screen, and the server decided what it was allowed to show?"</li>
-</ol></div>
 </main></body></html>

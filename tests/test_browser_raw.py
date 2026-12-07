@@ -182,7 +182,8 @@ def test_host_hooks_route_allowed_and_file(served):
           return { allowed: o.host.allowed('limits.act'), file: refused, route: o.links.route({route: 'home'}), overlay: typeof o.overlay, post: typeof o.host.post }; }""")
         assert host == {"allowed": True, "file": "this sample takes no files", "route": "/", "overlay": "function", "post": "function"}
         page.goto(f"{served}/?example=firm-var-today")                                              # a route link lands on the example
-        page.wait_for_selector("#result:not([hidden])", timeout=30000)
+        page.wait_for_selector("#result:not([hidden])", timeout=30000)                              # the screen opens when the stream begins, its title says "Working…" until the answer is in
+        page.wait_for_function("() => document.getElementById('r-title').innerText.includes('Firm VaR today')", timeout=60000)
         assert "Firm VaR today" in page.inner_text("#r-title")
         browser.close()
     assert not errors, errors

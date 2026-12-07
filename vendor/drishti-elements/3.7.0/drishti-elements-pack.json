@@ -50,8 +50,8 @@
       "integrity": "sha384-H6yaTv2yG2CyHgQ0W9pogu2cnpjE0dvZ8V+1N3PsuKUrqELojQOWnURAy460FdH5"
     },
     "drishti-elements.js": {
-      "bytes": 4397197,
-      "integrity": "sha384-2vRXvkAt3S4ditZTEm8Mw+mV1RS6bfCjwOUrPXhoCJPH/+fTDYsfFE+yrHTZZgqj"
+      "bytes": 4399101,
+      "integrity": "sha384-rtfIPUDlp1W1RpXGUbI+piABCbfOy+WAQEa0+e3LLEZdMOSuSxLMHnd/SUGh7BP9"
     },
     "elements/drishti-chart-report/drishti_chart_report.js": {
       "bytes": 67177,
@@ -90,8 +90,8 @@
       "integrity": "sha384-LEO8j2uLLjXRA0mNKnBrG3o6UolkIp7qAM9TrJpKBEUiOymQacgqRgWe5ssEO6gt"
     },
     "elements/drishti-data-core/src/drishti_vectors.js": {
-      "bytes": 11161,
-      "integrity": "sha384-XJKYByWLAkhM2h0cgyz7RAVXZySmAKszDQ1y20TRuvthJGNXxKIGE50ICRvvmCO7"
+      "bytes": 11609,
+      "integrity": "sha384-Z1LAGyBLGkBm/lrAXotuZpBVoee7O8hrSBs2WKTZfi0CUS3i5e+inOTLs0dIXAl3"
     },
     "elements/drishti-events-core/drishti_events_core.js": {
       "bytes": 94223,

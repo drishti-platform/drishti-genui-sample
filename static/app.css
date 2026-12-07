@@ -35,7 +35,8 @@ code, pre { font-family: ui-monospace, "SFMono-Regular", Consolas, monospace; }
 .result-head { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; align-items: flex-start; margin-top: .5rem; }
 .result-head h2 { font-size: 1.2rem; }
 .r-meta { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; }
-.tabs { display: flex; gap: .25rem; border-bottom: 1px solid var(--d-border); margin: .5rem 0 .75rem; }
+.tabs { display: flex; gap: .25rem; border-bottom: 1px solid var(--d-border); margin: .5rem 0 .75rem; overflow-x: auto; scrollbar-width: none; }
+.tabs button { flex: none; white-space: nowrap; }       /* on a phone the tab strip scrolls inside itself, the page does not */
 .tabs button { font: inherit; padding: .45rem .9rem; background: none; border: 0; border-bottom: 2px solid transparent; color: var(--d-muted); cursor: pointer; }
 .tabs button[aria-selected="true"] { color: var(--d-ink); border-bottom-color: var(--d-accent); font-weight: 600; }
 .count { font-size: .75rem; background: var(--d-accent-tint); border-radius: 999px; padding: 0 .4rem; }

@@ -49,6 +49,10 @@ export declare class ColumnarRowModel {
   destroy(): void;
   /** The bytes the columns hold. */
   bytes(): number;
+  /** The rows that pass the filters as plain objects of their own fields (a row of this model is a view over the columns: its fields are on its prototype, so a host's `Object.assign({}, row)` or spread would get nothing). */
+  rowsForServer(): Record<string, any>[];
+  /** Replaces every row. Row objects (what a page, a feed and the AG adapter hand over) are copied by column into a new table; the row numbers of the model's own steps (a Uint32Array into the table held) are taken as they are. */
+  setRows(rows: Record<string, any>[] | any): void;
   /** Replaces the data. */
   setTable(table: import('../drishti-data/drishti-data').ColumnTable): void;
   [member: string]: any;

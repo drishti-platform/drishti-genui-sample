@@ -610,6 +610,8 @@ export declare class ClientRowModel {
   getRowById(id: string): Record<string, any> | null;
   /** The rows passing the filters, in order (for export and selection of all). */
   filteredRows(): Record<string, any>[];
+  /** The rows that pass the filters, as plain objects of their own fields: what a host's function (the server's pivot) is handed. */
+  rowsForServer(): Record<string, any>[];
   /** The distinct members of a column among all rows (for a member filter's list), sorted, blanks last, with counts. */
   members(colId: string, limit?: number): { value: any; text: string; count: number }[];
   [member: string]: any;

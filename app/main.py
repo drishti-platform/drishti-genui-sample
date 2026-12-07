@@ -343,7 +343,10 @@ async def api_ask_events(ask_id: str, request: Request) -> Response:
                     return
                 yield frame
         finally:
-            it.close()
+            try:
+                it.close()
+            except ValueError:            # a read still waiting in the executor holds the generator: it ends by itself at the next heartbeat
+                pass
     return StreamingResponse(frames(), media_type="text/event-stream", headers={"Cache-Control": "no-store"})
 
 

@@ -13,7 +13,7 @@
  *
  * See the LICENSE file in the root of this repository.
  */
-/* drishti-tree 3.6.0: TypeScript declarations, generated from the typed JSDoc by tools/elements/dts.py. */
+/* drishti-tree 3.7.0: TypeScript declarations, generated from the typed JSDoc by tools/elements/dts.py. */
 /** One column of the answer the host gives. */
 export interface DecompositionAnswer {
   node: { value: number | null; component: number | null; note: (string | undefined) };

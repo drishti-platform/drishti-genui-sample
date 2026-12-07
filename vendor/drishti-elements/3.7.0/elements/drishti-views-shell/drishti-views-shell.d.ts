@@ -13,7 +13,7 @@
  *
  * See the LICENSE file in the root of this repository.
  */
-/* drishti-views-shell 3.6.0: TypeScript declarations, generated from the typed JSDoc by tools/elements/dts.py. */
+/* drishti-views-shell 3.7.0: TypeScript declarations, generated from the typed JSDoc by tools/elements/dts.py. */
 export interface PageShellOptions {
   model: Record<string, any>;
   page?: Record<string, any>;

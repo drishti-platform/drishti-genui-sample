@@ -13,7 +13,7 @@
  *
  * See the LICENSE file in the root of this repository.
  */
-/* drishti-chart 3.6.0, its part 'geo' (drishti_chart-geohelper.js): TypeScript declarations, generated from the typed JSDoc by tools/elements/dts.py. */
+/* drishti-chart 3.7.0, its part 'geo' (drishti_chart-geohelper.js): TypeScript declarations, generated from the typed JSDoc by tools/elements/dts.py. */
 /** A chart's frames. */
 export interface ChartFrames {
   field: string;

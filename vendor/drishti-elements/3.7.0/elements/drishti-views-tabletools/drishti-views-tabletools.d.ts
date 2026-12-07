@@ -13,7 +13,7 @@
  *
  * See the LICENSE file in the root of this repository.
  */
-/* drishti-views-tabletools 3.6.0: TypeScript declarations, generated from the typed JSDoc by tools/elements/dts.py. */
+/* drishti-views-tabletools 3.7.0: TypeScript declarations, generated from the typed JSDoc by tools/elements/dts.py. */
 /** Opens a column's menu on a table. */
 export declare function headMenu(view: Record<string, any>, col: number, opener: HTMLElement): void;
 /** Keeps the pinned columns in view: each one sticks at the left by the widths of those before it. */

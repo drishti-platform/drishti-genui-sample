@@ -13,7 +13,7 @@
  *
  * See the LICENSE file in the root of this repository.
  */
-/* drishti-kernel 3.6.0: TypeScript declarations, generated from the typed JSDoc by tools/elements/dts.py. */
+/* drishti-kernel 3.7.0: TypeScript declarations, generated from the typed JSDoc by tools/elements/dts.py. */
 /** A listener: the event's payload and its name. */
 export type Listener = (payload: any, type: string) => void;
 export interface ToastOptions {
@@ -163,6 +163,8 @@ export declare const TRUSTED_POLICY: string;
 export declare function useHtmlSanitizer(fn: ((a0: string, a1: string) => string) | null): void;
 /** HTML text made ready for a sink (innerHTML): a TrustedHTML under Trusted Types, else the text. */
 export declare function trustedHtml(html: string, why?: string): (string | Record<string, any>);
+/** The address of a script file made ready for a script's src: a TrustedScriptURL under Trusted Types, else the text. The page's `script-src` still decides which addresses may load. */
+export declare function trustedScriptUrl(src: string): (string | Record<string, any>);
 /** Opens a <dialog> as a modal (when it is not open already) and focuses its first field (or opts.focus); focus goes back to what had it when the dialog closes. */
 export declare function openDialog(dialog: HTMLDialogElement, o?: { focus: (Element | string); within: Element }): HTMLDialogElement;
 /** Closes a <dialog> when it is open. */

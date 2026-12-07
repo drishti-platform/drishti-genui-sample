@@ -13,7 +13,7 @@
  *
  * See the LICENSE file in the root of this repository.
  */
-/* drishti-graph-core 3.6.0: TypeScript declarations, generated from the typed JSDoc by tools/elements/dts.py. */
+/* drishti-graph-core 3.7.0: TypeScript declarations, generated from the typed JSDoc by tools/elements/dts.py. */
 /** The graph's options. */
 export interface GraphOptions {
   data: GraphData;

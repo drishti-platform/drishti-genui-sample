@@ -13,7 +13,7 @@
  *
  * See the LICENSE file in the root of this repository.
  */
-/* drishti-grid-columnar 3.6.0: TypeScript declarations, generated from the typed JSDoc by tools/elements/dts.py. */
+/* drishti-grid-columnar 3.7.0: TypeScript declarations, generated from the typed JSDoc by tools/elements/dts.py. */
 /** The columnar row model. Filter, sort, group and aggregate are the query kernels of drishti-data-core (runQuery), run in the data worker for a large table and on the page's thread for a small one or when there is no worker: the same function, so the same answers either way. A request in the worker is answered later, and a newer request supersedes it (an answer of a superseded request is never drawn); until it lands the rows shown are the last answer's. `idle()` is a promise that settles when no request is waiting, and `ensureRange` waits for it. A worker that fails is given up and the page's thread answers. The option `worker` is false (never), true (whenever the page has a Worker) or a DataWorker (shared with others); by default a table of workerRows (100,000) or more uses one. */
 export declare class ColumnarRowModel {
   constructor(o: { columns: Record<string, any>; table: import('../drishti-data/drishti-data').ColumnTable; frame: Record<string, any>; rows: Record<string, any>[]; getRowId: ((a0: Record<string, any>, a1: number) => string); idField: string; groupDefaultExpanded: number; clientAggregation: boolean });

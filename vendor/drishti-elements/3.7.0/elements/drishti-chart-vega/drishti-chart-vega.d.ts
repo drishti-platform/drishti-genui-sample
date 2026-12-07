@@ -13,7 +13,7 @@
  *
  * See the LICENSE file in the root of this repository.
  */
-/* drishti-chart-vega 3.6.0: TypeScript declarations, generated from the typed JSDoc by tools/elements/dts.py. */
+/* drishti-chart-vega 3.7.0: TypeScript declarations, generated from the typed JSDoc by tools/elements/dts.py. */
 /** A colour as the tone people meant: red is bad, green good, orange or amber accent, grey muted, anything else link. */
 export declare function colourTone(c: string): string;
 /** A d3 number format as drishti-core's named format (or a format object): ",.0f" amount0, ",.2f" amount2, ".0%" pct0, ".2%" pct2, "~s" and ".2s" compact, "$,.0f" amount0; null when there is no near match. */

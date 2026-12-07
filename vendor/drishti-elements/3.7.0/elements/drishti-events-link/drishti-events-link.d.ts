@@ -13,7 +13,7 @@
  *
  * See the LICENSE file in the root of this repository.
  */
-/* drishti-events-link 3.6.0: TypeScript declarations, generated from the typed JSDoc by tools/elements/dts.py. */
+/* drishti-events-link 3.7.0: TypeScript declarations, generated from the typed JSDoc by tools/elements/dts.py. */
 /** The options of connect (with those of an Events: routes, clock, limits, signal, ...). */
 export interface ConnectOptions {
   transport?: ('websocket' | 'sse' | 'fetch' | ((a0: Record<string, any>) => Record<string, any>));

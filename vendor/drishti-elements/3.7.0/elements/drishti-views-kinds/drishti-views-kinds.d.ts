@@ -13,7 +13,7 @@
  *
  * See the LICENSE file in the root of this repository.
  */
-/* drishti-views-kinds 3.6.0: TypeScript declarations, generated from the typed JSDoc by tools/elements/dts.py. */
+/* drishti-views-kinds 3.7.0: TypeScript declarations, generated from the typed JSDoc by tools/elements/dts.py. */
 /** Rows drawn at first, and added by each "Show more". */
 export declare const PAGE_ROWS: number;
 /** A table drawn into a body (the drill table draws one per level): sort, filter box, paging; `onDrill(place)` is called for a row that carries `drill`. */

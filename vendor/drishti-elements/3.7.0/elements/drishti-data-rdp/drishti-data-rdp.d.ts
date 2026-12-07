@@ -13,7 +13,7 @@
  *
  * See the LICENSE file in the root of this repository.
  */
-/* drishti-data-rdp 3.6.0: TypeScript declarations, generated from the typed JSDoc by tools/elements/dts.py. */
+/* drishti-data-rdp 3.7.0: TypeScript declarations, generated from the typed JSDoc by tools/elements/dts.py. */
 /** The rows of a page as objects, from either JSON form (columnar-by-row or objects). */
 export declare function rdpRows(page: Record<string, any>): Record<string, any>[];
 /** The grid's filter model (and quick filter) as the protocol's filter tree, or null when nothing filters. */

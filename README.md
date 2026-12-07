@@ -347,7 +347,7 @@ panels share an id (both have a `note`) get an `as:` name. The live monitor's vi
 
 ## Level 1.4 and the painter
 
-The vendored Drishti Elements (3.7.0, built from its `3.7.0/finish` branch; tag pending) paints all of Sutra contract 1.5: `group`, `prose`, `alert`, images and page states, **row actions**, a cell's
+The vendored Drishti Elements (tag `v3.7.0`) paints all of Sutra contract 1.5: `group`, `prose`, `alert`, images and page states, **row actions**, a cell's
 **`sub`**, icons, route links, overlays, the new form fields and the form answer. There is **no stopgap painter** any more. Example 7 uses real row actions
 (Acknowledge on every limit, Raise to risk manager on the breached ones, both `requires: limits.act`), a `sub` line under each limit and a form that posts to the mock backend.
 
@@ -419,7 +419,7 @@ library's research-use note: a **cohort overview**, an **association study** (Ma
 
 ## Streaming the answer (framed streaming: Rachana 1.6.0 with Elements 3.7.0)
 
-**Needs Elements 3.7.0 (tag pending) and the Rachana 1.6.0 bundle on V8** (`compiler.server: v8`, `pip install mini-racer`). The screen is drawn **panel by
+**Needs Elements 3.7.0 and the Rachana 1.6.0 bundle on V8** (`compiler.server: v8`, `pip install mini-racer`). The screen is drawn **panel by
 panel while the agent writes it**: the reader sees the head, the places of the panels that are coming, then each panel the moment it is whole. The agent
 writes the screen with three MCP tools of the Rachana tool pack (the same ones a real MCP server offers), which Rachana's `StreamAssembler` serves:
 
@@ -445,8 +445,7 @@ the rows of the view as it opens (the kit's `framed.set_row_source`); the settle
 
 **When streaming is not possible** (the compiler is the browser check, or the vendored bundle is older than Rachana 1.6.0) the agent is not given the three
 tools and publishes the whole screen with `publish_ui` after the same check: the answer appears at once, as before this feature. A remote MCP server's stream
-would not reach this page, so the three tools are not offered in `mcp.mode: remote` either. (The bundle vendored today is Rachana 1.5.0: re-vendor from
-the Rachana 1.6.0 tag to switch streaming on; the tests use `tests/stream_engine.py`, a stand-in of the bundle's stream call that draws real panels from a real
+would not reach this page, so the three tools are not offered in `mcp.mode: remote` either. (The bundle vendored is Rachana 1.6.0, tag `v1.6.0`; the tests use `tests/stream_engine.py`, a stand-in of the bundle's stream call that draws real panels from a real
 compile.)
 
 **Links intact, embedded in place.** A streamed panel is the painter's own frame: the stage takes the host hooks and the link resolver of the settled screen,
@@ -457,17 +456,18 @@ out (not shown) while the stage draws, then replaces it. **Grids and live tables
 header `Content-Security-Policy-Report-Only: require-trusted-types-for 'script'; trusted-types drishti-elements`, violations are `securitypolicyviolation`
 events, which the browser tests turn into failures), `enforce` (the same directive added to the page's policy) or `off`.
 
-### Maintainer notes: from the branch build to the 3.7.0 tag
+### Maintainer notes: re-vendoring from release tags
 
-The folder `vendor/drishti-elements/3.7.0/` is already named for the tag, so no path changes when the tag exists. Until then it holds a build of the Elements branch
-`3.7.0/finish` (commit in `vendor/VERSIONS.json`, with `built_says: 3.6.0` and `pending_tag: v3.7.0`: the train is numbered at the tag). To switch the pin:
+The libraries are vendored from release **tags**, never branches: check out `v1.6.0` of drishti-rachana and `v3.7.0` of drishti-elements (a worktree is fine), then
+`python vendor/refresh.py --rachana <rachana checkout> --elements <elements checkout>` (no `--as-version`: the tag numbers itself). `vendor/VERSIONS.json` names
+both tags and commits; update `vendor/VENDOR.md` from it, the pins in `tests/test_anatomy.py`, and run the tests, then the browser tests through `$DRISHTI_HEAVY`
+(`$DRISHTI_HEAVY pytest tests/test_browser.py tests/test_browser_stream.py -n 4`).
 
-1. In the Elements checkout, `git checkout v3.7.0` (the tag; never the branch).
-2. `python vendor/refresh.py --elements <elements checkout>` (no `--as-version`: the tag numbers itself 3.7.0). It rebuilds the release tree and the one-file pack
-   into `vendor/drishti-elements/3.7.0/` and records the tag's commit; `built_says` and `pending_tag` disappear from `vendor/VERSIONS.json`.
-3. Update the Elements rows of `vendor/VENDOR.md` (commit, "tag `v3.7.0`"), remove "(tag pending)" and "Needs Elements 3.7.0 (tag pending)" from this README and the
-   CHANGELOG, and the `3.7.0/finish` words in `vendor/VENDOR.md`.
-4. Run the tests, then the browser tests through `$DRISHTI_HEAVY` (`$DRISHTI_HEAVY pytest tests/test_browser.py tests/test_browser_stream.py`).
+**A host that streams** paints the whole view again when the stream's end says `matched: false` (the panels sent do not match the screen the agent ends with). This app
+always does: when the answer arrives the settled `<rachana-view>` replaces the stream's stage, so the screen is the one the agent published, whatever was streamed.
+
+**Trusted Types and `share`.** The page uses `drishti-elements`, the one policy name of Elements 3.7.0, and no `share: true` (the shared events worker is the one
+Elements worker that an enforcing policy refuses; the data and graph workers fall back to the page's thread).
 
 ## Vendored libraries (`vendor/`)
 

@@ -13,7 +13,7 @@
  *
  * See the LICENSE file in the root of this repository.
  */
-/* drishti-grid-model 3.6.0: TypeScript declarations, generated from the typed JSDoc by tools/elements/dts.py. */
+/* drishti-grid-model 3.7.0: TypeScript declarations, generated from the typed JSDoc by tools/elements/dts.py. */
 /** A row as the grid sees it at a display index. */
 export interface DisplayRow {
   kind: ('leaf' | 'group');

@@ -13,7 +13,7 @@
  *
  * See the LICENSE file in the root of this repository.
  */
-/* drishti-chart-maps 3.6.0: TypeScript declarations, generated from the typed JSDoc by tools/elements/dts.py. */
+/* drishti-chart-maps 3.7.0: TypeScript declarations, generated from the typed JSDoc by tools/elements/dts.py. */
 /** The metrics a map offers (its picker): the spec's metrics, or its value alone. */
 export declare function mapMetrics(spec: Record<string, any>): { field: string; title: string; format: any }[];
 /** Each place's value on a level: the rows matched to places (by the place field: an ISO code or a name) and summed per place; places without a figure keep null (no data); rows that match no place are counted. */

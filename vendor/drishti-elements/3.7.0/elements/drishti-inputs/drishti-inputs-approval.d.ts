@@ -13,7 +13,7 @@
  *
  * See the LICENSE file in the root of this repository.
  */
-/* drishti-inputs 3.6.0, its part 'approval' (drishti_inputs-approval.js): TypeScript declarations, generated from the typed JSDoc by tools/elements/dts.py. */
+/* drishti-inputs 3.7.0, its part 'approval' (drishti_inputs-approval.js): TypeScript declarations, generated from the typed JSDoc by tools/elements/dts.py. */
 /** One earlier decision on the request. */
 export interface ApprovalEntry {
   who: string;

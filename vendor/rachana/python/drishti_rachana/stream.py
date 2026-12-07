@@ -7,7 +7,7 @@ logic here, so the answers are the JVM's byte for byte).
     from drishti_rachana.stream import StreamAssembler
 
     s = StreamAssembler(Rachana())
-    step = s.begin({"rachana": "1.5", "sutra": "orders-screen", "version": 1}, plan=[{"id": "t", "kind": "table"}])
+    step = s.begin({"sutra": "orders-screen", "version": 1}, plan=[{"id": "t", "kind": "table"}])
     step = s.panel({"id": "t", "kind": "table", "rows": "$.rows", "columns": [{"label": "Id", "bind": "@.id"}]})
     step = s.end()
 
@@ -66,20 +66,21 @@ class StreamAssembler:
         return self._call(op, {"id": self._id, "at": int(self._clock()), **{k: v for k, v in fields.items() if v is not None}})
 
     def begin(self, head: dict[str, Any], plan: list[dict[str, Any]] | None = None) -> dict[str, Any]:
-        """``begin_ui``: the head (a Sutra mapping without ``panels``; send ``rachana`` as text such as ``"1.5"``) and the plan when there is one."""
+        """``begin_ui``: the head (a Sutra mapping without ``panels``; send ``rachana`` as text, a quoted level) and the plan when there is one."""
         return self._step("begin", head=head, plan=plan)
 
     def plan(self, places: list[dict[str, Any]]) -> dict[str, Any]:
         """A plan on its own, right after the head."""
         return self._step("plan", plan=places)
 
-    def panel(self, panel: dict[str, Any]) -> dict[str, Any]:
-        """``add_panel``: one panel, as it would stand under ``panels:``."""
-        return self._step("panel", panel=panel)
+    def panel(self, panel: dict[str, Any], host: list[dict[str, Any]] | None = None) -> dict[str, Any]:
+        """``add_panel``: one panel, as it would stand under ``panels:``. ``host``: the problems a host's own rules found in the Sutra it would
+        make (the head, the panels drawn and this one); an error among them refuses the frame before it is compiled, counted as an attempt."""
+        return self._step("panel", panel=panel, host=host or None)
 
-    def end(self) -> dict[str, Any]:
-        """``end_ui``."""
-        return self._step("end")
+    def end(self, host: list[dict[str, Any]] | None = None) -> dict[str, Any]:
+        """``end_ui``. ``host``: the problems a host's own rules found in :meth:`assembled`; an error among them ends the stream failed."""
+        return self._step("end", host=host or None)
 
     def tick(self) -> dict[str, Any]:
         """Time passes: ends the stream when it was quiet for too long or took too long."""
@@ -104,5 +105,10 @@ class StreamAssembler:
         return self.view()["assembled"]
 
     def close(self) -> None:
-        """Frees the stream."""
+        """Frees the stream (its head, panels and the rows it was given); a finished stream is closed by its host."""
         self._call("close", {"id": self._id})
+
+
+def open_streams(engine: Rachana) -> int:
+    """How many streams the bundle still holds (not closed yet): a host's leak check."""
+    return int(engine.stream("count", {})["open"])

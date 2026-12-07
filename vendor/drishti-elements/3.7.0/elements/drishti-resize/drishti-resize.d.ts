@@ -13,7 +13,7 @@
  *
  * See the LICENSE file in the root of this repository.
  */
-/* drishti-resize 3.6.0: TypeScript declarations, generated from the typed JSDoc by tools/elements/dts.py. */
+/* drishti-resize 3.7.0: TypeScript declarations, generated from the typed JSDoc by tools/elements/dts.py. */
 /** Starts the resize component in a page (drishti-core's bundle does it on load): binds every data-resize element now and as markup appears, re-applies widths on a mode change and on crossing the phone width, and sets window.Drishti.resize. Idempotent. */
 export declare function installResize(window: Window): { scan: ((a0: Element) => void); handle: ((a0: Element, a1: Record<string, any>) => Element); reset: ((a0: string) => void); phone: (() => boolean) };
 /** Binds every data-resize element under root (done by itself on load and on DOM changes). */

@@ -13,7 +13,7 @@
  *
  * See the LICENSE file in the root of this repository.
  */
-/* drishti-grid-window 3.6.0: TypeScript declarations, generated from the typed JSDoc by tools/elements/dts.py. */
+/* drishti-grid-window 3.7.0: TypeScript declarations, generated from the typed JSDoc by tools/elements/dts.py. */
 /** Merges one rows event into the held rows by key and version. */
 export declare function mergeWindow(byId: Map<string, Record<string, any>>, ev: { upserts: Record<string, any>[]; removes: string[]; top: string[] }, o: { rowOf: ((a0: Record<string, any>) => Record<string, any>); key: string; version: string; paged: boolean }): { add: Record<string, any>[]; update: Record<string, any>[]; remove: string[]; stale: number };
 /** The ids a stream's window names: the rows in view and a margin, in the order shown; null (the viewer holds every row) when the set fits. */

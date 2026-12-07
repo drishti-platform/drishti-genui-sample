@@ -1,16 +1,15 @@
 # Changelog
 
-## Unreleased
+## 1.2.0 (2026-12-07)
 
 - **Live feeds from MCP streaming tools** (`mcp.streams`, off by default). A table source `{stream, arguments?}` becomes a live table of the app's Data Protocol host
   that the app follows (one upstream subscription per table, shared by readers) through `drishti_rachana.live.mcp_stream`; the page reads it as any live table.
   Builtin mode serves three offline mock streaming tools of the MCP server's shape; remote mode follows an MCP server of SAJHA 8.22.0 or later (tool pack 0.4.0). `describe_data` lists feeds
   first, then live tables, then snapshots; the mock planner and the live agent follow that order. `GET /api/streams` and a feed chip on the board and main page
-  say live, waiting, stale or off. Codes `RGK-190` to `RGK-193`. Vendored Rachana: branch `stream/r1` of drishti-rachana (the adapter, the kit 0.4.0), to be
-  re-vendored from the Rachana release that carries it.
+  say live, waiting, stale or off. Codes `RGK-190` to `RGK-193`. Vendored Rachana: tag `v1.6.0` (the adapter, the kit 0.4.0).
 - **Progress from tools.** The remote client asks for `notifications/progress` on a tool call and shows each step in the activity sidebar and the trace.
 - The remote client no longer holds one lock across a whole call (only the initialise), so a long wait of a feed never blocks the agent's other calls.
-- **Needs Elements 3.7.0 (tag pending).** Vendored from the Elements branch `3.7.0/finish` into `vendor/drishti-elements/3.7.0/` (see README, "Maintainer notes", for the switch to the tag).
+- **Needs Elements 3.7.0.** Vendored from the tag `v3.7.0` (`0e64e00`) into `vendor/drishti-elements/3.7.0/`; Rachana is vendored from the tag `v1.6.0` (`570e15c`, contract 1.6).
 - **Framed streaming end to end (Rachana 1.6.0; replaces the replay of the finished view).** The agent writes the screen with the tool pack's `begin_ui`, `add_panel` and `end_ui` (the kit's `framed.py` over Rachana's `StreamAssembler`; the mock agent writes real frames, the live agent is given the tools); the server relays each step's ops (`paint`, `skeleton`, `panel-add` / `panel-replace` with datasets, `error` with `place`, `done`) to the question's screen as they happen; problems go back to the agent. **Removed:** the page's rebuild of `panel-add` ops from the settled ViewModel (`panelOps`, `streamPanels`), the server's skeleton from `check_sutra` (`announce`, `places`, `skeleton_op`) and `config.yaml` `stream.heights`/`max_height`/`max_title` (heights are Core's). Needs the Rachana 1.6.0 bundle on V8; otherwise the screen is published whole as before (README, "Streaming the answer"). Vendored from the Rachana repository, branch `streaming/frames` (kit 0.4.0 streaming files, `drishti_rachana.stream`); the rest of the vendored Rachana is `stream/r1`. Tests: `tests/stream_engine.py` stands in for the bundle's stream call.
 - **Columnar grid default.** The grids and live tables take Elements 3.7.0's default row model; no fragment pins one (tested).
 - **Trusted Types.** `security.trusted_types` (`report` by default, `enforce`, `off`) with Elements' one policy, `drishti-elements`.

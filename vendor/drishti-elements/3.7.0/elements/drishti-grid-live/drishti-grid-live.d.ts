@@ -13,7 +13,7 @@
  *
  * See the LICENSE file in the root of this repository.
  */
-/* drishti-grid-live 3.6.0: TypeScript declarations, generated from the typed JSDoc by tools/elements/dts.py. */
+/* drishti-grid-live 3.7.0: TypeScript declarations, generated from the typed JSDoc by tools/elements/dts.py. */
 export interface WriteSpec {
   columns: Record<string, { type: string; required: boolean; min: number | null; max: number | null; pattern: string | null; options: { value: any; label: string }[] | null }>;
   reason: ('none' | 'optional' | 'required');

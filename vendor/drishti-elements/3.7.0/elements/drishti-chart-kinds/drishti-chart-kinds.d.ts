@@ -13,7 +13,7 @@
  *
  * See the LICENSE file in the root of this repository.
  */
-/* drishti-chart-kinds 3.6.0: TypeScript declarations, generated from the typed JSDoc by tools/elements/dts.py. */
+/* drishti-chart-kinds 3.7.0: TypeScript declarations, generated from the typed JSDoc by tools/elements/dts.py. */
 /** Pie and donut: a value per category (summed), the largest first unless the spec keeps its order; small slices beyond top folded into "Other". */
 export declare function buildPie(spec: Record<string, any>, rows: Record<string, any>[], env: Record<string, any>): import('../drishti-chart-core/drishti-chart-core').BuiltChart;
 /** Gauge: one figure against its range, with bands in tones (a limit's green, amber and red). */

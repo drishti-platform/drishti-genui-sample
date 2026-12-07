@@ -13,7 +13,7 @@
  *
  * See the LICENSE file in the root of this repository.
  */
-/* drishti-views 3.6.0, its part 'pages' (drishti_views-pages.js): TypeScript declarations, generated from the typed JSDoc by tools/elements/dts.py. */
+/* drishti-views 3.7.0, its part 'pages' (drishti_views-pages.js): TypeScript declarations, generated from the typed JSDoc by tools/elements/dts.py. */
 export interface BoardColumns {
   field: string;
   order: string[];

@@ -13,7 +13,7 @@
  *
  * See the LICENSE file in the root of this repository.
  */
-/* drishti-events-inspector 3.6.0: TypeScript declarations, generated from the typed JSDoc by tools/elements/dts.py. */
+/* drishti-events-inspector 3.7.0: TypeScript declarations, generated from the typed JSDoc by tools/elements/dts.py. */
 /** The inspector's tabs. */
 export declare const INSPECTOR_TABS: readonly string[];
 /** What became of a recorded message, in words. */

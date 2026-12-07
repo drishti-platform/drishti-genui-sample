@@ -13,7 +13,7 @@
  *
  * See the LICENSE file in the root of this repository.
  */
-/* drishti-tables 3.6.0: TypeScript declarations, generated from the typed JSDoc by tools/elements/dts.py. */
+/* drishti-tables 3.7.0: TypeScript declarations, generated from the typed JSDoc by tools/elements/dts.py. */
 /** What the host draws in a document table: a cell's content, its tone class, a row's extra attributes. */
 export interface DocTableHooks {
   content?: ((a0: Record<string, any>) => (Node | string | any[]));

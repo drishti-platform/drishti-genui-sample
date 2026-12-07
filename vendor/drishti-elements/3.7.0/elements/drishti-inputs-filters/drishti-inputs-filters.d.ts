@@ -13,7 +13,7 @@
  *
  * See the LICENSE file in the root of this repository.
  */
-/* drishti-inputs-filters 3.6.0: TypeScript declarations, generated from the typed JSDoc by tools/elements/dts.py. */
+/* drishti-inputs-filters 3.7.0: TypeScript declarations, generated from the typed JSDoc by tools/elements/dts.py. */
 /** A field the bar may filter. */
 export interface FilterField {
   id: string;

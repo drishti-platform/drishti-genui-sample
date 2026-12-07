@@ -47,14 +47,14 @@ The release is a folder; there is nothing to compile.
 # Linux and macOS
 git clone <repository-address> /opt/genui-sample     # or unpack the release archive there
 cd /opt/genui-sample
-git checkout v1.2.0                                                                          # the release tag, when you want a fixed version
+git checkout v1.2.1                                                                          # the release tag, when you want a fixed version
 ```
 
 ```powershell
 # Windows PowerShell
 git clone <repository-address> C:\genui-sample
 cd C:\genui-sample
-git checkout v1.2.0
+git checkout v1.2.1
 ```
 
 The folder holds `run.py` (the one start command), `config.yaml` (every setting), `app/`, `static/`, `templates/`, `vendor/` and `tests/`. The application

@@ -1,13 +1,13 @@
 {
-  "sample": "1.2.0",
+  "sample": "1.2.1",
   "date": "2026-12-07",
   "rachana": {
     "repository": "drishti-rachana",
-    "path_given": "rachana-160",
-    "branch": "v1.6.0",
-    "commit": "570e15cae38fe085cb7f85ccc397735b32393cb3",
-    "python_package_version": "1.6.0",
-    "tag": "v1.6.0"
+    "path_given": "rachana-161",
+    "branch": "v1.6.1",
+    "commit": "7a9dd3d332db43795fae52ea816b812c57109b05",
+    "python_package_version": "1.6.1",
+    "tag": "v1.6.1"
   },
   "elements": {
     "repository": "drishti-elements",

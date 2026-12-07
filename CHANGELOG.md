@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.1 (2026-12-07)
+
+- **Rachana 1.6.1** (tag `v1.6.1`, `7a9dd3d`) re-vendored over 1.6.0: the live-tables resume is correct for a restricted reader after deletes, and tombstones are bounded. Elements stays 3.7.0.
+- The deployment guide (md and PDF) names v1.2.1.
+
 ## 1.2.0 (2026-12-07)
 
 - **Live feeds from MCP streaming tools** (`mcp.streams`, off by default). A table source `{stream, arguments?}` becomes a live table of the app's Data Protocol host

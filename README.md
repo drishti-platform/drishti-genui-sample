@@ -445,7 +445,7 @@ the rows of the view as it opens (the kit's `framed.set_row_source`); the settle
 
 **When streaming is not possible** (the compiler is the browser check, or the vendored bundle is older than Rachana 1.6.0) the agent is not given the three
 tools and publishes the whole screen with `publish_ui` after the same check: the answer appears at once, as before this feature. A remote MCP server's stream
-would not reach this page, so the three tools are not offered in `mcp.mode: remote` either. (The bundle vendored is Rachana 1.6.0, tag `v1.6.0`; the tests use `tests/stream_engine.py`, a stand-in of the bundle's stream call that draws real panels from a real
+would not reach this page, so the three tools are not offered in `mcp.mode: remote` either. (The bundle vendored is Rachana 1.6.1, tag `v1.6.1`; the tests use `tests/stream_engine.py`, a stand-in of the bundle's stream call that draws real panels from a real
 compile.)
 
 **Links intact, embedded in place.** A streamed panel is the painter's own frame: the stage takes the host hooks and the link resolver of the settled screen,
@@ -458,7 +458,7 @@ events, which the browser tests turn into failures), `enforce` (the same directi
 
 ### Maintainer notes: re-vendoring from release tags
 
-The libraries are vendored from release **tags**, never branches: check out `v1.6.0` of drishti-rachana and `v3.7.0` of drishti-elements (a worktree is fine), then
+The libraries are vendored from release **tags**, never branches: check out `v1.6.1` of drishti-rachana and `v3.7.0` of drishti-elements (a worktree is fine), then
 `python vendor/refresh.py --rachana <rachana checkout> --elements <elements checkout>` (no `--as-version`: the tag numbers itself). `vendor/VERSIONS.json` names
 both tags and commits; update `vendor/VENDOR.md` from it, the pins in `tests/test_anatomy.py`, and run the tests, then the browser tests through `$DRISHTI_HEAVY`
 (`$DRISHTI_HEAVY pytest tests/test_browser.py tests/test_browser_stream.py -n 4`).

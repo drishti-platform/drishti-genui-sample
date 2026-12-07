@@ -135,13 +135,15 @@ def fake_page(node_engine):
 
 @pytest.fixture(scope="session")
 def stream_engine():
-    """The Rachana 1.6.0 stream call for the vendored (older) bundle: tests/stream_engine.py, panels from a real compile on Node."""
-    if not HAVE_NODE:
-        pytest.skip("Node.js is not installed")
-    from stream_engine import StreamNodeEngine
-    e = StreamNodeEngine()
-    yield e
-    e.close()
+    """The compiler on V8 with the vendored bundle's `rachana.stream` (Rachana 1.6.0: Core's StreamAssembler): the real engine, no stand-in."""
+    from app import compiler
+    if not compiler.v8_available():
+        pytest.skip("mini-racer is not installed")
+    from drishti_rachana.engine import Rachana
+    e = compiler.SharedV8(Rachana(bundle_dir=compiler.BUNDLE_DIR))
+    if not hasattr(e._r, "stream"):
+        pytest.skip("the vendored Rachana bundle has no rachana.stream")
+    return e
 
 
 @pytest.fixture()

@@ -44,7 +44,7 @@ def test_ask_three_questions_and_the_panels_paint(served):
         page = browser.new_page(viewport={"width": 1400, "height": 1000})
         page.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
         page.on("pageerror", lambda e: errors.append(str(e)))
-        page.add_init_script("document.addEventListener('securitypolicyviolation', e => console.error('CSP ' + e.violatedDirective + ' ' + e.blockedURI));")
+        page.add_init_script("document.addEventListener('securitypolicyviolation', e => console.error('CSP ' + e.violatedDirective + ' ' + e.blockedURI + ' ' + e.sourceFile + ':' + e.lineNumber + ' ' + (e.sample || '')));")
         page.goto(served)
         assert "/login" in page.url                                              # the app opens on the sign-in page
         page.fill("#lu", "admin")
@@ -110,7 +110,7 @@ def test_drishti_chrome_and_every_theme(served):
         page = browser.new_page(viewport={"width": 1500, "height": 950})
         page.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
         page.on("pageerror", lambda e: errors.append(str(e)))
-        page.add_init_script("document.addEventListener('securitypolicyviolation', e => console.error('CSP ' + e.violatedDirective + ' ' + e.blockedURI));")
+        page.add_init_script("document.addEventListener('securitypolicyviolation', e => console.error('CSP ' + e.violatedDirective + ' ' + e.blockedURI + ' ' + e.sourceFile + ':' + e.lineNumber + ' ' + (e.sample || '')));")
         _login(page, served)
         # the chrome: top bar with brand, menus, business date chip, user menu; the footer; the theme menu
         for sel in (".tbar .tbar-brand .brand-mark", ".tbar-name", ".tbar-menus .tbar-menu-btn", ".tbar .asof #asof", ".tbar .user .uname", "footer.site-footer .sf-fine", ".tbar-tools .theme-btn"):
@@ -190,7 +190,7 @@ def test_fragment_library_page_renders_examples(served):
         page = browser.new_page(viewport={"width": 1400, "height": 1000})
         page.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
         page.on("pageerror", lambda e: errors.append(str(e)))
-        page.add_init_script("document.addEventListener('securitypolicyviolation', e => console.error('CSP ' + e.violatedDirective + ' ' + e.blockedURI));")
+        page.add_init_script("document.addEventListener('securitypolicyviolation', e => console.error('CSP ' + e.violatedDirective + ' ' + e.blockedURI + ' ' + e.sourceFile + ':' + e.lineNumber + ' ' + (e.sample || '')));")
         _login(page, served)
         page.click(".tbar-menus .tbar-menu-btn >> nth=0")
         page.click("a[href='/fragments']")

@@ -3,7 +3,7 @@
 every op that reaches the screen passes the library's `streamProblems` (run in Node on the vendored spec); the mock agent writes the screen with
 begin_ui, add_panel and end_ui and each step's ops reach the question's activity stream as they happen (paint, skeleton, panel-add ..., done), before
 the board is published; with no compiler that can stream the same screen is published whole; a failure is an `error` op in words, cut to the contract's
-length; the page's files write no HTML and replay nothing from a finished view. The stream call is tests/stream_engine.py (see its header)."""
+length; the page's files write no HTML and replay nothing from a finished view. The stream call is the vendored bundle's own (rachana.stream on V8)."""
 import json
 import re
 import shutil

@@ -3,16 +3,16 @@
   "date": "2026-12-06",
   "rachana": {
     "repository": "drishti-rachana",
-    "path_given": "rachana-stream",
-    "branch": "stream/r1",
-    "commit": "b7e3693d6958e6442864acad9a1706a7373b01e7",
+    "path_given": "rachana-frames",
+    "branch": "streaming/frames",
+    "commit": "75950e591f310ae27c43eb7ea2e471bc48882f67",
     "python_package_version": "1.5.0"
   },
   "elements": {
     "repository": "drishti-elements",
     "version": "3.7.0",
     "branch": "3.7.0/finish",
-    "commit": "4ad3478cd7425f41cc6728f2b9ec76135a333d30",
+    "commit": "d50122bf8cc73b0e6aa5dc0c56c7d6f0e80225ee",
     "built_says": "3.6.0",
     "pending_tag": "v3.7.0"
   },

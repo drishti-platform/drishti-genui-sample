@@ -26,6 +26,16 @@ def until(page, js, timeout=60):
     raise AssertionError(f"timed out: {js[:100]}")
 
 
+DEEP = """() => { window.__deep = (root, sel) => { const out = []; const walk = (n) => { if (n.nodeType === 1 && n.matches && n.matches(sel)) out.push(n);
+  if (n.shadowRoot) walk(n.shadowRoot); for (const c of (n.children || n.childNodes || [])) walk(c); }; walk(root); return out; }; }"""      # the painter draws in a shadow root
+
+
+def deep_page(p, served):
+    browser, page, errors = _page(p, served)
+    page.evaluate(DEEP)
+    return browser, page, errors
+
+
 @pytest.fixture()
 def slow(monkeypatch):
     from app import planner
@@ -34,20 +44,20 @@ def slow(monkeypatch):
 
 def test_places_are_reserved_while_the_agent_works_then_the_panels_take_them(served, slow, framed):
     with playwright.sync_playwright() as p:
-        browser, page, errors = _page(p, served)
+        browser, page, errors = deep_page(p, served)
         page.fill("#q", Q)
         page.click("#ask-btn")
-        until(page, "() => document.querySelectorAll('#stage .dv-skeleton').length >= 1")
+        until(page, "() => window.__deep(document.getElementById('stage'), '.dv-skeleton').length >= 1")
         assert page.is_visible("#busy"), "the places came only when the answer was done"
         assert page.get_attribute("#stage .dv-stream", "aria-busy") == "true"
         assert page.evaluate("() => document.getElementById('view').classList.contains('settling')"), "the settled screen showed before the stream was done"
-        assert page.evaluate("() => [...document.querySelectorAll('#stage .dv-skeleton')].every((e) => e.getAttribute('aria-hidden') === 'true' && parseFloat(e.style.minHeight) > 0)")
-        until(page, "() => document.querySelectorAll('#stage [data-panel]').length >= 1")
+        assert page.evaluate("() => [...window.__deep(document.getElementById('stage'), '.dv-skeleton')].every((e) => e.getAttribute('aria-hidden') === 'true' && parseFloat(e.style.minHeight) > 0)")
+        until(page, "() => window.__deep(document.getElementById('stage'), '[data-panel]').length >= 1")
         assert page.is_visible("#busy"), "the first panel was drawn only when the answer was done"
         page.wait_for_selector("#busy", state="hidden", timeout=90000)
         until(page, "() => !document.getElementById('view').classList.contains('settling') && document.getElementById('stage').hidden")      # done, then the settled screen
-        assert page.evaluate("() => document.querySelectorAll('#stage .dv-skeleton').length") == 0
-        assert page.evaluate("() => document.getElementById('view').querySelectorAll('elements-view [data-panel]').length") >= 1
+        assert page.evaluate("() => window.__deep(document.getElementById('stage'), '.dv-skeleton').length") == 0
+        assert page.evaluate("() => window.__deep(document.getElementById('view'), '[data-panel]').length") >= 1
         assert not errors, errors
         browser.close()
 
@@ -56,25 +66,25 @@ def test_a_failed_question_says_why_in_the_place_of_the_stream(served, monkeypat
     from app import agent
     monkeypatch.setattr(agent, "ask", lambda *a, **k: {"ok": False, "error": "the Sutra did not pass the check", "trace": [], "sutra": ""})
     with playwright.sync_playwright() as p:
-        browser, page, errors = _page(p, served)
+        browser, page, errors = deep_page(p, served)
         page.fill("#q", Q)
         page.click("#ask-btn")
         page.wait_for_selector("#busy", state="hidden", timeout=60000)
-        until(page, "() => !!document.querySelector('#stage .dv-stream-error')")
-        err = page.locator("#stage .dv-stream-error")
+        until(page, "() => window.__deep(document.getElementById('stage'), '.dv-stream-error').length > 0")
+        err = page.locator("#stage .dv-stream-error")        # a locator pierces the shadow root
         assert err.get_attribute("role") == "alert" and "did not pass the check" in err.text_content()
-        assert page.evaluate("() => document.querySelector('#stage .dv-stream').getAttribute('aria-busy')") is None      # done
+        assert page.evaluate("() => (window.__deep(document.getElementById('stage'), '.dv-stream')[0] || document.body).getAttribute('aria-busy')") is None      # done
         assert not errors, errors
         browser.close()
 
 
 def test_the_grids_draw_rows_on_the_default_row_model(served, framed):
     with playwright.sync_playwright() as p:
-        browser, page, errors = _page(p, served)
+        browser, page, errors = deep_page(p, served)
         page.fill("#q", "Monitor intraday P&L and limits live")
         page.click("#ask-btn")
         page.wait_for_selector("#busy", state="hidden", timeout=90000)
         until(page, "() => !document.getElementById('view').classList.contains('settling')")
-        until(page, "() => document.getElementById('view').querySelectorAll('[role=row], tr').length > 3")
+        until(page, "() => window.__deep(document.getElementById('view'), '[role=row], tr').length > 3")
         assert not errors, errors
         browser.close()

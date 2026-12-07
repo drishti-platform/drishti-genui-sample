@@ -135,7 +135,9 @@ function renderResult(out) {
   if (!out.ok) {
     $('r-title').textContent = 'The agent could not finish'; $('r-summary').textContent = out.error || ''; $('r-level').textContent = ''; $('r-state').textContent = '';
     $('r-open').hidden = true; $('refine').replaceChildren(); $('sutra-src').textContent = out.sutra || '';
-    stage.apply([{ op: 'done' }]); awaiting = false; $('view').classList.remove('settling'); showTab('trace'); return;
+    // the words of the failure are drawn in the stream's place once: the activity stream may bring them after this answer, and a done stream takes no more
+    stage.apply(stage.errored() ? [{ op: 'done' }] : [{ op: 'error', message: out.error || 'The agent could not finish' }, { op: 'done' }], 'Answer');
+    awaiting = false; $('view').classList.remove('settling'); showTab('trace'); return;
   }
   $('r-title').textContent = out.title; $('r-summary').textContent = out.summary;
   $('r-level').textContent = out.agent === 'live' ? `Live agent · Rachana ${out.rachana}` : out.level ? `Level ${out.level} · Rachana ${out.rachana}` : 'help';

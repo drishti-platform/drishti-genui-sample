@@ -397,6 +397,8 @@ export declare class ViewHandle {
   controlQuery(): string;
   /** Paint times and counts: firstPaintMs, readyMs, paints, patches applied, ignored and dropped, lastApplyMs. */
   metrics(): Record<string, number>;
+  /** Adds the datasets a streamed panel brings (panel-add, panel-replace); a name the view already has keeps its rows. */
+  addDatasets(defs: Record<string, any>): number;
   /** A dataset of the painted view (contract 1.1): its fields, its rows (held, with rows patches applied) or its source. */
   dataset(name: string): Dataset | null;
   /** Stops everything, disposes every panel's drawing and empties the container. */

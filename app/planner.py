@@ -510,6 +510,27 @@ def _build(tools: Tools, ex, params: Params, sess: dict, question: str, refined:
             "tables": list(sources), "fragments": pub.get("fragments", []), "rachana": draft.level, "composition": tools.parts}
 
 
+def kit_catalogue_load():
+    from rachana_genui import catalogue as kit_catalogue
+    from rachana_genui.settings import settings as kit_settings
+    return kit_catalogue.load(kit_settings().libraries)
+
+
+def _named(panel: dict, head: dict, cat: Any) -> dict:
+    """A frame of a fragment panel (`use:`) carries `as:` (STREAMING.md: the panel frame names the panel it draws; the real compiler refuses a `use:` frame without it,
+    RCH-5045). The name is the id the fragment's panel has when it stands alone in this Sutra; a fragment of several panels keeps its own ids and is named by its fragment."""
+    if "use" not in panel or panel.get("as"):
+        return panel
+    from . import expand
+    try:
+        one = yaml.safe_dump({**head, "panels": [panel]}, sort_keys=False)
+        ids = [str(x.get("id")) for x in (expand.expand_text(one, cat).get("doc") or {}).get("panels") or [] if isinstance(x, dict) and x.get("id")]
+    except Exception:  # noqa: BLE001 - the name below is the fallback
+        ids = []
+    name = ids[0] if len(ids) == 1 else str(panel["use"]).split("@")[0].rsplit("/", 1)[-1]
+    return {**panel, "as": name}
+
+
 def frames_of(text: str, sources: dict, title: str, board: Optional[str]) -> Optional[tuple[dict, list[dict]]]:
     """A Sutra as the frames of framed streaming: the begin_ui arguments (the head without panels, the plan of the panels that have an id) and the panels,
     each one as it stands under ``panels:``. None when the text is not a Sutra mapping with panels."""
@@ -531,6 +552,7 @@ def frames_of(text: str, sources: dict, title: str, board: Optional[str]) -> Opt
         written = []
     plan = [{"id": str(p["id"]), **({"title": str(p["title"])[:200]} if isinstance(p.get("title"), (str, int, float)) else {}),
              **({"kind": str(p["kind"])} if p.get("kind") else {})} for p in (written or panels) if isinstance(p, dict) and p.get("id")]
+    panels = [_named(p, head, kit_catalogue_load()) for p in panels]
     args: dict[str, Any] = {"head": head, "tables": sources, "title": title, **({"plan": plan} if plan else {})}
     if board:
         args["board"] = board

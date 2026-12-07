@@ -20,7 +20,7 @@ def _page(p, served, user="admin", password="admin123"):
     page = browser.new_page(viewport={"width": 1400, "height": 1000}, accept_downloads=True)
     page.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
     page.on("pageerror", lambda e: errors.append(str(e)))
-    page.add_init_script("document.addEventListener('securitypolicyviolation', e => console.error('CSP ' + e.violatedDirective + ' ' + e.blockedURI));")
+    page.add_init_script("document.addEventListener('securitypolicyviolation', e => console.error('CSP ' + e.violatedDirective + ' ' + e.blockedURI + ' ' + e.sourceFile + ':' + e.lineNumber + ' ' + (e.sample || '')));")
     page.goto(served)
     page.fill("#lu", user)
     page.fill("#lp", password)

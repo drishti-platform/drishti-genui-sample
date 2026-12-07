@@ -35,7 +35,7 @@ export function shell(title) {
  */
 export function createStage(host, report = () => {}) {
   const { limits, problems } = contract();
-  let view = null, handle = null, state = 'idle', queue = [], count = 0;
+  let view = null, handle = null, state = 'idle', queue = [], count = 0, errored = false;
 
   function ensure(title) {
     if (view) return;
@@ -81,13 +81,16 @@ export function createStage(host, report = () => {}) {
       ensure(title);
       if (state === 'idle') state = 'streaming';
       send(good);
+      if (good.some((o) => o.op === 'error')) errored = true;
       if (good.some((o) => o.op === 'done')) state = 'done';
       return true;
     },
     /** The painter's options the settled screen uses (host hooks, links, live tables): streamed panels are drawn with them. */
     options(o) { if (view) view.options = Object.assign({ complete: true }, o || {}); },
     state: () => state,
+    /** Whether an error has been drawn (the stream's own, or the answer's: said once). */
+    errored: () => errored,
     view: () => view,
-    destroy() { if (view) view.remove(); view = handle = null; queue = []; state = 'idle'; count = 0; host.replaceChildren(); host.hidden = true; },
+    destroy() { if (view) view.remove(); view = handle = null; queue = []; state = 'idle'; count = 0; errored = false; host.replaceChildren(); host.hidden = true; },
   };
 }

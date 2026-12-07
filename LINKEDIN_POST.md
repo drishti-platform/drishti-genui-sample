@@ -16,7 +16,7 @@ The browser then paints the live screen, with links intact.
 
 It follows the same instinct as my last piece: let the model do the flexible part, and keep the deterministic part deterministic.
 
-Honest limits: the quality of the reviewed building blocks matters more than the model, and some of the streaming work waits on releases that are not out yet. The write-up says which.
+Honest limits: the quality of the reviewed building blocks matters more than the model. The newest release paints the screen panel by panel while the agent writes it, and each piece is checked before it is drawn; the write-up says what is still to come.
 
 Full write-up with architecture and related work: <MEDIUM_LINK>
 

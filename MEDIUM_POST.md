@@ -11,7 +11,7 @@ Somebody has to build that screen. Today that somebody is a developer with a bac
 
 This post is about a fourth option we have been building and testing: the model does not write the screen. It writes a **description** of the screen, and the platform does the rest. I will show a real example, the architecture behind it, what is built and what is still on the way, and how it compares with other approaches I have read about.
 
-Everything here is drawn from the sample application's own code and documentation ([drishti-genui-sample](https://github.com/drishti-platform/drishti-genui-sample)). Where something is not released yet, I say so.
+Everything here is drawn from the sample application's own code and documentation ([drishti-genui-sample](https://github.com/drishti-platform/drishti-genui-sample)), as of release 1.2.0 ([release page](https://github.com/drishti-platform/drishti-genui-sample/releases/tag/v1.2.0)). Where something is not built yet, I say so.
 
 ---
 
@@ -86,7 +86,7 @@ That separation is the whole idea. The number of possible screens is unbounded. 
 2. **The agent** (a live model, or in the sample a deterministic mock planner) calls MCP tools to learn what exists: `describe_data` for the tables, their columns, types and which columns are links; `search_fragments` and `get_fragment` for the catalogue.
 3. **The agent writes a Sutra** composed from the fragments it found, mapped onto the columns it was told about.
 4. **`check_sutra`** validates it. If there are problems, each comes back with a code, a position and the names that were *expected*, nearest first. The agent changes only the lines named. Attempts are bounded.
-5. **`publish_ui`** takes the checked Sutra and the table *sources* (not rows) and makes a **board**.
+5. **`publish_ui`** takes the checked Sutra and the table *sources* (not rows) and makes a **board**. When streaming is on, the agent writes the screen in frames instead (`begin_ui`, `add_panel`, `end_ui`; section 4) and the last one makes the board.
 6. **The page** compiles the same Sutra again, asks the Drishti server for the rows as the signed-in user, and **Drishti Elements** paints it.
 
 The sample's trace tab shows every one of those calls, with its JSON-RPC request and result. Some first drafts carry a deliberate slip (a wrong column name) so you can watch a failed check and its repair.
@@ -95,9 +95,9 @@ The sample's trace tab shows every one of those calls, with its JSON-RPC request
 
 ![Components](medium/06-components.png)
 
-**The GenUI app (`app/`).** A FastAPI application with plain JavaScript on the page. `agent.py` and `planner.py` hold the agent loop: a tool-using model loop for the live agent, a deterministic planner for the mock. `llm.py` is one provider abstraction (Anthropic, OpenAI, and OpenAI-compatible servers such as Ollama or vLLM). `mcpclient.py` talks to the tools either in-process (*builtin*) or to a remote MCP server over streamable HTTP. `activity.py` publishes each agent step to the page as it happens. On the Elements 3.7.0 branch, `stream.py` adds the screen-stream ops (section 4). `static/host.js` gives the painter its hooks: roles, link resolution, form answers.
+**The GenUI app (`app/`).** A FastAPI application with plain JavaScript on the page. `agent.py` and `planner.py` hold the agent loop: a tool-using model loop for the live agent, a deterministic planner for the mock. `llm.py` is one provider abstraction (Anthropic, OpenAI, and OpenAI-compatible servers such as Ollama or vLLM). `mcpclient.py` talks to the tools either in-process (*builtin*) or to a remote MCP server over streamable HTTP. `activity.py` publishes each agent step to the page as it happens. `stream.py` relays the screen-stream ops from the tool calls to the page (section 4). `static/host.js` gives the painter its hooks: roles, link resolution, form answers.
 
-**The MCP server and its Rachana tool pack.** The tools are the Rachana GenUI kit's, served as plugins on the MCP server: `describe_data`, `search_fragments`, `get_fragment`, `check_sutra`, `publish_ui` and `describe_links`. One MCP server, not a bespoke one per product. The sample ships a mock implementation of the first five, so you can run the whole loop without any server; point `mcp.mode: remote` at a real one when you have it.
+**The MCP server and its Rachana tool pack.** The tools are the Rachana GenUI kit's, served as plugins on the MCP server: `describe_data`, `search_fragments`, `get_fragment`, `check_sutra`, `publish_ui` and `describe_links`, and for streaming `begin_ui`, `add_panel` and `end_ui`. One MCP server, not a bespoke one per product. The sample ships a mock implementation of the five that build a screen, and of the three that stream it, so you can run the whole loop without any server; point `mcp.mode: remote` at a real one when you have it.
 
 **The Sutra and its validation.** Two layers. First the kit's own rules (`RGK-…` codes) about the *deployment*: sizes, which tables were offered, which libraries are allowed, no addresses, no markup, no data rows written into the Sutra. Then the Rachana compiler (`RCH-…` codes) about the *language*: parameters, types, expressions, layout. The compiler is a JavaScript bundle; in the sample it runs on V8 on the server when `mini-racer` is installed, and *always* in the browser, which compiles again before painting. A compile verdict is cached under the SHA-256 of the Sutra text and the library contents; data is never cached.
 
@@ -131,6 +131,7 @@ There is no arrow from the lake or the server to the agent. The Sutra holds tabl
 - **Masks and roles are the server's.** Every call is the user's own call. A column you see masked has no value for the model, and cannot be used to filter or sort (`RCH-9161`). A table or fragment you may not use is absent, answered exactly as an unknown name.
 - **Figures are not invented.** A generated view shows figures the data already holds. Sums and averages over ratios, rates or balances are refused unless a data contract says they are additive (`RGK-114`).
 - **Links are made from data, not written.** A Sutra that contains `link(...)`, a link kind or an address built from a column is refused (`RGK-135`).
+- **Trusted Types.** The page runs under Trusted Types: `security.trusted_types` is `report` (the default), `enforce` or `off`. Elements has one policy, `drishti-elements`, for every HTML sink, and the vendored ECharts is patched so its hover tooltips create no raw HTML.
 - **Bounded and audited.** In the Drishti-hosted door ("Ask"): at most 8 model turns and 3 checks per question, 400 characters per question, 50 live boards per user, boards that expire after 24 hours unless kept. Each board step is an audit event that carries the user, the board and the hashes, never the question text, the model's words or a row.
 
 None of these depends on the model behaving. That is the point.
@@ -143,24 +144,26 @@ None of these depends on the model behaving. That is the point.
 
 Waiting for a whole dashboard before seeing anything is a poor experience. So the answer is drawn *while the agent works*.
 
-> **Coming with Elements 3.7.0 (tag pending).** The sample's `genui/elements-370` branch adopts a build of the Elements `3.7.0/finish` branch. Until the tag exists, treat this section as the plan and the branch as a preview.
+Released in GenUI sample 1.2.0, on Elements 3.7.0 and Rachana 1.6.0.
 
 ![Streaming lifecycle](medium/03-streaming-lifecycle.png)
 
-The painter has four stream ops:
+The agent writes the screen in frames: `begin_ui` with the head of the Sutra (everything but the panels) and a plan of the panels to come, then `add_panel` once per panel, then `end_ui`. The painter has four stream ops, and the server relays each one as its call happens:
 
-| Step | Who sends it | What it does |
+| Step | What sends it | What it does |
 |---|---|---|
-| `skeleton` | the server, as soon as the Sutra is being checked and its panels are known | reserves a place per panel at the height of its kind, so nothing below moves |
-| `panel-add` | the page, once the board is bound | draws each panel, in order |
-| `done` | the page | removes places nobody filled and clears the busy mark; the settled screen takes the stage |
-| `error` | the server or the page | shows the reason in words (`role="alert"`) in place of the stream |
+| `skeleton` | `begin_ui`, once the head passes the check | reserves a place per planned panel at the height of its kind, so nothing below moves |
+| `panel-add` | `add_panel`, once per panel | draws the panel with the rows it reads, in order (`panel-replace` if a panel is sent again) |
+| `done` | `end_ui` | removes places nobody filled and clears the busy mark; the settled screen takes the stage |
+| `error` | a refused frame or a failure | shows the reason in words (`role="alert"`) in place of the stream |
 
-The ops travel on the question's activity stream (Server-Sent Events) as events of kind `screen`.
+The ops travel on the question's activity stream (Server-Sent Events) as events of kind `screen`. The page asks the library's own `streamProblems` before it hands an op to the painter and reports a refusal in words.
 
-**Limits are the contract's, and the code respects them:** 200 panels, 500 ops per frame, a place up to 4,000 pixels high, an error up to 500 characters. The server cuts words to those limits instead of sending something the painter would refuse, and the page asks the library's own `streamProblems` before it hands an op to the painter, reporting a refusal in words.
+**Each frame is checked before anything is painted.** The frame goes through the same rules as a whole screen. An unsafe link or table is refused in the frame where it appears, not at the end; the problems go back to the agent, which mends that panel and sends it again (three tries). Rachana's conformance run splits every example into frames in seven ways and checks that the streamed screen equals the whole one: 195 of 208 are equal, 13 are counted as not streamable as written, and none differ. The end of a stream says whether it matched, and the sample simply paints the settled view in place of the stream.
 
-**What streaming does not do yet.** The sample's mock agent assembles a whole Sutra in a single step, so its panels are bound together. A live agent that streams a Sutra token by token needs the streaming-prefix rule of Rachana 1.6.0, which is not released. Today the skeleton is real and early; the per-panel arrival is as granular as the agent's own output allows. If you turn streaming off (`stream.enabled: false`), the answer is painted at once, as before.
+**Limits** are Rachana's, inside the painter's: 60 panels in a stream (the painter allows 200), a head of 32 KB, a panel of 16 KB, 64 KB in all, 30 seconds of quiet, 5 minutes in all, error words cut to 500 characters.
+
+**What it needs.** The compiler must run on the server (V8 through `mini-racer`). With only the browser check, or against a remote MCP server, the agent is not given the three tools and the whole screen is published at once. If you turn streaming off (`stream.enabled: false`), the answer is painted at once, as before.
 
 ---
 
@@ -172,6 +175,8 @@ The ops travel on the question's activity stream (Server-Sent Events) as events 
 
 **Drill-through.** A click on a bar sets a control and the other panels re-answer (cross-filtering). Tabs, row actions with a `requires:` permission, a firm-desk-book hierarchy: all are Sutra constructs, so an agent can compose them without a line of code.
 
+**Live feeds from tools.** An MCP streaming tool can feed a live table (`mcp.streams`, off by default). The app holds the upstream subscription, with its own credential and never the browser's: one subscription per table, shared by every reader and closed shortly after the last one leaves. The page reads the table like any other live table. `GET /api/streams` says whether each feed is live, waiting, stale or off, and a feed that fails never stops the app. It is not tick-grade: a feed suits ones to tens of changes a second, a fraction of a second late.
+
 **Embedded in place.** The answer appears *in the page you are on*. A streamed panel is the painter's own frame and takes the same host hooks and link resolver as the settled screen, so a link in a streaming panel goes exactly where the final link goes. No new window opens, which also means the host application's navigation and permissions stay in charge. In Drishti's console, the view opens in place of the page you were on and Back returns to it, under a banner that says *Generated; not reviewed*.
 
 A generated view is a **board**: private to its author, expiring after 24 hours unless kept. To share a layout with others it must be saved as a Sutra and approved by a second person.
@@ -182,7 +187,7 @@ A generated view is a **board**: private to its author, expiring after 24 hours 
 
 I would rather be plain about this than selling it.
 
-1. **Try the sample first.** Python 3.10+, `pip install -r requirements.txt`, `python run.py`. It needs no model, no network and no Drishti server. Libraries are vendored, with no CDN and no build step. Sign in with the demo credential, click through the example ladder (one number, a table, a chart, filters, cross-filtering, a live monitor, an explain page).
+1. **Try the sample first.** Python 3.10+, `pip install -r requirements.txt` into the Python you choose, then `python run.py` (`py -3.13 run.py` on Windows). It needs no model, no network and no Drishti server. Libraries are vendored, with no CDN and no build step. The repository also carries a deployment guide, a QA guide and an IDE guide (PyCharm, IntelliJ IDEA, VS Code). Sign in with the demo credential, click through the example ladder (one number, a table, a chart, filters, cross-filtering, a live monitor, an explain page).
 2. **Add a real model.** Set `agent: live`, choose a provider, and name the environment variable that holds the key. Small models write weaker Sutras; the check-and-repair loop is what makes them usable, bounded by `live.max_repairs`.
 3. **Add a real MCP server.** `mcp.mode: remote` with the URL, an `allowed_tools` list, and `data_origins` for the hosts your tables come from.
 4. **Connect to your data.** In Drishti, make a personal API token with the `read` scope, give it to the app as an environment variable, and set the Data Protocol URL. If Drishti is configured but refuses the token or does not answer, the page says so with a banner and falls back to the sample data. It is never silent.
@@ -240,8 +245,7 @@ I want to be careful about what that table claims. It describes *design choices*
 
 Marked clearly, because none of it should be read as shipped:
 
-- **Elements 3.7.0 streaming** is built on a branch; the release tag is pending.
-- **Streaming a Sutra as it is written** (per-panel arrival from a live agent) needs the streaming-prefix rule of Rachana 1.6.0, which is not released.
+- **Serving the same streamed frames from the Drishti server itself.** Today the sample hosts its streams; the Drishti backend refuses the three framed tools in words.
 - **An activity-list component** in Elements. The sample's agent sidebar is plain DOM today; an `activity-list` is on the Elements wish list.
 - **A sign-in flow for outside agents** that replaces the fixed personal token (one token is one person today).
 - **More fragments and domains.** The sample's catalogue has 239 fragments in eleven libraries, including a few synthetic genomics ones that are for research display only. The real work is growing reviewed libraries.

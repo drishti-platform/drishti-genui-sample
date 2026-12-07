@@ -154,28 +154,21 @@ function renderResult(out) {
     state: (s) => { $('r-state').textContent = s; $('r-state').dataset.state = s; },
     feed: (f) => { const c = $('r-feed'); c.hidden = !f; c.textContent = f ? f.text : ''; c.dataset.state = f ? f.state : ''; },
     board: () => { view.controls = {}; $('problem').hidden = true; },
-    ready: (d) => streamPanels(d && d.viewModel),
+    ready: () => settle(),
     error: (m) => { $('problem').textContent = m; $('problem').hidden = false; settle(); },
     notify: (e) => toast(String(e.text || e.message || e), e.tone),
     action: (d) => { toast(d.message, 'ok'); refreshActions(); },
   }) };
 }
 
-// ---- the screen stream: skeleton (from the server) -> panels as they are bound -> done; then the settled screen takes the place --------------------------
+// ---- the screen stream: the server relays Rachana's frames (paint, skeleton, panel-add, ..., done) as the agent writes the screen; then the settled screen takes the place --------------------------
 function settle() {
   awaiting = false;
   $('view').classList.remove('settling');
-  if (stage.state() !== 'streaming') return;                                  // nothing was reserved (the stream is off, or no panels were known): the screen is already there
-  stage.apply([{ op: 'done' }]);
+  if (stage.state() === 'idle') return;                                       // nothing was streamed (the stream is off, or the compiler cannot stream): the screen is already there
+  if (stage.state() === 'streaming') stage.apply([{ op: 'done' }]);           // the agent stopped before end_ui: the places nobody filled go
+
   requestAnimationFrame(() => requestAnimationFrame(() => { if (!awaiting) stage.destroy(); }));
-}
-function streamPanels(vm) {
-  if (!awaiting) return;
-  if (stage.state() !== 'streaming' || !vm) { settle(); return; }
-  const p = $('view').painter;
-  if (p && p.options) stage.options({ host: p.options.host, links: p.options.links });    // streamed panels' links go where the settled screen's go
-  stage.apply(stage.panelOps(vm), vm.title && vm.title.id);
-  requestAnimationFrame(() => settle());
 }
 
 function renderTrace(steps) {

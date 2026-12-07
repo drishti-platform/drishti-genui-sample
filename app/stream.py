@@ -1,79 +1,38 @@
 # Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved.
-"""The screen stream (Drishti Elements 3.7.0, G02): the ops the page's painter draws while the agent works. The server's part is the first
-and the last: the places of the panels that are coming (``skeleton``, sent as soon as a Sutra is being checked and its panels are known) and
-the words of a failure (``error``). They travel on the question's activity stream as events of kind ``screen``; the page adds ``panel-add``
-for each panel it has bound, and ``done``. The limits are the contract's (``STREAM_LIMITS`` of drishti-views-spec); config.yaml ``stream``
-holds them and a test compares them with the vendored library. Words are cut, never refused: a stream that passed a limit would be drawn
-as nothing."""
+"""The screen stream (Drishti Elements 3.7.0 painter, Rachana 1.6.0 framed streaming): the ops the page's painter draws while the agent writes a screen.
+
+The agent writes the screen with three MCP tools (``begin_ui``, ``add_panel``, ``end_ui``); Rachana's StreamAssembler answers each call with a step whose
+``problems`` go back to the agent and whose ``ops`` (``paint``, ``skeleton``, ``panel-add`` / ``panel-replace`` with the datasets they read, ``error`` with
+its ``place``, ``done``) are relayed here, as they happen, to the question's activity stream as events of kind ``screen``. The page draws them. This app
+makes no op of its own except the words of a failure (``error``): there is no replay from a finished view. ``config.yaml`` ``stream`` holds the switch and
+the limits (never above the painter's: a test compares them with the vendored library); ``stream.enabled: false`` paints the answer at once."""
 from __future__ import annotations
 
-from typing import Any, Optional
-
-import yaml
+import contextlib
+import threading
+from typing import Any, Iterator, Optional
 
 from .config import CONFIG
 
-_SEEN: dict[str, None] = {}          # ask ids that were given a skeleton (a repair loop checks the Sutra again: one skeleton per question)
-_MAX_SEEN = 200
+_LOCAL = threading.local()
+_ASK_OF: dict[str, str] = {}          # board id -> the question whose activity stream hears its ops
+_MAX_BOARDS = 200
+_installed = False
 
 
 def settings() -> dict:
-    s = {"enabled": True, "max_panels": 200, "max_height": 4000, "max_title": 200, "max_message": 500, **(CONFIG.get("stream") or {})}
-    s["heights"] = {"default": 220, **(s.get("heights") or {})}
-    return s
+    return {"enabled": True, "max_panels": 60, "max_message": 500, **(CONFIG.get("stream") or {})}
 
 
-def height_of(kind: str, cfg: Optional[dict] = None) -> int:
-    cfg = cfg or settings()
-    return max(0, min(int(cfg["heights"].get(kind, cfg["heights"]["default"])), int(cfg["max_height"])))
-
-
-def places(doc: Any, cfg: Optional[dict] = None) -> list[dict]:
-    """The places of a Sutra document's own panels, in order: [{id, title, height}], at most ``max_panels`` (a tab's inner panels are drawn by their parent)."""
-    cfg = cfg or settings()
-    out: list[dict] = []
-    for p in (doc.get("panels") if isinstance(doc, dict) else None) or []:
-        if len(out) >= cfg["max_panels"]:
-            break
-        if isinstance(p, dict) and p.get("id") not in (None, ""):
-            title = p.get("title")
-            out.append({"id": str(p["id"]), "title": str(title).strip()[: cfg["max_title"]] if isinstance(title, (str, int, float)) else "",
-                        "height": height_of(str(p.get("kind") or ""), cfg)})
-    return out
-
-
-def skeleton_op(doc: Any, cfg: Optional[dict] = None) -> Optional[dict]:
-    p = places(doc, cfg)
-    return {"op": "skeleton", "panels": p} if p else None
-
-
-def error_op(message: str, panel: Optional[str] = None, cfg: Optional[dict] = None) -> dict:
+def error_op(message: str, place: Optional[str] = None, cfg: Optional[dict] = None) -> dict:
     cfg = cfg or settings()
     text = " ".join(str(message or "the agent could not finish").split())
     if len(text) > cfg["max_message"]:
         text = text[: cfg["max_message"] - 1] + "…"
     op: dict = {"op": "error", "message": text}
-    if panel:
-        op["panel"] = str(panel)
+    if place:
+        op["place"] = str(place)
     return op
-
-
-def announce(ask_id: Optional[str], sutra_text: str, expand_doc) -> None:
-    """Sends the skeleton of ``sutra_text`` once for this question. ``expand_doc(text)`` answers the Sutra document with its fragments written out (so a
-    fragment's panels have their ids). Never raises: the stream is a courtesy; the answer does not depend on it."""
-    from . import activity
-    cfg = settings()
-    if not ask_id or not cfg["enabled"] or ask_id in _SEEN:
-        return
-    try:
-        op = skeleton_op(expand_doc(sutra_text), cfg)
-    except Exception:  # noqa: BLE001
-        return
-    if op:
-        _SEEN[ask_id] = None
-        while len(_SEEN) > _MAX_SEEN:
-            _SEEN.pop(next(iter(_SEEN)))
-        activity.HUB.emit(ask_id, {"kind": "screen", "ops": [op]})
 
 
 def fail(ask_id: Optional[str], message: str) -> None:
@@ -82,8 +41,37 @@ def fail(ask_id: Optional[str], message: str) -> None:
         activity.HUB.emit(ask_id, {"kind": "screen", "ops": [error_op(message)]})
 
 
-def expand_doc(text: str) -> Any:
-    from rachana_genui import catalogue as kit_catalogue
-    from rachana_genui.settings import settings as kit_settings
-    from . import expand
-    return expand.expand_text(text, kit_catalogue.load(kit_settings().libraries)).get("doc") or yaml.safe_load(text)
+@contextlib.contextmanager
+def asking(ask_id: Optional[str]) -> Iterator[None]:
+    """The question a tool call runs for (this thread): the ops of a stream it begins go to that question's activity stream."""
+    before = getattr(_LOCAL, "ask", None)
+    _LOCAL.ask = ask_id
+    try:
+        yield
+    finally:
+        _LOCAL.ask = before
+
+
+def relay(board: str, ops: list, step: Any = None) -> None:
+    """The kit's sink: the ops of one step of a stream, to the activity stream of the question that began it. Never raises."""
+    from . import activity
+    if not settings()["enabled"] or not ops:
+        return
+    ask = getattr(_LOCAL, "ask", None) or _ASK_OF.get(board)          # a call's own question first (a board streamed again follows the new one); a timer's tick has none
+    if not ask:
+        return
+    _ASK_OF.pop(board, None)
+    _ASK_OF[board] = ask
+    while len(_ASK_OF) > _MAX_BOARDS:
+        _ASK_OF.pop(next(iter(_ASK_OF)))
+    activity.HUB.emit(ask, {"kind": "screen", "ops": ops})
+
+
+def install() -> None:
+    """Hear the kit's streams (once)."""
+    global _installed
+    if _installed:
+        return
+    from rachana_genui import framed
+    framed.add_sink(relay)
+    _installed = True

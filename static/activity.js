@@ -8,7 +8,7 @@
 // scrubbed secrets from the events before they were sent. Elements has no activity-list component yet (roadmap request: README, "Live data and activity").
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 
-const LABEL = { describe_data: 'describe_data', search_fragments: 'search_fragments', get_fragment: 'get_fragment', check_sutra: 'check_sutra', publish_ui: 'publish_ui' };
+const LABEL = { describe_data: 'describe_data', search_fragments: 'search_fragments', get_fragment: 'get_fragment', check_sutra: 'check_sutra', publish_ui: 'publish_ui', begin_ui: 'begin_ui', add_panel: 'add_panel', end_ui: 'end_ui' };
 
 export function createActivity(root, hooks = {}) {
   const list = root.querySelector('[data-activity-list]'), jump = root.querySelector('[data-activity-jump]');

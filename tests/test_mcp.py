@@ -1,8 +1,8 @@
 # Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved.
-"""The mock MCP server's JSON-RPC 2.0 contract at POST /mcp, and the five tools' contracts (the kit's own)."""
+"""The mock MCP server's JSON-RPC 2.0 contract at POST /mcp, and the tools' contracts (five, and the three of framed streaming) (the kit's own)."""
 import json
 
-TOOLS = {"search_fragments", "get_fragment", "describe_data", "check_sutra", "publish_ui"}
+TOOLS = {"search_fragments", "get_fragment", "describe_data", "check_sutra", "publish_ui", "begin_ui", "add_panel", "end_ui"}
 
 
 def rpc(client, method, params=None, id_=1):
@@ -21,7 +21,7 @@ def test_initialize_and_ping(client):
     assert rpc(client, "ping").json()["result"] == {}
 
 
-def test_tools_list_has_the_five_tools_with_schemas(client):
+def test_tools_list_has_the_tools_with_schemas(client):
     tools = rpc(client, "tools/list").json()["result"]["tools"]
     assert {t["name"] for t in tools} == TOOLS
     for t in tools:

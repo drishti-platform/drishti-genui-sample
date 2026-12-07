@@ -118,6 +118,12 @@ def args_line(tool: str, args: dict) -> str:
         return f"{len(str(a.get('sutra', '')))} characters, {len(a.get('tables') or {})} table(s)"
     if tool == "publish_ui":
         return str(a.get("title", ""))[:70]
+    if tool == "begin_ui":
+        return str(a.get("title") or (a.get("head") or {}).get("sutra") or "")[:70]
+    if tool == "add_panel":
+        return str((a.get("panel") or {}).get("id") or (a.get("panel") or {}).get("use") or "")[:70]
+    if tool == "end_ui":
+        return "the whole screen"
     return clip(a, 70)
 
 
@@ -128,8 +134,10 @@ def ok_of(tool: str, out: Any) -> bool:
         return False
     if tool == "check_sutra":
         return bool(out.get("ok"))
-    if tool == "publish_ui":
+    if tool == "publish_ui" or tool == "end_ui":
         return bool(out.get("published"))
+    if tool in ("begin_ui", "add_panel"):
+        return bool(out.get("accepted"))
     if tool == "get_fragment":
         return out.get("found", True) is not False
     return True

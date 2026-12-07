@@ -131,3 +131,25 @@ def fake_page(node_engine):
     p = FakePage(node_engine)
     yield p
     p.close()
+
+
+@pytest.fixture(scope="session")
+def stream_engine():
+    """The Rachana 1.6.0 stream call for the vendored (older) bundle: tests/stream_engine.py, panels from a real compile on Node."""
+    if not HAVE_NODE:
+        pytest.skip("Node.js is not installed")
+    from stream_engine import StreamNodeEngine
+    e = StreamNodeEngine()
+    yield e
+    e.close()
+
+
+@pytest.fixture()
+def framed(stream_engine, monkeypatch):
+    """The kit's engine slot answers framed streaming (begin_ui, add_panel, end_ui) for the test; nothing stays open after it."""
+    from app import mcp
+    from rachana_genui import boards, checker
+    mcp.setup()
+    monkeypatch.setattr(checker, "engine", lambda: stream_engine)
+    yield stream_engine
+    boards.STORE.streams.clear()

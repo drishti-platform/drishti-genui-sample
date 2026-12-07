@@ -56,6 +56,7 @@ class Tools:
         self.said: list[str] = []
         self.parts: list[dict] = []
         self.kinds: dict[str, str] = {}         # table -> where it comes from (describe_data's source-kind): sajha-stream, live-table, snapshot
+        self.streaming: tuple = (("begin_ui", "add_panel", "end_ui") if mcp.can_stream() and (client is None or getattr(client, "mode", "builtin") == "builtin") else ())     # the tools that draw the screen as it is written
         self.partners: dict[str, str] = {}      # fragment (no major) -> why it is wanted: a chosen fragment's combines-with, a page template's slot suggestion
         self._id = 0
 
@@ -80,9 +81,7 @@ class Tools:
     def call(self, name: str, args: dict, why: str = "", local: bool = False) -> dict:
         self._id += 1
         req = {"jsonrpc": "2.0", "id": self._id, "method": "tools/call", "params": {"name": name, "arguments": args}}
-        if name == "check_sutra" and isinstance(args.get("sutra"), str):
-            stream.announce(self.ask_id, args["sutra"], stream.expand_doc)          # the places of the panels, as soon as the screen is known (once per question)
-        if name == "publish_ui":
+        if name in ("publish_ui", "end_ui"):
             activity.HUB.emit(self.ask_id, {"kind": "stage", "text": "Publishing board\u2026"})
         activity.HUB.emit(self.ask_id, {"n": len(self.trace) + 1, "kind": "tool", "phase": "start", "tool": name, "why": why, "args": activity.args_line(name, args)})
         if STEP_DELAY > 0:
@@ -97,7 +96,8 @@ class Tools:
         if remote:
             mcpclient.set_progress_sink(progress)
         try:
-            res = self.client.rpc(req) if remote else mcp.handle_rpc(req)
+            with stream.asking(self.ask_id):                  # the ops of a stream this call makes go to this question's screen
+                res = self.client.rpc(req) if remote else mcp.handle_rpc(req)
         finally:
             if remote:
                 mcpclient.set_progress_sink(None)
@@ -283,8 +283,12 @@ def _summarize(name: str, out: dict) -> str:
         return f"{out.get('id')}: " + ", ".join(list(out.get("params", {}))[:6]) if out.get("found") else "not found"
     if name == "check_sutra":
         return ("OK" if out.get("ok") else f"{len([p for p in out.get('problems', []) if p.get('severity') == 'error'])} errors") + f" (attempt {(out.get('attempt') or {}).get('n', '?')})"
-    if name == "publish_ui":
-        return f"board {out.get('board')} v{out.get('version')}" if out.get("published") else "refused: " + out.get("error", {}).get("code", "")
+    if name in ("publish_ui", "end_ui"):
+        return f"board {out.get('board')} v{out.get('version')}" if out.get("published") else "refused: " + (out.get("error") or {}).get("code", "")
+    if name == "begin_ui":
+        return "the head is drawn" if out.get("accepted") else "refused: " + ((out.get("problems") or [{}])[0].get("code") or (out.get("error") or {}).get("code", ""))
+    if name == "add_panel":
+        return "drawn" if out.get("accepted") else "refused: " + ((out.get("problems") or [{}])[0].get("code") or "")
     return ""
 
 
@@ -496,14 +500,7 @@ def _build(tools: Tools, ex, params: Params, sess: dict, question: str, refined:
     # 4. publish with table SOURCES: the page reads rows from the backend
     base = mcp.public_url() + mcp.DATA_BASE
     sources = {n: ({"stream": n} if tools.kinds.get(n) == "sajha-stream" else {"protocol": base, "table": n}) for n in verdict["plan"]["tables"]}
-    args: dict[str, Any] = {"sutra": text, "check_token": verdict["check_token"], "title": draft.title, "tables": sources}
-    if sess.get("board"):
-        args["board"] = sess["board"]
-    pub = tools.call("publish_ui", args, why="publish it as a live board: the page will read the tables from the data host")
-    if not pub.get("published") and args.get("board"):
-        tools.say("The earlier board has expired; I publish a new one.")
-        args.pop("board")
-        pub = tools.call("publish_ui", args, why="publish as a new board")
+    pub = publish_screen(tools, sess, text, verdict["check_token"], draft.title, sources, "publish it as a live board: the page will read the tables from the data host")
     if not pub.get("published"):
         return {"ok": False, "error": pub.get("error", {}).get("message", "publish refused"), "trace": tools.trace, "sutra": text, "example": ex.id}
     sess.update(board=pub["board"], example=ex.id, params=p)
@@ -511,6 +508,68 @@ def _build(tools: Tools, ex, params: Params, sess: dict, question: str, refined:
     return {"ok": True, "example": ex.id, "level": ex.level, "title": draft.title, "summary": draft.doc["summary"], "board": {"id": pub["board"], "version": pub["version"],
             "url": f"/b/{pub['board']}", "refined": refined}, "sutra": text, "params": p.given(), "trace": tools.trace, "refine": ex.refine,
             "tables": list(sources), "fragments": pub.get("fragments", []), "rachana": draft.level, "composition": tools.parts}
+
+
+def frames_of(text: str, sources: dict, title: str, board: Optional[str]) -> Optional[tuple[dict, list[dict]]]:
+    """A Sutra as the frames of framed streaming: the begin_ui arguments (the head without panels, the plan of the panels that have an id) and the panels,
+    each one as it stands under ``panels:``. None when the text is not a Sutra mapping with panels."""
+    try:
+        doc = yaml.safe_load(text)
+    except yaml.YAMLError:
+        return None
+    if not isinstance(doc, dict) or not isinstance(doc.get("panels"), list):
+        return None
+    head = {k: v for k, v in doc.items() if k != "panels"}
+    head["rachana"] = str(doc.get("rachana", ""))                  # as text: 1.10 is ten
+    panels = [p for p in doc["panels"] if isinstance(p, dict)]
+    try:                                        # the places: the panels with the fragments written out, so a `use:` frame's panels have their ids
+        from rachana_genui import catalogue as kit_catalogue
+        from rachana_genui.settings import settings as kit_settings
+        from . import expand
+        written = (expand.expand_text(text, kit_catalogue.load(kit_settings().libraries)).get("doc") or {}).get("panels") or []
+    except Exception:  # noqa: BLE001 - a plan is a courtesy: without it the places appear with their panels
+        written = []
+    plan = [{"id": str(p["id"]), **({"title": str(p["title"])[:200]} if isinstance(p.get("title"), (str, int, float)) else {}),
+             **({"kind": str(p["kind"])} if p.get("kind") else {})} for p in (written or panels) if isinstance(p, dict) and p.get("id")]
+    args: dict[str, Any] = {"head": head, "tables": sources, "title": title, **({"plan": plan} if plan else {})}
+    if board:
+        args["board"] = board
+    return args, panels
+
+
+def publish_screen(tools: Tools, sess: dict, text: str, check_token: str, title: str, sources: dict, why: str) -> dict:
+    """The screen as the agent's last step: written panel by panel (begin_ui, add_panel, end_ui: the reader watches it appear) when the compiler can
+    stream, otherwise published whole (publish_ui) after the same check. Either answers {published, board, version, fragments} or {published: False, error}."""
+    if "begin_ui" in tools.streaming:
+        fr = frames_of(text, sources, title, sess.get("board"))
+        if fr is not None:
+            args, panels = fr
+            begun = tools.call("begin_ui", args, why="write the screen panel by panel: the head first, so the reader sees it at once")
+            if begun.get("error", {}).get("code") == "RGK-195" and args.get("board"):          # the earlier board has expired
+                args.pop("board")
+                begun = tools.call("begin_ui", args, why="begin a new board")
+            if begun.get("accepted"):
+                for p in panels:
+                    got = tools.call("add_panel", {"board": begun["board"], "panel": p}, why=f"draw panel {p.get('id') or p.get('use')}")
+                    if not got.get("accepted"):
+                        tools.say(f"A panel was refused ({(got.get('problems') or [{}])[0].get('message', '')[:120]}); the screen goes on without it.")
+                done = tools.call("end_ui", {"board": begun["board"]}, why="end the screen: the panels are compiled as one Sutra and the board is published")
+                if done.get("published"):
+                    return done
+                tools.say("The streamed screen could not be settled; I publish the whole Sutra instead.")
+            else:
+                reason = (begun.get("error") or {}).get("message") or ((begun.get("problems") or [{}])[0].get("message", ""))
+                tools.say(f"The screen cannot be streamed here ({reason[:140]}); I publish it whole.")
+                tools.streaming = ()
+    args2: dict[str, Any] = {"sutra": text, "check_token": check_token, "title": title, "tables": sources}
+    if sess.get("board"):
+        args2["board"] = sess["board"]
+    pub = tools.call("publish_ui", args2, why=why)
+    if not pub.get("published") and args2.get("board"):
+        tools.say("The earlier board has expired; I publish a new one.")
+        args2.pop("board")
+        pub = tools.call("publish_ui", args2, why="publish as a new board")
+    return pub
 
 
 def repair(text: str, problems: list[dict]) -> str:
@@ -553,13 +612,8 @@ def _help(tools: Tools, question: str, sess: dict) -> dict:
     text = d.text()
     shape = {"columns": [{"name": "level", "type": "number"}, {"name": "question", "type": "text"}, {"name": "shows", "type": "text"}]}
     v = tools.call("check_sutra", {"sutra": text, "tables": {"examples": shape}}, why="check even a help screen")
-    args: dict[str, Any] = {"sutra": text, "check_token": v.get("check_token", ""), "title": d.title, "tables": {"examples": {"rows": rows}}}
-    if sess.get("board"):
-        args["board"] = sess["board"]
-    pub = tools.call("publish_ui", args, why="publish the help screen; its 12 rows are written by me, so they go inline")
-    if not pub.get("published") and args.get("board"):
-        args.pop("board")
-        pub = tools.call("publish_ui", args, why="publish as a new board")
+    pub = publish_screen(tools, sess, text, v.get("check_token", ""), d.title, {"examples": {"rows": rows}},
+                         "publish the help screen; its 12 rows are written by me, so they go inline")
     if not pub.get("published"):
         return {"ok": False, "error": "could not publish the help screen", "trace": tools.trace}
     sess.update(board=pub["board"])

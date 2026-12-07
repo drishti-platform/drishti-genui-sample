@@ -20,20 +20,10 @@ activity:                # the agent-activity sidebar streams each step as it ha
   mock_step_delay_ms: 120   # the mock agent pauses this long before each tool call so the steps can be watched (0: none; env GENUI_APP_ACTIVITY_DELAY_MS)
 security:
   trusted_types: report  # Trusted Types for the page (Elements 3.7.0 has one policy, drishti-elements): enforce = refuse any other HTML sink; report = only report it (a securitypolicyviolation event); off
-stream:                  # the screen stream (Drishti Elements 3.7.0, G02): places reserved while the agent works, panels added as they are bound, errors in words
-  enabled: true          # false: the answer is painted at once, as before
-  max_panels: 200        # the contract's limits (STREAM_LIMITS of drishti-views-spec; a test compares them with the vendored library): never above
-  max_height: 4000       #   a reserved place's height in pixels
-  max_title: 200         #   characters of a place's title
-  max_message: 500       #   characters of an error message
-  heights:               # the height reserved for a panel of each kind, in pixels, so nothing below it moves when it arrives
-    default: 220
-    metric: 110
-    kv: 150
-    table: 340
-    grid: 360
-    chart: 300
-    prose: 120
+stream:                  # the screen stream (Drishti Elements 3.7.0 painter, Rachana 1.6.0 framed streaming): the screen is drawn panel by panel while the agent writes it
+  enabled: true          # false: the answer is painted at once, as before; the agent is not given begin_ui, add_panel and end_ui
+  max_panels: 60         # panels in one stream (Rachana's default; the painter allows 200: a test compares the limits with the vendored library): never above
+  max_message: 500       # characters of an error message
 ticks:                   # ticking data of the mock Data Protocol host (README: "Live data")
   enabled: true          # false: the live tables keep their opening rows and do not tick
   ticks_per_second: 5    # how often the generator steps (0.1 to 50); every step changes some rows of some tables

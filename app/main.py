@@ -442,7 +442,7 @@ async def board_events(board_id: str, request: Request) -> Response:
             while not SHUTDOWN.is_set() and not await request.is_disconnected():
                 try:
                     msg = await loop.run_in_executor(None, lambda: q.get(timeout=1))
-                    yield f"event: board\nid: {msg['version']}\ndata: {json.dumps(msg)}\n\n"
+                    yield f"event: {'stream' if msg.get('type') == 'stream' else 'board'}\nid: {msg['version']}\ndata: {json.dumps(msg)}\n\n"
                 except queue.Empty:
                     yield ": keep-alive\n\n"
         finally:

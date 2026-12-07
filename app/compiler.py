@@ -93,6 +93,11 @@ class SharedV8:
         with self._lock:
             return self._r.doc_lint(*a, **kw)
 
+    def stream(self, op: str, request: dict) -> dict:
+        """One call of an open framed stream (Rachana 1.6.0, STREAMING.md): the bundle's StreamAssembler, on the one isolate, under its lock."""
+        with self._lock:
+            return self._r.stream(op, request)
+
     def __getattr__(self, name: str) -> Any:
         return getattr(self._r, name)
 

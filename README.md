@@ -2,7 +2,7 @@
 # Drishti GenUI Sample
 
 A standalone, full-featured sample of **generative UI**: you ask a risk or banking question, a (mock) agent assembles a **Sutra** (a Rachana
-screen description) with five MCP tools, checks it, publishes it, and the page **paints a working dashboard**: charts, tables, drop-down
+screen description) with five MCP tools (and three that write the screen panel by panel), checks it, publishes it, and the page **paints a working dashboard**: charts, tables, drop-down
 filters, drills, a live monitor, written explanations. Everything is synthetic. No model, no network, no Drishti server: FastAPI, plain
 JavaScript, and the vendored Rachana and Drishti Elements libraries.
 
@@ -417,29 +417,41 @@ Like the Drishti screens, every answer has, beside **Answer** and **Agent trace*
 Three more questions use the `genomics` library, with synthetic data (`app/genomics.py`: invented gene symbols, plausible figures, no real person or study), each ending with the
 library's research-use note: a **cohort overview**, an **association study** (Manhattan plot and top hits) and **sequencing quality** (call-set metrics, coverage, read depth).
 
-## Streaming the answer (Elements 3.7.0, G02)
+## Streaming the answer (framed streaming: Rachana 1.6.0 with Elements 3.7.0)
 
-**Needs Elements 3.7.0 (tag pending).** While the agent works, the answer is drawn by the painter's own streaming ops (`STREAM_OPS` of `drishti-views-spec`):
+**Needs Elements 3.7.0 (tag pending) and the Rachana 1.6.0 bundle on V8** (`compiler.server: v8`, `pip install mini-racer`). The screen is drawn **panel by
+panel while the agent writes it**: the reader sees the head, the places of the panels that are coming, then each panel the moment it is whole. The agent
+writes the screen with three MCP tools of the Rachana tool pack (the same ones a real MCP server offers), which Rachana's `StreamAssembler` serves:
 
-| Step | Who | Op |
+| Step | The agent calls | The reader sees (the painter's `STREAM_OPS`) |
 |---|---|---|
-| The Sutra is being checked and its panels are known | the server (`app/stream.py`, from `check_sutra`, once per question) | `skeleton`: a place per panel, with the height of its kind (`config.yaml` `stream.heights`), so nothing below moves |
-| The board is bound and the view is ready | the page (`static/stream.js`) | `panel-add` for each panel of the ViewModel, in order |
-| All panels are drawn | the page | `done` (places nobody filled go, the busy mark clears), then the settled screen takes the stage's place |
-| The agent fails, or the request fails | the server, or the page | `error`: the words as text (`role="alert"`) in the place of the stream |
+| 1 | `begin_ui {head, plan, tables, title}`: the head is a Sutra **without `panels:`**, the plan the panels that are coming | `paint`: the title; `skeleton`: a place per planned panel, with the height of its kind (Core's), so nothing below moves |
+| 2 | `add_panel {board, panel}`, once per panel, exactly as it stands under `panels:` (or one `use:` of a fragment) | `panel-add` (or `panel-replace` for a panel sent again) with the datasets it reads, so a grid or a chart is drawn at once |
+| 3 | `end_ui {board}` | `done` (places nobody filled go, the busy mark clears); the whole Sutra is compiled once, the board published, and the settled screen takes the stage's place |
+| a refused frame | the call answers its **problems** (code, place, path, expected): the agent mends that panel and sends it again with the same id | nothing changes; after three refusals the panel's place says so in words and the stream goes on |
 
-The ops travel on the question's activity stream (`/api/ask/<id>/events`) as events of kind `screen`. **Limits** are the contract's: 200 panels, 500 ops per
-frame, a place up to 4,000 pixels, an error up to 500 characters; the server cuts words to them, and the page asks the library's own `streamProblems` before
-it sends an op to the painter and reports a refusal in words (`#problem`). `config.yaml` `stream` holds them (a test compares them with the vendored
-library); `stream.enabled: false` paints the answer at once, as before.
+Each step's `ops` travel from the server to the question's activity stream (`/api/ask/<id>/events`) as events of kind `screen`, **as the call happens**
+(`app/stream.py`, the kit's sink `framed.add_sink`); the page (`static/stream.js`) asks the library's own `streamProblems` before it sends an op to the
+painter and reports a refusal in words (`#problem`). This app **makes no op of its own** except the words of a failure (`error`); nothing is replayed from a
+finished view: before this change the page rebuilt `panel-add` ops from the settled ViewModel, which is gone.
+
+The **mock agent** writes real frames offline: after `check_sutra` passes, its Sutra is cut into the head, the plan (the panels with their fragments written
+out, so each has its id) and one frame per panel, and the calls show in the trace and the sidebar. The **live agent** is given the three tools in its system
+prompt and writes the same way; it ends when `end_ui` publishes (or `publish_ui` does). A table of this app's own Data Protocol host travels with its panel as
+the rows of the view as it opens (the kit's `framed.set_row_source`); the settled screen reads it again with the filters of its controls.
+
+**Limits** are Rachana's, inside the painter's: 60 panels (`config.yaml` `stream.max_panels`), a head of 32 KB, a panel of 16 KB, 64 KB in all, 30 s quiet,
+5 minutes in all, three sends of one panel. Error words are cut to 500 characters. `stream.enabled: false` removes the three tools and paints the answer at once.
+
+**When streaming is not possible** (the compiler is the browser check, or the vendored bundle is older than Rachana 1.6.0) the agent is not given the three
+tools and publishes the whole screen with `publish_ui` after the same check: the answer appears at once, as before this feature. A remote MCP server's stream
+would not reach this page, so the three tools are not offered in `mcp.mode: remote` either. (The bundle vendored today is Rachana 1.5.0: re-vendor from
+the Rachana 1.6.0 tag to switch streaming on; the tests use `tests/stream_engine.py`, a stand-in of the bundle's stream call that draws real panels from a real
+compile.)
 
 **Links intact, embedded in place.** A streamed panel is the painter's own frame: the stage takes the host hooks and the link resolver of the settled screen,
 so a link in a streamed panel goes where the settled screen's goes. The stage is part of the answer pane; no window opens. The settled `<rachana-view>` is laid
-out (not shown) while the stage draws, then replaces it.
-
-The sample's mock agent assembles a whole Sutra in one step, so the panels are bound together; a live agent that streams a Sutra (Rachana 1.6.0's streaming
-prefix rule) sends `panel-add` per panel the same way. **Grids and live tables** set no row model: Elements 3.7.0's default (columnar) applies, and Rachana
-1.6.0 will write the `rowModel` option from the panel key `rows:` (a test keeps the fragments from pinning one).
+out (not shown) while the stage draws, then replaces it. **Grids and live tables** set no row model: Elements 3.7.0's default (columnar) applies.
 
 **Trusted Types.** Elements 3.7.0 has one policy, `drishti-elements`, for every HTML sink. `config.yaml` `security.trusted_types` is `report` (default: the
 header `Content-Security-Policy-Report-Only: require-trusted-types-for 'script'; trusted-types drishti-elements`, violations are `securitypolicyviolation`

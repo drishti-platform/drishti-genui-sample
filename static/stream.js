@@ -1,8 +1,11 @@
 // Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved.
 //
-// The screen stream (Drishti Elements 3.7.0, G02): while the agent works, the answer is drawn by the painter's own streaming ops. `skeleton`
-// reserves the places of the panels that are coming (each with the height it will have, so nothing below moves), `panel-add` fills a place with
-// the panel the page has bound, `error` says in words what failed, `done` ends the stream. The ops are the contract's (STREAM_OPS, STREAM_LIMITS
+// The screen stream (Drishti Elements 3.7.0, G02; Rachana 1.6.0 framed streaming): while the agent writes the screen, it is drawn by the painter's own
+// streaming ops, one frame at a time. `skeleton` reserves the places of the panels that are coming (each with the height it will have, so nothing
+// below moves), `panel-add` / `panel-replace` fill a place with a panel (with the datasets it reads), `error` says in words what failed (`place` names
+// the panel), `done` ends the stream. The server relays the steps of Rachana's StreamAssembler (begin_ui, add_panel, end_ui) as they happen; the
+// page invents no op and replays nothing from a finished view. `paint` is the host's own action (STREAMING.md 4): the head of the screen, drawn
+// before any panel. The ops are the contract's (STREAM_OPS, STREAM_LIMITS
 // and streamProblems of drishti-views-spec, in the vendored pack); this file refuses an op the contract refuses, in words, before the painter
 // sees it. The painter draws every word as text. Nothing here writes HTML.
 //
@@ -60,6 +63,11 @@ export function createStage(host, report = () => {}) {
       if (state === 'done') return false;
       const good = [];
       for (const op of ops || []) {
+        if (op && op.op === 'paint') {                                       // the host action: the head's title and strip, before any panel
+          ensure((op.viewModel && op.viewModel.title && op.viewModel.title.id) || title);
+          if (state === 'idle') state = 'streaming';
+          continue;
+        }
         const bad = op && op.op === 'done' ? [] : problems(op);
         if (bad.length) { report(`The stream refused an op: ${bad.join('; ')}`); continue; }
         if (op.op === 'skeleton' || op.op === 'panel-add' || op.op === 'panel-replace') {
@@ -78,8 +86,6 @@ export function createStage(host, report = () => {}) {
     },
     /** The painter's options the settled screen uses (host hooks, links, live tables): streamed panels are drawn with them. */
     options(o) { if (view) view.options = Object.assign({ complete: true }, o || {}); },
-    /** The panels of a ViewModel, as `panel-add` ops in order (nothing is added twice). */
-    panelOps(vm) { return ((vm && vm.panels) || []).map((p) => ({ op: 'panel-add', panel: p })); },
     state: () => state,
     view: () => view,
     destroy() { if (view) view.remove(); view = handle = null; queue = []; state = 'idle'; count = 0; host.replaceChildren(); host.hidden = true; },

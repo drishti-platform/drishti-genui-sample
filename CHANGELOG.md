@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.2.1 (2026-12-07)
+## 1.2.1 (2026-12-08)
 
 - **Rachana 1.6.1** (tag `v1.6.1`, `7a9dd3d`) re-vendored over 1.6.0: the live-tables resume is correct for a restricted reader after deletes, and tombstones are bounded.
 - **Elements 3.8.0** (tag `v3.8.0`, `85e6231`) re-vendored over 3.7.0 into `vendor/drishti-elements/3.8.0/` (the 3.7.1 re-vendor of this same release is superseded: 3.8.0 carries its changes, so the release tree ships `tools/elements/manifest.py`, `elements/drishti_train.json` and `vendor/echarts/PATCHED.md`).

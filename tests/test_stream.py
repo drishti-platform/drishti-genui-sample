@@ -1,5 +1,5 @@
 # Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved.
-"""The screen stream (Elements 3.7.0 painter, Rachana 1.6.0 framed streaming), server side: the limits in config.yaml are the vendored library's own;
+"""The screen stream (Elements 3.7.1 painter, Rachana 1.6.0 framed streaming), server side: the limits in config.yaml are the vendored library's own;
 every op that reaches the screen passes the library's `streamProblems` (run in Node on the vendored spec); the mock agent writes the screen with
 begin_ui, add_panel and end_ui and each step's ops reach the question's activity stream as they happen (paint, skeleton, panel-add ..., done), before
 the board is published; with no compiler that can stream the same screen is published whole; a failure is an `error` op in words, cut to the contract's

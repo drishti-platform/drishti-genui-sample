@@ -1,6 +1,6 @@
 // Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved.
 //
-// The screen stream (Drishti Elements 3.7.0, G02; Rachana 1.6.0 framed streaming): while the agent writes the screen, it is drawn by the painter's own
+// The screen stream (Drishti Elements 3.7.1, G02; Rachana 1.6.0 framed streaming): while the agent writes the screen, it is drawn by the painter's own
 // streaming ops, one frame at a time. `skeleton` reserves the places of the panels that are coming (each with the height it will have, so nothing
 // below moves), `panel-add` / `panel-replace` fill a place with a panel (with the datasets it reads), `error` says in words what failed (`place` names
 // the panel), `done` ends the stream. The server relays the steps of Rachana's StreamAssembler (begin_ui, add_panel, end_ui) as they happen; the

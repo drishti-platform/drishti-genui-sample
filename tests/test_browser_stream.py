@@ -1,5 +1,5 @@
 # Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved.
-"""Browser tests (Playwright) of the screen stream (Elements 3.7.0, G02; Rachana 1.6.0 framed streaming): while a deliberately slow mock agent writes the
+"""Browser tests (Playwright) of the screen stream (Elements 3.7.1, G02; Rachana 1.6.0 framed streaming): while a deliberately slow mock agent writes the
 screen with begin_ui, add_panel and end_ui, the places of the panels are reserved (a skeleton, busy mark); then each panel is drawn in its place as
 its frame arrives (before the answer is done), `done` clears the busy mark and the settled screen takes the stage's place; a failed
 question says why in words (role alert) in the place of the stream; links of a streamed panel are the settled screen's; there are no console errors, no CSP

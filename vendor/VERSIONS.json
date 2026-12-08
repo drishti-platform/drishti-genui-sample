@@ -11,10 +11,10 @@
   },
   "elements": {
     "repository": "drishti-elements",
-    "version": "3.7.0",
-    "branch": "v3.7.0",
-    "commit": "0e64e00c3ac002c4bdd19584e815293e90b168e2",
-    "tag": "v3.7.0"
+    "version": "3.7.1",
+    "branch": "v3.7.1",
+    "commit": "eb7657b25d3ecfe5852d1ce4a82784cac92d17e3",
+    "tag": "v3.7.1"
   },
   "console_look": {
     "repository": "drishti (console)",

@@ -19,8 +19,8 @@ compiler:
 activity:                # the agent-activity sidebar streams each step as it happens
   mock_step_delay_ms: 120   # the mock agent pauses this long before each tool call so the steps can be watched (0: none; env GENUI_APP_ACTIVITY_DELAY_MS)
 security:
-  trusted_types: report  # Trusted Types for the page (Elements 3.7.1 has one policy, drishti-elements): enforce = refuse any other HTML sink; report = only report it (a securitypolicyviolation event); off
-stream:                  # the screen stream (Drishti Elements 3.7.1 painter, Rachana 1.6.0 framed streaming): the screen is drawn panel by panel while the agent writes it
+  trusted_types: report  # Trusted Types for the page (Elements 3.8.0 has one policy, drishti-elements): enforce = refuse any other HTML sink; report = only report it (a securitypolicyviolation event); off
+stream:                  # the screen stream (Drishti Elements 3.8.0 painter, Rachana 1.6.0 framed streaming): the screen is drawn panel by panel while the agent writes it
   enabled: true          # false: the answer is painted at once, as before; the agent is not given begin_ui, add_panel and end_ui
   max_panels: 60         # panels in one stream (Rachana's default; the painter allows 200: a test compares the limits with the vendored library): never above
   max_message: 500       # characters of an error message

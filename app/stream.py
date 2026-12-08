@@ -1,5 +1,5 @@
 # Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved.
-"""The screen stream (Drishti Elements 3.7.1 painter, Rachana 1.6.0 framed streaming): the ops the page's painter draws while the agent writes a screen.
+"""The screen stream (Drishti Elements 3.8.0 painter, Rachana 1.6.0 framed streaming): the ops the page's painter draws while the agent writes a screen.
 
 The agent writes the screen with three MCP tools (``begin_ui``, ``add_panel``, ``end_ui``); Rachana's StreamAssembler answers each call with a step whose
 ``problems`` go back to the agent and whose ``ops`` (``paint``, ``skeleton``, ``panel-add`` / ``panel-replace`` with the datasets they read, ``error`` with

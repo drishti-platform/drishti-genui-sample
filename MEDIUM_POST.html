@@ -25,30 +25,30 @@ a{color:#1a5fb4}
 <p class="note">Preview of MEDIUM_POST.md. Images are in medium/ (PNG for upload to Medium; SVG sources beside them).</p>
 <!-- Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved. -->
 <h1>Let the Agent Describe the Screen, Not Write It</h1>
-<h3>How Drishti GenUI turns a question into a live, governed dashboard, without running a single line of model-written code</h3>
+<h3>An experiment in generative UI for risk analytics: the model writes a description of the dashboard, never the code</h3>
 <p><img alt="From a question to a live screen" src="medium/01-architecture-flow.png" /></p>
-<p>Ask a risk analyst a question and you usually get a number. Ask them what they really wanted and you get a screen: their desks, the breaches first, the drill they always do, figures that keep moving while they look.</p>
-<p>Somebody has to build that screen. Today that somebody is a developer with a backlog, or a dashboard designer, or, increasingly, a language model that writes HTML.</p>
-<p>This post is about a fourth option we have been building and testing: the model does not write the screen. It writes a <strong>description</strong> of the screen, and the platform does the rest. I will show a real example, the architecture behind it, what is built and what is still on the way, and how it compares with other approaches I have read about.</p>
-<p>Everything here is drawn from the sample application's own code and documentation (<a href="https://github.com/drishti-platform/drishti-genui-sample">drishti-genui-sample</a>), as of release 1.2.0 (<a href="https://github.com/drishti-platform/drishti-genui-sample/releases/tag/v1.2.0">release page</a>). Where something is not built yet, I say so.</p>
+<p>Ask a risk analyst a question and you usually get a number. Ask what they really wanted and you get a screen: their desks, the breaches first, the drill they always do, figures that keep moving while they look.</p>
+<p>Somebody has to build that screen. Today that is a developer with a backlog, a dashboard designer, or, increasingly, a language model that writes HTML.</p>
+<p>This post is about a fourth option I have been experimenting with: the model does not write the screen. It writes a <strong>description</strong> of the screen, a checker validates it, and the platform draws it. I will show a real example, the architecture, what is built and what is not, and how it sits beside other approaches I have read about.</p>
+<p>Everything here comes from the code and documentation of a public sample, <a href="https://github.com/drishti-platform/drishti-genui-sample">drishti-genui-sample</a>, at release 1.2.1. <strong>All of its data is synthetic</strong>, a fictional bank with invented desks and trades, and its default agent is a deterministic mock, not a model. Where something is not built, I say so.</p>
 <hr />
-<h2>1. The problem: two bad ways to get a dashboard</h2>
-<p><strong>Dashboards are slow to build.</strong> Every new question is a change request. A fixed dashboard serves an average user; the person asking today is never quite average. By the time the screen exists, the question has moved on.</p>
-<p><strong>LLM-generated UIs are either toys or risks.</strong> Ask a model for a dashboard and it will happily produce HTML, CSS and JavaScript. That works well for a prototype. In a regulated setting it has three problems:</p>
+<h2>1. The problem: two unsatisfying ways to get a dashboard</h2>
+<p><strong>Dashboards are slow to build.</strong> Every new question becomes a change request. A fixed dashboard serves an average user, and the person asking today is never quite average. By the time the screen exists, the question has moved on.</p>
+<p><strong>Model-written UIs are either toys or risks.</strong> Ask a model for a dashboard and it will produce HTML, CSS and JavaScript. That is excellent for a prototype. Near permissioned risk data it raises three problems:</p>
 <ul>
 <li>The code runs in the user's browser, with the user's session, and nobody reviewed it before it ran.</li>
-<li>To draw a chart the model needs numbers, so rows pass through the model: cost, leakage, a prompt injected through a cell, and a figure the model may have quietly changed.</li>
-<li>Two runs of the same question give two different designs, two different number formats, two different accessibility stories.</li>
+<li>To draw a chart the model needs numbers, so rows pass through the model: cost, leakage, a prompt injected through a cell, and a figure the model may quietly have changed.</li>
+<li>Two runs of the same question give two designs, two number formats and two accessibility stories.</li>
 </ul>
 <blockquote>
 <p>The question is not whether a model can write a dashboard. It is whether anyone can trust the one it wrote, for this user, on this data, in the next five seconds.</p>
 </blockquote>
-<p>So the interesting design question became: <em>what is the smallest thing an agent can safely hand over?</em></p>
+<p>So the design question became: <em>what is the smallest thing an agent can safely hand over?</em></p>
 <hr />
-<h2>2. The idea: write a description, not code</h2>
-<p>Drishti's answer is the <strong>Sutra</strong>: a declarative document, in YAML, that describes a screen. It is part of Rachana, the grammar Drishti uses for every screen it ships, and it is what the agent writes.</p>
-<p>A Sutra does not contain script, HTML, CSS, event handlers or addresses. It contains <em>which reviewed fragments to use</em>, <em>which table fills each one</em>, <em>which controls the user gets</em>, and <em>how the page is laid out</em>. The fragments (a VaR-by-desk bar chart, a limit table, a live trade blotter) were written, documented and tested by people, in versioned libraries.</p>
-<p>Here is a real, complete Sutra from the sample app: a VaR-by-desk chart with a desk drop-down. I generated it with the app's own builder (<code>app/sutra.py</code>) and the library fragment <code>banking-risk/var-by-desk-bars</code>:</p>
+<h2>2. The idea: a description, not code</h2>
+<p>My answer is the <strong>Sutra</strong>: a declarative YAML document that describes a screen. It belongs to Rachana, the grammar used for every screen in the Drishti platform, and it is what the agent writes.</p>
+<p>A Sutra contains no script, HTML, CSS, event handlers or addresses. It says <em>which reviewed fragments to use</em>, <em>which table fills each one</em>, <em>which controls the user gets</em> and <em>how the page is laid out</em>. The fragments (a VaR-by-desk bar chart, a limit table, a live trade blotter) are written, documented and tested by people, in versioned libraries.</p>
+<p>Here is a complete Sutra from the sample: a VaR-by-desk chart with a desk drop-down, built with the app's own builder and the library fragment <code>banking-risk/var-by-desk-bars</code>.</p>
 <pre><code class="language-yaml">rachana: 1.4
 sutra: var-by-desk
 version: 1
@@ -70,41 +70,39 @@ panels:
 - use: banking-risk/var-by-desk-bars@1
   with: {rows: $.desks, title: VaR and ES by desk, span: 8}
 </code></pre>
-<p>Read it as a sentence: <em>show the <code>var_by_desk</code> table as the VaR-and-ES bar fragment, with a Desk drop-down that filters it.</em></p>
-<p>Three things to notice.</p>
+<p>Read it as a sentence: <em>show the <code>var_by_desk</code> table as the VaR-and-ES bar fragment, with a Desk drop-down that filters it.</em> Three things to notice.</p>
 <ol>
-<li><strong>There are no numbers in it.</strong> <code>data.desks</code> names a table. The page reads the rows itself.</li>
-<li><strong>The filter is declarative.</strong> The drop-down is a Sutra <em>control</em>; its value becomes a filter that is sent to the server, and the table is answered again. The page computes nothing.</li>
-<li><strong>The fragment is looked up, not invented.</strong> <code>use:</code> names a reviewed fragment at a pinned major version. Within a major version the same parameters and data give the same screen.</li>
+<li><strong>There are no numbers in it.</strong> <code>data.desks</code> names a table, and the page reads the rows itself.</li>
+<li><strong>The filter is declarative.</strong> The drop-down is a Sutra <em>control</em>. Its value is sent to the server as a filter and the table is answered again. The page computes nothing.</li>
+<li><strong>The fragment is looked up, not invented.</strong> <code>use:</code> names a reviewed fragment at a pinned major version.</li>
 </ol>
 <blockquote>
 <p>The model has a lot of freedom in <em>what to compose</em>. It has none in <em>what a composition can do</em>.</p>
 </blockquote>
-<p>That separation is the whole idea. The number of possible screens is unbounded. The number of things any screen can <em>do</em> is small and fixed, because it is set by the grammar and not by the model's good behaviour.</p>
+<p>That separation is the whole idea. The number of possible screens is unbounded. The number of things any screen can do is small and fixed, because the grammar sets it and not the model's good behaviour.</p>
 <hr />
-<h2>3. Architecture</h2>
+<h2>3. How a request flows</h2>
 <p><img alt="Request sequence" src="medium/02-request-sequence.png" /></p>
-<h3>3.1 The path of one request</h3>
 <ol>
 <li><strong>A person asks</strong> a question in words.</li>
-<li><strong>The agent</strong> (a live model, or in the sample a deterministic mock planner) calls MCP tools to learn what exists: <code>describe_data</code> for the tables, their columns, types and which columns are links; <code>search_fragments</code> and <code>get_fragment</code> for the catalogue.</li>
-<li><strong>The agent writes a Sutra</strong> composed from the fragments it found, mapped onto the columns it was told about.</li>
-<li><strong><code>check_sutra</code></strong> validates it. If there are problems, each comes back with a code, a position and the names that were <em>expected</em>, nearest first. The agent changes only the lines named. Attempts are bounded.</li>
-<li><strong><code>publish_ui</code></strong> takes the checked Sutra and the table <em>sources</em> (not rows) and makes a <strong>board</strong>. When streaming is on, the agent writes the screen in frames instead (<code>begin_ui</code>, <code>add_panel</code>, <code>end_ui</code>; section 4) and the last one makes the board.</li>
-<li><strong>The page</strong> compiles the same Sutra again, asks the Drishti server for the rows as the signed-in user, and <strong>Drishti Elements</strong> paints it.</li>
+<li><strong>The agent</strong> (a live model, or in the sample a deterministic mock planner) calls MCP tools to learn what exists. <code>describe_data</code> returns tables, columns, types and which columns are links; <code>search_fragments</code> and <code>get_fragment</code> search and read the fragment catalogue.</li>
+<li><strong>The agent writes a Sutra</strong> from the fragments it found, mapped onto the columns it was told about.</li>
+<li><strong><code>check_sutra</code></strong> validates it. Each problem comes back with a code, a position and the names that were expected, nearest first. The agent changes only the lines named, and attempts are bounded (<code>live.max_repairs</code>, three by default).</li>
+<li><strong><code>publish_ui</code></strong> takes the checked Sutra and the table <em>sources</em>, not rows, and makes a <strong>board</strong>. With streaming on, the agent writes the screen in frames instead (<code>begin_ui</code>, <code>add_panel</code>, <code>end_ui</code>; section 4).</li>
+<li><strong>The page</strong> compiles the same Sutra again, reads the rows through the Data Protocol, and the painter, Drishti Elements, draws it.</li>
 </ol>
-<p>The sample's trace tab shows every one of those calls, with its JSON-RPC request and result. Some first drafts carry a deliberate slip (a wrong column name) so you can watch a failed check and its repair.</p>
-<h3>3.2 The components, by name</h3>
+<p>So the sample serves five tools that build a screen, and three more that stream one. The agent activity sidebar and the Agent trace tab show every call with its JSON-RPC request and result. Some mock first drafts carry a deliberate slip, such as a wrong column name, so you can watch a failed check and its repair.</p>
+<h3>The parts</h3>
 <p><img alt="Components" src="medium/06-components.png" /></p>
-<p><strong>The GenUI app (<code>app/</code>).</strong> A FastAPI application with plain JavaScript on the page. <code>agent.py</code> and <code>planner.py</code> hold the agent loop: a tool-using model loop for the live agent, a deterministic planner for the mock. <code>llm.py</code> is one provider abstraction (Anthropic, OpenAI, and OpenAI-compatible servers such as Ollama or vLLM). <code>mcpclient.py</code> talks to the tools either in-process (<em>builtin</em>) or to a remote MCP server over streamable HTTP. <code>activity.py</code> publishes each agent step to the page as it happens. <code>stream.py</code> relays the screen-stream ops from the tool calls to the page (section 4). <code>static/host.js</code> gives the painter its hooks: roles, link resolution, form answers.</p>
-<p><strong>The MCP server and its Rachana tool pack.</strong> The tools are the Rachana GenUI kit's, served as plugins on the MCP server: <code>describe_data</code>, <code>search_fragments</code>, <code>get_fragment</code>, <code>check_sutra</code>, <code>publish_ui</code> and <code>describe_links</code>, and for streaming <code>begin_ui</code>, <code>add_panel</code> and <code>end_ui</code>. One MCP server, not a bespoke one per product. The sample ships a mock implementation of the five that build a screen, and of the three that stream it, so you can run the whole loop without any server; point <code>mcp.mode: remote</code> at a real one when you have it.</p>
-<p><strong>The Sutra and its validation.</strong> Two layers. First the kit's own rules (<code>RGK-…</code> codes) about the <em>deployment</em>: sizes, which tables were offered, which libraries are allowed, no addresses, no markup, no data rows written into the Sutra. Then the Rachana compiler (<code>RCH-…</code> codes) about the <em>language</em>: parameters, types, expressions, layout. The compiler is a JavaScript bundle; in the sample it runs on V8 on the server when <code>mini-racer</code> is installed, and <em>always</em> in the browser, which compiles again before painting. A compile verdict is cached under the SHA-256 of the Sutra text and the library contents; data is never cached.</p>
-<p><strong>The Drishti server.</strong> It owns the data and the rules. Its Data Protocol serves tables, queries (the filter travels as a syntax tree, never as text) and live changes. Roles, masks and pack switches are applied per caller. A link map says where each <em>kind</em> of record opens. Entity columns carry their kind from the data host, so no agent ever writes a link.</p>
-<p><strong>Drishti Elements.</strong> The views painter in the browser. It draws the compiled ViewModel, applies live patches as grid transactions (only changed cells repaint), and in 3.7.0 adds streaming ops and a single Trusted Types policy for every HTML sink.</p>
-<p><strong>The deployment.</strong> Everything is configuration. In <code>config.yaml</code> and environment variables: which agent (<code>agent: mock | live</code>), which model (<code>model.provider</code>), the MCP mode and URL, the Drishti Data Protocol URL, and the <em>name</em> of the environment variable that holds the token. A key written in the file is refused; keys and header values are scrubbed from every trace and error. The app, the MCP server and the Drishti server can run on one host or on three. The browser is the only place the page is drawn.</p>
-<h3>3.3 Two paths, kept apart</h3>
+<p><strong>The app</strong> is FastAPI with plain JavaScript on the page. <code>agent.py</code> and <code>planner.py</code> hold the agent loop, a model loop for the live agent and a deterministic planner for the mock. <code>llm.py</code> is one provider abstraction (Anthropic, OpenAI, and OpenAI-compatible servers such as Ollama or vLLM). <code>mcpclient.py</code> reaches tools in process or on a remote MCP server over HTTP.</p>
+<p><strong>The tools</strong> follow the Rachana GenUI kit. The sample ships mock implementations so the whole loop runs offline; <code>mcp.mode: remote</code> points it at a real MCP server instead. (Streaming is only offered with the built-in tools.)</p>
+<p><strong>Validation</strong> has two layers: the kit's rules (<code>RGK-…</code> codes) about the <em>deployment</em>, such as sizes, allowed libraries, no addresses and no data rows in a Sutra, then the Rachana compiler (<code>RCH-…</code> codes) about the <em>language</em>. The compiler is a JavaScript bundle. It runs on V8 on the server when <code>mini-racer</code> is installed, and <em>always</em> in the browser, which compiles again before painting. A verdict is cached under a SHA-256 of the Sutra and the library contents; data is never cached.</p>
+<p><strong>The data host.</strong> The sample hosts its own mock Data Protocol endpoint. Connected to a Drishti server with a personal API token, it reads real entities from there instead, acting as the token's owner with that owner's roles and masks.</p>
+<p><strong>Drishti Elements</strong> is the browser painter. It draws the compiled view, applies live patches as grid transactions, and takes streaming ops.</p>
+<p><strong>Configuration.</strong> Everything is in <code>config.yaml</code> and environment variables: the agent (<code>mock</code> or <code>live</code>), the model provider, MCP mode and URL, the Data Protocol URL, and the <em>name</em> of the variable that holds a token. A key written into the file is refused, and keys are scrubbed from traces and errors.</p>
+<h3>Two paths, kept apart</h3>
 <p><img alt="Control path and data path" src="medium/07-data-flow.png" /></p>
-<p>This is the part I would put on a slide for a risk or security reviewer.</p>
+<p>This is the part I would put on a slide for a security reviewer.</p>
 <table>
 <thead>
 <tr>
@@ -116,7 +114,7 @@ panels:
 <tbody>
 <tr>
 <td>Carries</td>
-<td>fragment docs, table <em>shapes</em> (names and types), the Sutra text, problems, a board id</td>
+<td>fragment docs, table <em>shapes</em>, the Sutra text, problems, a board id</td>
 <td>rows</td>
 </tr>
 <tr>
@@ -129,187 +127,114 @@ panels:
 <td>kilobytes</td>
 <td>as large as the table</td>
 </tr>
-<tr>
-<td>Governed by</td>
-<td>the kit's rules and the compiler</td>
-<td>the Drishti server's rights, masks and row rules for the viewer</td>
-</tr>
 </tbody>
 </table>
-<p>There is no arrow from the lake or the server to the agent. The Sutra holds table <em>names</em>; <code>publish_ui</code> is given sources, not rows. That absence is the design.</p>
-<h3>3.4 Why it is safe to run</h3>
+<p>There is no arrow from the data to the agent. The Sutra holds table <em>names</em>, and <code>publish_ui</code> is given sources, not rows. That absence is the design.</p>
+<h3>Why it is safe to run</h3>
 <p><img alt="Trust boundaries" src="medium/05-trust-boundaries.png" /></p>
 <ul>
-<li><strong>No generated code runs.</strong> The grammar has no place for script, HTML, CSS or handlers. The page is also served with a strict Content-Security-Policy (<code>script-src 'self'</code>, no inline script, no <code>eval</code>), and every string from the server is set as text.</li>
-<li><strong>The agent is an untrusted author.</strong> What it writes is checked by the kit, then again by the page. The page does not trust the kit either.</li>
-<li><strong>Masks and roles are the server's.</strong> Every call is the user's own call. A column you see masked has no value for the model, and cannot be used to filter or sort (<code>RCH-9161</code>). A table or fragment you may not use is absent, answered exactly as an unknown name.</li>
-<li><strong>Figures are not invented.</strong> A generated view shows figures the data already holds. Sums and averages over ratios, rates or balances are refused unless a data contract says they are additive (<code>RGK-114</code>).</li>
-<li><strong>Links are made from data, not written.</strong> A Sutra that contains <code>link(...)</code>, a link kind or an address built from a column is refused (<code>RGK-135</code>).</li>
-<li><strong>Trusted Types.</strong> The page runs under Trusted Types: <code>security.trusted_types</code> is <code>report</code> (the default), <code>enforce</code> or <code>off</code>. Elements has one policy, <code>drishti-elements</code>, for every HTML sink, and the vendored ECharts is patched so its hover tooltips create no raw HTML.</li>
-<li><strong>Bounded and audited.</strong> In the Drishti-hosted door ("Ask"): at most 8 model turns and 3 checks per question, 400 characters per question, 50 live boards per user, boards that expire after 24 hours unless kept. Each board step is an audit event that carries the user, the board and the hashes, never the question text, the model's words or a row.</li>
+<li><strong>No generated code runs.</strong> The grammar has no place for script, HTML, CSS or handlers. The app also sends a Content-Security-Policy with <code>script-src 'self'</code>.</li>
+<li><strong>The agent is an untrusted author.</strong> The kit checks what it writes and the page checks it again. The page does not trust the kit either.</li>
+<li><strong>Links are made from data, not written.</strong> A Sutra containing <code>link(...)</code>, a link kind or an address built from a column is refused (<code>RGK-135</code>). The data host declares which columns hold ids of which kind, and the compiler turns those cells into links.</li>
+<li><strong>Trusted Types.</strong> Elements 3.8.0 has one policy, <code>drishti-elements</code>, for every HTML sink. <code>security.trusted_types</code> is <code>report</code> by default, or <code>enforce</code>, or <code>off</code>, and the browser tests fail on a violation.</li>
+<li><strong>Roles are the host's.</strong> A Sutra's row actions say <code>requires: limits.act</code>; the page asks the host. In the sample the demo <code>viewer</code> reads every screen but cannot act.</li>
 </ul>
-<p>None of these depends on the model behaving. That is the point.</p>
+<p>What the sample does <em>not</em> show is a full rights model, with masks and row rules applied to every query. That belongs to the Drishti server, and the sample only passes a token to it.</p>
 <p><img alt="From a Sutra to a screen" src="medium/04-sutra-to-screen.png" /></p>
 <hr />
 <h2>4. Streaming: skeleton, panels, done</h2>
-<p>Waiting for a whole dashboard before seeing anything is a poor experience. So the answer is drawn <em>while the agent works</em>.</p>
-<p>Released in GenUI sample 1.2.0, on Elements 3.7.0 and Rachana 1.6.0.</p>
+<p>Waiting for a whole dashboard before seeing anything is a poor experience, so the screen is drawn <em>while the agent works</em>.</p>
 <p><img alt="Streaming lifecycle" src="medium/03-streaming-lifecycle.png" /></p>
-<p>The agent writes the screen in frames: <code>begin_ui</code> with the head of the Sutra (everything but the panels) and a plan of the panels to come, then <code>add_panel</code> once per panel, then <code>end_ui</code>. The painter has four stream ops, and the server relays each one as its call happens:</p>
+<p>The agent writes the screen in frames. <code>begin_ui</code> carries the head of the Sutra (everything but the panels) and a plan of the panels to come. <code>add_panel</code> follows once per panel, then <code>end_ui</code>. The server relays each step to the page as it happens:</p>
 <table>
 <thead>
 <tr>
 <th>Step</th>
 <th>What sends it</th>
-<th>What it does</th>
+<th>What the reader sees</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>skeleton</code></td>
 <td><code>begin_ui</code>, once the head passes the check</td>
-<td>reserves a place per planned panel at the height of its kind, so nothing below moves</td>
+<td>a place per planned panel, at the height of its kind, so nothing below moves</td>
 </tr>
 <tr>
 <td><code>panel-add</code></td>
 <td><code>add_panel</code>, once per panel</td>
-<td>draws the panel with the rows it reads, in order (<code>panel-replace</code> if a panel is sent again)</td>
+<td>the panel drawn with its rows (<code>panel-replace</code> if one is sent again)</td>
 </tr>
 <tr>
 <td><code>done</code></td>
 <td><code>end_ui</code></td>
-<td>removes places nobody filled and clears the busy mark; the settled screen takes the stage</td>
+<td>empty places go, and the settled screen takes the stage</td>
 </tr>
 <tr>
 <td><code>error</code></td>
 <td>a refused frame or a failure</td>
-<td>shows the reason in words (<code>role="alert"</code>) in place of the stream</td>
+<td>the reason in words, in place of the stream</td>
 </tr>
 </tbody>
 </table>
-<p>The ops travel on the question's activity stream (Server-Sent Events) as events of kind <code>screen</code>. The page asks the library's own <code>streamProblems</code> before it hands an op to the painter and reports a refusal in words.</p>
-<p><strong>Each frame is checked before anything is painted.</strong> The frame goes through the same rules as a whole screen. An unsafe link or table is refused in the frame where it appears, not at the end; the problems go back to the agent, which mends that panel and sends it again (three tries). Rachana's conformance run splits every example into frames in seven ways and checks that the streamed screen equals the whole one: 195 of 208 are equal, 13 are counted as not streamable as written, and none differ. The end of a stream says whether it matched, and the sample simply paints the settled view in place of the stream.</p>
-<p><strong>Limits</strong> are Rachana's, inside the painter's: 60 panels in a stream (the painter allows 200), a head of 32 KB, a panel of 16 KB, 64 KB in all, 30 seconds of quiet, 5 minutes in all, error words cut to 500 characters.</p>
-<p><strong>What it needs.</strong> The compiler must run on the server (V8 through <code>mini-racer</code>). With only the browser check, or against a remote MCP server, the agent is not given the three tools and the whole screen is published at once. If you turn streaming off (<code>stream.enabled: false</code>), the answer is painted at once, as before.</p>
+<p><strong>Each frame is checked before it is painted.</strong> An unsafe link or table is refused in the frame where it appears, not at the end. The problems go back to the agent, which mends that panel and sends it again, up to three times.</p>
+<p><strong>Limits</strong> are set by the Rachana library: 60 panels in a stream, a head of 32 KB, a panel of 16 KB, 64 KB in all, 30 seconds of quiet, 5 minutes in all.</p>
+<p><strong>What it needs.</strong> The compiler must run on the server (V8). With only the browser check, or against a remote MCP server, the agent is not given the three tools and the whole screen is published at once. <code>stream.enabled: false</code> does the same. The tests use a Node stand-in for the bundle's stream call, so I would call this proven by the sample's tests, not yet by long use.</p>
 <hr />
-<h2>5. Live data, links, drill-through, embed in place</h2>
-<p><strong>Live data.</strong> A Sutra names a live table with <code>live: true</code> and a <code>key</code>. The runtime follows the table by key and applies each patch as one grid transaction: only changed cells repaint, flashing green or red. In the sample, a seeded generator ticks trade blotters, FX and rates prices, P&amp;L by desk, limit alerts and an order book. Tables are bounded by windows, so memory does not grow, and with no reader on a ticking table the ticker generates nothing. A hidden tab closes its stream and costs the server nothing. A ten-minute test checks that the heap stops growing and that the patches, applied by key, reproduce the table.</p>
-<p><strong>Links intact.</strong> A trade id, a counterparty, a desk, a limit, a gene: on a generated screen each is a link, and nobody writes it. The data host declares which columns hold ids of which <em>kind</em>; the compiler turns every such cell into a link; one setting says where a kind opens. In the sample a record opens its own detail page. Connected to Drishti with a personal API token (read scope), it opens Drishti's page. A per-kind override is also possible, for example sending trades to a trading system.</p>
-<p><strong>Drill-through.</strong> A click on a bar sets a control and the other panels re-answer (cross-filtering). Tabs, row actions with a <code>requires:</code> permission, a firm-desk-book hierarchy: all are Sutra constructs, so an agent can compose them without a line of code.</p>
-<p><strong>Live feeds from tools.</strong> An MCP streaming tool can feed a live table (<code>mcp.streams</code>, off by default). The app holds the upstream subscription, with its own credential and never the browser's: one subscription per table, shared by every reader and closed shortly after the last one leaves. The page reads the table like any other live table. <code>GET /api/streams</code> says whether each feed is live, waiting, stale or off, and a feed that fails never stops the app. It is not tick-grade: a feed suits ones to tens of changes a second, a fraction of a second late.</p>
-<p><strong>Embedded in place.</strong> The answer appears <em>in the page you are on</em>. A streamed panel is the painter's own frame and takes the same host hooks and link resolver as the settled screen, so a link in a streaming panel goes exactly where the final link goes. No new window opens, which also means the host application's navigation and permissions stay in charge. In Drishti's console, the view opens in place of the page you were on and Back returns to it, under a banner that says <em>Generated; not reviewed</em>.</p>
-<p>A generated view is a <strong>board</strong>: private to its author, expiring after 24 hours unless kept. To share a layout with others it must be saved as a Sutra and approved by a second person.</p>
+<h2>5. Live data, links and drill-through</h2>
+<p><strong>Live data.</strong> A Sutra names a live table with <code>live: true</code> and a key. The page follows it by key and applies each patch as one grid transaction, so only changed cells repaint. In the sample a seeded generator ticks a trade blotter, FX and rates prices, P&amp;L by desk, limit alerts and an order book. Tables are bounded by windows. With no reader the ticker generates nothing, and a hidden tab closes its stream. A ten-minute test checks that the heap stops growing and that the patches, applied by key, reproduce the table.</p>
+<p><strong>Live feeds from tools.</strong> An MCP streaming tool can feed a live table (<code>mcp.streams</code>, off by default). The app holds one upstream subscription per table, shared by readers, and a chip says whether the feed is live, waiting, stale or off. In the sample the feeds are offline mock tools; the remote mode is for a server that offers such tools. A feed suits changes of ones to tens a second, not tick-grade data.</p>
+<p><strong>Links intact.</strong> A trade id, a counterparty, a desk, a limit: on a generated screen each is a link and nobody writes it. One setting says where a kind opens. By default a record opens the sample's own detail page. Connected to Drishti, it opens Drishti's page, and a per-kind override can send, say, trades to a trading system. If Drishti is configured but refuses the token or does not answer, a banner says so and the sample data is used. It is never silent.</p>
+<p><strong>Drill-through.</strong> A click on a bar sets a control and the other panels re-answer. Tabs, row actions and a firm-desk-book hierarchy are Sutra constructs too, so an agent composes them without code.</p>
+<p><strong>Embedded in place.</strong> The answer appears in the page you are on. A streamed panel takes the same host hooks and link resolver as the settled screen, so a link in a streaming panel goes where the final one goes. No new window opens, so the host application's navigation and permissions stay in charge.</p>
 <hr />
-<h2>6. What it takes to adopt</h2>
-<p>I would rather be plain about this than selling it.</p>
+<h2>6. Try it yourself</h2>
+<p>The sample needs Python 3.10 or later, no model, no network and no Drishti server. Libraries are vendored, so there is no build step.</p>
+<pre><code class="language-bash">git clone https://github.com/drishti-platform/drishti-genui-sample
+cd drishti-genui-sample
+pip install -r requirements.txt    # into the Python of your choice
+python run.py                      # http://127.0.0.1:8765/
+</code></pre>
+<p>Sign in with the demo credential in the README (it exists only so the sample runs at once; change it before anyone else can reach the app), then click through the ladder of examples: one number, a table, a chart, filters, cross-filtering, tabs and actions, a live monitor, an explain page. Open the Agent trace and Sutra tabs to see what the agent did.</p>
+<p>From there the repository's guides cover three steps, each optional:</p>
 <ol>
-<li><strong>Try the sample first.</strong> Python 3.10+, <code>pip install -r requirements.txt</code> into the Python you choose, then <code>python run.py</code> (<code>py -3.13 run.py</code> on Windows). It needs no model, no network and no Drishti server. Libraries are vendored, with no CDN and no build step. The repository also carries a deployment guide, a QA guide and an IDE guide (PyCharm, IntelliJ IDEA, VS Code). Sign in with the demo credential, click through the example ladder (one number, a table, a chart, filters, cross-filtering, a live monitor, an explain page).</li>
-<li><strong>Add a real model.</strong> Set <code>agent: live</code>, choose a provider, and name the environment variable that holds the key. Small models write weaker Sutras; the check-and-repair loop is what makes them usable, bounded by <code>live.max_repairs</code>.</li>
-<li><strong>Add a real MCP server.</strong> <code>mcp.mode: remote</code> with the URL, an <code>allowed_tools</code> list, and <code>data_origins</code> for the hosts your tables come from.</li>
-<li><strong>Connect to your data.</strong> In Drishti, make a personal API token with the <code>read</code> scope, give it to the app as an environment variable, and set the Data Protocol URL. If Drishti is configured but refuses the token or does not answer, the page says so with a banner and falls back to the sample data. It is never silent.</li>
-<li><strong>Write your own fragments.</strong> The value is in the <em>library</em>, not the agent. A fragment carries a <code>doc</code> block (what it shows, when to use it and when not, the data contract, parameters) that the agent searches. Fragment quality is the most important adoption cost, and it is human work that gets reviewed once and reused many times.</li>
-<li><strong>Decide who may ask.</strong> In Drishti, GenUI is off by default and absent when off. Turning on "Ask" needs two switches, a chat model with tool calls, and an AI policy with roles and a daily cost cap.</li>
+<li><strong>A real model.</strong> Set <code>agent: live</code>, choose a provider and name the environment variable that holds the key. Small models write weaker Sutras; the check-and-repair loop is what makes them usable.</li>
+<li><strong>A real MCP server.</strong> <code>mcp.mode: remote</code> with a URL, an <code>allowed_tools</code> list and <code>data_origins</code>.</li>
+<li><strong>Your own fragments.</strong> The catalogue has 239 fragments in eleven libraries, a few of them synthetic genomics displays for research use only. The value is in the <em>library</em>, not the agent. A fragment carries a <code>doc</code> block that the agent searches: what it shows, when to use it and when not, the data contract. Writing those well is the real adoption cost, and it is human work reviewed once and reused many times.</li>
 </ol>
-<p><strong>Honest caveats.</strong> The sample's data is synthetic and its default agent is a mock. The sample is not a Drishti deployment; the Drishti pieces are optional and are exercised through a token. Quality depends on the fragment library and on the model. The mock agent needs the builtin tools.</p>
 <hr />
 <h2>7. Related work: where this sits</h2>
-<p>This is a young field and I do not claim a survey. These are the neighbours I know best, and I have tried to be fair to each. Where I am not certain of a specific publication I describe the category instead of citing it.</p>
-<p><strong>Free-form generated HTML and React.</strong> Tools such as Vercel's v0 and the generative-UI features of common AI SDKs have a model write markup or components, often streamed into a preview. This is fast and flexible; it is excellent for prototyping and for UI that a developer will read, edit and ship. The trade-off is review: the output is code, so it needs the same scrutiny as any code before it touches real data and real users.</p>
-<p><strong>Declarative visualisation grammars.</strong> Wilkinson's <em>The Grammar of Graphics</em> (1999) and Vega-Lite (Satyanarayan, Moritz, Wongsuphasawat, Heer, 2017) are the clearest precedent for the approach: describe the chart, let a renderer draw it, and the description is checkable. Vega-Lite is a strong target for LLMs for exactly that reason. A Sutra is in the same family but wider in scope: not one chart but a <em>page</em>, with controls, filters, links, row actions, live tables and permission checks.</p>
-<p><strong>Declarative UI specs and forms.</strong> JSON-Schema-driven forms (for example react-jsonschema-form) and Microsoft's Adaptive Cards describe UI as data that a host application renders in its own style. Adaptive Cards in particular were designed for safe, portable snippets inside host applications. They are card-sized and action-oriented rather than analytical dashboards over governed tables.</p>
-<p><strong>Server-driven UI.</strong> Mobile teams have long sent screen descriptions from the server (Airbnb Engineering has written about its system) so that layouts change without an app release. The mechanism is close to this one. The difference is the author: here the author is a model, so the checker, the bounded repair loop and the audit trail carry far more weight.</p>
-<p><strong>Low-code and BI builders.</strong> Power BI, Tableau, Apache Superset and their relatives let people compose dashboards by hand, with real governance over data sources. They are mature and well governed, and a GenUI agent does not replace them; it addresses the long tail of one-off questions that nobody will queue a dashboard for. The designer in this world is a person with a canvas; here the designer is an agent with a catalogue.</p>
-<p><strong>Research on natural language to visualisation.</strong> There is a substantial literature, and I cite only what I am sure of:</p>
-<ul>
-<li><em>DataTone: Managing Ambiguity in Natural Language Interfaces for Data Visualization</em> (Gao, Dontcheva, Adar, Liu, Karahalios, UIST 2015) is an early interface that asks the user to resolve ambiguity.</li>
-<li><em>Synthesizing Natural Language to Visualization (NL2VIS) Benchmarks from NL2SQL Benchmarks</em> (Luo et al., SIGMOD 2021) built benchmarks for translating questions into charts.</li>
-<li><em>Data Formulator: AI-powered Concept-driven Visualization Authoring</em> (Wang, Thompson, Lee, IEEE TVCG 2023) combines AI with direct manipulation to author charts from data.</li>
-<li><em>Chat2VIS: Generating Data Visualizations via Natural Language Using ChatGPT, Codex and GPT-3 Large Language Models</em> (Maddigan and Susnjak, IEEE Access 2023) generates plotting code from a prompt.</li>
-<li><em>LIDA: A Tool for Automatic Generation of Grammar-Agnostic Visualizations and Infographics using Large Language Models</em> (Dibia, ACL 2023 system demonstrations, Microsoft Research) summarises data, proposes goals and generates visualisations.</li>
-</ul>
-<p>Most of this work targets the single chart, and many systems produce plotting <em>code</em> that is executed in a sandbox. The questions they answer are largely about chart correctness and ambiguity in the question.</p>
-<p><strong>Tool protocols.</strong> Anthropic's Model Context Protocol (introduced in 2024) is how the agent reaches its tools here. Several newer proposals describe declarative UI payloads for agents; I will not name them without having checked them closely, but they point in the same direction.</p>
-<h3>What is different here</h3>
-<table>
-<thead>
-<tr>
-<th>Question</th>
-<th>Typical LLM-to-UI approach</th>
-<th>Drishti GenUI</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>What does the model output?</td>
-<td>markup, components or plotting code</td>
-<td>a declarative, schema-checked Sutra</td>
-</tr>
-<tr>
-<td>What is the unit?</td>
-<td>a chart or a component</td>
-<td>a page: controls, filters, links, row actions, live tables</td>
-</tr>
-<tr>
-<td>Where do the figures come from?</td>
-<td>the model, or code it wrote</td>
-<td>the server, per filter, per user</td>
-</tr>
-<tr>
-<td>Who enforces access?</td>
-<td>the application around it</td>
-<td>the Drishti server: roles, masks, row rules, pack switches</td>
-</tr>
-<tr>
-<td>What does the model see?</td>
-<td>often sample rows</td>
-<td>names, types, documentation; never rows</td>
-</tr>
-<tr>
-<td>Links and drill-through</td>
-<td>written by the model</td>
-<td>made from the data's declared kinds</td>
-</tr>
-<tr>
-<td>Streaming</td>
-<td>the model's tokens</td>
-<td>skeleton, panels, done, with a place reserved per panel (Elements 3.7.0)</td>
-</tr>
-<tr>
-<td>Where does it appear?</td>
-<td>a preview or new window</td>
-<td>in place, in the host page</td>
-</tr>
-</tbody>
-</table>
-<p>I want to be careful about what that table claims. It describes <em>design choices</em>, not a benchmark. I have not measured Drishti GenUI against the systems above, and the references describe research prototypes with different goals. What I am confident about is that the combination (declarative, validated, over governed live data, with access enforced server-side) is a deliberate trade: less freedom for the model in exchange for something a risk function can reason about.</p>
+<p>This is a young field and I do not claim a survey. These are the neighbours I know best.</p>
+<p><strong>Free-form generated HTML and React.</strong> Tools such as Vercel's v0 and the generative-UI features of common AI SDKs have a model write markup or components, often streamed into a preview. That is fast and flexible, and excellent when a developer will read and ship the result. The trade-off is review: the output is code and needs the scrutiny code needs.</p>
+<p><strong>Declarative visualisation grammars.</strong> Wilkinson's <em>The Grammar of Graphics</em> and Vega-Lite (Satyanarayan et al., 2017) are the clearest precedent: describe the chart, let a renderer draw it, and the description can be checked. A Sutra is in the same family but covers a <em>page</em>, with controls, filters, links, row actions and live tables.</p>
+<p><strong>Declarative UI specs.</strong> JSON-Schema-driven forms and Microsoft's Adaptive Cards describe UI as data that a host renders in its own style. They are card-sized and action-oriented rather than analytical dashboards.</p>
+<p><strong>Server-driven UI.</strong> Mobile teams have long sent screen descriptions from the server so layouts change without an app release. The mechanism is close. The difference is the author: here it is a model, so the checker and the bounded repair loop carry far more weight.</p>
+<p><strong>BI builders.</strong> Power BI, Tableau and Apache Superset are mature and well governed. An agent does not replace them. It addresses the long tail of one-off questions nobody will queue a dashboard for.</p>
+<p><strong>Natural language to visualisation research.</strong> DataTone (Gao et al., UIST 2015) asks the user to resolve ambiguity. Data Formulator (Wang, Thompson, Lee, 2023) mixes AI with direct manipulation. Chat2VIS (Maddigan and Susnjak, 2023) and LIDA (Dibia, ACL 2023 demos) generate plotting code from a prompt. Most of this work targets the single chart, and many systems execute generated code in a sandbox.</p>
+<p><strong>Tool protocols.</strong> Anthropic's Model Context Protocol is how the agent reaches its tools here.</p>
+<p>I have not benchmarked this approach against any of these, and the research systems have different goals. What I can say is that the combination of a declarative, validated description, rows that never pass through the model, and access decided by the data host is a deliberate trade: less freedom for the model, in return for something a risk function can reason about.</p>
 <hr />
-<h2>8. What is next</h2>
-<p>Marked clearly, because none of it should be read as shipped:</p>
+<h2>8. What is not built</h2>
 <ul>
-<li><strong>Serving the same streamed frames from the Drishti server itself.</strong> Today the sample hosts its streams; the Drishti backend refuses the three framed tools in words.</li>
-<li><strong>An activity-list component</strong> in Elements. The sample's agent sidebar is plain DOM today; an <code>activity-list</code> is on the Elements wish list.</li>
-<li><strong>A sign-in flow for outside agents</strong> that replaces the fixed personal token (one token is one person today).</li>
-<li><strong>More fragments and domains.</strong> The sample's catalogue has 239 fragments in eleven libraries, including a few synthetic genomics ones that are for research display only. The real work is growing reviewed libraries.</li>
+<li><strong>Streamed frames from the Drishti server itself.</strong> Today the sample hosts its streams; the Drishti backend does not serve the three framed tools.</li>
+<li><strong>Outside agents with their own sign-in.</strong> One personal token is one person today.</li>
+<li><strong>Measurement.</strong> I have no benchmark of answer quality across models or of how often a first draft passes the check. The sample is a way to look at the mechanism, not evidence about a model.</li>
 </ul>
 <hr />
 <h2>Closing thought</h2>
-<p>The most useful thing I learned is that the hard part is not the model. It is deciding what the model is <em>allowed to hand you</em>. Hand it a blank file and you inherit every security question of software. Hand it a vocabulary, a checker and a catalogue, and the questions become ones you already know how to ask: is the fragment right, is the data right, is the person allowed.</p>
-<p>If you try the sample, or have thought about this problem differently, I would like to hear how.</p>
+<p>The most useful thing I learned is that the hard part is not the model. It is deciding what the model is <em>allowed to hand you</em>. Hand it a blank file and you inherit every security question of software. Hand it a vocabulary, a checker and a catalogue, and the questions become familiar ones: is the fragment right, is the data right, is the person allowed.</p>
+<p><strong>A question for you:</strong> if you run analytics over permissioned data, where would you draw the line on what an agent may produce? Is a reviewed vocabulary too restrictive in practice, and what would you want in it first?</p>
 <hr />
 <h2>References</h2>
 <ol>
-<li><strong>drishti-genui-sample</strong>, Drishti Platform. README, CHANGELOG and guides in the repository: https://github.com/drishti-platform/drishti-genui-sample</li>
-<li><strong>GenUI on Rachana and Drishti: the architecture</strong>, and the <strong>GenUI guide</strong>, Drishti documentation (the Rachana and Drishti repositories).</li>
-<li>Wilkinson, L. <em>The Grammar of Graphics.</em> Springer, 1999 (2nd ed. 2005).</li>
-<li>Satyanarayan, A., Moritz, D., Wongsuphasawat, K., Heer, J. <strong>Vega-Lite: A Grammar of Interactive Graphics.</strong> IEEE TVCG (InfoVis), 2017. https://vega.github.io/vega-lite/</li>
+<li><strong>drishti-genui-sample</strong>, README, CHANGELOG and guides: https://github.com/drishti-platform/drishti-genui-sample</li>
+<li>Wilkinson, L. <em>The Grammar of Graphics.</em> Springer, 1999.</li>
+<li>Satyanarayan, A., Moritz, D., Wongsuphasawat, K., Heer, J. <strong>Vega-Lite: A Grammar of Interactive Graphics.</strong> IEEE TVCG, 2017.</li>
 <li>Gao, T., Dontcheva, M., Adar, E., Liu, Z., Karahalios, K. <strong>DataTone: Managing Ambiguity in Natural Language Interfaces for Data Visualization.</strong> ACM UIST, 2015.</li>
-<li>Luo, Y., et al. <strong>Synthesizing Natural Language to Visualization (NL2VIS) Benchmarks from NL2SQL Benchmarks.</strong> ACM SIGMOD, 2021.</li>
 <li>Wang, C., Thompson, J., Lee, B. <strong>Data Formulator: AI-powered Concept-driven Visualization Authoring.</strong> IEEE TVCG, 2023.</li>
 <li>Maddigan, P., Susnjak, T. <strong>Chat2VIS: Generating Data Visualizations via Natural Language Using ChatGPT, Codex and GPT-3 Large Language Models.</strong> IEEE Access, 2023.</li>
 <li>Dibia, V. <strong>LIDA: A Tool for Automatic Generation of Grammar-Agnostic Visualizations and Infographics using Large Language Models.</strong> ACL 2023 (System Demonstrations).</li>
 <li><strong>Adaptive Cards</strong>, Microsoft. https://adaptivecards.io</li>
 <li><strong>Model Context Protocol</strong>, Anthropic. https://modelcontextprotocol.io</li>
-<li>Product documentation for v0 (Vercel), Power BI, Tableau and Apache Superset, and Airbnb Engineering's writing on its server-driven UI system: cited by name as categories; check each vendor's current documentation.</li>
 </ol>
-<p><em>Reference details are given from memory of the published works; please verify titles, years and author lists before quoting them.</em></p>
-</main></body></html>
+<p><em>Reference details are given from memory of the published works; please verify titles, years and author lists before quoting them.</em></p></main></body></html>

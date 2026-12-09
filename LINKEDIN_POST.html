@@ -1,0 +1,32 @@
+<!doctype html>
+<!-- Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved. -->
+<html lang="en"><head><meta charset="utf-8"><title>Drishti GenUI: LinkedIn post</title><style>
+body{margin:0;background:#fff;color:#242424;font:21px/1.58 Georgia,'Times New Roman',serif}
+main{max-width:740px;margin:0 auto;padding:40px 20px 120px}
+h1{font:700 42px/1.15 Helvetica,Arial,sans-serif;margin:.4em 0 .3em;letter-spacing:-.5px}
+h2{font:700 30px/1.25 Helvetica,Arial,sans-serif;margin:1.8em 0 .5em}
+h3{font:400 22px/1.4 Helvetica,Arial,sans-serif;color:#6b6b6b;margin:.4em 0 1.2em}
+h3+p{margin-top:1em}
+p,li{margin:0 0 1em}
+img{max-width:100%;height:auto;display:block;margin:1.6em auto;border:1px solid #eee;border-radius:6px}
+blockquote{margin:1.6em 0;padding:0 0 0 22px;border-left:3px solid #242424;font-size:26px;line-height:1.4;font-style:italic}
+blockquote p{margin:0}
+pre{background:#f6f6f4;padding:16px;overflow:auto;border-radius:6px;font-size:14px;line-height:1.5}
+code{font-family:Menlo,Consolas,monospace;font-size:.82em;background:#f2f2f0;padding:1px 4px;border-radius:3px}
+pre code{background:none;padding:0;font-size:inherit}
+table{border-collapse:collapse;width:100%;font:15px/1.45 Helvetica,Arial,sans-serif;margin:1.4em 0}
+th,td{border:1px solid #ddd;padding:8px 10px;text-align:left;vertical-align:top}th{background:#f6f6f4}
+hr{border:0;border-top:1px solid #ddd;margin:2.4em 0}
+a{color:#1a5fb4}
+.li{background:#f3f6fb;border:1px solid #cfdcf0;border-radius:8px;padding:8px 24px;font:17px/1.55 Helvetica,Arial,sans-serif;margin-top:20px}
+.note{font:14px Helvetica,Arial,sans-serif;color:#777}
+@media print{body{font-size:15px}main{max-width:none;padding:0}img,pre,table,blockquote{break-inside:avoid}h1,h2,h3{break-after:avoid}h2{margin-top:1.2em}}@page{size:A4;margin:16mm}</style><style>body{font-size:18px}.tags{color:#0a66c2;font-family:Helvetica,Arial,sans-serif}</style></head><body><main><!-- Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved. -->
+<h1>LinkedIn post (draft)</h1>
+<p>A model can write a dashboard in seconds. Whether anyone can trust it, over permissioned risk data, is another matter.</p>
+<p>In risk technology the request is rarely "give me a number". It is "give me the screen": my desks, the breaches first, figures that keep moving. Dashboards take a backlog to build, and model-written HTML puts unreviewed code next to sensitive data.</p>
+<p>So I have been experimenting with a smaller hand-over. The agent writes a description of the screen, not code. A checker validates it and sends back errors the agent can repair. The data host stays in charge of roles, and rows never pass through the model. The browser then draws the live screen, with links intact, and in the latest release paints it panel by panel while the agent is still writing.</p>
+<p>The limits are real. The quality of the reviewed building blocks matters more than the model, I have not benchmarked any of this, and the public sample is a mock agent over synthetic data, there to show the mechanism.</p>
+<p>Write-up with diagrams and related work: [Medium link]
+Sample code: https://github.com/drishti-platform/drishti-genui-sample</p>
+<p>My open question: how are you keeping LLM-generated interfaces governed over permissioned data? Where would you draw the line on what an agent is allowed to produce?</p>
+<p class="tags">#GenerativeAI #RiskTechnology #SoftwareArchitecture</p></main></body></html>

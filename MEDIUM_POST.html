@@ -29,7 +29,7 @@ a{color:#1a5fb4}
 <p><img alt="From a question to a live screen" src="medium/01-architecture-flow.png" /></p>
 <p>Ask a risk analyst a question and you usually get a number. Ask what they really wanted and you get a screen: their desks, the breaches first, the drill they always do, figures that keep moving while they look.</p>
 <p>Somebody has to build that screen. Today that is a developer with a backlog, a dashboard designer, or, increasingly, a language model that writes HTML.</p>
-<p>This post is about a fourth option I have been experimenting with: the model does not write the screen. It writes a <strong>description</strong> of the screen, a checker validates it, and the platform draws it. I will show a real example, the architecture, what is built and what is not, and how it sits beside other approaches I have read about.</p>
+<p>This post is about a fourth option I have been building and testing in my spare time: the model does not write the screen. It writes a <strong>description</strong> of the screen, a checker validates it, and the platform draws it. I will show a real example, the architecture, what is built and what is not, and how it sits beside other approaches I have read about.</p>
 <p>Everything here comes from the code and documentation of a public sample, <a href="https://github.com/drishti-platform/drishti-genui-sample">drishti-genui-sample</a>, at release 1.2.1. <strong>All of its data is synthetic</strong>, a fictional bank with invented desks and trades, and its default agent is a deterministic mock, not a model. Where something is not built, I say so.</p>
 <hr />
 <h2>1. The problem: two unsatisfying ways to get a dashboard</h2>

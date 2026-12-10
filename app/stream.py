@@ -72,6 +72,6 @@ def install() -> None:
     global _installed
     if _installed:
         return
-    from rachana_genui import framed
+    from drishti_rachana_genui import framed
     framed.add_sink(relay)
     _installed = True

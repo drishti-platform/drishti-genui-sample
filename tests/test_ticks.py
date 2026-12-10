@@ -11,6 +11,7 @@ import pytest
 
 from conftest import needs_v8
 
+from app.level import LATEST
 from app import compiler, mcp, planner, ticks
 from app.config import CONFIG
 from app.recipes import EXAMPLES
@@ -145,7 +146,7 @@ def test_describe_data_lists_the_live_sources_with_their_key():
 def test_the_mock_planner_answers_each_ticking_example(ex_id, client):
     ex = next(e for e in EXAMPLES if e.id == ex_id)
     out = planner.answer(ex.question, "t-" + ex_id)
-    assert out["ok"] and out["example"] == ex_id and out["rachana"] == "1.4", out.get("error")
+    assert out["ok"] and out["example"] == ex_id and out["rachana"] == LATEST, out.get("error")
     assert "live: true" in out["sutra"]
     assert all(t.startswith("live_") for t in out["tables"])
     assert any(s.get("tool") == "search_fragments" for s in out["trace"])
@@ -183,24 +184,24 @@ def test_a_cache_hit_is_identical_to_a_cold_compile_and_is_marked_cached(v8):
 @needs_v8
 def test_a_changed_sutra_or_version_misses(v8):
     s = compiler.WARM_SUTRA
-    v8.check(s, "a.sutra.yaml", "1.4")
+    v8.check(s, "a.sutra.yaml", LATEST)
     hits = v8.hits
-    v8.check(s, "a.sutra.yaml", "1.4")
+    v8.check(s, "a.sutra.yaml", LATEST)
     assert v8.hits == hits + 1                                                  # the same text: a hit
-    v8.check(s + "# changed\n", "a.sutra.yaml", "1.4")
+    v8.check(s + "# changed\n", "a.sutra.yaml", LATEST)
     v8.check(s, "a.sutra.yaml", "1.3")                                          # another language level
-    v8.check(s, "a.sutra.yaml", "1.4", {"rachana_libs/x/y.yaml": "changed library"})        # another library content
+    v8.check(s, "a.sutra.yaml", LATEST, {"rachana_libs/x/y.yaml": "changed library"})        # another library content
     assert v8.hits == hits + 1
-    k = v8.key(s, "a.sutra.yaml", "1.4", None)
+    k = v8.key(s, "a.sutra.yaml", LATEST, None)
     v8.salt = "another rachana build"                                           # the build is part of the key
-    assert v8.key(s, "a.sutra.yaml", "1.4", None) != k
+    assert v8.key(s, "a.sutra.yaml", LATEST, None) != k
 
 
 @needs_v8
 def test_the_cache_is_bounded(v8):
     v8.max_entries = 3
     for i in range(6):
-        v8.check(compiler.WARM_SUTRA + f"# {i}\n", "a.sutra.yaml", "1.4")
+        v8.check(compiler.WARM_SUTRA + f"# {i}\n", "a.sutra.yaml", LATEST)
     assert v8.stats()["entries"] == 3
 
 

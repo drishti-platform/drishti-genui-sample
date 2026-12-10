@@ -4,8 +4,8 @@
 wants. A recipe never names a fragment: the agent searches the whole catalogue (every vendored library and banking-risk) with the words
 and the shape of the entry's columns (search_fragments), takes the best-ranked fragment that is written at the Sutra's language level and
 whose parameters the columns cover, reads its interface (get_fragment) and composes the ``use:`` from the mapping the search returned.
-All the Sutras are written at Rachana 1.4, because a Sutra uses fragments of its own level only (the vendored libraries are mostly 1.3;
-a 1.4 Sutra can use their 1.4 fragments and banking-risk's)."""
+All the Sutras are written at the newest Rachana level (app/level.py reads it from the vendored Rachana), because a Sutra uses fragments of its own level only (the vendored libraries and banking-risk are written at that level;
+a Sutra can use any fragment of the catalogue)."""
 from __future__ import annotations
 
 from dataclasses import dataclass, field

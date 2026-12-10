@@ -15,7 +15,7 @@ from app.config import VENDOR
 
 BUNDLE = VENDOR / "rachana" / "js" / "bundle" / "rachana.tools.js"
 HOST = Path(__file__).with_name("node_host.mjs")
-LEVEL = "1.4"
+from app.level import LATEST as LEVEL
 
 
 class NodeEngine:

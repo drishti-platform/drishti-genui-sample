@@ -19,6 +19,7 @@ from typing import Any, Optional
 import yaml
 
 from .config import CONFIG
+from .level import LATEST
 from . import activity, compiler, mcp, mcpclient, mockdata as md, recipes, stream, streams, ticks
 from .recipes import BY_ID, EXAMPLES, Params
 from .sutra import Draft
@@ -35,7 +36,7 @@ SLIPS = {"var-dashboard": ("var99: var99", "var99: var_99"), "limit-breaches": (
 
 def ladder() -> list[dict]:
     return [{"id": e.id, "level": e.level, "title": e.title, "question": e.question, "shows": e.shows, "bonus": e.bonus, "refine": e.refine,
-             "version": "1.4"} for e in EXAMPLES]
+             "version": LATEST} for e in EXAMPLES]
 
 
 def record_action(name: str, body: dict) -> dict:
@@ -235,16 +236,16 @@ def prefer_partner(results: list[dict], partners: dict[str, str], level: str, wi
 
 def record_params(fid: str) -> list[str]:
     """The parameters of a fragment that take a whole record (``record{...}``), which the catalogue's fit does not count."""
-    from rachana_genui import catalogue as kit_catalogue
-    from rachana_genui.settings import settings
+    from drishti_rachana_genui import catalogue as kit_catalogue
+    from drishti_rachana_genui.settings import settings
     e = kit_catalogue.load(settings().libraries).find(fid)
     return [n for n, p in (e.params if e else {}).items() if isinstance(p, dict) and str(p.get("type", "")).startswith("record")]
 
 
 def panel_ids(fid: str) -> set[str]:
     """The panel ids a fragment declares (read from the catalogue's own copy of its file), to name a use whose ids would collide."""
-    from rachana_genui import catalogue as kit_catalogue
-    from rachana_genui.settings import settings
+    from drishti_rachana_genui import catalogue as kit_catalogue
+    from drishti_rachana_genui.settings import settings
     cat = kit_catalogue.load(settings().libraries)
     e = cat.find(fid)
     text = cat.libraries[e.library]["files"].get(e.file) if e else None
@@ -511,8 +512,8 @@ def _build(tools: Tools, ex, params: Params, sess: dict, question: str, refined:
 
 
 def kit_catalogue_load():
-    from rachana_genui import catalogue as kit_catalogue
-    from rachana_genui.settings import settings as kit_settings
+    from drishti_rachana_genui import catalogue as kit_catalogue
+    from drishti_rachana_genui.settings import settings as kit_settings
     return kit_catalogue.load(kit_settings().libraries)
 
 
@@ -544,8 +545,8 @@ def frames_of(text: str, sources: dict, title: str, board: Optional[str]) -> Opt
     head["rachana"] = str(doc.get("rachana", ""))                  # as text: 1.10 is ten
     panels = [p for p in doc["panels"] if isinstance(p, dict)]
     try:                                        # the places: the panels with the fragments written out, so a `use:` frame's panels have their ids
-        from rachana_genui import catalogue as kit_catalogue
-        from rachana_genui.settings import settings as kit_settings
+        from drishti_rachana_genui import catalogue as kit_catalogue
+        from drishti_rachana_genui.settings import settings as kit_settings
         from . import expand
         written = (expand.expand_text(text, kit_catalogue.load(kit_settings().libraries)).get("doc") or {}).get("panels") or []
     except Exception:  # noqa: BLE001 - a plan is a courtesy: without it the places appear with their panels
@@ -623,7 +624,7 @@ def _help(tools: Tools, question: str, sess: dict) -> dict:
     tools.say("I do not recognise this as a question I can answer from my data; I show what I can do instead.")
     found = tools.call("describe_data", {"query": "var exposure limits pnl", "limit": 5}, why="remind myself what data there is")
     d = Draft("what-i-can-do", "What I can answer", "Questions this assistant can answer, from the risk and banking data it can read.",
-              "A help screen: the example questions, from one number to a full page, with what each shows.", level="1.4")
+              "A help screen: the example questions, from one number to a full page, with what each shows.")
     rows = [{"level": e.level, "question": e.question, "shows": e.shows} for e in EXAMPLES if not e.bonus or True]
     d.entry("examples", "examples")
     d.data["examples"] = {"table": "examples"}

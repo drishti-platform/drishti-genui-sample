@@ -31,7 +31,8 @@ from br_spec_a import FRAGMENTS  # noqa: E402
 LIB = ROOT / "app" / "fragments" / "banking-risk"
 HEADER = ("# Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved.\n"
           "# banking-risk: this application's own fragment library (Rachana library format).\n")
-LEVEL = "1.4"
+sys.path.insert(0, str(ROOT))
+from app.level import LATEST as LEVEL  # noqa: E402  (the newest Rachana level, read from the vendored Rachana: never a literal)
 CATEGORIES = [("market-risk", "Market risk"), ("limits", "Limits"), ("pnl", "P&L"), ("counterparty", "Counterparty and collateral"), ("credit", "Credit"),
               ("liquidity", "Liquidity"), ("trading", "Trading")]
 
@@ -133,7 +134,7 @@ def main() -> int:
     if a.no_rachana:
         return 0
     def cli(*args):
-        r = run("com.ash.rachana.cli.Main", "lib", *args)
+        r = run("com.ash.drishtiplatform.rachana.cli.Main", "lib", *args)
         print((r.stdout + r.stderr).strip()[-3000:])
         return r.returncode
     if cli("build", str(LIB)):

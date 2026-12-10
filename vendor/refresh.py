@@ -55,7 +55,7 @@ def clean(_dir, names):
 def vendor_rachana(r: Path) -> dict:
     out = HERE / "rachana"
     need = [r / "js/packages/rachana/src", r / "python/src/drishti_rachana/bundle/rachana.runtime.js", r / "python/src/drishti_rachana/bundle/rachana.tools.js",
-            r / "python/src/drishti_rachana/bundle/SHA256SUMS", r / "tools/sajha/rachana_genui", r / "tools/sajha/schemas", r / "libraries", r / "LICENSE"]
+            r / "python/src/drishti_rachana/bundle/SHA256SUMS", r / "tools/sajha/drishti_rachana_genui", r / "tools/sajha/schemas", r / "libraries", r / "LICENSE"]
     missing = [str(p) for p in need if not p.exists()]
     if missing:
         sys.exit("not a Rachana checkout, missing: " + ", ".join(missing))
@@ -64,7 +64,7 @@ def vendor_rachana(r: Path) -> dict:
     for f in ("rachana.runtime.js", "rachana.tools.js", "SHA256SUMS"):
         shutil.copy2(r / "python/src/drishti_rachana/bundle" / f, out / "js/bundle" / f)
     replace(r / "python/src/drishti_rachana", out / "python/drishti_rachana", ignore=lambda d, n: clean(d, n) + (["bundle"] if Path(d).name == "drishti_rachana" else []))
-    replace(r / "tools/sajha/rachana_genui", out / "kit/rachana_genui", ignore=clean)
+    replace(r / "tools/sajha/drishti_rachana_genui", out / "kit/drishti_rachana_genui", ignore=clean)
     replace(r / "tools/sajha/schemas", out / "kit/schemas")
     if (out / "libraries").exists():
         shutil.rmtree(out / "libraries")

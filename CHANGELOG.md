@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.2 (unreleased, i10)
+
+- **Every Sutra writer is at the newest Rachana language level (1.6; owner rule 2026-12-10).** `app/level.py` reads it from the vendored Rachana (`vendor/rachana/spec/rachana.lang.json`); `app/sutra.py` (`Draft`), `app/planner.py`, `app/compiler.py` (the warm-up Sutra and the default check level), `app/agent.py` (the prompt's example) and `tools/build_banking_risk.py` no longer hold a level literal. The application's own library `banking-risk` (47 fragments) is regenerated at 1.6; level 1.4 to 1.6 changes no meaning of an existing construct (1.5 and 1.6 only add names), so only the level lines, the manifest and the hashes differ. Guard: `tests/test_latest_level.py`.
+- **Rachana re-vendored from the i10 development line** (branch `i10/develop`, unreleased 1.7.0, commit in `vendor/VERSIONS.json`): the rebuilt bundles (language level 1.6, the analytic profile), the libraries (every library at level 1.6) and the kit, whose import package is now `drishti_rachana_genui` (was `rachana_genui`; the Java CLI class moved to `com.ash.drishtiplatform.rachana.cli.Main`). Re-vendor from the tag `v1.7.0` once Rachana releases it.
+
 ## 1.2.1 (2026-12-08)
 
 - **Rachana 1.6.1** (tag `v1.6.1`, `7a9dd3d`) re-vendored over 1.6.0: the live-tables resume is correct for a restricted reader after deletes, and tombstones are bounded.

@@ -9,12 +9,13 @@ from typing import Any, Optional
 import yaml
 
 from . import mockdata as md
+from .level import LATEST
 
 ALL = "All"
 
 
 class Draft:
-    def __init__(self, name: str, title: str, summary: str, description: str, level: str = "1.4", category: str = "market-risk",
+    def __init__(self, name: str, title: str, summary: str, description: str, level: str = LATEST, category: str = "market-risk",
                  libraries: tuple = ()):
         self.name, self.title, self.level = name, title, level
         self.doc = {"summary": summary, "description": description, "category": category}

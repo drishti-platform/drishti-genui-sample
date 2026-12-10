@@ -22,6 +22,7 @@ import uuid
 from typing import Any, Optional
 
 from .config import CONFIG, ELEMENTS_VERSION, VENDOR
+from .level import LATEST
 
 MODES = ("v8", "browser", "auto")
 BUNDLE_DIR = VENDOR / "rachana" / "js" / "bundle"
@@ -33,7 +34,7 @@ _requested = "v8"
 _v8: Any = None
 _v8_error: Optional[str] = None
 _local = threading.local()
-WARM_SUTRA = ("rachana: 1.4\nsutra: warm-up\nversion: 1\ndoc: {summary: warm-up, description: warm-up of the compiler, category: ops}\n"
+WARM_SUTRA = (f"rachana: {LATEST}\nsutra: warm-up\nversion: 1\ndoc: {{summary: warm-up, description: warm-up of the compiler, category: ops}}\n"
               "title: {id: \"'Warm-up'\"}\npanels:\n  - {id: a, kind: prose, text: ready, title: Ready}\n")
 _timing: dict = {"start_ms": None, "warm_ms": None}
 
@@ -184,7 +185,7 @@ class BrowserEngine:
         return sorted({k.split("/")[1] for k in (files or {}) if k.startswith("rachana_libs/")})
 
     def check(self, sutra: str, file: str = "board.sutra.yaml", level: Optional[str] = None, files: Optional[dict] = None) -> dict:
-        res = BROKER.request("check", {"sutra": sutra, "file": file, "since": level or "1.4"}, self._libs(files))
+        res = BROKER.request("check", {"sutra": sutra, "file": file, "since": level or LATEST}, self._libs(files))
         if res is None:
             return {"ok": True, "problems": [], "browser": "no answer"}
         return res
@@ -217,7 +218,7 @@ def configure(mode: str, quiet: bool = False) -> dict:
                     c = CONFIG["compiler"].get("cache") or {}
                     _v8 = SharedV8(Rachana(bundle_dir=BUNDLE_DIR), c.get("max_entries", 256), c.get("enabled", True))
                     t1 = time.perf_counter()
-                    _v8.check(WARM_SUTRA, "warm-up.sutra.yaml", "1.4")          # warm: the first compile pays the isolate's one-time costs
+                    _v8.check(WARM_SUTRA, "warm-up.sutra.yaml", LATEST)          # warm: the first compile pays the isolate's one-time costs
                     _timing.update(start_ms=round((t1 - t0) * 1000), warm_ms=round((time.perf_counter() - t1) * 1000))
                 except Exception as e:  # noqa: BLE001 - reported in the status, the browser check stands in
                     _v8_error = f"the V8 compiler could not start ({e}); falling back to the browser check"

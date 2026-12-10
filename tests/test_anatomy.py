@@ -9,6 +9,7 @@ import yaml
 
 from conftest import ROOT, needs_node
 
+from app.level import LATEST
 from app import expand, mcp, planner
 from app.recipes import EXAMPLES
 
@@ -16,8 +17,8 @@ mcp.setup()
 
 
 def _cat():
-    from rachana_genui import catalogue
-    from rachana_genui.settings import settings
+    from drishti_rachana_genui import catalogue
+    from drishti_rachana_genui.settings import settings
     return catalogue.load(settings().libraries)
 
 
@@ -37,8 +38,8 @@ def test_the_expanded_sutra_compiles_to_the_same_panels(ex, node_engine):
     names = [str(x).split("@")[0] for x in (yaml.safe_load(out["sutra"]).get("libraries") or [])]
     x = expand.expand_text(out["sutra"], cat)
     assert not x.get("error") and not re.search(r"(^|\s)use:", x["text"]), x.get("error")
-    a = node_engine._call("view", {"sutra": out["sutra"], "file": "a.sutra.yaml", "files": cat.library_files(names), "since": "1.4"})["viewModel"]
-    b = node_engine._call("view", {"sutra": x["text"], "file": "b.sutra.yaml", "since": "1.4"})["viewModel"]
+    a = node_engine._call("view", {"sutra": out["sutra"], "file": "a.sutra.yaml", "files": cat.library_files(names), "since": LATEST})["viewModel"]
+    b = node_engine._call("view", {"sutra": x["text"], "file": "b.sutra.yaml", "since": LATEST})["viewModel"]
     assert _norm(a["panels"]) == _norm(b["panels"])
 
 
@@ -105,4 +106,4 @@ def test_no_stopgap_painters_remain():
         t = p.read_text(encoding="utf-8")
         assert "stopgap" not in t and "gk-" not in t, p.name
     versions = json.loads((ROOT / "vendor" / "VERSIONS.json").read_text())
-    assert versions["elements"]["commit"].startswith("85e6231") and versions["rachana"]["commit"].startswith("7a9dd3d") and versions["elements"]["tag"] == "v3.8.0" and versions["rachana"]["tag"] == "v1.6.1"
+    assert versions["elements"]["commit"].startswith("85e6231") and versions["rachana"]["commit"].startswith("5523d62") and versions["elements"]["tag"] == "v3.8.0" and versions["rachana"]["branch"] == "i10/develop"

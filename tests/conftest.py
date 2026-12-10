@@ -97,8 +97,8 @@ class FakePage:
 
     def __init__(self, engine):
         from app import compiler, mcp  # noqa: F401
-        from rachana_genui import catalogue
-        from rachana_genui.settings import settings
+        from drishti_rachana_genui import catalogue
+        from drishti_rachana_genui.settings import settings
         self.compiler, self.engine, self.stop = compiler, engine, False
         self.catalogue = lambda: catalogue.load(settings().libraries)
         self.q = compiler.BROKER.subscribe()
@@ -150,7 +150,7 @@ def stream_engine():
 def framed(stream_engine, monkeypatch):
     """The kit's engine slot answers framed streaming (begin_ui, add_panel, end_ui) for the test; nothing stays open after it."""
     from app import mcp
-    from rachana_genui import boards, checker
+    from drishti_rachana_genui import boards, checker
     mcp.setup()
     monkeypatch.setattr(checker, "engine", lambda: stream_engine)
     yield stream_engine

@@ -5,13 +5,14 @@ import pytest
 from conftest import needs_node
 
 from app import mcp, planner
+from app.level import LATEST
 from app.recipes import EXAMPLES
 
 
 def libs_of(sutra: str) -> dict:
     import yaml
-    from rachana_genui import catalogue
-    from rachana_genui.settings import settings
+    from drishti_rachana_genui import catalogue
+    from drishti_rachana_genui.settings import settings
     names = [str(x).split("@")[0] for x in (yaml.safe_load(sutra).get("libraries") or [])]
     return catalogue.load(settings().libraries).library_files(names)
 
@@ -45,10 +46,10 @@ def test_example_checks_compiles_and_publishes(ex, served, node_engine):
     assert out["board"]["url"].startswith("/b/")
 
 
-def test_levels_use_rachana_14_features_at_the_top(served):
+def test_levels_use_the_newest_level_features_at_the_top(served):
     mcp.setup()
     text = planner.answer("x", "t-l8", "desk-cards")["sutra"]
-    assert text.startswith("rachana: 1.4") and "banking-risk/desk-card-group@1" in text and "core/article@1" in text and "banking-risk/status-alert@1" in text
+    assert text.startswith(f"rachana: {LATEST}") and "banking-risk/desk-card-group@1" in text and "core/article@1" in text and "banking-risk/status-alert@1" in text
     text = planner.answer("x", "t-l7", "limit-breaches")["sutra"]
     assert "banking-risk/limit-breach-list@1" in text and "limits.acknowledge" in text and "banking-risk/desk-tabs@1" in text
 

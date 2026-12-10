@@ -18,7 +18,7 @@ import time
 from urllib.parse import urlsplit
 from typing import Any, Optional
 
-from rachana_genui import links as kit_links
+from drishti_rachana_genui import links as kit_links
 
 from . import data, dpclient
 from . import mockdata as md

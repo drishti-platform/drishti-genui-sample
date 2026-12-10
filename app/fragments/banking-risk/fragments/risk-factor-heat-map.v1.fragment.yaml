@@ -1,6 +1,6 @@
 # Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved.
 # banking-risk: this application's own fragment library (Rachana library format).
-rachana: 1.4
+rachana: 1.6
 fragment: risk-factor-heat-map
 version: 1
 doc:

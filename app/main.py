@@ -22,8 +22,8 @@ from .config import CONFIG, ELEMENTS_VERSION, ROOT, VENDOR
 mcp.setup()
 
 from drishti_rachana.adapters.fastapi import RachanaRouter  # noqa: E402
-from rachana_genui import boards as kit_boards, catalogue as kit_catalogue, links as kit_links  # noqa: E402
-from rachana_genui.settings import settings as kit_settings  # noqa: E402
+from drishti_rachana_genui import boards as kit_boards, catalogue as kit_catalogue, links as kit_links  # noqa: E402
+from drishti_rachana_genui.settings import settings as kit_settings  # noqa: E402
 
 from . import planner, streams, views  # noqa: E402
 

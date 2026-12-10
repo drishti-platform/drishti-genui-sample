@@ -67,7 +67,7 @@ class Feeds:
     def follow(self, name: str, tool: str, arguments: dict) -> None:
         """Make ``name`` a live table of the host that follows ``tool`` (idempotent for the same tool and arguments)."""
         from drishti_rachana.live import FeedError
-        from rachana_genui import streams as kit
+        from drishti_rachana_genui import streams as kit
         with self.lock:
             same = json.dumps([tool, arguments], sort_keys=True)
             if name in self.bound:

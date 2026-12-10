@@ -134,7 +134,7 @@ def search_bench(c, searches: dict, runs: int) -> dict:
 def catalogue_size() -> dict:
     try:
         sys.path[:0] = [str(ROOT), str(ROOT / "vendor/rachana/kit"), str(ROOT / "vendor/rachana/python")]
-        from rachana_genui import catalogue
+        from drishti_rachana_genui import catalogue
         cat = catalogue.load([str(ROOT / "vendor/rachana/libraries"), str(ROOT / "app/fragments")])
         return {"libraries": len(cat.libraries), "fragments": len(cat.entries)}
     except Exception as e:  # noqa: BLE001

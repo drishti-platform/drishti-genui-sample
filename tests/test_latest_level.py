@@ -1,0 +1,56 @@
+# Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved.
+"""The owner's rule (2026-12-10): every Sutra writer uses the LATEST Rachana language level and no writer holds a level literal. The level is taken
+from the vendored Rachana (app/level.py); this guard fails on a literal level in any writer, and on a library or fragment of this application
+that is not written at that level."""
+import re
+from pathlib import Path
+
+import yaml
+
+from app.level import LATEST
+from conftest import needs_v8
+
+ROOT = Path(__file__).resolve().parents[1]
+WRITERS = sorted([*ROOT.glob("app/*.py"), *ROOT.glob("tools/*.py"), ROOT / "run.py"])
+# a string that is exactly a language level ("1.4"), a `rachana: 1.4` line, or a `LEVEL = "1.4"`: what a Sutra writer must take from app/level.py
+LITERAL = re.compile(r"""["']1\.[2-9]\d?["']|rachana:\s*1\.[2-9]|rachana["']\s*:\s*1\.[2-9]""")      # 1.0 and 1.1 are retired levels; "1.0" is also the contract
+LEVEL_FILES = ROOT / "app" / "fragments" / "banking-risk"
+
+
+def test_no_sutra_writer_holds_a_level_literal():
+    bad = []
+    for p in WRITERS:
+        for n, line in enumerate(p.read_text(encoding="utf-8").splitlines(), 1):
+            if LITERAL.search(line):
+                bad.append(f"{p.relative_to(ROOT)}:{n}: {line.strip()[:100]}")
+    assert not bad, "a Sutra writer names a language level: take it from app.level.LATEST\n" + "\n".join(bad)
+
+
+def test_the_application_library_is_written_at_the_latest_level():
+    manifest = yaml.safe_load((LEVEL_FILES / "banking-risk.rachana-lib.yaml").read_text(encoding="utf-8"))
+    assert str(manifest["needs"]["language"]) == LATEST
+    wrong = []
+    for p in sorted(LEVEL_FILES.rglob("*.yaml")):
+        if p.name.endswith(".rachana-lib.yaml"):
+            continue
+        top = yaml.safe_load(p.read_text(encoding="utf-8"))
+        if str(top.get("rachana")) != LATEST:
+            wrong.append(f"{p.relative_to(ROOT)}: rachana {top.get('rachana')}")
+    assert not wrong, wrong
+
+
+def test_the_vendored_libraries_are_written_at_the_latest_level():
+    wrong = []
+    for m in sorted((ROOT / "vendor" / "rachana" / "libraries").glob("*/*.rachana-lib.yaml")):
+        need = str(yaml.safe_load(m.read_text(encoding="utf-8"))["needs"]["language"])
+        if need != LATEST:
+            wrong.append(f"{m.name}: needs language {need}")
+    assert not wrong, wrong
+
+
+@needs_v8
+def test_latest_is_the_level_the_vendored_runtime_reads_by_default():
+    from drishti_rachana.engine import Rachana
+    from app.compiler import BUNDLE_DIR
+    levels = Rachana(bundle_dir=BUNDLE_DIR).levels()
+    assert levels["default"] == LATEST and levels["levels"][-1] == LATEST

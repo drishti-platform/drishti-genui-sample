@@ -5,8 +5,8 @@ from __future__ import annotations
 
 from typing import Any, Optional
 
-from rachana_genui import catalogue as kit_catalogue
-from rachana_genui.settings import settings as kit_settings
+from drishti_rachana_genui import catalogue as kit_catalogue
+from drishti_rachana_genui.settings import settings as kit_settings
 
 
 def _cat() -> kit_catalogue.Catalogue:

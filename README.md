@@ -158,7 +158,7 @@ instructions and the live agent's system prompt say the same, so a model compose
 | `live_limits`, `live_alerts`, `live_limit_summary` | `limit_id`, `alert_id`, `id` | limit use that drifts across 85 percent (Warning) and 100 percent (Breach); every status change adds an alert on top; a sentence for the banner |
 | `live_depth` | `level` | an order book of UST 10Y: ten bid and ten ask levels |
 
-**Examples** (the gallery's ticking cards; each has its question, its Sutra at Rachana 1.4 and the doc text, and the mock planner answers them with
+**Examples** (the gallery's ticking cards; each has its question, its Sutra at the newest Rachana level (1.6) and the doc text, and the mock planner answers them with
 fragments of `banking-risk`, `tools/br_spec_d.py`):
 
 | Example | Question | You see |
@@ -323,7 +323,7 @@ Rachana build, the Elements version and the content of the fragment libraries it
 
 The agent composes every screen from **fragments**, never from a recipe that names them. The catalogue it searches is **239 fragments in eleven libraries**: the vendored
 Rachana libraries `core` 1.5.0 (46), `finance` (57), `ops` (7), `ai` (5), the domain libraries `market-risk` (9), `credit-risk` (10), `liquidity` (7), `regulatory` (8),
-`treasury` (8) and `genomics` (35), and this app's own **`banking-risk`** (47, `app/fragments/banking-risk/`, language level 1.4):
+`treasury` (8) and `genomics` (35), and this app's own **`banking-risk`** (47, `app/fragments/banking-risk/`, language level 1.6):
 VaR/ES strip, limit gauge, VaR trend with its limit, VaR by desk, P&L bars and waterfall, top movers, backtest chart and traffic light, stress table, exposure by
 rating/sector/country and heat map, PFE profile, collateral summary, counterparty card and table, limit breach list with row actions, limit hierarchy, desk tabs
 and desk cards, risk-factor heat map and ladder, LCR, credit stage mix, PD/LGD/EAD, live desk monitor, explain note, and more. Each has a full `doc:` block (what it
@@ -335,7 +335,7 @@ are at hand). The **Fragment library** page (menu Examples) lists every fragment
 How a screen is composed: a recipe in `app/recipes.py` is only a **layout hint** (dropdown controls, data entries and filters, and parts written as a need in words with
 a width). For each part the agent calls `search_fragments` over all libraries with the words and the shape of the entry's columns, takes the best-ranked fragment that
 is written at the Sutra's language level or below (levels add) and whose parameters the columns cover (a value the layout gives counts), reads it with `get_fragment`, and writes the `use:` from the mapping the search returned.
-The trace shows each search (its ranked results) and the fragment chosen. The Sutras are written at **Rachana 1.4** and use fragments of any level up to 1.4 (the 1.3
+The trace shows each search (its ranked results) and the fragment chosen. The Sutras are written at the **newest Rachana level** (1.6 now; read from the vendored Rachana) and use fragments of any level up to 1.4 (the 1.3
 fragments of finance, ops, core and genomics too). **banking-risk is the incubator**: where a domain library (`market-risk`, `credit-risk`, `liquidity`, `regulatory`,
 `treasury`) has a fragment that fits as well (its score within 88% of the best fit), the planner takes the domain library's; otherwise banking-risk's stands. A fragment
 that lacks the event a screen wires (the exposure bars' `group`) is passed over, visibly.
@@ -445,7 +445,7 @@ the rows of the view as it opens (the kit's `framed.set_row_source`); the settle
 
 **When streaming is not possible** (the compiler is the browser check, or the vendored bundle is older than Rachana 1.6.0) the agent is not given the three
 tools and publishes the whole screen with `publish_ui` after the same check: the answer appears at once, as before this feature. A remote MCP server's stream
-would not reach this page, so the three tools are not offered in `mcp.mode: remote` either. (The bundle vendored is Rachana 1.6.1, tag `v1.6.1`; the tests use `tests/stream_engine.py`, a stand-in of the bundle's stream call that draws real panels from a real
+would not reach this page, so the three tools are not offered in `mcp.mode: remote` either. (The bundle vendored is Rachana 1.7.0 (unreleased, branch `i10/develop`), language level 1.6; the tests use `tests/stream_engine.py`, a stand-in of the bundle's stream call that draws real panels from a real
 compile.)
 
 **Links intact, embedded in place.** A streamed panel is the painter's own frame: the stage takes the host hooks and the link resolver of the settled screen,
@@ -458,7 +458,7 @@ events, which the browser tests turn into failures), `enforce` (the same directi
 
 ### Maintainer notes: re-vendoring from release tags
 
-The libraries are vendored from release **tags**, never branches: check out `v1.6.1` of drishti-rachana and `v3.8.0` of drishti-elements (a worktree is fine), then
+The libraries are vendored from release **tags**, never branches (one exception until Rachana 1.7.0 is tagged: i10 vendors its `i10/develop`, `vendor/VERSIONS.json` names the commit; re-vendor from the tag `v1.7.0` once it exists): check out the tag of drishti-rachana and `v3.8.0` of drishti-elements (a worktree is fine), then
 `python vendor/refresh.py --rachana <rachana checkout> --elements <elements checkout>` (no `--as-version`: the tag numbers itself). `vendor/VERSIONS.json` names
 both tags and commits; update `vendor/VENDOR.md` from it, the pins in `tests/test_anatomy.py`, and run the tests, then the browser tests through `$DRISHTI_HEAVY`
 (`$DRISHTI_HEAVY pytest tests/test_browser.py tests/test_browser_stream.py -n 4`).

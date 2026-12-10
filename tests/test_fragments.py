@@ -104,7 +104,7 @@ def _jars() -> Path | None:
 def test_banking_risk_passes_the_rachana_library_gate(tmp_path):
     work = tmp_path / "banking-risk"
     shutil.copytree(BANKING, work)
-    run = lambda *a: subprocess.run(["java", "-cp", str(_jars() / "*"), "com.ash.rachana.cli.Main", "lib", *a], text=True, capture_output=True)  # noqa: E731
+    run = lambda *a: subprocess.run(["java", "-cp", str(_jars() / "*"), "com.ash.drishtiplatform.rachana.cli.Main", "lib", *a], text=True, capture_output=True)  # noqa: E731
     built = run("build", str(work))
     assert built.returncode == 0, built.stdout + built.stderr
     gate = run("gate", str(work))
@@ -115,14 +115,14 @@ def test_banking_risk_passes_the_rachana_library_gate(tmp_path):
 
 
 def _library_files(name: str) -> dict:
-    from rachana_genui import catalogue
-    from rachana_genui.settings import settings
+    from drishti_rachana_genui import catalogue
+    from drishti_rachana_genui.settings import settings
     return catalogue.load(settings().libraries).library_files([name])
 
 
 def _library_files_all() -> dict:
-    from rachana_genui import catalogue
-    from rachana_genui.settings import settings
+    from drishti_rachana_genui import catalogue
+    from drishti_rachana_genui.settings import settings
     cat = catalogue.load(settings().libraries)
     return cat.library_files(list(cat.libraries))
 

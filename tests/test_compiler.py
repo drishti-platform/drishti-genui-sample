@@ -4,6 +4,7 @@ import pytest
 
 from conftest import needs_node, needs_v8
 
+from app.level import LATEST
 from app import compiler, mcp, planner
 
 GOOD = ("rachana: 1.3\nsutra: tiny-one\nversion: 1\ndoc: {summary: one number for the test, description: A one number test screen., category: x}\n"
@@ -78,21 +79,21 @@ def test_one_shared_warm_v8_is_fast_after_start_up(client):
     times = []
     for _ in range(3):
         t0 = time.perf_counter()
-        assert eng.check(tiny + "#" + str(len(times)), "t.sutra.yaml", "1.4")["ok"]          # a different text each time: no memo, a real compile
+        assert eng.check(tiny + "#" + str(len(times)), "t.sutra.yaml", LATEST)["ok"]          # a different text each time: no memo, a real compile
         times.append((time.perf_counter() - t0) * 1000)
     assert min(times) < 100, f"a compile on the warm engine took {times} ms"
     seen = []                                                       # a new worker thread uses the same isolate: no start-up cost of its own
 
     def worker():
         t0 = time.perf_counter()
-        eng.check(tiny + "#thread", "t.sutra.yaml", "1.4")
+        eng.check(tiny + "#thread", "t.sutra.yaml", LATEST)
         seen.append((time.perf_counter() - t0) * 1000)
     th = threading.Thread(target=worker)
     th.start()
     th.join()
     assert seen and seen[0] < 500, f"a new thread's first compile took {seen} ms (an isolate of its own would take 1-2 s)"
     t0 = time.perf_counter()
-    again = eng.check(tiny + "#thread", "t.sutra.yaml", "1.4")      # the same check again: answered from memory
+    again = eng.check(tiny + "#thread", "t.sutra.yaml", LATEST)      # the same check again: answered from memory
     assert again["ok"] and (time.perf_counter() - t0) * 1000 < 100
 
 

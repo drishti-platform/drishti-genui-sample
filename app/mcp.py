@@ -20,10 +20,10 @@ for p in (VENDOR / "rachana" / "kit", VENDOR / "rachana" / "python"):
     if str(p) not in sys.path:
         sys.path.insert(0, str(p))
 
-from rachana_genui import boards, checker, framed, rows as kit_rows  # noqa: E402
-from rachana_genui.backends import standalone  # noqa: E402
-from rachana_genui.base import definition  # noqa: E402
-from rachana_genui.settings import Settings, use as use_settings  # noqa: E402
+from drishti_rachana_genui import boards, checker, framed, rows as kit_rows  # noqa: E402
+from drishti_rachana_genui.backends import standalone  # noqa: E402
+from drishti_rachana_genui.base import definition  # noqa: E402
+from drishti_rachana_genui.settings import Settings, use as use_settings  # noqa: E402
 
 from . import entities, stream, streams, streamtools, ticks, views  # noqa: E402
 from . import compiler  # noqa: E402
@@ -73,7 +73,7 @@ def setup(port: Optional[int] = None) -> None:
 def setup_streams() -> None:
     """Live feeds (mcp.streams.enabled, off by default): in builtin mode the offline mock streaming tools become the kit's data tools, so describe_data lists
     them first (source order) and the app can follow them; with the switch off nothing is registered and no feed is listed. Idempotent."""
-    from rachana_genui.settings import settings as kit_settings
+    from drishti_rachana_genui.settings import settings as kit_settings
     on = streams.enabled() and (CONFIG.get("mcp") or {}).get("mode", "builtin") == "builtin"
     for n in streamtools.NAMES:
         (kit_rows.register_tool(n, lambda a, n=n: streamtools.call(n, a)) if on else kit_rows.unregister_tool(n))
@@ -83,7 +83,7 @@ def setup_streams() -> None:
 def _memoize_catalogue() -> None:
     """The libraries on disk do not change while the app runs, but the kit's catalogue.load reads and hashes every library file on every
     call (about 0.1 s, and a question makes dozens of calls). Load once per library path list and answer the rest from memory."""
-    from rachana_genui import catalogue
+    from drishti_rachana_genui import catalogue
     original, memo = catalogue.load, {}
 
     def load(paths: list[str]):

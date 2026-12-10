@@ -21,7 +21,7 @@ a{color:#1a5fb4}
 .li{background:#f3f6fb;border:1px solid #cfdcf0;border-radius:8px;padding:8px 24px;font:17px/1.55 Helvetica,Arial,sans-serif;margin-top:20px}
 .note{font:14px Helvetica,Arial,sans-serif;color:#777}
 @media print{body{font-size:15px}main{max-width:none;padding:0}img,pre,table,blockquote{break-inside:avoid}h1,h2,h3{break-after:avoid}h2{margin-top:1.2em}}@page{size:A4;margin:16mm}</style><style>body{font-size:18px}.tags{color:#0a66c2;font-family:Helvetica,Arial,sans-serif}</style></head><body><main><!-- Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved. -->
-<h1>LinkedIn post (draft)</h1>
+<h1>From GenAI to GenUI: let the model describe the screen, not write it</h1>
 <p>A model can write a dashboard in seconds. Whether anyone can trust it, over permissioned risk data, is another matter.</p>
 <p>In risk technology the request is rarely "give me a number". It is "give me the screen": my desks, the breaches first, figures that keep moving. Dashboards take a backlog to build, and model-written HTML puts unreviewed code next to sensitive data.</p>
 <p>So I have been building and testing, in my spare time, a smaller hand-over. The agent writes a description of the screen, not code. A checker validates it and sends back errors the agent can repair. The data host stays in charge of roles, and rows never pass through the model. The browser then draws the live screen, with links intact, and in the latest release paints it panel by panel while the agent is still writing.</p>

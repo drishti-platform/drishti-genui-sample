@@ -9,7 +9,7 @@ Ask a risk analyst a question and you usually get a number. Ask what they really
 
 Somebody has to build that screen. Today that is a developer with a backlog, a dashboard designer, or, increasingly, a language model that writes HTML.
 
-This post is about a fourth option I have been experimenting with: the model does not write the screen. It writes a **description** of the screen, a checker validates it, and the platform draws it. I will show a real example, the architecture, what is built and what is not, and how it sits beside other approaches I have read about.
+This post is about a fourth option I have been building and testing in my spare time: the model does not write the screen. It writes a **description** of the screen, a checker validates it, and the platform draws it. I will show a real example, the architecture, what is built and what is not, and how it sits beside other approaches I have read about.
 
 Everything here comes from the code and documentation of a public sample, [drishti-genui-sample](https://github.com/drishti-platform/drishti-genui-sample), at release 1.2.1. **All of its data is synthetic**, a fictional bank with invented desks and trades, and its default agent is a deterministic mock, not a model. Where something is not built, I say so.
 

@@ -9,7 +9,7 @@ So I have been building and testing, in my spare time, a smaller hand-over. The 
 
 The limits are real. The quality of the reviewed building blocks matters more than the model, I have not benchmarked any of this, and the public sample is a mock agent over synthetic data, there to show the mechanism.
 
-Write-up with diagrams and related work: <MEDIUM_LINK>
+Write-up with diagrams and related work: https://medium.com/@ajsinha/let-the-agent-describe-the-screen-not-write-it-32cd1746ce3e
 Sample code: https://github.com/drishti-platform/drishti-genui-sample
 
 My open question: how are you keeping LLM-generated interfaces governed over permissioned data? Where would you draw the line on what an agent is allowed to produce?

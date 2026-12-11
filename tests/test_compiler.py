@@ -7,7 +7,7 @@ from conftest import needs_node, needs_v8
 from app.level import LATEST
 from app import compiler, mcp, planner
 
-GOOD = ("rachana: 1.3\nsutra: tiny-one\nversion: 1\ndoc: {summary: one number for the test, description: A one number test screen., category: x}\n"
+GOOD = ("rachana: " + LATEST + "\nsutra: tiny-one\nversion: 1\ndoc: {summary: one number for the test, description: A one number test screen., category: x}\n"
         "libraries: [core@1]\ndata:\n  k: {table: firm_kpi, as: record}\npanels:\n  - use: core/key-figure@1\n    with: {value: $.k.var99, label: VaR}\n")
 BAD = GOOD.replace("$.k.var99", "$.k.var99 +")
 SHAPE = {"firm_kpi": {"columns": [{"name": "var99", "type": "number"}]}}

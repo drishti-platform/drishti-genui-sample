@@ -12,11 +12,19 @@ FORBIDDEN = [
 ]
 SELF = Path(__file__).name
 OTHER_GUARDS = {"test_no_machine_paths.py"}        # a guard that must name what it forbids
+# Published or deployment text that must name the platform (by name, each with its reason; the application's own code and pages are never exempt):
+EXEMPT = {
+    "MEDIUM_POST.md": "the owner's published write-up (Medium), unchanged since its publication; it names the platform repositories",
+    "MEDIUM_POST.html": "the same write-up as HTML",
+    "LINKEDIN_POST.md": "the owner's published LinkedIn post, unchanged since its publication; it names the platform",
+    "LINKEDIN_POST.html": "the same post as HTML",
+    "WINDOWS_DEPLOYMENT_1.2.2.md": "the Windows walkthrough: it links to the framework's walkthrough and names its wheel pack and the optional live-data address of a Drishti server (documentation, not code)",
+}
 
 
 def own_files():
     for p in ROOT.rglob("*"):
-        if p.is_file() and not (set(p.relative_to(ROOT).parts) & SKIP) and p.suffix in (".py", ".js", ".mjs", ".html", ".css", ".yaml", ".md", ".txt") and p.name != SELF and p.name not in OTHER_GUARDS:
+        if p.is_file() and not (set(p.relative_to(ROOT).parts) & SKIP) and p.suffix in (".py", ".js", ".mjs", ".html", ".css", ".yaml", ".md", ".txt") and p.name != SELF and p.name not in OTHER_GUARDS and p.name not in EXEMPT:
             yield p
 
 

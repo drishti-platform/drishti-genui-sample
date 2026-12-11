@@ -156,7 +156,7 @@ async def headers(request: Request, call_next):
     resp.headers.setdefault("Referrer-Policy", "same-origin")
     ctype = resp.headers.get("content-type", "")
     if ctype.startswith("text/html"):
-        resp.headers["Content-Security-Policy"] = CSP + ("; " + TT_DIRECTIVE if TRUSTED_TYPES == "enforce" else "")      # Elements 3.8.0: every HTML sink goes through its one policy
+        resp.headers["Content-Security-Policy"] = CSP + ("; " + TT_DIRECTIVE if TRUSTED_TYPES == "enforce" else "")      # Elements 3.8.1: every HTML sink goes through its one policy
         if TRUSTED_TYPES == "report":
             resp.headers["Content-Security-Policy-Report-Only"] = TT_DIRECTIVE
         resp.headers["Cache-Control"] = "no-store"

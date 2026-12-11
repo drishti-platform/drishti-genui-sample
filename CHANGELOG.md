@@ -1,16 +1,41 @@
 # Changelog
 
-## 1.2.2 (unreleased, i10)
+## 1.2.2 (2026-12-11)
 
 - **Guides for the i10a release:** `docs/WINDOWS_DEPLOYMENT_1.2.2.md` (the numbered Windows walkthrough); the deployment guide names the tag `v1.2.2` and unpacks the release archive on Windows (no git needed).
 
 - **Every Sutra writer is at the newest Rachana language level (1.6; owner rule 2026-12-10).** `app/level.py` reads it from the vendored Rachana (`vendor/rachana/spec/rachana.lang.json`); `app/sutra.py` (`Draft`), `app/planner.py`, `app/compiler.py` (the warm-up Sutra and the default check level), `app/agent.py` (the prompt's example) and `tools/build_banking_risk.py` no longer hold a level literal. The application's own library `banking-risk` (47 fragments) is regenerated at 1.6; level 1.4 to 1.6 changes no meaning of an existing construct (1.5 and 1.6 only add names), so only the level lines, the manifest and the hashes differ. Guard: `tests/test_latest_level.py`.
-- **Rachana re-vendored from the i10 development line** (branch `i10/develop`, unreleased 1.7.0, commit in `vendor/VERSIONS.json`): the rebuilt bundles (language level 1.6, the analytic profile), the libraries (every library at level 1.6) and the kit, whose import package is now `drishti_rachana_genui` (was `rachana_genui`; the Java CLI class moved to `com.ash.drishtiplatform.rachana.cli.Main`). Re-vendor from the tag `v1.7.0` once Rachana releases it.
+- **Rachana 1.7.0** (tag `v1.7.0`, the release commit `c0d0dc7`, recorded in `vendor/VERSIONS.json`) re-vendored: the rebuilt bundles (language level 1.6, the analytic profile), the libraries (every library at level 1.6) and the kit, whose import package is now `drishti_rachana_genui` (was `rachana_genui`; the Java CLI class moved to `com.ash.drishtiplatform.rachana.cli.Main`). Re-vendor from the tag `v1.7.0` once Rachana releases it.
+- **Elements 3.8.1** (tag `v3.8.1`, the release commit `9fabcde`: a click on an entity id opens its full page) re-vendored over 3.8.0 into `vendor/drishti-elements/3.8.1/` (the 3.8.0 folder removed; the vendored bytes are the `cli.py dist` build of that commit, the one-file pack built from it); `vendor/VERSIONS.json`, `vendor/VENDOR.md`, the README and the anatomy pin follow.
+- **The guard `test_guard.py` exempts, by name and with its reason, the owner's published posts** (`MEDIUM_POST.*`, `LINKEDIN_POST.*`, unchanged) **and the Windows walkthrough** (it links to the framework's walkthrough).
+
+**Part of Drishti i10a, the structure release (2026-12-11).** The extension API, Drishti AI, the platform engines and Rūpaka are products of their own, the server is carved into capability jars, and every Maven coordinate is `com.ash.drishtiplatform.<product>`. The versions that go together (the index repository's `COMPATIBILITY.md`, row `i10a`):
+
+| Product | Version | Tag |
+|---|---|---|
+| Drishti (framework) | i10a | `v2.9.11.i_10a` |
+| Drishti API | 0.9.0 | `v0.9.0` |
+| Drishti AI | 0.9.0 | `v0.9.0` |
+| Drishti Platform Engines | 0.2.0 | `v0.2.0` |
+| Rachana | 1.7.0 | `v1.7.0` |
+| Drishti Elements | 3.8.1 | `v3.8.1` |
+| Drishti Lake | 0.9.5 | `v0.9.5` |
+| Drishti Tools | 1.2.0 | `v1.2.0` |
+| GenUI sample | 1.2.2 | `v1.2.2` |
+| Drishti Rūpaka | 0.9.0 | `v0.9.0` |
+| Drishti Banking | 1.1.0 | `v1.1.0` |
+| Drishti Risk | 0.2.5 | `v0.2.5` |
+| Drishti Genomics | 0.1.2 | `v0.1.2` |
+
+Known items of i10a (all products): some Python tools tests that start a JVM are load-sensitive (they pass alone); the Rūpaka standalone host is not in i10a (Rūpaka 0.9.0 is the `rupaka` module);
+twelve framework mechanisms are covered only through Banking's tests; the Analytics engine is off by default until measured; the cluster Net tests are parked for Drill B (the final i10).
+
+Upgrade: unpack or clone the tag `v1.2.2` and follow the [deployment guide](docs/DEPLOYMENT_GUIDE.md); on Windows [WINDOWS_DEPLOYMENT_1.2.2.md](docs/WINDOWS_DEPLOYMENT_1.2.2.md) (the framework's own walkthrough is `WINDOWS_DEPLOYMENT_i10a.md` in its `docs` folder).
 
 ## 1.2.1 (2026-12-08)
 
 - **Rachana 1.6.1** (tag `v1.6.1`, `7a9dd3d`) re-vendored over 1.6.0: the live-tables resume is correct for a restricted reader after deletes, and tombstones are bounded.
-- **Elements 3.8.0** (tag `v3.8.0`, `85e6231`) re-vendored over 3.7.0 into `vendor/drishti-elements/3.8.0/` (the 3.7.1 re-vendor of this same release is superseded: 3.8.0 carries its changes, so the release tree ships `tools/elements/manifest.py`, `elements/drishti_train.json` and `vendor/echarts/PATCHED.md`).
+- **Elements 3.8.0** (tag `v3.8.0`, `85e6231`) re-vendored over 3.7.0 into the `3.8.0` folder of the vendored Elements (the 3.7.1 re-vendor of this same release is superseded: 3.8.0 carries its changes, so the release tree ships `tools/elements/manifest.py`, `elements/drishti_train.json` and `vendor/echarts/PATCHED.md`).
 - The deployment guide (md and PDF) names v1.2.1.
 
 ## 1.2.0 (2026-12-07)

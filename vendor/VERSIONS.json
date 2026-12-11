@@ -1,19 +1,22 @@
 {
-  "sample": "1.2.1",
-  "date": "2026-12-10",
+  "sample": "1.2.2",
+  "date": "2026-12-11",
   "rachana": {
     "repository": "drishti-rachana",
     "path_given": "drishti-rachana",
     "branch": "i10/develop",
-    "commit": "5523d623ec837c4a93c4f05c5371148612901be4",
-    "python_package_version": "1.6.1"
+    "commit": "c0d0dc727faf076588f88866c816c27310b4be3d",
+    "python_package_version": "1.7.0",
+    "tag": "v1.7.0",
+    "note": "the commit is the release commit of Rachana 1.7.0; the tag is created at the i10a release"
   },
   "elements": {
     "repository": "drishti-elements",
-    "version": "3.8.0",
-    "branch": "v3.8.0",
-    "commit": "85e6231c3d488b67c9fa498c6fd2dab2c0836085",
-    "tag": "v3.8.0"
+    "version": "3.8.1",
+    "branch": "i10/develop",
+    "commit": "9fabcdef0a55265f896ecaed01eb1261d9f1432c",
+    "tag": "v3.8.1",
+    "note": "the commit is the release commit of Elements 3.8.1; the tag is created at the i10a release"
   },
   "console_look": {
     "repository": "drishti (console)",

@@ -27,3 +27,18 @@ def test_no_hand_written_list_of_theme_names():
                 if len({m for m in quoted.findall(line) if m in ids}) >= 4:
                     found.append(f"{path.relative_to(ROOT)}:{n}")
     assert not found, found
+
+
+def test_only_elements_writes_the_theme():
+    """Drishti Elements (its boot script and core) puts a theme in force; no page, script or route of this application writes data-theme."""
+    write = re.compile(r"""setAttribute\(\s*['"]data-theme['"]|dataset\.theme\s*=[^=]""")
+    rendered = re.compile(r"""\bdata-theme\s*=\s*["'{]""")
+    found = []
+    for folder in ("app", "static", "templates", "tools"):
+        for path in (ROOT / folder).rglob("*"):
+            if path.suffix not in (".py", ".js", ".html") or not path.is_file():
+                continue
+            for n, line in enumerate(path.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
+                if write.search(line) or (path.suffix == ".html" and rendered.search(line)):
+                    found.append(f"{path.relative_to(ROOT)}:{n}")
+    assert not found, "the theme is Elements' (Drishti.theme.set, drishti-theme-boot.js): " + ", ".join(found)

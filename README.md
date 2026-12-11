@@ -497,7 +497,7 @@ app/        main.py (routes) auth.py (sign-in) web.py (pages, themes, menus) fra
             streams.py (live feeds from MCP streaming tools) streamtools.py (the offline mock streaming tools)
             ticks.py (the ticking generator and ticker) entities.py (ref kinds, link registry, detail records, Drishti's map) mockdata.py (synthetic, seeded) genomics.py (synthetic genomics) expand.py (fragments written out) compiler.py (v8 / browser / auto) config.py
 templates/  base, topbar, footer, theme menu, login, index, board, fragments (Jinja)
-static/     activity.js (the activity sidebar) app.js app.css chrome.js fragments.js board.js board-page.js compile-agent.js host.js raw.js
+static/     activity.js (the activity sidebar) app.js app.css fragments.js board.js board-page.js compile-agent.js host.js raw.js
 tools/      build_banking_risk.py br_spec_a.py br_spec_b.py (write and gate the banking-risk library)
 vendor/     drishti-console-look/  drishti-elements/<version>/  rachana/{js,python,kit,libraries,spec}  VENDOR.md  VERSIONS.json  refresh.py
 tests/      pytest suite (test_live.py: the live agent against a fake model server and a fake MCP server)

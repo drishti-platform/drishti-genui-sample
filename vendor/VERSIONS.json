@@ -14,12 +14,12 @@
     "repository": "drishti-elements",
     "version": "3.9.0",
     "branch": "i10b/theme-simple",
-    "commit": "f08357621f845d50a7b1882acb9ffb0e4730ec6c"
+    "commit": "4b30b970efe266131d5f84edbec3ef7647f3084f"
   },
   "console_look": {
     "repository": "drishti (console)",
     "path_given": "drishti-console",
     "branch": "i10b/theme-simple",
-    "commit": "382bea6b623dc2490fd443d1e19b0d8da51e4884"
+    "commit": "5a1bab20a0371b8b75eb2dc61559d008a68ab62b"
   }
 }

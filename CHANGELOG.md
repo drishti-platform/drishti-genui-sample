@@ -3,7 +3,8 @@
 ## Unreleased (branch i10b/theme-simple)
 
 - **Elements 3.9.0 re-vendored** (the Simple and Simple dark themes) into `vendor/drishti-elements/3.9.0/`, and the console look re-vendored. The theme menu now offers twelve themes: Simple (light) and Simple dark are the last two; `terminal` stays the default.
-- **One list of themes.** `app/web.py` reads the vendored Elements' `drishti-themes.json`; `static/chrome.js` takes the themes from the menu and the colour scheme from the theme's sheet; `tests/test_browser.py` reads the same list. `tests/test_theme_list.py` fails when a hand-written list of theme names reappears.
+- **Drishti Elements owns theme switching.** `static/chrome.js` is gone: every page includes Elements' boot script (the theme before first paint) and core (the menu, the pick kept in this browser, the `drishti:theme` event); no page of this application writes `data-theme`. `tests/test_theme_list.py` guards it.
+- **One list of themes.** `app/web.py` reads the vendored Elements' `drishti-themes.json`; the menu's themes are the list's; `tests/test_browser.py` reads the same list. `tests/test_theme_list.py` fails when a hand-written list of theme names reappears.
 
 ## 1.2.2 (2026-12-11)
 

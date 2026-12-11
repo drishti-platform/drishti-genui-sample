@@ -38,7 +38,7 @@ Settings are in `config.yaml` (product name, host, port, the mock business date,
 ## Guides
 
 [Deployment](docs/DEPLOYMENT_GUIDE.md) (install, configure users, agent, model providers, MCP, the Drishti connection and per-kind links, run, verify, upgrade; Linux,
-Windows and macOS; systemd, scheduled task, launchd), [QA](docs/QA_GUIDE.md) (the test suites, what green looks like, the manual checks) and
+Windows and macOS; systemd, scheduled task, launchd; [the Windows walkthrough](docs/WINDOWS_DEPLOYMENT_1.2.2.md), numbered, PowerShell only, no `.exe`), [QA](docs/QA_GUIDE.md) (the test suites, what green looks like, the manual checks) and
 [IDE](docs/IDE_GUIDE.md) (PyCharm, IntelliJ IDEA and VS Code, with the launchers in `run-configs/` and `drishti-genui-sample.code-workspace`); each also as a PDF beside it.
 
 ## Sign in

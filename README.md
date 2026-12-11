@@ -60,8 +60,8 @@ A browser or script that calls `/mcp` needs the cookie (sign in, then reuse it).
 ## The look: Drishti's
 
 The chrome is the Drishti console's: the top bar (brand mark, product name, the question box where the command line is, the business-date chip, menus as
-mega-panels, the theme menu, the user menu), the footer, the sign-in page, fonts, colours and spacing, and the **ten themes** of its theme menu (Terminal,
-Parchment, Blue, Wall Street, Green, Crimson, Crimson dark, Green Terminal, Crimson Terminal, Blue Terminal), remembered per browser. The style sheets, the
+mega-panels, the theme menu, the user menu), the footer, the sign-in page, fonts, colours and spacing, and the **twelve themes** of its theme menu (Terminal,
+Parchment, Blue, Wall Street, Green, Crimson, Crimson dark, Green Terminal, Crimson Terminal, Blue Terminal, Simple, Simple dark), remembered per browser. The style sheets, the
 theme bootstrap script, Bootstrap and the brand files are **vendored unchanged** under `vendor/drishti-console-look/` (see `vendor/VENDOR.md`); the templates
 (`templates/`, Jinja) are this app's own markup. The Elements theme tokens follow the chosen theme, so the painted panels and charts switch with it. Product
 name, tagline and copyright come from `config.yaml` (`ui.default_theme` picks the starting theme). No Drishti server is needed and no Drishti Python is imported.
@@ -347,7 +347,7 @@ panels share an id (both have a `note`) get an `as:` name. The live monitor's vi
 
 ## Level 1.4 and the painter
 
-The vendored Drishti Elements (tag `v3.8.1`) paints all of Sutra contract 1.5: `group`, `prose`, `alert`, images and page states, **row actions**, a cell's
+The vendored Drishti Elements (tag `v3.9.0`) paints all of Sutra contract 1.5: `group`, `prose`, `alert`, images and page states, **row actions**, a cell's
 **`sub`**, icons, route links, overlays, the new form fields and the form answer. There is **no stopgap painter** any more. Example 7 uses real row actions
 (Acknowledge on every limit, Raise to risk manager on the breached ones, both `requires: limits.act`), a `sub` line under each limit and a form that posts to the mock backend.
 
@@ -417,9 +417,9 @@ Like the Drishti screens, every answer has, beside **Answer** and **Agent trace*
 Three more questions use the `genomics` library, with synthetic data (`app/genomics.py`: invented gene symbols, plausible figures, no real person or study), each ending with the
 library's research-use note: a **cohort overview**, an **association study** (Manhattan plot and top hits) and **sequencing quality** (call-set metrics, coverage, read depth).
 
-## Streaming the answer (framed streaming: Rachana 1.6.0 with Elements 3.8.1)
+## Streaming the answer (framed streaming: Rachana 1.6.0 with Elements 3.9.0)
 
-**Needs Elements 3.8.1 and the Rachana 1.6.0 bundle on V8** (`compiler.server: v8`, `pip install mini-racer`). The screen is drawn **panel by
+**Needs Elements 3.9.0 and the Rachana 1.6.0 bundle on V8** (`compiler.server: v8`, `pip install mini-racer`). The screen is drawn **panel by
 panel while the agent writes it**: the reader sees the head, the places of the panels that are coming, then each panel the moment it is whole. The agent
 writes the screen with three MCP tools of the Rachana tool pack (the same ones a real MCP server offers), which Rachana's `StreamAssembler` serves:
 
@@ -450,9 +450,9 @@ compile.)
 
 **Links intact, embedded in place.** A streamed panel is the painter's own frame: the stage takes the host hooks and the link resolver of the settled screen,
 so a link in a streamed panel goes where the settled screen's goes. The stage is part of the answer pane; no window opens. The settled `<rachana-view>` is laid
-out (not shown) while the stage draws, then replaces it. **Grids and live tables** set no row model: Elements 3.8.1's default (columnar) applies.
+out (not shown) while the stage draws, then replaces it. **Grids and live tables** set no row model: Elements 3.9.0's default (columnar) applies.
 
-**Trusted Types.** Elements 3.8.1 has one policy, `drishti-elements`, for every HTML sink. `config.yaml` `security.trusted_types` is `report` (default: the
+**Trusted Types.** Elements 3.9.0 has one policy, `drishti-elements`, for every HTML sink. `config.yaml` `security.trusted_types` is `report` (default: the
 header `Content-Security-Policy-Report-Only: require-trusted-types-for 'script'; trusted-types drishti-elements`, violations are `securitypolicyviolation`
 events, which the browser tests turn into failures), `enforce` (the same directive added to the page's policy) or `off`.
 
@@ -466,7 +466,7 @@ both tags and commits; update `vendor/VENDOR.md` from it, the pins in `tests/tes
 **A host that streams** paints the whole view again when the stream's end says `matched: false` (the panels sent do not match the screen the agent ends with). This app
 always does: when the answer arrives the settled `<rachana-view>` replaces the stream's stage, so the screen is the one the agent published, whatever was streamed.
 
-**Trusted Types and `share`.** The page uses `drishti-elements`, the one policy name of Elements 3.8.1, and no `share: true` (the shared events worker is the one
+**Trusted Types and `share`.** The page uses `drishti-elements`, the one policy name of Elements 3.9.0, and no `share: true` (the shared events worker is the one
 Elements worker that an enforcing policy refuses; the data and graph workers fall back to the page's thread).
 
 ## Vendored libraries (`vendor/`)

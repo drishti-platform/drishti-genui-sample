@@ -12,16 +12,14 @@
   },
   "elements": {
     "repository": "drishti-elements",
-    "version": "3.8.1",
-    "branch": "i10/develop",
-    "commit": "9fabcdef0a55265f896ecaed01eb1261d9f1432c",
-    "tag": "v3.8.1",
-    "note": "the commit is the release commit of Elements 3.8.1; the tag is created at the i10a release"
+    "version": "3.9.0",
+    "branch": "i10b/theme-simple",
+    "commit": "f08357621f845d50a7b1882acb9ffb0e4730ec6c"
   },
   "console_look": {
     "repository": "drishti (console)",
     "path_given": "drishti-console",
-    "branch": "i9d/shell-model",
-    "commit": "4c184b46494decb4a7103c43d1f8ea220461e85c"
+    "branch": "i10b/theme-simple",
+    "commit": "382bea6b623dc2490fd443d1e19b0d8da51e4884"
   }
 }

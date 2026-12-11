@@ -85,7 +85,8 @@ def test_ask_three_questions_and_the_panels_paint(served):
     assert not errors, errors
 
 
-THEMES = ["terminal", "light", "blue", "wallstreet", "green", "crimson", "crimson-dark", "terminal-green", "terminal-crimson", "terminal-blue"]
+from app.web import THEMES as _LIST  # noqa: E402  (the one list of themes, from the vendored Elements)
+THEMES = [i for i, _ in _LIST]
 PAINTED_BG = """(() => { const v = document.getElementById('view'); const out = []; const walk = (root) => { for (const n of root.querySelectorAll('*')) {
   const c = getComputedStyle(n).backgroundColor; if (c && c !== 'rgba(0, 0, 0, 0)' && c !== 'transparent') out.push(c); if (n.shadowRoot) walk(n.shadowRoot); } };
   if (v.shadowRoot) walk(v.shadowRoot); walk(v); return out.slice(0, 40).join(';'); })()"""

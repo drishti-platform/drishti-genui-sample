@@ -13,6 +13,8 @@ ROOT = Path(__file__).resolve().parents[1]
 VENDOR = ROOT / "vendor"
 _EL = sorted(d.name for d in (VENDOR / "drishti-elements").iterdir() if d.is_dir())
 ELEMENTS_VERSION = _EL[-1]       # the one folder vendor/drishti-elements/<version> (refresh.py leaves exactly one)
+#: the one list of themes: Drishti Elements generates it from its token sheet; this application keeps none of its own
+THEME_LIST = VENDOR / "drishti-elements" / ELEMENTS_VERSION / "themes" / "drishti-themes.json"
 
 
 def load() -> dict:

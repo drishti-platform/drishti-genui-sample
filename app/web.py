@@ -3,14 +3,14 @@
 and the menus of the top bar are data here, after the Drishti console's shell model; the templates only draw them."""
 from __future__ import annotations
 
+import json
+
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
-from .config import CONFIG, ELEMENTS_VERSION, ROOT
+from .config import CONFIG, ELEMENTS_VERSION, ROOT, THEME_LIST
 
-#: the themes the theme menu offers: (id, label), the console's own list and names
-THEMES = (("terminal", "Terminal"), ("light", "Parchment"), ("blue", "Blue"), ("wallstreet", "Wall Street"), ("green", "Green"),
-          ("crimson", "Crimson"), ("crimson-dark", "Crimson dark"), ("terminal-green", "Green Terminal"),
-          ("terminal-crimson", "Crimson Terminal"), ("terminal-blue", "Blue Terminal"))
+#: the themes the theme menu offers: (id, label), read from the vendored Elements' one list (drishti-themes.json); none is named here
+THEMES = tuple((t["id"], t["label"]) for t in json.loads(THEME_LIST.read_text(encoding="utf-8"))["themes"])
 #: the top bar's menus: label, icon, panel title, items (href, icon, label, description, action for the page script)
 MENUS = (
     {"label": "Examples", "icon": "grid-3x3-gap", "title": "Ask", "items": (

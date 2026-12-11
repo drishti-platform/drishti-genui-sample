@@ -32,7 +32,7 @@ ticks:                   # ticking data of the mock Data Protocol host (README: 
   alerts_window: 30      # alerts kept in the alert list
 ui:
   brand_path: /static/brand   # folder of the brand files (drishti_framework-mark.svg, drishti_mark-on-dark.svg, drishti_mark-on-light.svg, drishti_favicon.svg and drishti_favicon-16/32/180.png): the Drishti framework mark (orbit)
-  default_theme: terminal   # the theme a browser starts with (terminal, light, wallstreet, blue, green, crimson, crimson-dark, terminal-green, terminal-crimson, terminal-blue)
+  default_theme: terminal   # the theme a browser starts with (any id of the theme list: vendored Elements drishti-themes.json)
 auth:
   # DEMO CREDENTIAL: admin / admin123 ships so the sample runs at once. Change it (or remove it) before anyone else can reach this app.
   # The password is plain text on purpose (owner decision for this sample); it is compared in constant time and never logged.

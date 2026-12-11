@@ -1,12 +1,17 @@
 # Changelog
 
+## Unreleased (branch i10b/theme-simple)
+
+- **Elements 3.9.0 re-vendored** (the Simple and Simple dark themes) into `vendor/drishti-elements/3.9.0/`, and the console look re-vendored. The theme menu now offers twelve themes: Simple (light) and Simple dark are the last two; `terminal` stays the default.
+- **One list of themes.** `app/web.py` reads the vendored Elements' `drishti-themes.json`; `static/chrome.js` takes the themes from the menu and the colour scheme from the theme's sheet; `tests/test_browser.py` reads the same list. `tests/test_theme_list.py` fails when a hand-written list of theme names reappears.
+
 ## 1.2.2 (2026-12-11)
 
 - **Guides for the i10a release:** `docs/WINDOWS_DEPLOYMENT_1.2.2.md` (the numbered Windows walkthrough); the deployment guide names the tag `v1.2.2` and unpacks the release archive on Windows (no git needed).
 
 - **Every Sutra writer is at the newest Rachana language level (1.6; owner rule 2026-12-10).** `app/level.py` reads it from the vendored Rachana (`vendor/rachana/spec/rachana.lang.json`); `app/sutra.py` (`Draft`), `app/planner.py`, `app/compiler.py` (the warm-up Sutra and the default check level), `app/agent.py` (the prompt's example) and `tools/build_banking_risk.py` no longer hold a level literal. The application's own library `banking-risk` (47 fragments) is regenerated at 1.6; level 1.4 to 1.6 changes no meaning of an existing construct (1.5 and 1.6 only add names), so only the level lines, the manifest and the hashes differ. Guard: `tests/test_latest_level.py`.
 - **Rachana 1.7.0** (tag `v1.7.0`, the release commit `c0d0dc7`, recorded in `vendor/VERSIONS.json`) re-vendored: the rebuilt bundles (language level 1.6, the analytic profile), the libraries (every library at level 1.6) and the kit, whose import package is now `drishti_rachana_genui` (was `rachana_genui`; the Java CLI class moved to `com.ash.drishtiplatform.rachana.cli.Main`). Re-vendor from the tag `v1.7.0` once Rachana releases it.
-- **Elements 3.8.1** (tag `v3.8.1`, the release commit `9fabcde`: a click on an entity id opens its full page) re-vendored over 3.8.0 into `vendor/drishti-elements/3.8.1/` (the 3.8.0 folder removed; the vendored bytes are the `cli.py dist` build of that commit, the one-file pack built from it); `vendor/VERSIONS.json`, `vendor/VENDOR.md`, the README and the anatomy pin follow.
+- **Elements 3.8.1** (tag `v3.8.1`, the release commit `9fabcde`: a click on an entity id opens its full page) re-vendored over 3.8.0 into the vendored Elements folder (the 3.8.0 folder removed; the vendored bytes are the `cli.py dist` build of that commit, the one-file pack built from it); `vendor/VERSIONS.json`, `vendor/VENDOR.md`, the README and the anatomy pin follow.
 - **The guard `test_guard.py` exempts, by name and with its reason, the owner's published posts** (`MEDIUM_POST.*`, `LINKEDIN_POST.*`, unchanged) **and the Windows walkthrough** (it links to the framework's walkthrough).
 
 **Part of Drishti i10a, the structure release (2026-12-11).** The extension API, Drishti AI, the platform engines and Rūpaka are products of their own, the server is carved into capability jars, and every Maven coordinate is `com.ash.drishtiplatform.<product>`. The versions that go together (the index repository's `COMPATIBILITY.md`, row `i10a`):

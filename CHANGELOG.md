@@ -1,12 +1,32 @@
 # Changelog
 
-## Unreleased (branch i10b/theme-simple)
+## 1.3.0 (2026-12-12)
+
+- **Version 1.3.0 (i10b): Elements 4.0.0 and Rachana 1.8.0 re-vendored together** (lockstep): the one release pack of Elements 4.0.0 (63 libraries, no `-dev` label; `vendor/VERSIONS.json` names the commits) and Rachana 1.8.0 (language level 1.7), with the console look of the i10b framework. A minor step because the vendored Elements moves a major version; the sample's own interface is unchanged.
 
 - **Elements 3.9.0 and the console look re-vendored again (Simple theme shape).** Buttons and text inputs draw the one token `--d-radius-control` (a pill, 6px in Simple and Simple dark); the other ten themes are unchanged.
 - **Elements 4.0.0 re-vendored** (4.0.0-dev.2662259: the nine old library names are gone, 63 libraries). The application's page loads the kernel (`drishti-kernel`) and the one-file pack; the Rachana 1.8.0 bundle (Sutra contract 1.7) is re-vendored with it.
 - **Elements 3.9.0 re-vendored** (the Simple and Simple dark themes) into the vendored Elements folder, and the console look re-vendored. The theme menu now offers twelve themes: Simple (light) and Simple dark are the last two; `terminal` stays the default.
 - **Drishti Elements owns theme switching.** `static/chrome.js` is gone: every page includes Elements' boot script (the theme before first paint) and core (the menu, the pick kept in this browser, the `drishti:theme` event); no page of this application writes `data-theme`. `tests/test_theme_list.py` guards it.
 - **One list of themes.** `app/web.py` reads the vendored Elements' `drishti-themes.json`; the menu's themes are the list's; `tests/test_browser.py` reads the same list. `tests/test_theme_list.py` fails when a hand-written list of theme names reappears.
+
+**Part of Drishti i10b (2026-12-12).** The versions that go together:
+
+| Product | Version | Tag |
+|---|---|---|
+| Drishti (framework) | i10b | `v2.9.11.i_10b` |
+| Drishti API | 0.10.0 | `v0.10.0` |
+| Drishti AI | 0.9.0 | `v0.9.0` |
+| Drishti Platform Engines | 0.3.0 | `v0.3.0` |
+| Rachana | 1.8.0 | `v1.8.0` |
+| Drishti Elements | 4.0.0 | `v4.0.0` |
+| Drishti Lake | 0.9.6 | `v0.9.6` |
+| Drishti Tools | 1.2.0 | `v1.2.0` |
+| GenUI sample | 1.3.0 | `v1.3.0` |
+| Drishti Rūpaka | 0.10.0 | `v0.10.0` |
+| Drishti Banking | 1.2.0 | `v1.2.0` |
+| Drishti Risk | 0.2.6 | `v0.2.6` |
+| Drishti Genomics | 0.1.3 | `v0.1.3` |
 
 ## 1.2.2 (2026-12-11)
 

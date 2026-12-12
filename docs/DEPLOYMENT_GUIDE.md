@@ -41,23 +41,23 @@ you carried in (`--no-index --find-links <folder>`).
 
 ## 2. Install
 
-The release is a folder; there is nothing to compile. Release 1.2.2 (tag `v1.2.2`; the tag is created with the i10a release) is a source archive of the repository at that tag.
+The release is a folder; there is nothing to compile. Release 1.3.0 (tag `v1.3.0`; the tag is created with the i10b release) is a source archive of the repository at that tag.
 
 ```bash
 # Linux and macOS
 git clone <repository-address> /opt/genui-sample     # or unpack the release archive there
 cd /opt/genui-sample
-git checkout v1.2.2                                  # the release tag, when you want a fixed version
+git checkout v1.3.0                                  # the release tag, when you want a fixed version
 ```
 
 ```powershell
 # Windows PowerShell: no git needed, the release archive (the repository's source at the tag)
-Expand-Archive "$env:USERPROFILE\Downloads\drishti-genui-sample-1.2.2.zip" -DestinationPath C:\
-Rename-Item C:\drishti-genui-sample-1.2.2 C:\genui-sample      # the folder the archive holds is named for the release; the rest of this guide says C:\genui-sample
+Expand-Archive "$env:USERPROFILE\Downloads\drishti-genui-sample-1.3.0.zip" -DestinationPath C:\
+Rename-Item C:\drishti-genui-sample-1.3.0 C:\genui-sample      # the folder the archive holds is named for the release; the rest of this guide says C:\genui-sample
 cd C:\genui-sample
 ```
 
-On a machine that already has git: `git clone <repository-address> C:\genui-sample; cd C:\genui-sample; git checkout v1.2.2`. The Windows step-by-step is
+On a machine that already has git: `git clone <repository-address> C:\genui-sample; cd C:\genui-sample; git checkout v1.3.0`. The Windows step-by-step is
 [WINDOWS_DEPLOYMENT.md](WINDOWS_DEPLOYMENT.md).
 
 The folder holds `run.py` (the one start command), `config.yaml` (every setting), `app/`, `static/`, `templates/`, `vendor/` and `tests/`. The application

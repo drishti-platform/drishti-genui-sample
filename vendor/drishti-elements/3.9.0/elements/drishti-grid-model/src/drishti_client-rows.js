@@ -26,10 +26,12 @@ import { memberText, SEP } from './drishti_pivot.js';
 import { buildTree, flattenTree, treeRow } from './drishti_tree-data.js';
 import { registerRowModel } from './drishti_row-model.js';
 
+const FOOTER = 0x40000000;   // the display codes of the footers start here (a code below -FOOTER); fewer groups than this exist
+
 /**
  * A row as the grid sees it at a display index.
  * @typedef {Object} DisplayRow
- * @property {('leaf'|'group')} kind
+ * @property {('leaf'|'group'|'footer')} kind a footer is the row closing an open group (the option groupFooters): the group's own figures, nothing new summed
  * @property {string} id the row's id (a group's: "group:" and its path)
  * @property {number} depth 0 for a row without groups; a group's level from 0; a leaf under groups: the number of groups
  * @property {?Object} row the data (leaves)
@@ -65,8 +67,14 @@ export class ClientRowModel {
     this.groupBy = [];
     this.expanded = new Set();
     this.expandLevel = o.groupDefaultExpanded === -1 ? Infinity : (o.groupDefaultExpanded || 0);
+    this.groupFooters = !!o.groupFooters;
+    this.footerLabel = typeof o.groupFooterLabel === 'string' ? o.groupFooterLabel : 'Total';   // the word before the member in a footer's first cell
     this.treeData = !!o.treeData;
-    if (this.treeData && typeof o.getDataPath !== 'function') { throw new Error('tree data needs getDataPath(row), the row\'s path from the top'); }
+    this.getParentId = typeof o.getParentId === 'function' ? o.getParentId : typeof o.parentIdField === 'string' ? (r) => r && r[o.parentIdField] : null;      // rows that name their parent: no path to give
+    this.treeLabel = typeof o.getTreeLabel === 'function' ? o.getTreeLabel : typeof o.treeLabelField === 'string' ? (r) => r && r[o.treeLabelField] : null;
+    this.treeFilterMode = o.treeFilterMode === 'descendants' ? 'descendants' : 'ancestors';
+    this.treeRollup = !!o.treeRollup;
+    if (this.treeData && !this.getParentId && typeof o.getDataPath !== 'function') { throw new Error('tree data needs getDataPath(row), the row\'s path from the top, or getParentId(row)'); }
     this.getDataPath = o.getDataPath;
     this.tree = null;
     /** What this model does itself: every one of these runs in the page. */
@@ -241,7 +249,7 @@ export class ClientRowModel {
           if (!c || !(colId in g.aggregates)) { return; }
           if (g.serverCols.indexOf(colId) >= 0) { stale.set(g.path.join(SEP), g.path); return; }
           const f = aggFunc(c.aggFunc), st = g.states[colId];
-          if (f.name === 'sum' || f.name === 'avg') {
+          if ((f.name === 'sum' || f.name === 'avg') && !f.weighted) {
             const o = x.cells[colId].old, n = x.cells[colId].value;
             const on = typeof o === 'number' && isFinite(o), nn = typeof n === 'number' && isFinite(n);
             st.s += (nn ? n : 0) - (on ? o : 0);
@@ -259,13 +267,20 @@ export class ClientRowModel {
     return Array.from(stale.values());
   }
 
+  /** @private what a function is given of a row: the value, or for a weighted function the value and the weight column's (null when there is no such column) */
+  figureOf(r, c, f) {
+    if (!f.weighted) { return this.value(r, c); }
+    const w = c.aggWeight ? this.columns.get(c.aggWeight) : null;
+    return [this.value(r, c), w ? this.value(r, w) : null];
+  }
+
   /** @private a group's state of a column, from its members */
   groupState(g, c, f) {
     const leaves = [];
     const walk = (n) => { n.rows.forEach((x) => leaves.push(x)); n.children.forEach(walk); };
     walk(g);
     let st = f.init();
-    for (let j = 0; j < leaves.length; j++) { st = f.add(st, this.value(this.rows[leaves[j]], c)); }
+    for (let j = 0; j < leaves.length; j++) { st = f.add(st, this.figureOf(this.rows[leaves[j]], c, f)); }
     return st;
   }
 
@@ -434,18 +449,61 @@ export class ClientRowModel {
       g.serverCols = [];
       valueCols.forEach((c) => {
         const f = aggFunc(c.aggFunc);
-        if (c.additive === false || !f || !this.clientAggregation) { g.aggregates[c.id] = null; g.serverCols.push(c.id); return; }
+        if (c.additive === false || !f || !this.clientAggregation || (f.weighted && !c.aggWeight)) { g.aggregates[c.id] = null; g.serverCols.push(c.id); return; }
         let st = f.init();
-        for (let j = 0; j < leaves.length; j++) { st = f.add(st, this.value(this.rows[leaves[j]], c)); }
+        for (let j = 0; j < leaves.length; j++) { st = f.add(st, this.figureOf(this.rows[leaves[j]], c, f)); }
         g.states[c.id] = st;
         g.aggregates[c.id] = f.result(st);
       });
       g.pendingServer = g.serverCols.slice();
     });
     this.groupRoot = root;
+    this.sortGroups(root, valueCols);
   }
 
-  /** @private the display codes: a row number (>= 0) or a group (-(id + 1)) */
+  /** @private the groups in the order of their figures when the sort is on a value column (each level on its own; a figure the server gives is last), else as the rows come */
+  sortGroups(root, valueCols) {
+    const ids = new Set(valueCols.map((c) => c.id)), by = (this.sortModel || []).filter((s) => ids.has(s.colId));
+    if (!by.length) { return; }
+    const cmp = (a, b) => {
+      for (const s of by) {
+        const x = a.aggregates[s.colId], y = b.aggregates[s.colId], nx = x === null || x === undefined || typeof x === 'object', ny = y === null || y === undefined || typeof y === 'object';
+        if (nx || ny) { if (nx && ny) { continue; } return nx ? 1 : -1; }
+        if (x !== y) { return (x < y ? -1 : 1) * (s.sort === 'desc' ? -1 : 1); }
+      }
+      return 0;
+    };
+    const walk = (n) => { n.children.sort(cmp); n.children.forEach(walk); };
+    walk(root);
+  }
+
+  /**
+   * Shows or hides the footers of the open groups.
+   * @param {boolean} on
+   * @returns {void}
+   */
+  setGroupFooters(on) { this.groupFooters = !!on; this.flatten(); this.events.emit('rowsChanged', { reason: 'group' }); }
+
+  /**
+   * The open state of the groups, to keep: the level opened by default and the groups that differ from it.
+   * @returns {{level: (number|string), toggled: string[][]}} level 'all' for every group open
+   */
+  getOpen() { return { level: this.expandLevel === Infinity ? 'all' : this.expandLevel, toggled: Array.from(this.expanded).map((k) => k.split(SEP)) }; }
+
+  /**
+   * Gives back a kept open state (getOpen's).
+   * @param {{level: (number|string), toggled: string[][]}} o
+   * @returns {void}
+   */
+  setOpen(o) {
+    if (!o) { return; }
+    this.expandLevel = o.level === 'all' ? Infinity : Math.max(0, +o.level || 0);
+    this.expanded = new Set((o.toggled || []).map((p) => p.join(SEP)));
+    this.flatten();
+    this.events.emit('rowsChanged', { reason: 'expand' });
+  }
+
+  /** @private the display codes: a row number (>= 0), a group (-(id + 1)) or a group's footer (-(FOOTER + id + 1)) */
   flatten() {
     if (this.treeData) { this.display = this.tree ? flattenTree(this) : new Int32Array(0); return; }
     if (!this.groupRoot) { this.display = null; return; }
@@ -456,6 +514,7 @@ export class ClientRowModel {
         if (this.isExpanded(c.path)) { walk(c); }
       });
       if (g.path.length && this.isExpanded(g.path)) { g.rows.forEach((x) => out.push(x)); }
+      if (this.groupFooters && g.path.length && this.isExpanded(g.path)) { out.push(-(FOOTER + g.id + 1)); }
     };
     walk(this.groupRoot);
     this.display = Int32Array.from(out);
@@ -482,6 +541,11 @@ export class ClientRowModel {
     if (i < 0 || i >= this.rowCount()) { return null; }
     const code = this.display ? this.display[i] : this.view[i];
     if (this.treeData) { return treeRow(this, this.tree.nodes[-code - 1]); }
+    if (code <= -FOOTER) {
+      const g = this.groupNodes[-code - 1 - FOOTER];
+      return { kind: 'footer', id: 'footer:' + g.path.join(SEP), depth: g.depth + 1, row: null, field: g.field, value: g.value, path: g.path, count: g.count,
+        expanded: false, aggregates: g.aggregates, pendingServer: g.pendingServer, label: this.footerLabel };
+    }
     if (code < 0) {
       const g = this.groupNodes[-code - 1];
       return { kind: 'group', id: 'group:' + g.path.join(SEP), depth: g.depth, row: null, field: g.field, value: g.value, path: g.path, count: g.count,
@@ -546,6 +610,6 @@ registerRowModel('client', {
   title: 'The rows in the page',
   priority: 0,
   match: () => true,
-  create: (o, columns) => new ClientRowModel({ columns: columns, rows: o.rows || [], clientAggregation: o.clientAggregation, getDataPath: o.getDataPath, treeData: o.treeData,
-    groupDefaultExpanded: o.groupDefaultExpanded, getRowId: o.getRowId })
+  create: (o, columns) => new ClientRowModel({ columns: columns, rows: o.rows || [], clientAggregation: o.clientAggregation, getDataPath: o.getDataPath, treeData: o.treeData, getParentId: o.getParentId, parentIdField: o.parentIdField, getTreeLabel: o.getTreeLabel, treeLabelField: o.treeLabelField,
+    treeFilterMode: o.treeFilterMode, treeRollup: o.treeRollup, groupDefaultExpanded: o.groupDefaultExpanded, groupFooters: o.groupFooters, groupFooterLabel: o.groupFooterLabel, getRowId: o.getRowId })
 });

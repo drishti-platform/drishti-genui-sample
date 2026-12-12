@@ -103,7 +103,7 @@
       title: 'The rows a viewer holds of a set the server keeps current',
       priority: 10,
       match: () => false,
-      create: (o, columns) => new WindowRowModel({ columns: columns, rows: o.rows || [], clientAggregation: o.clientAggregation, groupDefaultExpanded: o.groupDefaultExpanded,
+      create: (o, columns) => new WindowRowModel({ columns: columns, rows: o.rows || [], clientAggregation: o.clientAggregation, groupDefaultExpanded: o.groupDefaultExpanded, groupFooters: o.groupFooters, groupFooterLabel: o.groupFooterLabel,
         windowKey: o.windowKey, windowVersion: o.windowVersion, windowRow: o.windowRow, windowTotal: o.windowTotal, windowSeq: o.windowSeq })
     }, { replace: true });
     return { "mergeWindow": mergeWindow, "windowIdsOf": windowIdsOf, "WindowRowModel": WindowRowModel };
@@ -156,6 +156,16 @@
         this.events.emit('pageChanged', { page: this.page, pageCount: this.pageCount, text: this.status() });
         announce(this.status());
         return true;
+      }
+      getPaging() { return { page: this.page, size: this.size }; }
+      setPaging(p) {
+        if (!p) { return; }
+        this.back = false;
+        if (p.size > 0 && p.size !== this.size) { this.size = Math.floor(p.size); }
+        this.page = Math.max(0, Math.floor(p.page || 0));
+        this.clamp();
+        this.events.emit('rowsChanged', { reason: 'page' });
+        this.events.emit('pageChanged', { page: this.page, pageCount: this.pageCount, text: this.status() });
       }
       next() { return this.setPage(this.page + 1); }
       prev() { return this.setPage(this.page - 1); }

@@ -13,7 +13,7 @@
  *
  * See the LICENSE file in the root of this repository.
  */
-/* Drishti Elements 3.9.0, packed by tools/elements/cli.py pack: drishti-core 3.9.0, drishti-modules 3.9.0, drishti-inputs 3.9.0, drishti-inputs-approval 3.9.0, drishti-chart 3.9.0, drishti-grid 3.9.0, drishti-data 3.9.0, drishti-grid-columnar 3.9.0, drishti-grid-server 3.9.0, drishti-tree 3.9.0, drishti-tree-sequence 3.9.0, drishti-designer 3.9.0, drishti-grid-groups 3.9.0, drishti-linked 3.9.0, drishti-chart-report 3.9.0, drishti-graph 3.9.0, drishti-events 3.9.0, drishti-events-inspector 3.9.0, drishti-events-mock 3.9.0, drishti-icons 3.9.0, drishti-views 3.9.0, drishti-views-shell 3.9.0, drishti-linked-brush 3.9.0, drishti-linked-chips 3.9.0, drishti-views-board 3.9.0, drishti-views-dense 3.9.0, drishti-views-makers 3.9.0, drishti-views-overlays 3.9.0, drishti-views-pages 3.9.0, drishti-views-tabletools 3.9.0, drishti-views-threads 3.9.0, drishti-linked-live 3.9.0.
+/* Drishti Elements 3.9.0, packed by tools/elements/cli.py pack: drishti-core 3.9.0, drishti-modules 3.9.0, drishti-inputs 3.9.0, drishti-inputs-approval 3.9.0, drishti-chart 3.9.0, drishti-grid 3.9.0, drishti-data 3.9.0, drishti-grid-columnar 3.9.0, drishti-grid-server 3.9.0, drishti-tree 3.9.0, drishti-tree-sequence 3.9.0, drishti-designer 3.9.0, drishti-grid-clipboard 3.9.0, drishti-grid-fill 3.9.0, drishti-grid-groups 3.9.0, drishti-linked 3.9.0, drishti-graph 3.9.0, drishti-designer-graph 3.9.0, drishti-grid-export 3.9.0, drishti-chart-report 3.9.0, drishti-events 3.9.0, drishti-events-inspector 3.9.0, drishti-events-mock 3.9.0, drishti-icons 3.9.0, drishti-views 3.9.0, drishti-views-shell 3.9.0, drishti-linked-brush 3.9.0, drishti-linked-chips 3.9.0, drishti-views-board 3.9.0, drishti-views-dense 3.9.0, drishti-views-makers 3.9.0, drishti-views-overlays 3.9.0, drishti-views-pages 3.9.0, drishti-views-tabletools 3.9.0, drishti-views-threads 3.9.0, drishti-linked-live 3.9.0.
    Engines inside: vendor/echarts/echarts.min.js. */
 (function (root) {
   'use strict';
@@ -410,8 +410,8 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
         "drishti-grid": {"requires": ["drishti-core", "drishti-kernel", "drishti-values", "drishti-inputs", "drishti-chart", "drishti-tables", "drishti-grid-model", "drishti-grid-window", "drishti-grid-view", "drishti-grid-ag", "drishti-grid-live", "drishti-visual", "drishti-kernel", "drishti-keys", "drishti-values", "drishti-inputs-core", "drishti-inputs-forms", "drishti-inputs-dates", "drishti-inputs-code"], "css": ["elements/drishti-grid/drishti_grid.css", "elements/drishti-chart/drishti_chart.css"], "legacy": ["drishti-tables", "drishti-grid-model", "drishti-grid-window", "drishti-grid-view", "drishti-grid-ag", "drishti-grid-live"]},
         "drishti-grid-ag": {"requires": ["drishti-kernel", "drishti-grid-model", "drishti-grid-view"]},
         "drishti-grid-live": {"requires": ["drishti-kernel", "drishti-values", "drishti-inputs-core", "drishti-inputs-forms", "drishti-grid-model", "drishti-grid-view", "drishti-grid-window"], "css": ["elements/drishti-grid-live/drishti_grid-live.css"]},
-        "drishti-grid-model": {"requires": ["drishti-kernel", "drishti-keys", "drishti-values"], "provides": {"grid.rowModel": ["client", "server"]}},
-        "drishti-grid-view": {"requires": ["drishti-kernel", "drishti-values", "drishti-visual", "drishti-inputs-core", "drishti-inputs-forms", "drishti-grid-model", "drishti-inputs-dates", "drishti-inputs-code"], "css": ["elements/drishti-grid-view/drishti_grid-view.css", "elements/drishti-grid-view/drishti_grid-cells.css", "elements/drishti-visual/drishti_bullet.css", "elements/drishti-visual/drishti_bullet-forced.css"], "needs": ["grid.band"]},
+        "drishti-grid-model": {"requires": ["drishti-kernel", "drishti-keys", "drishti-values"], "needs": ["grid.export"], "provides": {"grid.rowModel": ["client", "server"]}},
+        "drishti-grid-view": {"requires": ["drishti-kernel", "drishti-values", "drishti-visual", "drishti-inputs-core", "drishti-inputs-forms", "drishti-grid-model", "drishti-inputs-dates", "drishti-inputs-code"], "css": ["elements/drishti-grid-view/drishti_grid-view.css", "elements/drishti-grid-view/drishti_grid-cells.css", "elements/drishti-visual/drishti_bullet.css", "elements/drishti-visual/drishti_bullet-forced.css"], "needs": ["grid.band", "grid.clipboard", "grid.fill"]},
         "drishti-tables": {"requires": ["drishti-kernel", "drishti-values", "drishti-inputs-core"]},
         "drishti-grid-columnar": {"requires": ["drishti-kernel", "drishti-values", "drishti-grid-model", "drishti-data-core"], "provides": {"grid.rowModel": ["columnar"]}},
         "drishti-grid-server": {"requires": ["drishti-kernel", "drishti-values", "drishti-grid-model", "drishti-data-core"], "provides": {"grid.rowModel": ["server-blocks"]}},
@@ -423,11 +423,15 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
         "drishti-tree-sequence": {"entry": "drishti-tree-sequence/src/drishti_sequence.js", "requires": ["drishti-kernel", "drishti-values", "drishti-visual", "drishti-tree-core", "drishti-tree-spans"], "css": ["elements/drishti-tree-sequence/drishti_tree-sequence.css"], "provides": {"tree.part": ["sequence"]}},
         "drishti-tree-spans": {"requires": ["drishti-kernel", "drishti-values", "drishti-visual", "drishti-tree-core"], "css": ["elements/drishti-tree-spans/drishti_tree-spans.css"]},
         "drishti-designer": {"requires": ["drishti-kernel", "drishti-values", "drishti-keys", "drishti-inputs-core", "drishti-inputs-forms", "drishti-inputs-code", "drishti-tree-core"], "css": ["elements/drishti-designer/drishti_designer.css"]},
+        "drishti-grid-clipboard": {"requires": ["drishti-kernel"], "provides": {"grid.clipboard": ["html"]}},
+        "drishti-grid-fill": {"requires": ["drishti-kernel"], "provides": {"grid.fill": ["fill"]}},
         "drishti-grid-groups": {"requires": ["drishti-kernel"], "provides": {"grid.band": ["groups"]}},
         "drishti-linked": {"requires": ["drishti-kernel", "drishti-values", "drishti-data-core"], "css": ["elements/drishti-linked/drishti_linked.css"]},
         "drishti-data": {"requires": ["drishti-core", "drishti-data-core", "drishti-data-rdp", "drishti-kernel", "drishti-values"], "legacy": ["drishti-data-core", "drishti-data-rdp"]},
         "drishti-data-core": {"requires": ["drishti-kernel", "drishti-values"]},
         "drishti-data-rdp": {"requires": ["drishti-kernel", "drishti-values", "drishti-data-core"]},
+        "drishti-designer-graph": {"entry": "drishti-designer-graph/src/drishti_graph-entry.js", "requires": ["drishti-kernel", "drishti-designer", "drishti-graph-core"], "css": ["elements/drishti-designer-graph/drishti_designer-graph.css"]},
+        "drishti-grid-export": {"requires": ["drishti-kernel", "drishti-values", "drishti-grid-model"], "provides": {"grid.export": ["workbook"]}},
         "drishti-chart": {"requires": ["drishti-core", "drishti-inputs", "drishti-visual", "drishti-chart-core", "drishti-chart-kinds", "drishti-chart-panels", "drishti-chart-vega", "drishti-maps", "drishti-chart-maps", "drishti-kernel", "drishti-values", "drishti-inputs-core"], "css": ["elements/drishti-chart/drishti_chart.css"], "scripts": ["vendor/echarts/echarts.min.js"], "legacy": ["drishti-chart-core", "drishti-chart-kinds", "drishti-chart-panels", "drishti-chart-vega", "drishti-maps", "drishti-chart-maps"], "parts": {"geo": {"file": "drishti-chart/drishti_chart-geohelper.js", "css": [], "alias": ["drishti-maps"]}, "report": {"file": "drishti-chart/drishti_chart-report.js", "css": [], "alias": ["drishti-chart-report"]}}},
         "drishti-chart-core": {"requires": ["drishti-kernel", "drishti-values", "drishti-visual", "drishti-inputs-core"], "css": ["elements/drishti-chart-core/drishti_chart-head.css", "elements/drishti-chart-core/drishti_chart-print.css", "elements/drishti-chart-core/drishti_chart-tail.css"], "scripts": ["vendor/echarts/echarts.min.js"]},
         "drishti-chart-kinds": {"requires": ["drishti-kernel", "drishti-chart-core"]},
@@ -1724,8 +1728,31 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
         add: (st, v) => { if (v !== null && v !== undefined && v !== '') { st.add(typeof v === 'number' ? v : String(v)); } return st; },
         merge: (a, b) => { const s = new Set(a); b.forEach((x) => s.add(x)); return s; }, result: (st) => st.size }
     });
+    function quantile(list, q) {
+      if (!list.length) { return null; }
+      const v = list.slice().sort((a, b) => a - b), at = (v.length - 1) * q, lo = Math.floor(at), hi = Math.ceil(at);
+      return v[lo] + (v[hi] - v[lo]) * (at - lo);
+    }
+    const QUANTILES = new Map();
+    function quantileFunc(name) {
+      const m = name === 'median' ? ['', '50'] : /^p(\d{1,3})$/.exec(String(name));
+      if (!m || +m[1] > 100) { return null; }
+      if (!QUANTILES.has(name)) {
+        const q = +m[1] / 100;
+        QUANTILES.set(name, { name: name, label: name === 'median' ? 'Median' : 'Percentile ' + m[1], numeric: true, members: true, init: () => [],
+          add: (st, v) => { const x = num(v); if (x !== null) { st.push(x); } return st; }, merge: (a, b) => a.concat(b), result: (st) => quantile(st, q) });
+      }
+      return QUANTILES.get(name);
+    }
+    const WAVG = {
+      name: 'wavg', label: 'Weighted average', numeric: true, members: true, weighted: true,
+      init: () => ({ sw: 0, swx: 0, n: 0 }),
+      add: (st, p) => { const x = num(p && p[0]), w = num(p && p[1]); if (x === null || w === null) { return st; } st.sw += w; st.swx += w * x; st.n++; return st; },
+      merge: (a, b) => ({ sw: a.sw + b.sw, swx: a.swx + b.swx, n: a.n + b.n }),
+      result: (st) => (st.n && st.sw ? st.swx / st.sw : null)
+    };
     const CUSTOM = new Map();
-    function aggFunc(name) { return AGG_FUNCS[name] || CUSTOM.get(name) || null; }
+    function aggFunc(name) { return AGG_FUNCS[name] || CUSTOM.get(name) || (name === 'wavg' ? WAVG : quantileFunc(name)); }
     function registerAggFunc(name, fn, o) {
       if (!/^[A-Za-z_]\w*$/.test(String(name)) || AGG_FUNCS[name]) { throw new Error('an aggregation needs a new plain name (letters, digits, _): ' + name); }
       if (typeof fn !== 'function') { throw new Error('aggregation ' + name + ': give a function of the values'); }
@@ -1998,6 +2025,17 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
   /* ---- src/drishti_formats-table.js ---- */
   __m["src/drishti_formats-table.js"] = (function () {
     const SERVER_FORMATS = Object.freeze({
+      "amount": {
+        "type": "number",
+        "decimals": 0,
+        "grouping": true,
+        "sign": "auto",
+        "scale": 1.0,
+        "suffix": null,
+        "pattern": null,
+        "maxDecimals": 2,
+        "since": "1.7"
+      },
       "amount0": {
         "type": "number",
         "decimals": 0,
@@ -2063,6 +2101,18 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
         "suffix": null,
         "pattern": "dd MMM yyyy"
       },
+      "pct": {
+        "type": "number",
+        "decimals": 0,
+        "grouping": true,
+        "sign": "auto",
+        "scale": 100.0,
+        "suffix": "%",
+        "pattern": null,
+        "maxDecimals": 2,
+        "scaleUpTo": 1.0,
+        "since": "1.7"
+      },
       "pct0": {
         "type": "number",
         "decimals": 0,
@@ -2109,6 +2159,17 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
         "suffix": null,
         "pattern": null,
         "since": "1.2"
+      },
+      "share": {
+        "type": "number",
+        "decimals": 0,
+        "grouping": true,
+        "sign": "auto",
+        "scale": 100.0,
+        "suffix": "%",
+        "pattern": null,
+        "maxDecimals": 2,
+        "since": "1.7"
       },
       "signed0": {
         "type": "number",
@@ -2213,7 +2274,7 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
       const n = typeof v === 'number' ? v : Number(v);
       if (typeof v !== 'number' && (typeof v !== 'string' || isNaN(n))) { return String(v); }
       if (!isFinite(n)) { return o.empty !== undefined ? o.empty : EMPTY; }
-      const d = n * (o.scale === undefined ? 1 : o.scale);
+      const d = n * (o.scale === undefined || (o.scaleUpTo && Math.abs(n) > o.scaleUpTo) ? 1 : o.scale);
       const decimals = o.maxDecimals !== undefined ? Math.max(o.maxDecimals, o.decimals || 0) : (o.decimals || 0);
       let digits = roundHalfUp(d, decimals);
       if (o.maxDecimals !== undefined) { digits = trimZeros(digits, o.decimals || 0); }
@@ -2271,7 +2332,8 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
       Object.keys(table || {}).forEach((k) => {
         const f = table[k] || {};
         named[k] = { type: f.type || 'number', decimals: f.decimals | 0, grouping: f.grouping !== false, sign: f.sign || 'auto',
-          scale: f.scale === undefined ? 1 : Number(f.scale), suffix: f.suffix === undefined ? null : f.suffix, pattern: f.pattern === undefined ? null : f.pattern };
+          scale: f.scale === undefined ? 1 : Number(f.scale), suffix: f.suffix === undefined ? null : f.suffix, pattern: f.pattern === undefined ? null : f.pattern,
+          maxDecimals: f.maxDecimals === undefined ? undefined : f.maxDecimals | 0, scaleUpTo: f.scaleUpTo === undefined ? undefined : Number(f.scaleUpTo) };
       });
     }
     function hasFormat(name) { return Object.prototype.hasOwnProperty.call(named, name); }
@@ -2288,7 +2350,7 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
         return isNaN(n) ? '' : formatCompact(n, { decimals: spec.decimals, sign: spec.sign, empty: '' });
       }
       if (isNaN(n)) { return String(v); }
-      return formatNumber(n, { decimals: spec.decimals, grouping: spec.grouping, sign: spec.sign, scale: spec.scale, suffix: spec.suffix || '', empty: '' });
+      return formatNumber(n, { decimals: spec.decimals, grouping: spec.grouping, sign: spec.sign, scale: spec.scale, scaleUpTo: spec.scaleUpTo, maxDecimals: spec.maxDecimals, suffix: spec.suffix || '', empty: '' });
     }
     function formatNamed(name, v) {
       const s = name ? named[name] : null;
@@ -2353,18 +2415,21 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
     var isoDate = __m["src/drishti_dates.js"].isoDate;
     function toCsv(t, o) {
       o = o || {};
-      const sep = o.separator || ',';
+      const sep = o.separator || ',', dec = o.decimal || '.', all = o.quote === 'all', eol = o.eol === 'lf' ? '\n' : '\r\n';
+      if (dec !== '.' && dec === sep) { throw new Error('the decimal mark and the separator are both "' + sep + '"'); }
       const cell = (v, c) => {
         let s;
         if (v === null || v === undefined) { s = ''; }
         else if (o.formatted && c && typeof c.format === 'string' && hasFormat(c.format)) { s = formatNamed(c.format, v); }
         else if (v instanceof Date) { s = isoDate(v); }
+        else if (typeof v === 'object' && 'f' in v) { s = v.v === undefined || v.v === null ? '' : String(v.v); }
+        else if (typeof v === 'number' && dec !== '.') { s = String(v).replace('.', dec); }
         else { s = String(v); }
-        return s.indexOf(sep) >= 0 || /["\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+        return s.indexOf(sep) >= 0 || /["\r\n]/.test(s) || (all && s !== '') ? '"' + s.replace(/"/g, '""') + '"' : s;
       };
-      const lines = [t.columns.map((c) => cell(c.header)).join(sep)];
+      const lines = o.heading === false ? [] : [t.columns.map((c) => cell(c.header)).join(sep)];
       t.rows.forEach((r) => lines.push(r.map((v, i) => cell(v, t.columns[i])).join(sep)));
-      return (o.bom === false ? '' : '﻿') + lines.join('\r\n') + '\r\n';
+      return (o.bom === false ? '' : '\ufeff') + lines.join(eol) + (lines.length ? eol : '');
     }
     function download(doc, name, content, type) {
       const win = doc.defaultView;
@@ -2418,13 +2483,40 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
       if (multi && cur) { return (model || []).map((s) => (s.colId === colId ? { colId: colId, sort: next } : s)); }
       return rest.concat([{ colId: colId, sort: next }]);
     }
+    const pad = (n) => (n < 10 ? '0' : '') + n;
+    const isoOf = (d) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+    function relativeDate(text, now) {
+      if (typeof text !== 'string') { return null; }
+      const t = now || new Date(), day = new Date(t.getFullYear(), t.getMonth(), t.getDate());
+      let m = /^(today|yesterday|tomorrow)$/.exec(text);
+      if (m) { day.setDate(day.getDate() + (m[1] === 'yesterday' ? -1 : m[1] === 'tomorrow' ? 1 : 0)); return isoOf(day); }
+      m = /^today([+-]\d+)([dwmy])$/.exec(text);
+      if (m) {
+        const n = +m[1];
+        if (m[2] === 'd') { day.setDate(day.getDate() + n); } else if (m[2] === 'w') { day.setDate(day.getDate() + 7 * n); } else if (m[2] === 'm') { day.setMonth(day.getMonth() + n); } else { day.setFullYear(day.getFullYear() + n); }
+        return isoOf(day);
+      }
+      m = /^(start|end)Of(Week|Month|Quarter|Year)$/.exec(text);
+      if (!m) { return null; }
+      const y = day.getFullYear(), mo = day.getMonth(), q = Math.floor(mo / 3) * 3;
+      if (m[2] === 'Week') { const back = (day.getDay() + 6) % 7; day.setDate(day.getDate() - back + (m[1] === 'end' ? 6 : 0)); return isoOf(day); }
+      if (m[2] === 'Month') { return isoOf(m[1] === 'start' ? new Date(y, mo, 1) : new Date(y, mo + 1, 0)); }
+      if (m[2] === 'Quarter') { return isoOf(m[1] === 'start' ? new Date(y, q, 1) : new Date(y, q + 3, 0)); }
+      return isoOf(m[1] === 'start' ? new Date(y, 0, 1) : new Date(y, 11, 31));
+    }
     function asNumber(v) { return typeof v === 'number' ? v : v === null || v === undefined || v === '' ? NaN : Number(v); }
     function asDateText(v) { if (v instanceof Date) { return v.toISOString().slice(0, 10); } return v === null || v === undefined ? '' : String(v).slice(0, 10); }
     function fold(s) { return String(s).toLowerCase(); }
-    function passes(v, f) {
+    function unaccent(s) { return s.normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+    function passes(v, f, ctx) {
       if (!f) { return true; }
       const op = f.op;
       switch (f.type) {
+        case 'compound': {
+          const parts = (f.conditions || []).filter(Boolean);
+          if (!parts.length) { return true; }
+          return f.join === 'or' ? parts.some((x) => passes(v, x, ctx)) : parts.every((x) => passes(v, x, ctx));
+        }
         case 'blank': return op === 'notBlank' ? !isBlank(v) : isBlank(v);
         case 'set': {
           const key = isBlank(v) ? null : typeof v === 'number' ? v : String(v);
@@ -2447,7 +2539,8 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
           if (op === 'notBlank') { return !isBlank(v); }
           if (isBlank(v)) { return op === 'notEquals'; }
           const conv = f.type === 'number' ? asNumber : asDateText;
-          const x = conv(v), a = conv(f.value), b = conv(f.valueTo);
+          const rel = (z) => (f.type === 'date' ? relativeDate(z, ctx && ctx.now) || z : z);
+          const x = conv(v), a = conv(rel(f.value)), b = conv(rel(f.valueTo));
           switch (op || 'equals') {
             case 'equals': return x === a;
             case 'notEquals': return x !== a;
@@ -2462,7 +2555,8 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
         default: {
           if (op === 'blank') { return isBlank(v); }
           if (op === 'notBlank') { return !isBlank(v); }
-          const t = isBlank(v) ? '' : fold(v), q = fold(f.value === undefined || f.value === null ? '' : f.value);
+          const tx = (z) => { let r = f.caseSensitive ? String(z) : fold(z); if (f.ignoreAccents) { r = unaccent(r); } return r; };
+          const t = isBlank(v) ? '' : tx(v), q = tx(f.value === undefined || f.value === null ? '' : f.value);
           switch (op || 'contains') {
             case 'contains': return t.indexOf(q) >= 0;
             case 'notContains': return t.indexOf(q) < 0;
@@ -2488,7 +2582,7 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
       for (const w of words) { if (hay.indexOf(w) < 0) { return false; } }
       return true;
     }
-    function rowFilter(model, quick, columns, value) {
+    function rowFilter(model, quick, columns, value, ctx) {
       const byId = {};
       columns.forEach((c) => { byId[c.id] = c; });
       const parts = Object.keys(model || {}).filter((k) => model[k]).map((k) => {
@@ -2498,7 +2592,7 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
       const words = searchWords(quick);
       if (!parts.length && !words.length) { return null; }
       return (row) => {
-        for (const [c, f] of parts) { if (!passes(value(row, c), f)) { return false; } }
+        for (const [c, f] of parts) { if (!passes(value(row, c), f, ctx)) { return false; } }
         if (words.length) {
           const hay = columns.map((c) => { const v = value(row, c); return isBlank(v) ? '' : String(v).toLowerCase(); }).join('\u0001');
           if (!hasWords(hay, words)) { return false; }
@@ -2509,15 +2603,16 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
     function filterWords(model, header) {
       const h = header || ((id) => id);
       const sym = { equals: '=', notEquals: '≠', lt: '<', lte: '≤', gt: '>', gte: '≥' };
-      return Object.keys(model || {}).filter((k) => model[k]).map((k) => {
-        const f = model[k];
+      const one = (k, f) => {
+        if (f.type === 'compound') { return '(' + (f.conditions || []).filter(Boolean).map((x) => one(k, x)).join(f.join === 'or' ? ' or ' : ' and ') + ')'; }
         if (f.type === 'set') { return f.values ? h(k) + ' in ' + f.values.map((x) => (x === null ? '(blank)' : x)).join(', ') : h(k) + ' not ' + (f.excluded || []).join(', '); }
         if (f.type === 'list') { const vs = f.values || (f.value === undefined || f.value === null ? [] : [f.value]); return h(k) + (f.op === 'allOf' ? ' has all of ' : f.op === 'anyOf' ? ' has any of ' : ' contains ') + vs.join(', '); }
         if (f.type === 'blank' || f.op === 'blank' || f.op === 'notBlank') { return h(k) + (f.op === 'notBlank' ? ' is not blank' : ' is blank'); }
         if (f.op === 'between') { return h(k) + ' ' + f.value + ' to ' + f.valueTo; }
         if (sym[f.op]) { return h(k) + ' ' + sym[f.op] + ' ' + f.value; }
         return h(k) + ' ' + (f.op || 'contains').replace(/[A-Z]/g, (c) => ' ' + c.toLowerCase()) + ' "' + f.value + '"';
-      }).join('; ');
+      };
+      return Object.keys(model || {}).filter((k) => model[k]).map((k) => one(k, model[k])).join('; ');
     }
     function filterRows(rows, model, o) {
       o = o || {};
@@ -2540,7 +2635,7 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
       if (b.n != null) { return 1; }
       return a.s < b.s ? -1 : a.s > b.s ? 1 : 0;
     }
-    return { "isBlank": isBlank, "compareValues": compareValues, "compareRows": compareRows, "cycleSort": cycleSort, "passes": passes, "searchWords": searchWords, "hasWords": hasWords, "rowFilter": rowFilter, "filterWords": filterWords, "filterRows": filterRows, "textSortKey": textSortKey, "compareTextKeys": compareTextKeys };
+    return { "isBlank": isBlank, "compareValues": compareValues, "compareRows": compareRows, "cycleSort": cycleSort, "relativeDate": relativeDate, "passes": passes, "searchWords": searchWords, "hasWords": hasWords, "rowFilter": rowFilter, "filterWords": filterWords, "filterRows": filterRows, "textSortKey": textSortKey, "compareTextKeys": compareTextKeys };
   })();
   /* ---- src/drishti_restricted.js ---- */
   __m["src/drishti_restricted.js"] = (function () {
@@ -2681,7 +2776,7 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
   /* ---- src/drishti_index.js ---- */
   __m["src/drishti_index.js"] = (function () {
 
-    return { "MINUS": __m["src/drishti_format.js"].MINUS, "EMPTY": __m["src/drishti_format.js"].EMPTY, "MASK": __m["src/drishti_format.js"].MASK, "COMPACT_UNITS": __m["src/drishti_format.js"].COMPACT_UNITS, "plainDigits": __m["src/drishti_format.js"].plainDigits, "roundHalfUp": __m["src/drishti_format.js"].roundHalfUp, "group": __m["src/drishti_format.js"].group, "formatNumber": __m["src/drishti_format.js"].formatNumber, "formatCount": __m["src/drishti_format.js"].formatCount, "formatPercent": __m["src/drishti_format.js"].formatPercent, "formatBasisPoints": __m["src/drishti_format.js"].formatBasisPoints, "formatCurrency": __m["src/drishti_format.js"].formatCurrency, "formatCompact": __m["src/drishti_format.js"].formatCompact, "defineFormats": __m["src/drishti_format.js"].defineFormats, "hasFormat": __m["src/drishti_format.js"].hasFormat, "namedFormat": __m["src/drishti_format.js"].namedFormat, "formatNames": __m["src/drishti_format.js"].formatNames, "formatSpec": __m["src/drishti_format.js"].formatSpec, "formatNamed": __m["src/drishti_format.js"].formatNamed, "formatter": __m["src/drishti_format.js"].formatter, "formatPythonFloat": __m["src/drishti_format.js"].formatPythonFloat, "BYTE_UNITS": __m["src/drishti_format.js"].BYTE_UNITS, "formatBytes": __m["src/drishti_format.js"].formatBytes, "formatDuration": __m["src/drishti_format.js"].formatDuration, "columnScale": __m["src/drishti_format.js"].columnScale, "formatScaled": __m["src/drishti_format.js"].formatScaled, "parseDate": __m["src/drishti_dates.js"].parseDate, "daysInMonth": __m["src/drishti_dates.js"].daysInMonth, "isoDate": __m["src/drishti_dates.js"].isoDate, "today": __m["src/drishti_dates.js"].today, "formatDate": __m["src/drishti_dates.js"].formatDate, "formatDateRange": __m["src/drishti_dates.js"].formatDateRange, "isBusinessDay": __m["src/drishti_dates.js"].isBusinessDay, "addBusinessDays": __m["src/drishti_dates.js"].addBusinessDays, "previousBusinessDay": __m["src/drishti_dates.js"].previousBusinessDay, "businessDaysBetween": __m["src/drishti_dates.js"].businessDaysBetween, "MONTHS": __m["src/drishti_dates.js"].MONTHS, "Chips": __m["src/drishti_chips.js"].Chips, "chipList": __m["src/drishti_chips.js"].chipList, "listValues": __m["src/drishti_chips.js"].listValues, "isListValue": __m["src/drishti_chips.js"].isListValue, "upgradeChips": __m["src/drishti_chips.js"].upgradeChips, "isBlank": __m["src/drishti_filters.js"].isBlank, "searchWords": __m["src/drishti_filters.js"].searchWords, "hasWords": __m["src/drishti_filters.js"].hasWords, "compareValues": __m["src/drishti_filters.js"].compareValues, "compareRows": __m["src/drishti_filters.js"].compareRows, "cycleSort": __m["src/drishti_filters.js"].cycleSort, "passes": __m["src/drishti_filters.js"].passes, "rowFilter": __m["src/drishti_filters.js"].rowFilter, "filterWords": __m["src/drishti_filters.js"].filterWords, "filterRows": __m["src/drishti_filters.js"].filterRows, "textSortKey": __m["src/drishti_filters.js"].textSortKey, "compareTextKeys": __m["src/drishti_filters.js"].compareTextKeys, "AGG_FUNCS": __m["src/drishti_aggregate.js"].AGG_FUNCS, "aggFunc": __m["src/drishti_aggregate.js"].aggFunc, "registerAggFunc": __m["src/drishti_aggregate.js"].registerAggFunc, "unregisterAggFunc": __m["src/drishti_aggregate.js"].unregisterAggFunc, "aggregate": __m["src/drishti_aggregate.js"].aggregate, "isMasked": __m["src/drishti_aggregate.js"].isMasked, "mergeMasks": __m["src/drishti_aggregate.js"].mergeMasks, "registerMaskReasons": __m["src/drishti_restricted.js"].registerMaskReasons, "maskReasons": __m["src/drishti_restricted.js"].maskReasons, "clearMaskReasons": __m["src/drishti_restricted.js"].clearMaskReasons, "restrictedValue": __m["src/drishti_restricted.js"].restrictedValue, "maskReason": __m["src/drishti_restricted.js"].maskReason, "maskWords": __m["src/drishti_restricted.js"].maskWords, "maskLabel": __m["src/drishti_restricted.js"].maskLabel, "maskText": __m["src/drishti_restricted.js"].maskText, "maskChip": __m["src/drishti_restricted.js"].maskChip, "NOTICE_TONES": __m["src/drishti_restricted.js"].NOTICE_TONES, "normalizeNotices": __m["src/drishti_restricted.js"].normalizeNotices, "noticeLine": __m["src/drishti_restricted.js"].noticeLine, "NoticeSlot": __m["src/drishti_restricted.js"].NoticeSlot, "noticeSlot": __m["src/drishti_restricted.js"].noticeSlot, "STATES": __m["src/drishti_states.js"].STATES, "skeleton": __m["src/drishti_states.js"].skeleton, "showState": __m["src/drishti_states.js"].showState, "stateBlock": __m["src/drishti_states.js"].stateBlock, "clearState": __m["src/drishti_states.js"].clearState, "parseNumberText": __m["src/drishti_parse.js"].parseNumberText, "numberEditText": __m["src/drishti_parse.js"].numberEditText, "toCsv": __m["src/drishti_files.js"].toCsv, "download": __m["src/drishti_files.js"].download, "ASOF_TOPIC": __m["src/drishti_asof-model.js"].ASOF_TOPIC, "LIVE": __m["src/drishti_asof-model.js"].LIVE, "normalizeAsOf": __m["src/drishti_asof-model.js"].normalizeAsOf, "isHistorical": __m["src/drishti_asof-model.js"].isHistorical, "asOfEquals": __m["src/drishti_asof-model.js"].asOfEquals, "asOfLabel": __m["src/drishti_asof-model.js"].asOfLabel, "asOfWords": __m["src/drishti_asof-model.js"].asOfWords, "asOfHeaders": __m["src/drishti_asof-model.js"].asOfHeaders };
+    return { "MINUS": __m["src/drishti_format.js"].MINUS, "EMPTY": __m["src/drishti_format.js"].EMPTY, "MASK": __m["src/drishti_format.js"].MASK, "COMPACT_UNITS": __m["src/drishti_format.js"].COMPACT_UNITS, "plainDigits": __m["src/drishti_format.js"].plainDigits, "roundHalfUp": __m["src/drishti_format.js"].roundHalfUp, "group": __m["src/drishti_format.js"].group, "formatNumber": __m["src/drishti_format.js"].formatNumber, "formatCount": __m["src/drishti_format.js"].formatCount, "formatPercent": __m["src/drishti_format.js"].formatPercent, "formatBasisPoints": __m["src/drishti_format.js"].formatBasisPoints, "formatCurrency": __m["src/drishti_format.js"].formatCurrency, "formatCompact": __m["src/drishti_format.js"].formatCompact, "defineFormats": __m["src/drishti_format.js"].defineFormats, "hasFormat": __m["src/drishti_format.js"].hasFormat, "namedFormat": __m["src/drishti_format.js"].namedFormat, "formatNames": __m["src/drishti_format.js"].formatNames, "formatSpec": __m["src/drishti_format.js"].formatSpec, "formatNamed": __m["src/drishti_format.js"].formatNamed, "formatter": __m["src/drishti_format.js"].formatter, "formatPythonFloat": __m["src/drishti_format.js"].formatPythonFloat, "BYTE_UNITS": __m["src/drishti_format.js"].BYTE_UNITS, "formatBytes": __m["src/drishti_format.js"].formatBytes, "formatDuration": __m["src/drishti_format.js"].formatDuration, "columnScale": __m["src/drishti_format.js"].columnScale, "formatScaled": __m["src/drishti_format.js"].formatScaled, "parseDate": __m["src/drishti_dates.js"].parseDate, "daysInMonth": __m["src/drishti_dates.js"].daysInMonth, "isoDate": __m["src/drishti_dates.js"].isoDate, "today": __m["src/drishti_dates.js"].today, "formatDate": __m["src/drishti_dates.js"].formatDate, "formatDateRange": __m["src/drishti_dates.js"].formatDateRange, "isBusinessDay": __m["src/drishti_dates.js"].isBusinessDay, "addBusinessDays": __m["src/drishti_dates.js"].addBusinessDays, "previousBusinessDay": __m["src/drishti_dates.js"].previousBusinessDay, "businessDaysBetween": __m["src/drishti_dates.js"].businessDaysBetween, "MONTHS": __m["src/drishti_dates.js"].MONTHS, "Chips": __m["src/drishti_chips.js"].Chips, "chipList": __m["src/drishti_chips.js"].chipList, "listValues": __m["src/drishti_chips.js"].listValues, "isListValue": __m["src/drishti_chips.js"].isListValue, "upgradeChips": __m["src/drishti_chips.js"].upgradeChips, "isBlank": __m["src/drishti_filters.js"].isBlank, "searchWords": __m["src/drishti_filters.js"].searchWords, "hasWords": __m["src/drishti_filters.js"].hasWords, "compareValues": __m["src/drishti_filters.js"].compareValues, "compareRows": __m["src/drishti_filters.js"].compareRows, "cycleSort": __m["src/drishti_filters.js"].cycleSort, "passes": __m["src/drishti_filters.js"].passes, "relativeDate": __m["src/drishti_filters.js"].relativeDate, "rowFilter": __m["src/drishti_filters.js"].rowFilter, "filterWords": __m["src/drishti_filters.js"].filterWords, "filterRows": __m["src/drishti_filters.js"].filterRows, "textSortKey": __m["src/drishti_filters.js"].textSortKey, "compareTextKeys": __m["src/drishti_filters.js"].compareTextKeys, "AGG_FUNCS": __m["src/drishti_aggregate.js"].AGG_FUNCS, "aggFunc": __m["src/drishti_aggregate.js"].aggFunc, "registerAggFunc": __m["src/drishti_aggregate.js"].registerAggFunc, "unregisterAggFunc": __m["src/drishti_aggregate.js"].unregisterAggFunc, "aggregate": __m["src/drishti_aggregate.js"].aggregate, "isMasked": __m["src/drishti_aggregate.js"].isMasked, "mergeMasks": __m["src/drishti_aggregate.js"].mergeMasks, "registerMaskReasons": __m["src/drishti_restricted.js"].registerMaskReasons, "maskReasons": __m["src/drishti_restricted.js"].maskReasons, "clearMaskReasons": __m["src/drishti_restricted.js"].clearMaskReasons, "restrictedValue": __m["src/drishti_restricted.js"].restrictedValue, "maskReason": __m["src/drishti_restricted.js"].maskReason, "maskWords": __m["src/drishti_restricted.js"].maskWords, "maskLabel": __m["src/drishti_restricted.js"].maskLabel, "maskText": __m["src/drishti_restricted.js"].maskText, "maskChip": __m["src/drishti_restricted.js"].maskChip, "NOTICE_TONES": __m["src/drishti_restricted.js"].NOTICE_TONES, "normalizeNotices": __m["src/drishti_restricted.js"].normalizeNotices, "noticeLine": __m["src/drishti_restricted.js"].noticeLine, "NoticeSlot": __m["src/drishti_restricted.js"].NoticeSlot, "noticeSlot": __m["src/drishti_restricted.js"].noticeSlot, "STATES": __m["src/drishti_states.js"].STATES, "skeleton": __m["src/drishti_states.js"].skeleton, "showState": __m["src/drishti_states.js"].showState, "stateBlock": __m["src/drishti_states.js"].stateBlock, "clearState": __m["src/drishti_states.js"].clearState, "parseNumberText": __m["src/drishti_parse.js"].parseNumberText, "numberEditText": __m["src/drishti_parse.js"].numberEditText, "toCsv": __m["src/drishti_files.js"].toCsv, "download": __m["src/drishti_files.js"].download, "ASOF_TOPIC": __m["src/drishti_asof-model.js"].ASOF_TOPIC, "LIVE": __m["src/drishti_asof-model.js"].LIVE, "normalizeAsOf": __m["src/drishti_asof-model.js"].normalizeAsOf, "isHistorical": __m["src/drishti_asof-model.js"].isHistorical, "asOfEquals": __m["src/drishti_asof-model.js"].asOfEquals, "asOfLabel": __m["src/drishti_asof-model.js"].asOfLabel, "asOfWords": __m["src/drishti_asof-model.js"].asOfWords, "asOfHeaders": __m["src/drishti_asof-model.js"].asOfHeaders };
   })();
   return Object.freeze(Object.assign({ library: "drishti-values", version: "3.9.0" }, __m["src/drishti_index.js"]));
   });
@@ -15430,7 +15525,7 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
     }
     function isServerMeasure(measure, column) {
       const p = parseMeasure(measure);
-      if (!p || !aggFunc(p.func)) { return true; }
+      if (!p || !aggFunc(p.func) || aggFunc(p.func).weighted) { return true; }          // (a weighted average needs its weight column: a measure's text has none)
       if (p.field && column) { const c = column(p.field); if (c && c.additive === false) { return true; } }
       return false;
     }
@@ -15896,7 +15991,24 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
   __m["src/drishti_tree-data.js"] = (function () {
     var aggFunc = __m["src/drishti_aggregate.js"].aggFunc;
     var SEP = __m["src/drishti_pivot.js"].SEP;
+    function parentPaths(model) {
+      const rows = model.rows, ids = rows.map((r, i) => String(model.getRowId(r, i))), at = new Map();
+      ids.forEach((id, i) => { if (at.has(id)) { throw new Error('tree data: two rows have the id ' + id); } at.set(id, i); });
+      const out = new Array(rows.length), busy = new Set();
+      const pathOf = (i) => {
+        if (out[i]) { return out[i]; }
+        if (busy.has(i)) { throw new Error('tree data: the row ' + ids[i] + ' is its own ancestor'); }
+        busy.add(i);
+        const pid = model.getParentId(rows[i]), j = pid === null || pid === undefined || pid === '' ? undefined : at.get(String(pid));
+        out[i] = (j === undefined ? [] : pathOf(j)).concat([ids[i]]);
+        busy.delete(i);
+        return out[i];
+      };
+      for (let i = 0; i < rows.length; i++) { pathOf(i); }
+      return out;
+    }
     function buildTree(model, order, test) {
+      const paths = model.getParentId ? parentPaths(model) : null;
       const nodes = [], byKey = new Map(), root = { id: -1, path: [], depth: -1, row: -1, children: [], keep: false };
       const node = (path) => {
         const key = path.join(SEP);
@@ -15910,7 +16022,7 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
         return n;
       };
       for (let i = 0; i < order.length; i++) {
-        const r = order[i], p = model.getDataPath(model.rows[r]);
+        const r = order[i], p = paths ? paths[r] : model.getDataPath(model.rows[r]);
         if (!Array.isArray(p) || !p.length) { throw new Error('tree data: getDataPath gave no path for row ' + r); }
         const n = node(p.map(String));
         if (n.row >= 0) { throw new Error('tree data: two rows have the path ' + p.join(' / ')); }
@@ -15920,8 +16032,15 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
       for (let i = 0; i < order.length; i++) { at.set(order[i], i); }
       const rank = (n) => { let r = n.row >= 0 ? at.get(n.row) : Infinity; n.children.forEach((c) => { const x = rank(c); if (n.row < 0 && x < r) { r = x; } }); n.children.sort((x, y) => x.rank - y.rank); n.rank = r; return r; };
       rank(root);
-      const keep = (n) => { let k = n.row >= 0 && (!test || test(model.rows[n.row])); n.children.forEach((c) => { if (keep(c)) { k = true; } }); n.keep = k; return k; };
-      root.children.forEach(keep);
+      const below = model.treeFilterMode === 'descendants';
+      const keep = (n, under) => {
+        const hit = n.row >= 0 && (!test || test(model.rows[n.row]));
+        let k = hit || under;
+        n.children.forEach((c) => { if (keep(c, below && (under || hit))) { k = true; } });
+        n.keep = k;
+        return k;
+      };
+      root.children.forEach((c) => keep(c, false));
       const prune = (n) => { n.children = n.children.filter((c) => c.keep); n.children.forEach(prune); };
       prune(root);
       const view = [];
@@ -15934,8 +16053,8 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
       const valueCols = model.columns.all().filter((c) => c.aggFunc && c.type === 'number');
       const rowsUnder = (n, out) => { if (n.row >= 0) { out.push(n.row); } n.children.forEach((c) => rowsUnder(c, out)); return out; };
       nodes.forEach((n) => {
-        if (n.row >= 0 || !n.children.length) { return; }
-        const rows = [];
+        if ((n.row >= 0 && !model.treeRollup) || !n.children.length) { return; }
+        const rows = n.row >= 0 ? [n.row] : [];                 // a node with a row of its own counts it too when the figures roll up
         n.children.forEach((c) => rowsUnder(c, rows));
         valueCols.forEach((c) => {
           const f = aggFunc(c.aggFunc);
@@ -15954,12 +16073,12 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
       return Int32Array.from(out);
     }
     function treeRow(model, n) {
-      const row = n.row >= 0 ? model.rows[n.row] : null, key = n.path[n.path.length - 1];
+      const row = n.row >= 0 ? model.rows[n.row] : null, key = row && model.treeLabel ? String(model.treeLabel(row)) : n.path[n.path.length - 1];
       if (!n.children.length) { return { kind: 'leaf', tree: true, treeKey: key, id: model.getRowId(row, n.row), depth: n.depth, row: row, index: n.row, path: n.path }; }
       return { kind: 'group', tree: true, treeKey: key, id: row ? model.getRowId(row, n.row) : 'group:' + n.path.join(SEP), depth: n.depth, row: row, index: n.row >= 0 ? n.row : undefined,
-        field: null, value: key, path: n.path, expanded: model.isExpanded(n.path), aggregates: row ? null : n.aggregates, pendingServer: row ? [] : n.pendingServer };
+        field: null, value: key, path: n.path, expanded: model.isExpanded(n.path), aggregates: row && !model.treeRollup ? null : n.aggregates, pendingServer: row && !model.treeRollup ? [] : n.pendingServer };
     }
-    return { "buildTree": buildTree, "flattenTree": flattenTree, "treeRow": treeRow };
+    return { "parentPaths": parentPaths, "buildTree": buildTree, "flattenTree": flattenTree, "treeRow": treeRow };
   })();
   /* ---- src/drishti_row-model.js ---- */
   __m["src/drishti_row-model.js"] = (function () {
@@ -16044,6 +16163,7 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
     var memberText = __m["src/drishti_pivot.js"].memberText, SEP = __m["src/drishti_pivot.js"].SEP;
     var buildTree = __m["src/drishti_tree-data.js"].buildTree, flattenTree = __m["src/drishti_tree-data.js"].flattenTree, treeRow = __m["src/drishti_tree-data.js"].treeRow;
     var registerRowModel = __m["src/drishti_row-model.js"].registerRowModel;
+    const FOOTER = 0x40000000;   // the display codes of the footers start here (a code below -FOOTER); fewer groups than this exist
     class ClientRowModel {
       constructor(o) {
         this.columns = o.columns;
@@ -16056,8 +16176,14 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
         this.groupBy = [];
         this.expanded = new Set();
         this.expandLevel = o.groupDefaultExpanded === -1 ? Infinity : (o.groupDefaultExpanded || 0);
+        this.groupFooters = !!o.groupFooters;
+        this.footerLabel = typeof o.groupFooterLabel === 'string' ? o.groupFooterLabel : 'Total';   // the word before the member in a footer's first cell
         this.treeData = !!o.treeData;
-        if (this.treeData && typeof o.getDataPath !== 'function') { throw new Error('tree data needs getDataPath(row), the row\'s path from the top'); }
+        this.getParentId = typeof o.getParentId === 'function' ? o.getParentId : typeof o.parentIdField === 'string' ? (r) => r && r[o.parentIdField] : null;      // rows that name their parent: no path to give
+        this.treeLabel = typeof o.getTreeLabel === 'function' ? o.getTreeLabel : typeof o.treeLabelField === 'string' ? (r) => r && r[o.treeLabelField] : null;
+        this.treeFilterMode = o.treeFilterMode === 'descendants' ? 'descendants' : 'ancestors';
+        this.treeRollup = !!o.treeRollup;
+        if (this.treeData && !this.getParentId && typeof o.getDataPath !== 'function') { throw new Error('tree data needs getDataPath(row), the row\'s path from the top, or getParentId(row)'); }
         this.getDataPath = o.getDataPath;
         this.tree = null;
         this.capabilities = Object.freeze({ sort: 'here', filter: 'here', group: 'here', aggregate: this.clientAggregation ? 'here' : false, pivot: false, tree: 'here', live: 'here', selectAll: 'here', write: 'here' });
@@ -16165,7 +16291,7 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
               if (!c || !(colId in g.aggregates)) { return; }
               if (g.serverCols.indexOf(colId) >= 0) { stale.set(g.path.join(SEP), g.path); return; }
               const f = aggFunc(c.aggFunc), st = g.states[colId];
-              if (f.name === 'sum' || f.name === 'avg') {
+              if ((f.name === 'sum' || f.name === 'avg') && !f.weighted) {
                 const o = x.cells[colId].old, n = x.cells[colId].value;
                 const on = typeof o === 'number' && isFinite(o), nn = typeof n === 'number' && isFinite(n);
                 st.s += (nn ? n : 0) - (on ? o : 0);
@@ -16182,12 +16308,17 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
         });
         return Array.from(stale.values());
       }
+      figureOf(r, c, f) {
+        if (!f.weighted) { return this.value(r, c); }
+        const w = c.aggWeight ? this.columns.get(c.aggWeight) : null;
+        return [this.value(r, c), w ? this.value(r, w) : null];
+      }
       groupState(g, c, f) {
         const leaves = [];
         const walk = (n) => { n.rows.forEach((x) => leaves.push(x)); n.children.forEach(walk); };
         walk(g);
         let st = f.init();
-        for (let j = 0; j < leaves.length; j++) { st = f.add(st, this.value(this.rows[leaves[j]], c)); }
+        for (let j = 0; j < leaves.length; j++) { st = f.add(st, this.figureOf(this.rows[leaves[j]], c, f)); }
         return st;
       }
       setGroupServerValues(path, values) {
@@ -16297,15 +16428,39 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
           g.serverCols = [];
           valueCols.forEach((c) => {
             const f = aggFunc(c.aggFunc);
-            if (c.additive === false || !f || !this.clientAggregation) { g.aggregates[c.id] = null; g.serverCols.push(c.id); return; }
+            if (c.additive === false || !f || !this.clientAggregation || (f.weighted && !c.aggWeight)) { g.aggregates[c.id] = null; g.serverCols.push(c.id); return; }
             let st = f.init();
-            for (let j = 0; j < leaves.length; j++) { st = f.add(st, this.value(this.rows[leaves[j]], c)); }
+            for (let j = 0; j < leaves.length; j++) { st = f.add(st, this.figureOf(this.rows[leaves[j]], c, f)); }
             g.states[c.id] = st;
             g.aggregates[c.id] = f.result(st);
           });
           g.pendingServer = g.serverCols.slice();
         });
         this.groupRoot = root;
+        this.sortGroups(root, valueCols);
+      }
+      sortGroups(root, valueCols) {
+        const ids = new Set(valueCols.map((c) => c.id)), by = (this.sortModel || []).filter((s) => ids.has(s.colId));
+        if (!by.length) { return; }
+        const cmp = (a, b) => {
+          for (const s of by) {
+            const x = a.aggregates[s.colId], y = b.aggregates[s.colId], nx = x === null || x === undefined || typeof x === 'object', ny = y === null || y === undefined || typeof y === 'object';
+            if (nx || ny) { if (nx && ny) { continue; } return nx ? 1 : -1; }
+            if (x !== y) { return (x < y ? -1 : 1) * (s.sort === 'desc' ? -1 : 1); }
+          }
+          return 0;
+        };
+        const walk = (n) => { n.children.sort(cmp); n.children.forEach(walk); };
+        walk(root);
+      }
+      setGroupFooters(on) { this.groupFooters = !!on; this.flatten(); this.events.emit('rowsChanged', { reason: 'group' }); }
+      getOpen() { return { level: this.expandLevel === Infinity ? 'all' : this.expandLevel, toggled: Array.from(this.expanded).map((k) => k.split(SEP)) }; }
+      setOpen(o) {
+        if (!o) { return; }
+        this.expandLevel = o.level === 'all' ? Infinity : Math.max(0, +o.level || 0);
+        this.expanded = new Set((o.toggled || []).map((p) => p.join(SEP)));
+        this.flatten();
+        this.events.emit('rowsChanged', { reason: 'expand' });
       }
       flatten() {
         if (this.treeData) { this.display = this.tree ? flattenTree(this) : new Int32Array(0); return; }
@@ -16317,6 +16472,7 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
             if (this.isExpanded(c.path)) { walk(c); }
           });
           if (g.path.length && this.isExpanded(g.path)) { g.rows.forEach((x) => out.push(x)); }
+          if (this.groupFooters && g.path.length && this.isExpanded(g.path)) { out.push(-(FOOTER + g.id + 1)); }
         };
         walk(this.groupRoot);
         this.display = Int32Array.from(out);
@@ -16327,6 +16483,11 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
         if (i < 0 || i >= this.rowCount()) { return null; }
         const code = this.display ? this.display[i] : this.view[i];
         if (this.treeData) { return treeRow(this, this.tree.nodes[-code - 1]); }
+        if (code <= -FOOTER) {
+          const g = this.groupNodes[-code - 1 - FOOTER];
+          return { kind: 'footer', id: 'footer:' + g.path.join(SEP), depth: g.depth + 1, row: null, field: g.field, value: g.value, path: g.path, count: g.count,
+            expanded: false, aggregates: g.aggregates, pendingServer: g.pendingServer, label: this.footerLabel };
+        }
         if (code < 0) {
           const g = this.groupNodes[-code - 1];
           return { kind: 'group', id: 'group:' + g.path.join(SEP), depth: g.depth, row: null, field: g.field, value: g.value, path: g.path, count: g.count,
@@ -16361,8 +16522,8 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
       title: 'The rows in the page',
       priority: 0,
       match: () => true,
-      create: (o, columns) => new ClientRowModel({ columns: columns, rows: o.rows || [], clientAggregation: o.clientAggregation, getDataPath: o.getDataPath, treeData: o.treeData,
-        groupDefaultExpanded: o.groupDefaultExpanded, getRowId: o.getRowId })
+      create: (o, columns) => new ClientRowModel({ columns: columns, rows: o.rows || [], clientAggregation: o.clientAggregation, getDataPath: o.getDataPath, treeData: o.treeData, getParentId: o.getParentId, parentIdField: o.parentIdField, getTreeLabel: o.getTreeLabel, treeLabelField: o.treeLabelField,
+        treeFilterMode: o.treeFilterMode, treeRollup: o.treeRollup, groupDefaultExpanded: o.groupDefaultExpanded, groupFooters: o.groupFooters, groupFooterLabel: o.groupFooterLabel, getRowId: o.getRowId })
     });
     return { "ClientRowModel": ClientRowModel };
   })();
@@ -16378,16 +16539,16 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
       let offset = 0;
       const dosTime = 0, dosDate = (2026 - 1980) << 9 | 1 << 5 | 1;      // a fixed stamp: the same rows make the same bytes
       files.forEach((f) => {
-        const name = utf8(f.name), data = typeof f.data === 'string' ? utf8(f.data) : f.data, crc = crc32(data);
+        const name = utf8(f.name), data = typeof f.data === 'string' ? utf8(f.data) : f.data, crc = f.crc === undefined ? crc32(data) : f.crc, method = f.method || 0, size = f.size === undefined ? data.length : f.size;
         const h = new DataView(new ArrayBuffer(30));
-        h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(6, 0x0800, true); h.setUint16(8, 0, true);
+        h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(6, 0x0800, true); h.setUint16(8, method, true);
         h.setUint16(10, dosTime, true); h.setUint16(12, dosDate, true); h.setUint32(14, crc, true); h.setUint32(18, data.length, true);
-        h.setUint32(22, data.length, true); h.setUint16(26, name.length, true); h.setUint16(28, 0, true);
+        h.setUint32(22, size, true); h.setUint16(26, name.length, true); h.setUint16(28, 0, true);
         parts.push(new Uint8Array(h.buffer), name, data);
         const c = new DataView(new ArrayBuffer(46));
-        c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint16(8, 0x0800, true); c.setUint16(10, 0, true);
+        c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint16(8, 0x0800, true); c.setUint16(10, method, true);
         c.setUint16(12, dosTime, true); c.setUint16(14, dosDate, true); c.setUint32(16, crc, true); c.setUint32(20, data.length, true);
-        c.setUint32(24, data.length, true); c.setUint16(28, name.length, true); c.setUint32(42, offset, true);
+        c.setUint32(24, size, true); c.setUint16(28, name.length, true); c.setUint32(42, offset, true);
         central.push(new Uint8Array(c.buffer), name);
         offset += 30 + name.length + data.length;
       });
@@ -16690,32 +16851,45 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
         this.grid.events.emit('changed', { what: 'edit' });
         return true;
       }
-      paste(text, at) {
-        const g = this.grid, grid = parseTsv(text), R = g.rowCount(), C = g.shownColumns().length, cells = [], problems = [];
+      paste(text, at) { return this.pasteBlock(parseTsv(text), at); }
+      pasteBlock(grid, at) {
+        const g = this.grid, R = g.rowCount(), C = g.shownColumns().length, cells = [], problems = [];
         if (!grid.length) { return Promise.resolve({ transaction: null, pasted: 0, skipped: 0, problems: [] }); }
-        const fill = grid.length === 1 && grid[0].length === 1 && at.r2 !== undefined && (at.r2 > at.r || at.c2 > at.c);
-        const rows = fill ? at.r2 - at.r + 1 : grid.length, cols = fill ? at.c2 - at.c + 1 : Math.max.apply(null, grid.map((x) => x.length));
+        const bw = Math.max.apply(null, grid.map((x) => x.length)), proc = g.o && g.o.clipboard && g.o.clipboard.processCellFromClipboard, seen = new Set();
         let skipped = 0;
-        for (let i = 0; i < rows && at.r + i < R; i++) {
-          for (let j = 0; j < cols && at.c + j < C; j++) {
-            const text1 = fill ? grid[0][0] : (grid[i] || [])[j];
-            if (text1 === undefined) { continue; }
-            const r = at.r + i, c = at.c + j;
-            if (!this.canEdit(r, c)) { skipped++; continue; }
-            const p = parseCellText(g.shownColumns()[c], text1, { locale: this.o.locale });
-            if (p.error) { problems.push({ r: r, c: c, message: p.error }); continue; }
-            cells.push({ r: r, c: c, value: p.value });
+        (Array.isArray(at) ? at : [at]).forEach((a) => {
+          const h = a.r2 === undefined ? 1 : a.r2 - a.r + 1, w = a.c2 === undefined ? 1 : a.c2 - a.c + 1;
+          const sh = { rows: Math.max(grid.length, h), cols: Math.max(bw, w) };
+          sh.repeat = sh.rows > grid.length || sh.cols > bw;      // a block smaller than the range is repeated over it
+          for (let i = 0; i < sh.rows && a.r + i < R; i++) {
+            for (let j = 0; j < sh.cols && a.c + j < C; j++) {
+              let text1 = sh.repeat ? (grid[i % grid.length] || [])[j % bw] : (grid[i] || [])[j];
+              if (text1 === undefined) { continue; }
+              const r = a.r + i, c = a.c + j, key = r + ':' + c;
+              if (seen.has(key)) { continue; }
+              seen.add(key);
+              if (!this.canEdit(r, c)) { skipped++; continue; }
+              if (proc) { text1 = String(proc({ row: r, col: c, columnId: g.shownColumns()[c].id, value: text1 })); }
+              const p = parseCellText(g.shownColumns()[c], text1, { locale: this.o.locale });
+              if (p.error) { problems.push({ r: r, c: c, message: p.error }); continue; }
+              cells.push({ r: r, c: c, value: p.value });
+            }
           }
-        }
+        });
         const plan = this.plan(cells);
         plan.problems.forEach((x) => problems.push(x));
         return this.apply(plan.edits, 'paste').then((tx) => ({ transaction: tx.edits.length ? tx : null, pasted: plan.edits.length, skipped: skipped, problems: problems }));
       }
-      clear(range) {
-        const cells = [];
-        for (let r = range.r1; r <= range.r2; r++) { for (let c = range.c1; c <= range.c2; c++) { if (this.canEdit(r, c)) { cells.push({ r: r, c: c, value: null }); } } }
+      clear(range) { return this.clearRanges([range], 'clear'); }
+      clearRanges(ranges, source) {
+        const cells = [], seen = new Set();
+        ranges.forEach((q) => {
+          for (let r = Math.min(q.r1, q.r2); r <= Math.max(q.r1, q.r2); r++) {
+            for (let c = Math.min(q.c1, q.c2); c <= Math.max(q.c1, q.c2); c++) { if (!seen.has(r + ':' + c) && this.canEdit(r, c)) { seen.add(r + ':' + c); cells.push({ r: r, c: c, value: null }); } }
+          }
+        });
         const plan = this.plan(cells);
-        return this.apply(plan.edits, 'clear').then((tx) => ({ transaction: tx.edits.length ? tx : null, problems: plan.problems }));
+        return this.apply(plan.edits, source || 'clear').then((tx) => ({ transaction: tx.edits.length ? tx : null, problems: plan.problems }));
       }
     }
     return { "EDITORS": EDITORS, "editorOf": editorOf, "parseCellText": parseCellText, "validateCell": validateCell, "parseTsv": parseTsv, "GridEditing": GridEditing };
@@ -16838,6 +17012,88 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
       }
     }
     return { "GRID_EVENTS": GRID_EVENTS, "domEventName": domEventName, "GridLive": GridLive };
+  })();
+  /* ---- src/drishti_grid-look.js ---- */
+  __m["src/drishti_grid-look.js"] = (function () {
+    const THEME_PARAMETERS = Object.freeze({
+      spacing: '--dg-pad-x',          // the cell's side padding: a length (8px)
+      headSpacing: '--dg-head-pad-x', // the heading's side padding
+      fontSize: '--dg-font-size',     // the size of the text in the body
+      rowLine: '--dg-row-line',       // the line under a row: a colour (transparent for none)
+      columnLine: '--dg-col-line',    // the line between headings
+      stripe: '--dg-stripe',          // the background of every second leaf row: a colour
+      hover: '--dg-hover',            // the hovered row's tint
+      headBackground: '--dg-head-bg', // the heading's background
+      accent: '--dg-accent'           // the focus ring and the selection's tint
+    });
+    const ROW_HEIGHT_MIN = 16;
+    const ROW_HEIGHT_MAX = 160;
+    const VALUE = /^[#\w.%, ()-]{1,80}$/;
+    const FORBIDDEN = /url|expression|var\(\s*--(?!d-)/i;
+    function themeProblems(params) {
+      const out = [];
+      Object.keys(params || {}).forEach((k) => {
+        if (!THEME_PARAMETERS[k]) { out.push('No theme parameter ' + k + ' (' + Object.keys(THEME_PARAMETERS).join(', ') + ')'); return; }
+        const v = params[k];
+        if (v === null || v === undefined || v === '') { return; }        // cleared
+        const s = typeof v === 'number' ? v + 'px' : String(v);
+        if (!VALUE.test(s) || FORBIDDEN.test(s)) { out.push('The value of ' + k + ' is a plain length or colour'); }
+      });
+      return out;
+    }
+    function themeStyle(params) {
+      const bad = themeProblems(params);
+      if (bad.length) { throw new Error(bad.join('; ')); }
+      const out = {};
+      Object.keys(params || {}).forEach((k) => {
+        const v = params[k];
+        if (v === null || v === undefined || v === '') { return; }
+        out[THEME_PARAMETERS[k]] = typeof v === 'number' ? v + 'px' : String(v);
+      });
+      return out;
+    }
+    function rowHeightOf(px) {
+      if (px === null || px === undefined) { return null; }
+      const n = Math.round(Number(px));
+      if (!Number.isFinite(n) || n < ROW_HEIGHT_MIN || n > ROW_HEIGHT_MAX) { throw new Error('A row height is ' + ROW_HEIGHT_MIN + ' to ' + ROW_HEIGHT_MAX + ' px'); }
+      return n;
+    }
+    const OPS = {
+      eq: (a, b) => a === b || (a !== null && b !== null && a !== undefined && b !== undefined && String(a) === String(b)),
+      ne: (a, b) => !OPS.eq(a, b),
+      gt: (a, b) => a !== null && a !== undefined && Number(a) > Number(b),
+      ge: (a, b) => a !== null && a !== undefined && Number(a) >= Number(b),
+      lt: (a, b) => a !== null && a !== undefined && Number(a) < Number(b),
+      le: (a, b) => a !== null && a !== undefined && Number(a) <= Number(b),
+      in: (a, b) => Array.isArray(b) && b.some((x) => OPS.eq(a, x)),
+      between: (a, b) => Array.isArray(b) && a !== null && a !== undefined && Number(a) >= Number(b[0]) && Number(a) <= Number(b[1]),
+      empty: (a) => a === null || a === undefined || a === '',
+      filled: (a) => !(a === null || a === undefined || a === '')
+    };
+    const CLASS_RULE_OPS = Object.freeze(Object.keys(OPS));
+    function compileRule(rule, cell) {
+      if (typeof rule === 'function') { return rule; }
+      if (Array.isArray(rule)) { const all = rule.map((r) => compileRule(r, cell)); return (v, row, i) => all.every((f) => f(v, row, i)); }
+      if (rule && Array.isArray(rule.any)) { const any = rule.any.map((r) => compileRule(r, cell)); return (v, row, i) => any.some((f) => f(v, row, i)); }
+      if (rule && rule.not) { const f = compileRule(rule.not, cell); return (v, row, i) => !f(v, row, i); }
+      if (!rule || !OPS[rule.op]) { throw new Error('A class rule is a function, a list, or {field, op, value} with op one of ' + CLASS_RULE_OPS.join(', ')); }
+      const op = OPS[rule.op];
+      return (v, row) => op(rule.field ? (row || {})[rule.field] : v, rule.value);
+    }
+    const CLASS_NAME = /^[A-Za-z_][\w-]*$/;
+    function classesFor(rules, value, row, index, cell) {
+      if (!rules) { return ''; }
+      const out = [];
+      Object.keys(rules).forEach((name) => {
+        if (!CLASS_NAME.test(name)) { return; }
+        try {
+          const rule = rules[name];
+          if (typeof rule === 'function' ? (cell ? rule(value, row) : rule(row, index)) : compileRule(rule, !!cell)(cell ? value : row, row, index)) { out.push(name); }
+        } catch (e) { /* a rule that fails does not hold */ }
+      });
+      return out.join(' ');
+    }
+    return { "THEME_PARAMETERS": THEME_PARAMETERS, "ROW_HEIGHT_MIN": ROW_HEIGHT_MIN, "ROW_HEIGHT_MAX": ROW_HEIGHT_MAX, "themeProblems": themeProblems, "themeStyle": themeStyle, "rowHeightOf": rowHeightOf, "CLASS_RULE_OPS": CLASS_RULE_OPS, "compileRule": compileRule, "classesFor": classesFor };
   })();
   /* ---- src/drishti_pivot-answer.js ---- */
   __m["src/drishti_pivot-answer.js"] = (function () {
@@ -16972,11 +17228,13 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
   })();
   /* ---- src/drishti_grid-model-base.js ---- */
   __m["src/drishti_grid-model-base.js"] = (function () {
-    var toCsv = __lib("drishti-values").toCsv;
+    var toCsv = __lib("drishti-values").toCsv, aggFunc = __lib("drishti-values").aggFunc;
     var getValue = __m["src/drishti_columns.js"].getValue;
     var PivotState = __m["src/drishti_pivot.js"].PivotState, pivotLocal = __m["src/drishti_pivot.js"].pivotLocal, serverRequest = __m["src/drishti_pivot.js"].serverRequest;
     var pivotApplyUpdates = __m["src/drishti_pivot-answer.js"].pivotApplyUpdates, mergeAnswer = __m["src/drishti_pivot-answer.js"].mergeAnswer, applyValueFilters = __m["src/drishti_pivot-answer.js"].applyValueFilters;
     var toXlsx = __m["src/drishti_export.js"].toXlsx;
+    var rowHeightOf = __m["src/drishti_grid-look.js"].rowHeightOf, themeStyle = __m["src/drishti_grid-look.js"].themeStyle;
+    var need = __lib("drishti-kernel").need;
     const LAYOUTS = Object.freeze(['wells', 'panel', 'terminal']);
     const DENSITIES = Object.freeze({ comfortable: 36, compact: 28, terminal: 22 });
     function placeGrandRow(answer, where) {
@@ -17094,10 +17352,32 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
       }
       exportCsv(o) { return toCsv(this.toTable(), o); }
       exportXlsx(o) { return toXlsx(this.toTable(), o); }
+      async exportWorkbook(o) {
+        o = o || {};
+        const part = await need('grid.export', 'workbook');
+        const t = Object.assign(this.toTable(), { name: o.sheetName || 'Data' });
+        ['title', 'groups', 'totals', 'rowStyles', 'freeze'].forEach((k) => { if (o[k] !== undefined) { t[k] = o[k]; } });
+        const sheets = [t].concat(o.more || []);
+        return o.deflate === false ? part.toWorkbook(sheets, o) : part.toWorkbookDeflated(sheets, o);
+      }
+      async exportCsvWith(o) { return (await need('grid.export', 'workbook')).toCsvWith(this.toTable(), o); }
+      async exportOnServer(hook, o) { return (await need('grid.export', 'workbook')).serverExport(this, hook, o); }
       setDensity(d) {
         if (!DENSITIES[d]) { throw new Error('no density ' + d + ' (' + Object.keys(DENSITIES).join(', ') + ')'); }
         this.density = d;
-        this.viewport.rowHeight = DENSITIES[d];
+        this.viewport.rowHeight = this.rowHeightPx || DENSITIES[d];
+        this.events.emit('changed', { what: 'state' });
+      }
+      setRowHeight(px) {
+        this.rowHeightPx = rowHeightOf(px);
+        this.viewport.rowHeight = this.rowHeightPx || DENSITIES[this.density];
+        this.events.emit('changed', { what: 'state' });
+      }
+      setTheme(params) {
+        themeStyle(params);
+        const next = Object.assign({}, this.theme, params);
+        Object.keys(next).forEach((k) => { if (next[k] === null || next[k] === undefined || next[k] === '') { delete next[k]; } });
+        this.theme = next;
         this.events.emit('changed', { what: 'state' });
       }
       setLayout(l) {
@@ -17105,20 +17385,41 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
         this.layout = l;
         this.events.emit('changed', { what: 'state' });
       }
+      aggregateOver(colId, func, scope) {
+        const c = this.columns.get(colId), rm = this.rowModel, f = aggFunc(func || (c && c.aggFunc));
+        if (!c || !f) { return null; }
+        const rows = scope === 'selected' ? this.selection.selectedIds().map((id) => rm.getRowById && rm.getRowById(id)).filter((r) => r) : rm.filteredRows && rm.filteredRows();
+        if (!rows) { return null; }
+        const w = f.weighted ? (c.aggWeight ? this.columns.get(c.aggWeight) : null) : null;
+        if (f.weighted && !w) { return null; }
+        let st = f.init();
+        rows.forEach((r) => { st = f.add(st, f.weighted ? [getValue(r, c), getValue(r, w)] : getValue(r, c)); });
+        return f.result(st);
+      }
       getState() {
-        return { columns: this.columns.getState(), sort: this.sortModel.slice(), filters: JSON.parse(JSON.stringify(this.filterModel)), wells: this.wells.getState(),
-          pivot: this.pivotMode, pivotView: this.pivotMode ? this.pivotView() : null, pivotOptions: Object.assign({}, this.pivotExtra), layout: this.layout, density: this.density };
+        const rm = this.rowModel, grouped = rm.getOpen && rm.groupBy && rm.groupBy.length;
+        return { version: 2, groupBy: grouped ? rm.groupBy.slice() : [], open: grouped ? rm.getOpen() : null, selected: this.selection.selectedIds(),
+          ranges: this.selection.ranges.map((r) => ({ r1: r.r1, c1: r.c1, r2: r.r2, c2: r.c2 })), columns: this.columns.getState(), sort: this.sortModel.slice(), filters: JSON.parse(JSON.stringify(this.filterModel)), wells: this.wells.getState(),
+          paging: rm.pager && rm.getPaging ? rm.getPaging() : null, pivot: this.pivotMode, pivotView: this.pivotMode ? this.pivotView() : null, pivotOptions: Object.assign({}, this.pivotExtra), layout: this.layout, density: this.density,
+          rowHeight: this.rowHeightPx, theme: Object.assign({}, this.theme) };
       }
       setState(s) {
         if (s.columns) { this.columns.setState(s.columns); }
         if (s.layout) { this.setLayout(s.layout); }
         if (s.density) { this.setDensity(s.density); }
+        if (s.rowHeight !== undefined) { this.setRowHeight(s.rowHeight); }
+        if (s.theme) { this.theme = {}; this.setTheme(s.theme); }
         if (s.sort) { this.setSortModel(s.sort); }
+        if (s.groupBy && s.groupBy.length && this.rowModel.setOpen) { this.setRowGroups(s.groupBy); }
+        if (s.open && this.rowModel.setOpen) { this.rowModel.setOpen(s.open); }
+        if (Array.isArray(s.selected)) { this.selection.selectAll(s.selected); }
+        if (Array.isArray(s.ranges)) { this.selection.ranges = s.ranges.map((r) => ({ r1: r.r1, c1: r.c1, r2: r.r2, c2: r.c2 })); }
         if (s.filters) { this.filterModel = Object.assign({}, s.filters); this.rowModel.setFilterModel(this.filterModel); }
         if (s.wells) { this.wells.state = JSON.parse(JSON.stringify(s.wells)); }
         if (s.pivotOptions) { this.pivotExtra = Object.assign({}, s.pivotOptions); }
         if (s.pivotView) { this.pivotState = new PivotState(s.pivotView); }
-        return this.setPivotMode(!!s.pivot);
+        const paging = s.paging && this.rowModel.setPaging ? s.paging : null;
+        return this.setPivotMode(!!s.pivot).then(() => { if (paging) { this.rowModel.setPaging(paging); } });      // after the rows are in place: the page of the kept state
       }
       headWidth() {
         let w = 220;
@@ -17350,6 +17651,7 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
         const k = e.key;
         const group = this.grid.isGroup ? this.grid.isGroup(f.row) : false;
         if (mod && !e.shiftKey && (k === 'c' || k === 'C')) { return { focus: null, action: 'copy', handled: true }; }
+        if (mod && !e.shiftKey && (k === 'x' || k === 'X')) { return { focus: null, action: 'cut', handled: true }; }
         if (mod && (k === 'a' || k === 'A')) { return { focus: null, action: 'select-all', handled: true }; }
         if (k === 'Escape') { return { focus: null, action: 'clear', handled: true }; }
         if (group && f.col === 0 && !mod && (k === 'ArrowRight' || k === 'ArrowLeft')) {
@@ -17360,6 +17662,12 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
         }
         if (e.altKey && !mod && (k === 'ArrowDown' || k === 'ArrowUp') && this.grid.detailEnabled && this.grid.detailEnabled()) {
           return { focus: null, action: k === 'ArrowDown' ? 'detail-open' : 'detail-close', handled: true };
+        }
+        if (mod && !e.shiftKey && (k === ' ' || k === 'Spacebar')) { return { focus: null, action: 'select-column', handled: true }; }
+        const arrow = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] }[k];
+        if (mod && e.shiftKey && arrow && this.grid.edgeOf) {       // Ctrl+Shift+Arrow: stretch the range to the edge of the data block
+          const t = this.grid.edgeOf(f.row, f.col, arrow[0], arrow[1]);
+          return move(t.row, t.col, 'extend-range');
         }
         const ext = e.shiftKey && !mod ? 'extend-range' : null;
         switch (k) {
@@ -17388,10 +17696,10 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
       }
       static help() {
         return [
-          { keys: 'Arrows', does: 'move' }, { keys: 'Shift+Arrows', does: 'select a range' }, { keys: 'Ctrl+C', does: 'copy' },
+          { keys: 'Arrows', does: 'move' }, { keys: 'Shift+Arrows', does: 'select a range' }, { keys: 'Ctrl+C', does: 'copy' }, { keys: 'Ctrl+X', does: 'cut (copy, then empty the editable cells)' },
           { keys: 'Space', does: 'select the row, or open a group' }, { keys: 'Right / Left', does: 'open / close a group' },
           { keys: 'Shift+Right / Left', does: 'open / close everything below' }, { keys: 'Enter', does: 'open or edit' }, { keys: 'E', does: 'Explain the figure' },
-          { keys: 'Alt+Down / Up', does: 'open / close a row\'s detail' }, { keys: 'Ctrl+A', does: 'select all' }, { keys: 'Escape', does: 'clear' }
+          { keys: 'Alt+Down / Up', does: 'open / close a row\'s detail' }, { keys: 'Ctrl+Shift+Arrows', does: 'stretch the range to the edge of the data' }, { keys: 'Ctrl+Space', does: 'select the column' }, { keys: 'Ctrl+A', does: 'select all' }, { keys: 'Escape', does: 'clear' }
         ];
       }
     }
@@ -17651,6 +17959,7 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
     var GridEditing = __m["src/drishti_grid-edit.js"].GridEditing;
     var GridModelBase = __m["src/drishti_grid-model-base.js"].GridModelBase, LAYOUTS = __m["src/drishti_grid-model-base.js"].LAYOUTS, DENSITIES = __m["src/drishti_grid-model-base.js"].DENSITIES;
     var rowModelFor = __m["src/drishti_row-model.js"].rowModelFor;
+    var rowHeightOf = __m["src/drishti_grid-look.js"].rowHeightOf, themeStyle = __m["src/drishti_grid-look.js"].themeStyle;
     var cycleSort = __lib("drishti-values").cycleSort;
     var filterTopic = __lib("drishti-kernel").filterTopic;
     class GridModel extends GridModelBase {
@@ -17662,9 +17971,12 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
         this.columns = new ColumnModel(o.columns);
         this.layout = LAYOUTS.indexOf(o.layout) >= 0 ? o.layout : 'wells';
         this.density = DENSITIES[o.density] ? o.density : 'compact';
+        this.rowHeightPx = rowHeightOf(o.rowHeight);
+        this.theme = o.theme ? Object.assign({}, o.theme) : {};
+        themeStyle(this.theme);
         this.rowModel = rowModelFor(o, this.columns);
         this.serverSide = !!o.datasource;
-        this.viewport = new Viewport({ rowHeight: DENSITIES[this.density] });
+        this.viewport = new Viewport({ rowHeight: this.rowHeightPx || DENSITIES[this.density] });
         this.selection = new SelectionModel({ mode: o.rowSelection });
         this.wells = new WellsModel(this.columns);
         this.wells.serverFuncs = (o.serverFuncs || []).map((f) => (typeof f === 'string' ? { name: f, label: f } : { name: f.name, label: f.label || f.name }));
@@ -17677,7 +17989,7 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
         this.sortModel = [];
         this.filterModel = {};
         this.navigator = new GridNavigator({
-          rowCount: () => this.rowCount(), columnCount: () => this.shownColumns().length,
+          rowCount: () => this.rowCount(), edgeOf: (r, c, dr, dc) => this.edgeOf(r, c, dr, dc), columnCount: () => this.shownColumns().length,
           pageSize: () => Math.max(1, Math.floor(this.viewport.height / this.viewport.rowHeight) - 1),
           isGroup: (r) => { const x = this.rowAt(r); return !!x && (x.kind === 'group' || (x.kind === 'pivot' && x.entry.expandable)); },
           isExpanded: (r) => { const x = this.rowAt(r); return !!x && (x.kind === 'group' ? x.expanded : x.kind === 'pivot' ? !!x.entry.expanded : false); },
@@ -17741,7 +18053,7 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
           return cellValue(this.answer, row.entry.key, col.colKey, col.measure).value;
         }
         if (row.tree && c === 0) { return row.treeKey; }
-        if (row.kind === 'group') {
+        if (row.kind === 'group' || row.kind === 'footer') {
           if (c === 0) { return row.value; }
           if (row.tree && row.row) { return getValue(row.row, col); }
           const agg = row.aggregates || (row.row || {});
@@ -17756,7 +18068,8 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
         if (row.kind === 'loading') { return c === 0 ? '…' : ''; }
         const v = this.cellValue(r, c);
         if (row.kind === 'group' && c === 0) { return (v === null || v === undefined ? '(blank)' : String(v)) + (row.count !== undefined ? ' (' + row.count + ')' : ''); }
-        if (row.kind === 'group' && row.pendingServer && row.pendingServer.indexOf(col.id) >= 0) { return '…'; }
+        if (row.kind === 'footer' && c === 0) { return (row.label ? row.label + ' ' : '') + (v === null || v === undefined ? '(blank)' : String(v)); }
+        if ((row.kind === 'group' || row.kind === 'footer') && row.pendingServer && row.pendingServer.indexOf(col.id) >= 0) { return '…'; }
         if (row.kind === 'pivot') {
           if (col.rowHeader) { return String(v); }
           if (row.entry.kind === 'header') { return ''; }
@@ -17847,6 +18160,7 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
         switch (k.action) {
           case 'copy': out.copy = this.copy(); break;
           case 'select-all': this.selectAll(); break;
+          case 'select-column': this.selectColumn(f.col); break;
           case 'select-row': this.selection.clickRow(f.row, (i) => this.idAt(i), { ctrl: true }); break;
           case 'toggle-row': this.selection.clickRow(f.row, (i) => this.idAt(i), { ctrl: true }); break;
           case 'expand': this.toggleRow(f.row, true); break;
@@ -17856,19 +18170,56 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
         }
         return out;
       }
+      edgeOf(r, c, dr, dc) {
+        const R = this.rowCount(), C = this.shownColumns().length;
+        const inside = (i, j) => i >= 0 && i < R && j >= 0 && j < C;
+        const filled = (i, j) => { const v = this.cellValue(i, j); return v !== null && v !== undefined && v !== ''; };
+        let i = r, j = c;
+        if (!inside(i + dr, j + dc)) { return { row: r, col: c }; }
+        const run = filled(i, j) && filled(i + dr, j + dc);
+        i += dr; j += dc;
+        if (run) { while (inside(i + dr, j + dc) && filled(i + dr, j + dc)) { i += dr; j += dc; } return { row: i, col: j }; }
+        while (inside(i, j) && !filled(i, j)) { i += dr; j += dc; }
+        return inside(i, j) ? { row: i, col: j } : { row: Math.max(0, Math.min(R - 1, i - dr)), col: Math.max(0, Math.min(C - 1, j - dc)) };
+      }
+      selectColumn(c, mods) {
+        const R = this.rowCount();
+        if (!R || c < 0 || c >= this.shownColumns().length) { return null; }
+        return this.selectRange(0, c, R - 1, c, mods);
+      }
+      selectRowCells(r, mods) {
+        const C = this.shownColumns().length;
+        if (!C || r < 0 || r >= this.rowCount()) { return null; }
+        return this.selectRange(r, 0, r, C - 1, mods);
+      }
+      selectRange(r1, c1, r2, c2, mods) {
+        const R = this.rowCount(), C = this.shownColumns().length;
+        if (!R || !C) { return null; }
+        const cl = (v, n) => Math.max(0, Math.min(n - 1, v));
+        const a = cl(r1, R), b = cl(c1, C), x = cl(r2, R), y = cl(c2, C);
+        this.navigator.setFocus(a, b);
+        this.selection.startRange(a, b, mods);
+        this.selection.extendRange(x, y);
+        this.events.emit('changed', { what: 'focus' });
+        return Object.assign({}, this.selection.ranges[this.selection.ranges.length - 1]);
+      }
+      getRanges() { return this.selection.ranges.map((q) => Object.assign({}, q)); }
       selectAll() {
         if (this.serverSide || this.pivotMode) { this.selection.startRange(0, 0); this.selection.extendRange(this.rowCount() - 1, this.shownColumns().length - 1); return; }
         const rm = this.rowModel, ids = [];
         for (let i = 0; i < rm.view.length; i++) { ids.push(rm.getRowId(rm.rowOf(rm.view[i]), rm.view[i])); }
         this.selection.selectAll(ids);
       }
-      copy(o) {
+      copyBlock(o) {
         let ranges = this.selection.ranges;
         if (!ranges.length && this.navigator.focus) { const f = this.navigator.focus; ranges = [{ r1: f.row, r2: f.row, c1: f.col, c2: f.col }]; }
-        const cols = this.shownColumns();
-        return toTsv(rangeCells(ranges, (r, c) => { const v = this.cellValue(r, c); return typeof v === 'number' ? String(v) : this.cellText(r, c); },
-          o && o.headers ? { headers: (j) => cols[j].header } : null));
+        const cols = this.shownColumns(), proc = this.o && this.o.clipboard && this.o.clipboard.processCellForClipboard;
+        return rangeCells(ranges, (r, c) => {
+          const v = this.cellValue(r, c), t = typeof v === 'number' ? String(v) : this.cellText(r, c);
+          return proc ? String(proc({ row: r, col: c, columnId: cols[c].id, value: v, text: t })) : t;
+        }, o && o.headers ? { headers: (j) => cols[j].header } : null);
       }
+      copy(o) { return toTsv(this.copyBlock(o)); }
       rangeStats() {
         const cols = this.shownColumns();
         return rangeStats(this.selection.ranges, (r, c) => this.cellValue(r, c), (j) => cols[j]);
@@ -18122,6 +18473,7 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
           this.touch(levelKey, block);
           const end = block * this.blockSize + rows.length;
           lv.knownEnd = Math.max(lv.knownEnd, end);
+          if (a && a.grandTotal && typeof a.grandTotal === 'object' && levelKey === '') { this.grandTotal = a.grandTotal; }   // the server's figures for every row (the grid sums none of it)
           if (a && typeof a.rowCount === 'number') { lv.rowCount = a.rowCount; } else if (rows.length < this.blockSize) { lv.rowCount = end; }
           this.display = null;
           this.events.emit('blockLoaded', { keys: lv.keys, block: block });
@@ -18218,7 +18570,7 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
   /* ---- src/drishti_index.js ---- */
   __m["src/drishti_index.js"] = (function () {
 
-    return { "ADDITIVE_FUNCS": __m["src/drishti_columns.js"].ADDITIVE_FUNCS, "normalizeColumn": __m["src/drishti_columns.js"].normalizeColumn, "flexWidths": __m["src/drishti_columns.js"].flexWidths, "restrictedWords": __m["src/drishti_columns.js"].restrictedWords, "getValue": __m["src/drishti_columns.js"].getValue, "formatValue": __m["src/drishti_columns.js"].formatValue, "nestedText": __m["src/drishti_columns.js"].nestedText, "ColumnModel": __m["src/drishti_columns.js"].ColumnModel, "AGG_FUNCS": __m["src/drishti_aggregate.js"].AGG_FUNCS, "aggFunc": __m["src/drishti_aggregate.js"].aggFunc, "registerAggFunc": __m["src/drishti_aggregate.js"].registerAggFunc, "unregisterAggFunc": __m["src/drishti_aggregate.js"].unregisterAggFunc, "parseMeasure": __m["src/drishti_aggregate.js"].parseMeasure, "isServerMeasure": __m["src/drishti_aggregate.js"].isServerMeasure, "aggregate": __m["src/drishti_aggregate.js"].aggregate, "SEP": __m["src/drishti_pivot.js"].SEP, "BLANK": __m["src/drishti_pivot.js"].BLANK, "memberText": __m["src/drishti_pivot.js"].memberText, "valueLabel": __m["src/drishti_pivot.js"].valueLabel, "normalizeView": __m["src/drishti_pivot.js"].normalizeView, "serverRequest": __m["src/drishti_pivot.js"].serverRequest, "memberFilters": __m["src/drishti_pivot.js"].memberFilters, "PivotState": __m["src/drishti_pivot.js"].PivotState, "pivotLocal": __m["src/drishti_pivot.js"].pivotLocal, "pivotApplyUpdates": __m["src/drishti_pivot-answer.js"].pivotApplyUpdates, "mergeAnswer": __m["src/drishti_pivot-answer.js"].mergeAnswer, "applyValueFilters": __m["src/drishti_pivot-answer.js"].applyValueFilters, "resultColumns": __m["src/drishti_pivot-answer.js"].resultColumns, "cellValue": __m["src/drishti_pivot-answer.js"].cellValue, "measureText": __m["src/drishti_pivot-answer.js"].measureText, "answerFormat": __m["src/drishti_pivot-answer.js"].answerFormat, "answerScales": __m["src/drishti_pivot-answer.js"].answerScales, "WELLS": __m["src/drishti_wells.js"].WELLS, "VALUE_FUNCS": __m["src/drishti_wells.js"].VALUE_FUNCS, "FUNC_LABELS": __m["src/drishti_wells.js"].FUNC_LABELS, "FUNC_ARGS": __m["src/drishti_wells.js"].FUNC_ARGS, "funcLabel": __m["src/drishti_wells.js"].funcLabel, "WellsModel": __m["src/drishti_wells.js"].WellsModel, "ROW_MODEL_CAPABILITIES": __m["src/drishti_row-model.js"].ROW_MODEL_CAPABILITIES, "ROW_MODEL_METHODS": __m["src/drishti_row-model.js"].ROW_MODEL_METHODS, "rowModelProblems": __m["src/drishti_row-model.js"].rowModelProblems, "registerRowModel": __m["src/drishti_row-model.js"].registerRowModel, "unregisterRowModel": __m["src/drishti_row-model.js"].unregisterRowModel, "rowModelNames": __m["src/drishti_row-model.js"].rowModelNames, "rowModelFor": __m["src/drishti_row-model.js"].rowModelFor, "autoRowModel": __m["src/drishti_row-model.js"].autoRowModel, "AUTO_ROWS": __m["src/drishti_row-model.js"].AUTO_ROWS, "AUTO_UNIQUE": __m["src/drishti_row-model.js"].AUTO_UNIQUE, "ClientRowModel": __m["src/drishti_client-rows.js"].ClientRowModel, "ServerRowModel": __m["src/drishti_server-rows.js"].ServerRowModel, "memoryDatasource": __m["src/drishti_server-rows.js"].memoryDatasource, "MAX_SCROLL_HEIGHT": __m["src/drishti_viewport.js"].MAX_SCROLL_HEIGHT, "columnAt": __m["src/drishti_viewport.js"].columnAt, "Viewport": __m["src/drishti_viewport.js"].Viewport, "SelectionModel": __m["src/drishti_selection.js"].SelectionModel, "rangeStats": __m["src/drishti_selection.js"].rangeStats, "toTsv": __m["src/drishti_selection.js"].toTsv, "rangeCells": __m["src/drishti_selection.js"].rangeCells, "crc32": __m["src/drishti_export.js"].crc32, "zipStore": __m["src/drishti_export.js"].zipStore, "excelFormat": __m["src/drishti_export.js"].excelFormat, "toXlsx": __m["src/drishti_export.js"].toXlsx, "XLSX_TYPE": __m["src/drishti_export.js"].XLSX_TYPE, "GridNavigator": __m["src/drishti_keyboard.js"].GridNavigator, "keyLabel": __m["src/drishti_keyboard.js"].keyLabel, "GridModel": __m["src/drishti_grid.js"].GridModel, "createGridModel": __m["src/drishti_grid.js"].createGridModel, "LAYOUTS": __m["src/drishti_grid-model-base.js"].LAYOUTS, "DENSITIES": __m["src/drishti_grid-model-base.js"].DENSITIES, "placeGrandRow": __m["src/drishti_grid-model-base.js"].placeGrandRow, "GridModelBase": __m["src/drishti_grid-model-base.js"].GridModelBase, "GRID_EVENTS": __m["src/drishti_grid-live.js"].GRID_EVENTS, "domEventName": __m["src/drishti_grid-live.js"].domEventName, "GridLive": __m["src/drishti_grid-live.js"].GridLive, "EDITORS": __m["src/drishti_grid-edit.js"].EDITORS, "editorOf": __m["src/drishti_grid-edit.js"].editorOf, "parseCellText": __m["src/drishti_grid-edit.js"].parseCellText, "validateCell": __m["src/drishti_grid-edit.js"].validateCell, "parseTsv": __m["src/drishti_grid-edit.js"].parseTsv, "GridEditing": __m["src/drishti_grid-edit.js"].GridEditing, "isMaskedValue": __lib("drishti-values").isMasked };
+    return { "ADDITIVE_FUNCS": __m["src/drishti_columns.js"].ADDITIVE_FUNCS, "normalizeColumn": __m["src/drishti_columns.js"].normalizeColumn, "flexWidths": __m["src/drishti_columns.js"].flexWidths, "restrictedWords": __m["src/drishti_columns.js"].restrictedWords, "getValue": __m["src/drishti_columns.js"].getValue, "formatValue": __m["src/drishti_columns.js"].formatValue, "nestedText": __m["src/drishti_columns.js"].nestedText, "ColumnModel": __m["src/drishti_columns.js"].ColumnModel, "AGG_FUNCS": __m["src/drishti_aggregate.js"].AGG_FUNCS, "aggFunc": __m["src/drishti_aggregate.js"].aggFunc, "registerAggFunc": __m["src/drishti_aggregate.js"].registerAggFunc, "unregisterAggFunc": __m["src/drishti_aggregate.js"].unregisterAggFunc, "parseMeasure": __m["src/drishti_aggregate.js"].parseMeasure, "isServerMeasure": __m["src/drishti_aggregate.js"].isServerMeasure, "aggregate": __m["src/drishti_aggregate.js"].aggregate, "SEP": __m["src/drishti_pivot.js"].SEP, "BLANK": __m["src/drishti_pivot.js"].BLANK, "memberText": __m["src/drishti_pivot.js"].memberText, "valueLabel": __m["src/drishti_pivot.js"].valueLabel, "normalizeView": __m["src/drishti_pivot.js"].normalizeView, "serverRequest": __m["src/drishti_pivot.js"].serverRequest, "memberFilters": __m["src/drishti_pivot.js"].memberFilters, "PivotState": __m["src/drishti_pivot.js"].PivotState, "pivotLocal": __m["src/drishti_pivot.js"].pivotLocal, "pivotApplyUpdates": __m["src/drishti_pivot-answer.js"].pivotApplyUpdates, "mergeAnswer": __m["src/drishti_pivot-answer.js"].mergeAnswer, "applyValueFilters": __m["src/drishti_pivot-answer.js"].applyValueFilters, "resultColumns": __m["src/drishti_pivot-answer.js"].resultColumns, "cellValue": __m["src/drishti_pivot-answer.js"].cellValue, "measureText": __m["src/drishti_pivot-answer.js"].measureText, "answerFormat": __m["src/drishti_pivot-answer.js"].answerFormat, "answerScales": __m["src/drishti_pivot-answer.js"].answerScales, "WELLS": __m["src/drishti_wells.js"].WELLS, "VALUE_FUNCS": __m["src/drishti_wells.js"].VALUE_FUNCS, "FUNC_LABELS": __m["src/drishti_wells.js"].FUNC_LABELS, "FUNC_ARGS": __m["src/drishti_wells.js"].FUNC_ARGS, "funcLabel": __m["src/drishti_wells.js"].funcLabel, "WellsModel": __m["src/drishti_wells.js"].WellsModel, "ROW_MODEL_CAPABILITIES": __m["src/drishti_row-model.js"].ROW_MODEL_CAPABILITIES, "ROW_MODEL_METHODS": __m["src/drishti_row-model.js"].ROW_MODEL_METHODS, "rowModelProblems": __m["src/drishti_row-model.js"].rowModelProblems, "registerRowModel": __m["src/drishti_row-model.js"].registerRowModel, "unregisterRowModel": __m["src/drishti_row-model.js"].unregisterRowModel, "rowModelNames": __m["src/drishti_row-model.js"].rowModelNames, "rowModelFor": __m["src/drishti_row-model.js"].rowModelFor, "autoRowModel": __m["src/drishti_row-model.js"].autoRowModel, "AUTO_ROWS": __m["src/drishti_row-model.js"].AUTO_ROWS, "AUTO_UNIQUE": __m["src/drishti_row-model.js"].AUTO_UNIQUE, "ClientRowModel": __m["src/drishti_client-rows.js"].ClientRowModel, "ServerRowModel": __m["src/drishti_server-rows.js"].ServerRowModel, "memoryDatasource": __m["src/drishti_server-rows.js"].memoryDatasource, "MAX_SCROLL_HEIGHT": __m["src/drishti_viewport.js"].MAX_SCROLL_HEIGHT, "columnAt": __m["src/drishti_viewport.js"].columnAt, "Viewport": __m["src/drishti_viewport.js"].Viewport, "SelectionModel": __m["src/drishti_selection.js"].SelectionModel, "rangeStats": __m["src/drishti_selection.js"].rangeStats, "toTsv": __m["src/drishti_selection.js"].toTsv, "rangeCells": __m["src/drishti_selection.js"].rangeCells, "crc32": __m["src/drishti_export.js"].crc32, "zipStore": __m["src/drishti_export.js"].zipStore, "excelFormat": __m["src/drishti_export.js"].excelFormat, "toXlsx": __m["src/drishti_export.js"].toXlsx, "XLSX_TYPE": __m["src/drishti_export.js"].XLSX_TYPE, "GridNavigator": __m["src/drishti_keyboard.js"].GridNavigator, "keyLabel": __m["src/drishti_keyboard.js"].keyLabel, "GridModel": __m["src/drishti_grid.js"].GridModel, "createGridModel": __m["src/drishti_grid.js"].createGridModel, "LAYOUTS": __m["src/drishti_grid-model-base.js"].LAYOUTS, "DENSITIES": __m["src/drishti_grid-model-base.js"].DENSITIES, "placeGrandRow": __m["src/drishti_grid-model-base.js"].placeGrandRow, "GridModelBase": __m["src/drishti_grid-model-base.js"].GridModelBase, "GRID_EVENTS": __m["src/drishti_grid-live.js"].GRID_EVENTS, "domEventName": __m["src/drishti_grid-live.js"].domEventName, "GridLive": __m["src/drishti_grid-live.js"].GridLive, "EDITORS": __m["src/drishti_grid-edit.js"].EDITORS, "editorOf": __m["src/drishti_grid-edit.js"].editorOf, "parseCellText": __m["src/drishti_grid-edit.js"].parseCellText, "validateCell": __m["src/drishti_grid-edit.js"].validateCell, "parseTsv": __m["src/drishti_grid-edit.js"].parseTsv, "GridEditing": __m["src/drishti_grid-edit.js"].GridEditing, "isMaskedValue": __lib("drishti-values").isMasked, "THEME_PARAMETERS": __m["src/drishti_grid-look.js"].THEME_PARAMETERS, "ROW_HEIGHT_MIN": __m["src/drishti_grid-look.js"].ROW_HEIGHT_MIN, "ROW_HEIGHT_MAX": __m["src/drishti_grid-look.js"].ROW_HEIGHT_MAX, "CLASS_RULE_OPS": __m["src/drishti_grid-look.js"].CLASS_RULE_OPS, "themeProblems": __m["src/drishti_grid-look.js"].themeProblems, "themeStyle": __m["src/drishti_grid-look.js"].themeStyle, "rowHeightOf": __m["src/drishti_grid-look.js"].rowHeightOf, "compileRule": __m["src/drishti_grid-look.js"].compileRule, "classesFor": __m["src/drishti_grid-look.js"].classesFor };
   })();
   return Object.freeze(Object.assign({ library: "drishti-grid-model", version: "3.9.0" }, __m["src/drishti_index.js"]));
   });
@@ -18292,7 +18644,7 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
       title: 'The rows a viewer holds of a set the server keeps current',
       priority: 10,
       match: () => false,
-      create: (o, columns) => new WindowRowModel({ columns: columns, rows: o.rows || [], clientAggregation: o.clientAggregation, groupDefaultExpanded: o.groupDefaultExpanded,
+      create: (o, columns) => new WindowRowModel({ columns: columns, rows: o.rows || [], clientAggregation: o.clientAggregation, groupDefaultExpanded: o.groupDefaultExpanded, groupFooters: o.groupFooters, groupFooterLabel: o.groupFooterLabel,
         windowKey: o.windowKey, windowVersion: o.windowVersion, windowRow: o.windowRow, windowTotal: o.windowTotal, windowSeq: o.windowSeq })
     }, { replace: true });
     return { "mergeWindow": mergeWindow, "windowIdsOf": windowIdsOf, "WindowRowModel": WindowRowModel };
@@ -18345,6 +18697,16 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
         this.events.emit('pageChanged', { page: this.page, pageCount: this.pageCount, text: this.status() });
         announce(this.status());
         return true;
+      }
+      getPaging() { return { page: this.page, size: this.size }; }
+      setPaging(p) {
+        if (!p) { return; }
+        this.back = false;
+        if (p.size > 0 && p.size !== this.size) { this.size = Math.floor(p.size); }
+        this.page = Math.max(0, Math.floor(p.page || 0));
+        this.clamp();
+        this.events.emit('rowsChanged', { reason: 'page' });
+        this.events.emit('pageChanged', { page: this.page, pageCount: this.pageCount, text: this.status() });
       }
       next() { return this.setPage(this.page + 1); }
       prev() { return this.setPage(this.page - 1); }
@@ -18424,17 +18786,66 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
     var sparkline = __lib("drishti-visual").sparkline;
     var h = __lib("drishti-kernel").h;
     var bullet = __lib("drishti-visual").bullet;
+    var SVG_NS = __lib("drishti-kernel").SVG_NS;
     const pick = (spec, row, fallback) => (typeof spec === 'function' ? spec(row) : (typeof spec === 'string' ? (row ? row[spec] : undefined) : (spec === undefined ? fallback : spec)));
     const wrap = (doc, drawn, text, show) => h(doc, 'span', { cls: 'dg-cell-draw' }, [drawn, show ? h(doc, 'span', { cls: 'dg-cell-fig', text: text }) : null]);
+    const KINDS = ['line', 'area', 'column', 'winloss'];
+    const svgEl = (doc, name, attrs, title) => {
+      const e = doc.createElementNS(SVG_NS, name);
+      Object.keys(attrs).forEach((k) => e.setAttribute(k, String(attrs[k])));
+      if (title) { const t = doc.createElementNS(SVG_NS, 'title'); t.textContent = title; e.appendChild(t); }
+      return e;
+    };
+    function drawSpark(doc, nums, o, lim, fmt) {
+      const w = 280, ht = 90, pad = 8, n = nums.length, kind = o.kind || 'line';
+      const svg = svgEl(doc, 'svg', { viewBox: '0 0 ' + w + ' ' + ht, class: 'dg-cell-spark dg-cell-spark-' + kind, role: 'img', 'aria-label': 'trend of ' + n + ' points, last ' + fmt(nums[n - 1]) });
+      const lo0 = Math.min.apply(null, nums), hi0 = Math.max.apply(null, nums);
+      const zeroBased = kind === 'column' || kind === 'winloss' || kind === 'area';
+      const all = nums.concat(typeof lim === 'number' ? [lim] : [], zeroBased ? [0] : []);
+      const lo = Math.min.apply(null, all), hi = Math.max.apply(null, all), span = hi - lo || 1;
+      const y = (v) => ht - pad - (ht - 2 * pad) * (v - lo) / span;
+      const slot = (w - 4) / n;
+      const x = (i) => (n > 1 ? i * (w - 4) / (n - 1) + 2 : w / 2);
+      if (kind === 'column' || kind === 'winloss') {
+        const bw = Math.max(1, slot * 0.7), zero = y(0);
+        nums.forEach((v, i) => {
+          if (kind === 'winloss' && v === 0) { return; }
+          const cx = 2 + slot * i + (slot - bw) / 2;
+          const top = kind === 'winloss' ? (v > 0 ? zero - (ht / 2 - pad) * 0.8 : zero) : Math.min(y(v), zero);
+          const hh = kind === 'winloss' ? (ht / 2 - pad) * 0.8 : Math.max(1, Math.abs(y(v) - zero));
+          svg.appendChild(svgEl(doc, 'rect', { x: cx.toFixed(1), y: top.toFixed(1), width: bw.toFixed(1), height: hh.toFixed(1), class: 'dg-cell-spark-col ' + (v < 0 ? 'dg-cell-spark-neg' : 'dg-cell-spark-pos') }, fmt(v)));
+        });
+        svg.appendChild(svgEl(doc, 'line', { x1: 0, x2: w, y1: zero.toFixed(1), y2: zero.toFixed(1), class: 'dg-cell-spark-zero' }));
+      } else {
+        const pts = nums.map((v, i) => x(i).toFixed(1) + ',' + y(v).toFixed(1));
+        if (kind === 'area') {
+          svg.appendChild(svgEl(doc, 'polygon', { points: x(0).toFixed(1) + ',' + y(0).toFixed(1) + ' ' + pts.join(' ') + ' ' + x(n - 1).toFixed(1) + ',' + y(0).toFixed(1), class: 'dg-cell-spark-area' }));
+        }
+        svg.appendChild(svgEl(doc, 'polyline', { points: pts.join(' '), class: 'dg-cell-spark-line' }));
+      }
+      if (typeof lim === 'number') { svg.appendChild(svgEl(doc, 'line', { x1: 0, x2: w, y1: y(lim).toFixed(1), y2: y(lim).toFixed(1), class: 'dg-cell-spark-limit' })); }
+      const m = o.markers;
+      if (m && kind !== 'column' && kind !== 'winloss') {
+        const marked = m === 'all' ? nums.map((_, i) => i) : (m === 'extremes' ? [nums.indexOf(lo0), nums.indexOf(hi0), n - 1] : [n - 1]);
+        marked.filter((i, k) => marked.indexOf(i) === k).forEach((i) => svg.appendChild(svgEl(doc, 'circle', { cx: x(i).toFixed(1), cy: y(nums[i]).toFixed(1), r: 3,
+          class: 'dg-cell-spark-mark' + (i === n - 1 ? ' dg-cell-spark-last' : (nums[i] === hi0 ? ' dg-cell-spark-high' : ' dg-cell-spark-low')) }, fmt(nums[i]))));
+      }
+      const tip = doc.createElementNS(SVG_NS, 'title');
+      tip.textContent = n + ' points: low ' + fmt(lo0) + ', high ' + fmt(hi0) + ', last ' + fmt(nums[n - 1]);
+      svg.insertBefore(tip, svg.firstChild);
+      return svg;
+    }
     function sparklineCell(o) {
       o = o || {};
+      if (o.kind !== undefined && KINDS.indexOf(o.kind) < 0) { throw new Error("sparklineCell: kind is one of " + KINDS.join(', ')); }
+      const plain = (!o.kind || o.kind === 'line') && !o.markers && !o.format;
       return (p) => {
         const series = o.values === undefined ? p.value : pick(o.values, p.row);
         if (!Array.isArray(series) || !series.length) { return null; }
         const nums = series.map(Number).filter(Number.isFinite);
         if (!nums.length) { return null; }
         const lim = pick(o.limit, p.row);
-        const svg = sparkline(p.doc, nums, typeof lim === 'number' ? lim : undefined, 'dg-cell');
+        const svg = plain ? sparkline(p.doc, nums, typeof lim === 'number' ? lim : undefined, 'dg-cell') : drawSpark(p.doc, nums, o, typeof lim === 'number' ? lim : undefined, o.format || String);
         return wrap(p.doc, svg, p.text, o.showValue);
       };
     }
@@ -18463,8 +18874,9 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
   })();
   /* ---- src/drishti_grid-ui.js ---- */
   __m["src/drishti_grid-ui.js"] = (function () {
+    var classesFor = __lib("drishti-grid-model").classesFor;
     const VIEW_EVENTS = Object.freeze(['layoutChanged', 'densityChanged', 'menuOpened', 'menuAction', 'chartRequested', 'drillThrough',
-      'viewSaved', 'measureSwitched', 'phoneChanged', 'explainShown', 'copied', 'exported', 'customizeChanged']);
+      'viewSaved', 'measureSwitched', 'phoneChanged', 'explainShown', 'copied', 'cut', 'filled', 'exported', 'customizeChanged']);
     const PHONE_WIDTH = 640;
     const FUNCTION_KEYS = Object.freeze([
       { key: 'F2', action: 'explain', label: 'Explain' }, { key: 'F3', action: 'expand-all', label: 'Expand' },
@@ -18505,7 +18917,7 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
       return spans;
     }
     function isTotalCell(rowKind, colKind, expandable) {
-      return rowKind === 'group' || rowKind === 'grand' || rowKind === 'total' || !!expandable || colKind === 'total' || colKind === 'grand';
+      return rowKind === 'group' || rowKind === 'footer' || rowKind === 'grand' || rowKind === 'total' || !!expandable || colKind === 'total' || colKind === 'grand';
     }
     function nonAdditiveNote(header, text) {
       return '◆ ' + header + ' ' + text + ' is the server\'s figure for this whole group, not the sum of its parts (' + header +
@@ -18573,6 +18985,7 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
         c = Array.isArray(c) ? c : String(c || '').split(/\s+/);
         out.cls = c.filter((x) => /^[A-Za-z_][\w-]*$/.test(String(x))).join(' ');
       }
+      if (col.cellClassRules) { const rc = classesFor(col.cellClassRules, value, row, -1, true); if (rc) { out.cls += (out.cls ? ' ' : '') + rc; } }
       if (col.cellStyle) {
         const s = typeof col.cellStyle === 'function' ? col.cellStyle(value, row) : col.cellStyle;
         Object.keys(s || {}).forEach((k) => {
@@ -18633,7 +19046,7 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
         { id: 'explain', label: 'Explain this figure', key: 'E', icon: '?', disabled: !c.explain, why: c.explain ? null : 'this grid has no Explain hook' },
         { sep: true },
         { id: 'copy', label: 'Copy ' + cells, key: 'Ctrl+C', icon: '⧉' }, { id: 'copy-headers', label: 'Copy with headers', key: 'Ctrl+Shift+C' },
-        { id: 'export-csv', label: 'Export CSV (as shown)', icon: '⤓' }, { id: 'export-xlsx', label: 'Export Excel (values and outline)', key: 'F8' },
+        { id: 'export-csv', label: 'Export CSV (as shown)', icon: '⤓' }, { id: 'export-xlsx', label: 'Export Excel (values and outline)', key: 'F8' }, { id: 'export-report', label: 'Export Excel (styled workbook)' },
         { sep: true },
         { id: 'chart', label: 'Chart this range', key: 'F7', icon: '▤' },
         { id: 'drill', label: 'Show the rows behind it', key: 'F9', icon: '≡', disabled: !c.drill, why: c.drill ? null : 'no rows behind this cell' },
@@ -18751,7 +19164,7 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
     var XLSX_TYPE = __lib("drishti-grid-model").XLSX_TYPE;
     var columnMenuItems = __m["src/drishti_grid-ui.js"].columnMenuItems, cellMenuItems = __m["src/drishti_grid-ui.js"].cellMenuItems, FUNCTION_KEYS = __m["src/drishti_grid-ui.js"].FUNCTION_KEYS, parseCondition = __m["src/drishti_grid-ui.js"].parseCondition, parseValueList = __m["src/drishti_grid-ui.js"].parseValueList, pivotMeasures = __m["src/drishti_grid-ui.js"].pivotMeasures;
     var LAYOUTS = __lib("drishti-grid-model").LAYOUTS, DENSITIES = __lib("drishti-grid-model").DENSITIES;
-    var openDialog = __lib("drishti-kernel").openDialog, h = __lib("drishti-kernel").h, drishtiUrl = __lib("drishti-kernel").url, copyText = __lib("drishti-kernel").copyText;
+    var openDialog = __lib("drishti-kernel").openDialog, h = __lib("drishti-kernel").h, drishtiUrl = __lib("drishti-kernel").url, copyText = __lib("drishti-kernel").copyText, need = __lib("drishti-kernel").need, provided = __lib("drishti-kernel").provided;
     var editorOf = __lib("drishti-grid-model").editorOf;
     function onKey(v, e) {
       const m = v.model, k = e.key, mod = e.ctrlKey || e.metaKey;
@@ -18776,7 +19189,8 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
       e.preventDefault();
       const f = m.navigator.focus;
       switch (res.action) {
-        case 'copy': copied(v, res.copy, false); break;
+        case 'copy': copied(v, res.copy, false, htmlOf(v)); break;
+        case 'cut': runAction(v, 'cut'); break;
         case 'explain': v.explainFocused(); break;
         case 'open': if (f) { m.toggleRow(f.row); v.announceRow(f.row); } break;
         case 'detail-open': case 'detail-close': if (f) { v.body.setDetail(f.row, res.action === 'detail-open'); } break;
@@ -18800,12 +19214,38 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
       return false;
     }
     function anyEditable(v) { return !v.model.pivotMode && v.model.shownColumns().some((c) => c.editable); }
-    function copied(v, text, headers) {
+    function htmlOf(v, o) {
+      const part = provided('grid.clipboard', 'html');
+      if (!part) { need('grid.clipboard', 'html').catch(() => {}); /* silent: without the part the copy is text only */ return null; }
+      return part.toHtmlTable(v.model.copyBlock(o));
+    }
+    function copied(v, text, headers, html) {
       v.lastCopy = text;
-      copyText(v.doc.defaultView, text);                // a refusal leaves the text in lastCopy
+      v.lastCopyHtml = html || null;
+      const win = v.doc.defaultView;
+      let rich = false;
+      try {
+        if (html && win.ClipboardItem && win.navigator.clipboard && win.navigator.clipboard.write) {
+          win.navigator.clipboard.write([new win.ClipboardItem({ 'text/plain': new win.Blob([text], { type: 'text/plain' }), 'text/html': new win.Blob([html], { type: 'text/html' }) })]).catch(() => {}); /* silent: copying is a courtesy, lastCopy holds the text */
+          rich = true;
+        }
+      } catch (err) { rich = false; }
+      if (!rich) { copyText(win, text); }                // a refusal leaves the text in lastCopy
       const lines = text ? text.split('\n').length : 0;
       v.say('Copied ' + lines + (lines === 1 ? ' line' : ' lines') + (headers ? ' with headers' : '') + ' as tab-separated text');
       v.emitView('copied', { text: text, headers: !!headers });
+    }
+    function cutCells(v) {
+      const m = v.model;
+      copied(v, m.copy(), false, htmlOf(v));
+      const ranges = m.selection.ranges.length ? m.selection.ranges.slice() : m.navigator.focus ? [{ r1: m.navigator.focus.row, r2: m.navigator.focus.row, c1: m.navigator.focus.col, c2: m.navigator.focus.col }] : [];
+      if (!ranges.length || m.pivotMode) { return Promise.resolve(null); }
+      return m.editing.clearRanges(ranges, 'clear').then((res) => {
+        const n = res.transaction ? res.transaction.edits.length : 0;
+        v.say('Cut ' + n + (n === 1 ? ' cell' : ' cells') + (res.problems.length ? '; ' + res.problems.length + ' kept: ' + res.problems[0].message : ''));
+        v.emitView('cut', { cells: n, text: v.lastCopy });
+        return res;
+      }, (e) => { v.say('Not cut: ' + e.message); return null; });
     }
     function download(v, name, data, type) {
       const win = v.doc.defaultView, blob = new win.Blob([data], { type: type });
@@ -18985,9 +19425,16 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
       const col = f ? m.shownColumns()[f.col] : null;
       switch (id) {
         case 'explain': return f ? v.explain(f.row, f.col) : v.say('Select a figure first');
-        case 'copy': case 'copy-headers': return copied(v, m.copy({ headers: id === 'copy-headers' }), id === 'copy-headers');
+        case 'copy': case 'copy-headers': return copied(v, m.copy({ headers: id === 'copy-headers' }), id === 'copy-headers', htmlOf(v, { headers: id === 'copy-headers' }));
+        case 'cut': return cutCells(v);
         case 'export-csv': { const t = m.exportCsv(); download(v, (v.o.fileName || 'grid') + '.csv', t, 'text/csv'); v.emitView('exported', { format: 'csv', size: t.length }); return v.say('CSV of the grid as shown'); }
         case 'export-xlsx': { const b = m.exportXlsx({ sheetName: v.o.title || 'Grid' }); download(v, (v.o.fileName || 'grid') + '.xlsx', b, XLSX_TYPE); v.emitView('exported', { format: 'xlsx', size: b.length }); return v.say('Excel workbook of the grid as shown'); }
+        case 'export-report': {                                            // the second writer (drishti-grid-export, loaded now): styles, a title, deflate; or the host's server makes the file
+          const server = typeof v.o.exportServer === 'function' ? v.o.exportServer : null;
+          const done = (b) => { const size = b.length === undefined ? b.size : b.length; download(v, (v.o.fileName || 'grid') + '.xlsx', b, XLSX_TYPE); v.emitView('exported', { format: 'xlsx', size: size, report: true }); v.say('Excel workbook made'); };
+          (server ? m.exportOnServer(server, { format: 'xlsx', sheetName: v.o.title || 'Grid' }) : m.exportWorkbook({ sheetName: v.o.title || 'Grid', title: v.o.exportTitle, borders: true })).then(done, (e) => v.say('The workbook could not be made: ' + e.message));
+          return v.say('Making the workbook');
+        }
         case 'chart': {
           const ranges = m.selection.ranges.slice(), cols = m.shownColumns(), table = { columns: [], rows: [] };
           if (ranges.length) {
@@ -19060,7 +19507,7 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
         return;
       }
       if (act === 'menu-export') {
-        v.menu.open([{ id: 'export-csv', label: 'CSV of the grid as shown', icon: '⤓' }, { id: 'export-xlsx', label: 'Excel: values and outline', key: 'F8' },
+        v.menu.open([{ id: 'export-csv', label: 'CSV of the grid as shown', icon: '⤓' }, { id: 'export-xlsx', label: 'Excel: values and outline', key: 'F8' }, { id: 'export-report', label: 'Excel: styled workbook' },
           { sep: true }, { id: 'copy-headers', label: 'Copy the selection with headers', key: 'Ctrl+Shift+C' }, { id: 'save-view', label: 'Save the view', key: 'F10' }],
         { anchor: btn, label: 'Export', theme: v.host, run: (id) => runAction(v, id) });
         return;
@@ -19341,7 +19788,7 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
     var h = __lib("drishti-kernel").h, need = __lib("drishti-kernel").need, provided = __lib("drishti-kernel").provided;
     var stateBlock = __lib("drishti-values").stateBlock, showState = __lib("drishti-values").showState, chipList = __lib("drishti-values").chipList, isListValue = __lib("drishti-values").isListValue, isMasked = __lib("drishti-values").isMasked, maskChip = __lib("drishti-values").maskChip;
     var GridPointer = __m["src/drishti_grid-pointer.js"].GridPointer;
-    var DENSITIES = __lib("drishti-grid-model").DENSITIES;
+    var DENSITIES = __lib("drishti-grid-model").DENSITIES, classesFor = __lib("drishti-grid-model").classesFor;
     var getValue = __lib("drishti-grid-model").getValue, formatValue = __lib("drishti-grid-model").formatValue;
     var headerSpans = __m["src/drishti_grid-ui.js"].headerSpans, pivotColumnLabels = __m["src/drishti_grid-ui.js"].pivotColumnLabels, markGroups = __m["src/drishti_grid-ui.js"].markGroups, isTotalCell = __m["src/drishti_grid-ui.js"].isTotalCell, nonAdditiveNote = __m["src/drishti_grid-ui.js"].nonAdditiveNote, cfBackground = __m["src/drishti_grid-ui.js"].cfBackground, figureRange = __m["src/drishti_grid-ui.js"].figureRange, ruleFor = __m["src/drishti_grid-ui.js"].ruleFor, cellLook = __m["src/drishti_grid-ui.js"].cellLook;
     const CF_SCAN = 100000;
@@ -19359,6 +19806,7 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
         const doc = this.doc = view.doc;
         this.uid = view.uid;
         this.scroller = h(doc, 'div', { cls: 'dg-scroll', attrs: { role: 'grid', tabindex: '0', 'aria-multiselectable': 'true', 'aria-label': view.o.label || 'Grid', id: this.uid + '-grid' } });
+        this.scroller.style.overflowAnchor = 'none';          // a restored scroll position stays as it was set (the browser would shift it when the sticky group rows above the first row change height)
         this.canvas = h(doc, 'div', { cls: 'dg-canvas', attrs: { role: 'presentation' } });
         this.head = h(doc, 'div', { cls: 'dg-head', attrs: { role: 'rowgroup' } });
         this.area = h(doc, 'div', { cls: 'dg-area', attrs: { role: 'presentation' } });
@@ -19490,12 +19938,14 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
         const disp = v.displayColumns();
         const win = doc.defaultView, touch = !!(win && win.matchMedia && win.matchMedia('(pointer: coarse)').matches);
         const twisty = touch && !!(m.pivotMode || m.rowModel.treeData || (m.rowModel.groupBy && m.rowModel.groupBy.length));
-        const want = twisty ? Math.max(45, DENSITIES[m.density] || 28) : DENSITIES[m.density] || vp.rowHeight;
+        const base = m.rowHeightPx || DENSITIES[m.density];
+        const want = twisty ? Math.max(45, base || 28) : base || vp.rowHeight;
         if (vp.rowHeight !== want) { vp.rowHeight = want; }
         const rh = vp.rowHeight, hrh = touch ? Math.max(44, rh + 4) : rh + 4;   // a heading is a target a finger can hit on a touch screen (44 px)
         const sp = this.paneSpans(disp);
-        const pinned = v.o.pinnedTopRows || [];
-        const bottom = v.o.pinnedBottomRows || [];
+        const grand = this.grandRow(disp);
+        const pinned = grand && grand.where === 'top' ? (v.o.pinnedTopRows || []).concat([grand.data]) : v.o.pinnedTopRows || [];
+        const bottom = grand && grand.where === 'bottom' ? (v.o.pinnedBottomRows || []).concat([grand.data]) : v.o.pinnedBottomRows || [];
         const headH = sp.levels * hrh + pinned.length * rh;
         const footH = bottom.length * rh;
         if (bottom.length && !this.foot.parentNode) { this.canvas.appendChild(this.foot); } else if (!bottom.length && this.foot.parentNode) { this.foot.remove(); }
@@ -19515,7 +19965,7 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
         const centerShown = disp.center.slice(Math.max(0, cr.first), cr.last + 1);
         const lead = disp.center.length && cr.first > 0 ? disp.offs[cr.first] : 0;
         const trail = disp.center.length ? disp.centerW - disp.offs[Math.min(disp.center.length, cr.last + 1)] : 0;
-        const pkey = [W, lead, trail, cr.first, cr.last, headH, rh, sp.levels, pinned.length, bottom.length, this.version].join('|');
+        const pkey = [W, lead, trail, cr.first, cr.last, headH, rh, sp.levels, pinned.length, bottom.length, this.version, grand ? grand.key : ''].join('|');
         const keep = scrollOnly === true && pkey === this.paintKey && !!this.rowEls;
         this.paintKey = pkey;
         if (!keep) { this.head.textContent = ''; }
@@ -19681,9 +20131,21 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
         box.indeterminate = n > 0 && n < all;
         cell.appendChild(box);
       }
+      grandRow(disp) {
+        const o = this.view.o, where = o.grandTotalRow;
+        if (where !== 'top' && where !== 'bottom') { return null; }
+        const fig = o.grandTotal || (this.model.rowModel && this.model.rowModel.grandTotal);
+        if (!fig || typeof fig !== 'object') { return null; }
+        const first = disp.all[0] && disp.all[0].col, data = Object.assign({}, fig);
+        if (first && (data[first.field] === undefined || data[first.field] === null)) { data[first.field] = typeof o.grandTotalLabel === 'string' ? o.grandTotalLabel : 'Total'; }
+        const key = JSON.stringify(data);
+        if (this.grandCache && this.grandCache.key === key) { return { where: where, data: this.grandCache.data, key: key }; }   // the same object while the figures are the same
+        this.grandCache = { key: key, data: data };
+        return { where: where, data: data, key: key };
+      }
       pinnedRowEl(data, k, disp, centerShown, lead, trail, rh, where) {
         const doc = this.doc;
-        const row = h(doc, 'div', { cls: 'dg-row dg-pinned-' + (where || 'top'), attrs: { role: 'row' }, data: { pinned: String(k) }, style: { height: rh + 'px' } });
+        const row = h(doc, 'div', { cls: 'dg-row dg-pinned-' + (where || 'top') + (this.grandCache && data === this.grandCache.data ? ' dg-grand' : ''), attrs: { role: 'row' }, data: { pinned: String(k) }, style: { height: rh + 'px' } });
         const cellOf = (d) => {
           const col = d.col, value = getValue(data, col), text = formatValue(value, col, data);
           const style = { width: d.width + 'px' };
@@ -19727,8 +20189,20 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
           if (rc) { row.className += ' ' + rc; }
           if (rd) { Object.keys(rd).forEach((k) => { if (rd[k] !== null && rd[k] !== undefined) { row.dataset[k] = String(rd[k]); } }); }
         }
+        if (o.rowClassRules && x.row && (x.kind === 'leaf' || x.tree)) { const rc = classesFor(o.rowClassRules, x.row, x.row, r); if (rc) { row.className += ' ' + rc; } }
         const rowKey = e ? 'p:' + e.key : x.kind === 'group' ? 'g:' + (x.path || x.keys || []).join('\u001f') : 'l:' + (x.id !== undefined ? x.id : r);
         const first = disp.all[0];
+        if (x.kind === 'group' && !e && o.groupDisplay === 'wide' && first) {
+          const W = disp.leftW + disp.centerW + disp.rightW, wd = Object.assign({}, first, { pane: 'left', width: W });
+          const wdisp = Object.assign({}, disp, { leftOffset: Object.assign({}, disp.leftOffset, { [first.i]: 0 }) });
+          const cell = this.cellEl(r, x, wd, { kind: kind, expandable: expandable, expanded: expanded, first: true, focus: focus, flash: flash, rowKey: rowKey, selected: selected, old: null }, wdisp);
+          cell.classList.add('dg-wide');
+          if (focus && focus.row === r) { cell.classList.add('dg-focus'); }
+          cell.setAttribute('aria-colspan', String(disp.all.length));
+          row.classList.add('dg-wide-row');
+          row.appendChild(cell);
+          return row;
+        }
         const add = (d) => row.appendChild(this.cellEl(r, x, d, { kind: kind, expandable: expandable, expanded: expanded, first: d === first, focus: focus, flash: flash, rowKey: rowKey, selected: selected, old: old.get(String(d.i)) || null }, disp));
         disp.left.forEach(add);
         if (lead) { row.appendChild(h(doc, 'div', { cls: 'dg-gap', attrs: { role: 'presentation' }, style: { width: lead + 'px' } })); }
@@ -19804,7 +20278,7 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
         if (blank) { cls += ' dg-blank'; }
         const focused = k.focus && k.focus.row === r && k.focus.col === c;
         if (focused) { cls += ' dg-focus'; }
-        if ((col.cellClass || col.cellStyle) && !loading && (x.kind === 'leaf' || x.kind === 'group' || x.tree)) {
+        if ((col.cellClass || col.cellStyle || col.cellClassRules) && !loading && (x.kind === 'leaf' || x.kind === 'group' || x.tree)) {
           const look = cellLook(col, value, x.row || {});
           if (look.cls) { cls += ' ' + look.cls; }
           Object.assign(style, look.style);
@@ -21163,9 +21637,9 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
   })();
   /* ---- src/drishti_grid-view.js ---- */
   __m["src/drishti_grid-view.js"] = (function () {
-    var announce = __lib("drishti-kernel").announce;
-    var GridModel = __lib("drishti-grid-model").GridModel;
-    var LAYOUTS = __lib("drishti-grid-model").LAYOUTS, DENSITIES = __lib("drishti-grid-model").DENSITIES;
+    var announce = __lib("drishti-kernel").announce, need = __lib("drishti-kernel").need, provided = __lib("drishti-kernel").provided;
+    var GridModel = __lib("drishti-grid-model").GridModel, parseTsv = __lib("drishti-grid-model").parseTsv;
+    var LAYOUTS = __lib("drishti-grid-model").LAYOUTS, DENSITIES = __lib("drishti-grid-model").DENSITIES, themeStyle = __lib("drishti-grid-model").themeStyle;
     var GridBody = __m["src/drishti_grid-body.js"].GridBody;
     var WellsView = __m["src/drishti_grid-wells-ui.js"].WellsView;
     var Menu = __m["src/drishti_grid-dom.js"].Menu, Notes = __m["src/drishti_grid-dom.js"].Notes;
@@ -21200,12 +21674,14 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
         host.setAttribute('data-layout', this.model.layout);
         host.setAttribute('data-density', this.model.density);
         if (o.chrome === false) { host.setAttribute('data-chrome', 'none'); }
+        this.paintTheme();
         this.notes = new Notes(host, this.uid);
         this.wells = new WellsView(this);
         this.body = new GridBody(this);
         this.editor = new CellEditor(this);
         buildShell(this);
         this.wire();
+        if (o.fillHandle) { need('grid.fill', 'fill').then((p) => p.attach(this), () => {}); /* silent: a page without the part keeps the grid as it was */ }
         if (o.pivotOptions) { this.model.pivotExtra = Object.assign({}, o.pivotOptions); }
         if (o.pivot) { this.model.wells.setState(o.pivot); this.model.setPivotMode(true); }
         host.addEventListener('keydown', (e) => this.wells.hostKey(e));      // R C V F, Shift+V, \, Alt+arrows: the wells' keys
@@ -21222,6 +21698,7 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
           if (p.what === 'state') {
             this.host.setAttribute('data-layout', m.layout);
             this.host.setAttribute('data-density', m.density);
+            this.paintTheme();
           }
           this.body.schedule();
           this.statusSoon();
@@ -21236,8 +21713,17 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
         this.body.scroller.addEventListener('keydown', (e) => onKey(this, e));
         this.body.scroller.addEventListener('paste', (e) => {
           if (e.target.closest && e.target.closest('.dg-editor')) { return; }
-          const t = e.clipboardData ? e.clipboardData.getData('text/plain') : '';
-          if (t) { e.preventDefault(); this.pasteText(t); }
+          const cd = e.clipboardData, html = cd ? cd.getData('text/html') : '', t = cd ? cd.getData('text/plain') : '';
+          if (!html && !t) { return; }
+          e.preventDefault();
+          const part = html ? provided('grid.clipboard', 'html') : null;
+          if (html && !part) { need('grid.clipboard', 'html').then((p) => this.pasteRows(p.parseHtmlTable(html), t), () => this.pasteText(t)); return; }
+          this.pasteRows(part ? part.parseHtmlTable(html) : null, t);
+        });
+        this.body.scroller.addEventListener('cut', (e) => {
+          if (e.target.closest && e.target.closest('.dg-editor')) { return; }
+          e.preventDefault();
+          runAction(this, 'cut');
         });
         on('changed', (p) => { if (p.what === 'edit') { this.body.invalidate(); this.body.schedule(); } });
       }
@@ -21320,11 +21806,12 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
       stopEditing(cancel) { if (cancel) { this.editor.cancel(); return Promise.resolve(false); } return this.editor.commit(null); }
       undo() { return this.model.editing.undo().then((tx) => { this.say(tx ? 'Undone: ' + tx.edits.length + (tx.edits.length === 1 ? ' cell' : ' cells') : 'Nothing to undo'); return tx; }, (e) => { this.say('Not undone: ' + e.message); return null; }); }
       redo() { return this.model.editing.redo().then((tx) => { this.say(tx ? 'Redone: ' + tx.edits.length + (tx.edits.length === 1 ? ' cell' : ' cells') : 'Nothing to redo'); return tx; }, (e) => { this.say('Not redone: ' + e.message); return null; }); }
-      pasteText(text) {
-        const m = this.model, f = m.navigator.focus, g = m.selection.ranges[m.selection.ranges.length - 1];
-        if (!f && !g) { this.say('Pick a cell to paste into'); return Promise.resolve({ transaction: null, pasted: 0, skipped: 0, problems: [] }); }
-        const at = g ? { r: Math.min(g.r1, g.r2), c: Math.min(g.c1, g.c2), r2: Math.max(g.r1, g.r2), c2: Math.max(g.c1, g.c2) } : { r: f.row, c: f.col };
-        return m.editing.paste(text, at).then((res) => {
+      pasteText(text) { return this.pasteRows(null, text); }
+      pasteRows(rows, text) {
+        const m = this.model, f = m.navigator.focus, gs = m.selection.ranges;
+        if (!f && !gs.length) { this.say('Pick a cell to paste into'); return Promise.resolve({ transaction: null, pasted: 0, skipped: 0, problems: [] }); }
+        const ats = gs.map((g) => ({ r: Math.min(g.r1, g.r2), c: Math.min(g.c1, g.c2), r2: Math.max(g.r1, g.r2), c2: Math.max(g.c1, g.c2) })), at = ats.length > 1 ? ats : ats.length ? ats[0] : { r: f.row, c: f.col };
+        return m.editing.pasteBlock(rows || parseTsv(text), at).then((res) => {
           const words = 'Pasted ' + res.pasted + (res.pasted === 1 ? ' cell' : ' cells') + (res.skipped ? '; ' + res.skipped + ' cannot be edited' : '') + (res.problems.length ? '; ' + res.problems.length + ' not valid: ' + res.problems[0].message : '');
           this.say(words);
           return res;
@@ -21340,6 +21827,14 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
         this.refresh();
         this.emitView('layoutChanged', { layout: layout });
       }
+      paintTheme() {
+        const want = themeStyle(this.model.theme), st = this.host.style;
+        (this.themed || []).forEach((p) => { if (!(p in want)) { st.removeProperty(p); } });
+        Object.keys(want).forEach((p) => st.setProperty(p, want[p]));
+        this.themed = Object.keys(want);
+      }
+      setTheme(params) { this.model.setTheme(params); this.body.invalidate(); this.refresh(); }
+      setRowHeight(px) { this.model.setRowHeight(px); this.body.invalidate(); this.refresh(); }
       setDensity(density) {
         if (!DENSITIES[density]) { throw new Error('no density ' + density); }
         this.model.setDensity(density);
@@ -21357,7 +21852,9 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
       focusCell(r, c) { this.model.cellClicked(r, c, {}); this.afterFocus(true); this.body.scroller.focus({ preventScroll: true }); }
       getState() {
         return Object.assign(this.model.getState(), { view: { pinTotals: this.ui.pinTotals, hidden: Array.from(this.ui.hidden), widths: Object.assign({}, this.ui.widths),
-          grandColumn: this.ui.grandColumn, groupTotals: this.ui.groupTotals, formats: this.formats.slice() } });
+          grandColumn: this.ui.grandColumn, groupTotals: this.ui.groupTotals, formats: this.formats.slice() },
+          scroll: { top: this.body.scroller.scrollTop, left: this.body.scroller.scrollLeft },
+          details: Array.from(this.body.openDetails).map((r) => this.model.idAt(r)).filter((id) => id !== null) });
       }
       setState(s) {
         if (s.view) {
@@ -21369,7 +21866,12 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
           if (s.view.formats) { this.formats = s.view.formats.slice(); }
         }
         const layout = s.layout && s.layout !== this.model.layout ? s.layout : null;
-        return this.model.setState(s).then(() => { if (layout) { buildShell(this); } this.refresh(); });
+        return this.model.setState(s).then(() => {
+          if (layout) { buildShell(this); }
+          this.refresh();
+          (s.details || []).forEach((id) => { const r = this.model.rowModel.indexOfId(id); if (r >= 0) { this.body.setDetail(r, true); } });
+          if (s.scroll) { this.body.render(); this.body.scroller.scrollTop = +s.scroll.top || 0; this.body.scroller.scrollLeft = +s.scroll.left || 0; this.body.schedule(true); }
+        });
       }
       on(name, fn) { return this.model.on(name, fn); }
       emitView(name, detail) {
@@ -22882,6 +23384,7 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
     var RecordPanel = __m["src/drishti_live-panel.js"].RecordPanel, isPending = __m["src/drishti_live-panel.js"].isPending, itemsText = __m["src/drishti_live-panel.js"].itemsText, stateWords = __m["src/drishti_live-panel.js"].stateWords;
     const LIVE_STATES = Object.freeze(['connecting', 'live', 'reconnecting', 'paused', 'ended', 'failed']);
     const SNAPSHOT_ROWS = 5000;
+    const staleAt = (ms) => new Date(ms).toISOString().replace('T', ' ').slice(0, 16) + ' UTC';
     const WINDOW_DELAY_MS = 200;
     const PEEK_HOVER_MS = 450, PEEK_LEAVE_MS = 400, PEEK_PRESS_MS = 500;      // the quick card: the hover delay, the grace after leaving, the long press
     class LiveSetGrid {
@@ -22942,8 +23445,14 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
         const n = this.rows ? this.rows.size : 0, total = this.rows ? this.rows.total : 0;
         const count = (this.paged ? formatCount(n) + ' of ' + formatCount(total) : formatCount(total)) + ' ' + (this.spec.noun || 'rows');
         this.status.textContent = ({ connecting: 'CONNECTING', live: this.live ? 'LIVE' : 'STATIC', reconnecting: 'RECONNECTING', paused: 'PAUSED', ended: 'ENDED', failed: 'FAILED' })[s] + ' · ' + count
-          + (note ? ' · ' + note : '');
+          + (note ? ' · ' + note : '') + (this.staleSince === null || this.staleSince === undefined ? '' : ' · STALE since ' + staleAt(this.staleSince));
         this.status.setAttribute('data-rows', total);
+        if (this.staleSince === null || this.staleSince === undefined) { this.status.removeAttribute('data-tone'); this.status.removeAttribute('data-stale-since'); }
+        else { this.status.setAttribute('data-tone', 'warn'); this.status.setAttribute('data-stale-since', String(this.staleSince)); }
+      }
+      setStale(at) {
+        this.staleSince = at === undefined ? null : at;
+        this.setState(this.state);
       }
       start() {
         return this.snapshot().then((rows) => {
@@ -22961,6 +23470,7 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
           this.wirePeek();
           this.gridHost.addEventListener('scroll', () => this.windowSoon(), true);
           this.off = this.o.channel.subscribe({ hello: (m) => this.onHello(m || {}), rows: (m) => this.onRows(m || {}), resync: () => this.resync('the server asked'),
+            stale: (m) => this.setStale(m && m.staleSince !== undefined ? m.staleSince : null),
             gone: (m) => this.setState('ended', (m && m.detail) || 'the stream ended'), error: () => { if (this.state !== 'paused') { this.setState('reconnecting'); } } });
           this.setState(this.state === 'connecting' ? 'connecting' : this.state);
           if (this.static) { this.setState('live'); }
@@ -24767,7 +25277,7 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
   })();
   /* ---- src/drishti_rdp.js ---- */
   __m["src/drishti_rdp.js"] = (function () {
-    var registerMaskReasons = __lib("drishti-values").registerMaskReasons, normalizeNotices = __lib("drishti-values").normalizeNotices;
+    var registerMaskReasons = __lib("drishti-values").registerMaskReasons, normalizeNotices = __lib("drishti-values").normalizeNotices, relativeDate = __lib("drishti-values").relativeDate;
     var fetcher = __lib("drishti-kernel").fetcher, newUlid = __lib("drishti-kernel").ulid;
     var rowRequest = __lib("drishti-data-core").rowRequest, arrowLib = __lib("drishti-data-core").arrowLib, ARROW_MEDIA = __lib("drishti-data-core").ARROW_MEDIA;
     var RdpError = __m["src/drishti_rdp-wire.js"].RdpError, RdpBridge = __m["src/drishti_rdp-wire.js"].RdpBridge, rdpArrowPage = __m["src/drishti_rdp-wire.js"].rdpArrowPage, rdpNdjsonPage = __m["src/drishti_rdp-wire.js"].rdpNdjsonPage, rdpFollow = __m["src/drishti_rdp-wire.js"].rdpFollow, rdpHubSubscribe = __m["src/drishti_rdp-wire.js"].rdpHubSubscribe;
@@ -24788,6 +25298,12 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
     const CMP = { equals: '==', notEquals: '!=', lt: '<', lte: '<=', gt: '>', gte: '>=' };
     function nodeOf(id, f, kind) {
       const c = col(id), t = f.type || kind || 'text', o = f.op;
+      if (t === 'compound') {
+        const parts = (f.conditions || []).filter(Boolean).map((x) => nodeOf(id, x, kind));
+        if (!parts.length) { return null; }
+        if (parts.some((x) => !x)) { return f.join === 'or' ? null : all(parts.filter(Boolean)); }       // a condition that keeps every row: an or keeps every row, an and the rest
+        return all(parts, f.join === 'or' ? '||' : '&&');
+      }
       if (t === 'blank' || o === 'blank') { return blank(c); }
       if (o === 'notBlank') { return op('!', blank(c)); }
       if (t === 'set') {
@@ -24805,17 +25321,18 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
         return op('has', c, lit(vs[0]));
       }
       if (t === 'number' || t === 'date' || t === 'decimal') {
-        const v = (x) => (t === 'date' ? lit(String(x).slice(0, 10), 'date') : t === 'decimal' && DECIMAL.test(String(x).trim()) ? lit(String(x).trim(), 'decimal') : lit(Number(x)));
+        const v = (x) => (t === 'date' ? lit(relativeDate(x) || String(x).slice(0, 10), 'date') : t === 'decimal' && DECIMAL.test(String(x).trim()) ? lit(String(x).trim(), 'decimal') : lit(Number(x)));
         if ((o || 'equals') === 'between') { return op('&&', op('>=', c, v(f.value)), op('<=', c, v(f.valueTo))); }
         if (!CMP[o || 'equals']) { throw new RdpError(0, { code: 'rdp.query.unsupported', message: 'no filter "' + o + '" for a ' + t + ' column', operation: String(o) }); }
         return op(CMP[o || 'equals'], c, v(f.value));
       }
-      const q = String(f.value === undefined || f.value === null ? '' : f.value).toLowerCase();
+      if (f.ignoreAccents) { throw new RdpError(0, { code: 'rdp.query.unsupported', message: 'a filter that ignores accents is the browser\'s', operation: String(o) }); }
+      const raw = String(f.value === undefined || f.value === null ? '' : f.value), q = f.caseSensitive ? raw : raw.toLowerCase(), cc = f.caseSensitive ? c : lower(c);
       switch (o || 'contains') {
-        case 'contains': case 'startsWith': case 'endsWith': return op(TEXT[o || 'contains'], lower(c), lit(q));
-        case 'notContains': return op('!', op('contains', lower(c), lit(q)));
-        case 'equals': return op('==', lower(c), lit(q));
-        case 'notEquals': return op('!=', lower(c), lit(q));
+        case 'contains': case 'startsWith': case 'endsWith': return op(TEXT[o || 'contains'], cc, lit(q));
+        case 'notContains': return op('!', op('contains', cc, lit(q)));
+        case 'equals': return op('==', cc, lit(q));
+        case 'notEquals': return op('!=', cc, lit(q));
         default: throw new RdpError(0, { code: 'rdp.query.unsupported', message: 'no text filter "' + o + '"', operation: String(o) });
       }
     }
@@ -25387,7 +25904,7 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
           const values = [];
           for (const col of this.columns.all().filter((c) => c.aggFunc && c.type === 'number' && this.groupBy.indexOf(c.id) < 0)) {
             if (col.additive === false || !aggFunc(col.aggFunc) || !this.clientAggregation) { continue; }          // the server's figure: none here
-            if (!vec(col)) { return null; }
+            if (!vec(col) || aggFunc(col.aggFunc).members) { return null; }          // (a median, a percentile, a weighted average: from the members, in the client's own groups)
             values.push({ id: col.id, field: col.field, func: col.aggFunc });
           }
           spec.group = { by: by, values: values };
@@ -25462,6 +25979,7 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
           g.pendingServer = g.serverCols.slice();
         }
         this.groupRoot = root;
+        this.sortGroups(root, valueCols);
         void group;
       }
       grow(table) {
@@ -25553,7 +26071,7 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
       priority: 20,
       match: (o) => !!(o.table || o.frame) || (!o.datasource && !o.treeData && !o.rowModel),    // the default for rows in the page (owner 12-06); rowModel: 'client' keeps plain rows
       create: (o, columns) => new ColumnarRowModel({ columns: columns, treeData: o.treeData, getDataPath: o.getDataPath, table: o.table, frame: o.frame, rows: o.rows, idField: o.idField, getRowId: o.getRowId,
-        clientAggregation: o.clientAggregation, groupDefaultExpanded: o.groupDefaultExpanded, worker: o.worker, workerRows: o.workerRows })
+        clientAggregation: o.clientAggregation, groupDefaultExpanded: o.groupDefaultExpanded, groupFooters: o.groupFooters, groupFooterLabel: o.groupFooterLabel, worker: o.worker, workerRows: o.workerRows })
     }, { replace: true });
     return { "ColumnarRowModel": ColumnarRowModel };
   })();
@@ -29967,7 +30485,7 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
   __m["src/drishti_yaml-write.js"] = (function () {
     var parseYamlTree = __m["src/drishti_yaml-read.js"].parseYamlTree;
     var isObject = __lib("drishti-kernel").isObject;
-    const PLAIN = /^[A-Za-z_/$@(][^\n#{}[\],"'`]*$/;
+    const PLAIN = /^[A-Za-z_/$(][^\n#{}[\],"'`]*$/;
     const RESERVED = /^(true|false|null|yes|no|on|off|~|-?\d+(\.\d+)?([eE][-+]?\d+)?)$/i;
     function yamlScalar(v) {
       if (v === null || v === undefined) { return 'null'; }
@@ -30035,7 +30553,148 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
       ranges.forEach((r, p) => { if (r[0] <= line && line <= r[1] && (!only || only(p)) && (r[1] - r[0] < size || (r[1] - r[0] === size && p.length > best.length))) { best = p; size = r[1] - r[0]; } });
       return best;
     }
-    return { "yamlScalar": yamlScalar, "dumpYaml": dumpYaml, "yamlRanges": yamlRanges, "pathAtLine": pathAtLine };
+    const ADVANCED = ' (edit it in Advanced)';
+    const ANCHOR = /(^|[\s:,[{-])[&*][A-Za-z0-9_-]+(\s|$)/;
+    function openDoc(text) {
+      const t = String(text === undefined || text === null ? '' : text), bom = t.charCodeAt(0) === 0xFEFF ? '﻿' : '';
+      const raw = t.slice(bom.length).split('\n'), noFinal = t.length > bom.length && raw[raw.length - 1] !== '';
+      if (raw[raw.length - 1] === '') { raw.pop(); }
+      const lines = [], eols = [];
+      raw.forEach((l, i) => { const cr = l.endsWith('\r'); lines.push(cr ? l.slice(0, -1) : l); eols.push(i === raw.length - 1 && noFinal ? '' : cr ? '\r\n' : '\n'); });
+      return { bom, lines, eols, noFinal, eol: eols.find((e) => e) || '\n' };
+    }
+    function splice(d, at, del, items) {
+      d.lines.splice(at, del, ...items);
+      d.eols.splice(at, del, ...items.map(() => d.eol));
+    }
+    function closeDoc(d) { return d.bom + d.lines.map((l, i) => l + (i === d.lines.length - 1 && d.noFinal ? '' : d.eols[i] || d.eol)).join(''); }
+    function segments(path) {
+      const out = [], re = /([^.[\]]+)|\[(\d+)\]/g;
+      let m;
+      while ((m = re.exec(path || ''))) { out.push(m[2] !== undefined ? Number(m[2]) : m[1]); }
+      return out;
+    }
+    function nodeAt(root, path) {
+      let cur = root;
+      for (const s of segments(path)) {
+        if (!cur) { return undefined; }
+        if (typeof s === 'number') { cur = cur.t === 'seq' ? cur.items[s] : undefined; } else { const e = cur.t === 'map' ? cur.entries.find((x) => x.key === s) : undefined; cur = e ? e.value : undefined; }
+      }
+      return cur;
+    }
+    function readDoc(text) {
+      const d = openDoc(text);
+      if (d.lines.some((l, i) => i > 0 && /^(---|\.\.\.)(\s|$)/.test(l)) || (d.lines.length && /^\.\.\.(\s|$)/.test(d.lines[0]))) { return { error: 'this text has more than one YAML document' + ADVANCED }; }
+      const flat = d.lines.join('\n');
+      return { d, root: parseYamlTree(flat), ranges: yamlRanges(flat) };
+    }
+    const refuse = (what) => ({ error: what + ADVANCED });
+    function anchored(d, a, b) {
+      for (let i = a; i <= b && i < d.lines.length; i++) { if (ANCHOR.test(d.lines[i].replace(/(^|\s)#.*$/, ''))) { return true; } }
+      return false;
+    }
+    const indentOf = (l) => l.length - l.replace(/^ +/, '').length;
+    const emptyFlow = (n) => n && n.flow && ((n.t === 'map' && !n.entries.length) || (n.t === 'seq' && !n.items.length));
+    function dumpLines(value) { return dumpYaml(value).replace(/\n$/, '').split('\n'); }
+    function lastLine(d, to) { let e = Math.min(to, d.lines.length - 1); while (e > 0 && !d.lines[e].trim()) { e--; } return e; }
+    function setKeyText(text, path, key, lines) {
+      const r = readDoc(text);
+      if (r.error) { return r; }
+      const { d, root, ranges } = r, at = path || '', map = at ? nodeAt(root, at) : root;
+      if (!map || map.t !== 'map') { return refuse('there is no mapping at ' + (at || 'the top of the document')); }
+      if (map.flow && !emptyFlow(map)) { return refuse(at + ' is written inline ({ })'); }
+      const p = (k) => (at ? at + '.' + k : String(k)), hit = map.entries.find((e) => e.key === key);
+      const col = map.entries.length && !map.flow ? map.entries[0].ch : at ? (ranges.get(at) ? indentOf(d.lines[ranges.get(at)[0]]) + 2 : 2) : 0;
+      const pad = ' '.repeat(col), block = lines.map((l) => (l ? pad + l : l));
+      if (hit) {
+        const [a, b] = ranges.get(p(key));
+        if (anchored(d, a, b)) { return refuse('the line of ' + key + ' holds an anchor or an alias'); }
+        block[0] = d.lines[a].slice(0, hit.ch) + block[0].slice(col);               // a key that opens a list item keeps its dash: "- key: v"
+        splice(d, a, b - a + 1, block);
+        return { text: closeDoc(d) };
+      }
+      if (emptyFlow(map)) {                                                         // key: {} becomes a block holding the key
+        const [a] = ranges.get(at);
+        d.lines[a] = d.lines[a].replace(/\s*\{\s*\}\s*(#.*)?$/, (m, c) => (c ? ' ' + c : ''));
+        splice(d, a + 1, 0, lines.map((l) => (l ? ' '.repeat(indentOf(d.lines[a]) + 2) + l : l)));
+        return { text: closeDoc(d) };
+      }
+      if (!map.entries.length) { splice(d, at ? ranges.get(at)[0] + 1 : d.lines.length, 0, block); return { text: closeDoc(d) }; }
+      const end = lastLine(d, ranges.get(p(map.entries[map.entries.length - 1].key))[1]);
+      splice(d, end + 1, 0, block);
+      return { text: closeDoc(d) };
+    }
+    function setKey(text, path, key, value) {
+      return setKeyText(text, path, key, dumpLines({ [key]: value }));
+    }
+    function removeKey(text, path, key) {
+      const r = readDoc(text);
+      if (r.error) { return r; }
+      const { d, root, ranges } = r, at = path || '', map = at ? nodeAt(root, at) : root;
+      if (!map || map.t !== 'map') { return refuse('there is no mapping at ' + (at || 'the top of the document')); }
+      if (map.flow) { return refuse(at + ' is written inline ({ })'); }
+      const hit = map.entries.find((e) => e.key === key);
+      if (!hit) { return { error: key + ' is not in ' + (at || 'the document') }; }
+      const [a, b] = ranges.get(at ? at + '.' + key : key);
+      if (anchored(d, a, b)) { return refuse('the line of ' + key + ' holds an anchor or an alias'); }
+      if (map.entries.length === 1 && at) { return refuse(key + ' is the only key of ' + at); }
+      if (d.lines[a].slice(0, hit.ch).includes('-')) { return refuse(key + ' opens a list item'); }
+      splice(d, a, b - a + 1, []);
+      return { text: closeDoc(d) };
+    }
+    function listAt(r, listPath, make) {
+      const { d, root, ranges } = r, node = nodeAt(root, listPath);
+      if (!node) { return make ? { missing: true } : { error: 'there is no list at ' + listPath }; }
+      if (node.t !== 'seq') { return refuse(listPath + ' is not a list'); }
+      if (node.flow && !emptyFlow(node)) { return refuse(listPath + ' is written inline ([ ])'); }
+      const items = node.items.map((_, i) => { const [a, b] = ranges.get(listPath + '[' + i + ']'); return { from: a, to: lastLine(d, b) }; });
+      return { node, items, empty: !!node.flow, dash: node.items.length && !node.flow ? node.ch : null };
+    }
+    function insertItemText(text, listPath, at, lines) {
+      const r = readDoc(text);
+      if (r.error) { return r; }
+      const { d, ranges } = r, l = listAt(r, listPath, true);
+      if (l.error) { return l; }
+      if (l.missing) {                                                              // the list does not exist: made at the end of its map
+        const cut = segments(listPath), key = cut.pop();
+        if (typeof key !== 'string') { return { error: 'there is no list at ' + listPath }; }
+        const parent = cut.reduce((p, s) => p + (typeof s === 'number' ? '[' + s + ']' : (p ? '.' : '') + s), '');
+        return setKeyText(text, parent, key, [key + ':', ...lines.map((x) => (x ? '  ' + x : x))]);
+      }
+      if (at < 0 || at > l.items.length) { return { error: 'there is no place ' + at + ' in ' + listPath + ' (it has ' + l.items.length + ' items)' }; }
+      const keyLine = ranges.get(listPath), host = keyLine ? keyLine[0] : -1;
+      const dash = l.dash !== null ? l.dash : (keyLine ? indentOf(d.lines[host]) + 2 : 0), pad = ' '.repeat(dash), block = lines.map((x) => (x ? pad + x : x));
+      if (l.empty) {                                                                // key: [] becomes a block list
+        d.lines[host] = d.lines[host].replace(/\s*\[\s*\]\s*(#.*)?$/, (m, c) => (c ? ' ' + c : ''));
+        splice(d, host + 1, 0, block);
+      } else if (at === 0) { splice(d, l.items[0].from, 0, block); } else { splice(d, l.items[at - 1].to + 1, 0, block); }
+      return { text: closeDoc(d) };
+    }
+    function insertItem(text, listPath, at, value) {
+      return insertItemText(text, listPath, at, dumpLines([value]));
+    }
+    function removeItem(text, listPath, at) {
+      const r = readDoc(text), l = r.error ? r : listAt(r, listPath, false);
+      if (l.error) { return l; }
+      if (l.empty || !l.items[at]) { return { error: 'there is no item ' + at + ' in ' + listPath }; }
+      const { from, to } = l.items[at];
+      if (anchored(r.d, from, to)) { return refuse('item ' + at + ' of ' + listPath + ' holds an anchor or an alias'); }
+      splice(r.d, from, to - from + 1, []);
+      return { text: closeDoc(r.d) };
+    }
+    function moveItem(text, listPath, from, to) {
+      const r = readDoc(text), l = r.error ? r : listAt(r, listPath, false);
+      if (l.error) { return l; }
+      if (l.empty || !l.items[from]) { return { error: 'there is no item ' + from + ' in ' + listPath }; }
+      if (to < 0 || to >= l.items.length) { return { error: 'there is no place ' + to + ' in ' + listPath }; }
+      if (from === to) { return { text: String(text) }; }
+      const { d } = r, a = l.items[from];
+      if (anchored(d, a.from, a.to)) { return refuse('item ' + from + ' of ' + listPath + ' holds an anchor or an alias'); }
+      const block = d.lines.slice(a.from, a.to + 1), target = to < from ? l.items[to].from : l.items[to].to + 1;   // before the item now at `to`, or after it
+      if (to > from) { splice(d, target, 0, block); splice(d, a.from, a.to - a.from + 1, []); } else { splice(d, a.from, a.to - a.from + 1, []); splice(d, target, 0, block); }
+      return { text: closeDoc(d) };
+    }
+    return { "yamlScalar": yamlScalar, "dumpYaml": dumpYaml, "yamlRanges": yamlRanges, "pathAtLine": pathAtLine, "setKeyText": setKeyText, "setKey": setKey, "removeKey": removeKey, "insertItemText": insertItemText, "insertItem": insertItem, "removeItem": removeItem, "moveItem": moveItem };
   })();
   /* ---- src/drishti_yaml-pane.js ---- */
   __m["src/drishti_yaml-pane.js"] = (function () {
@@ -31191,9 +31850,267 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
       D.yaml = { parse: parseYamlTree, context: yamlContext, chain: yamlChain, get: yamlGet, plain: yamlPlain, unquote: yamlUnquote };
       if (root.document && root.customElements) { defineDesignerElements(root.customElements, root); }
     }
-    return { "install": install, "CommandStack": __m["src/drishti_commands.js"].CommandStack, "SnapshotHistory": __m["src/drishti_commands.js"].SnapshotHistory, "Selection": __m["src/drishti_selection.js"].Selection, "GRID": __m["src/drishti_layout-rules.js"].GRID, "MAX_H": __m["src/drishti_layout-rules.js"].MAX_H, "DEFAULT_MIN_SPAN": __m["src/drishti_layout-rules.js"].DEFAULT_MIN_SPAN, "clampSpan": __m["src/drishti_layout-rules.js"].clampSpan, "clampHeight": __m["src/drishti_layout-rules.js"].clampHeight, "hideRefused": __m["src/drishti_layout-rules.js"].hideRefused, "sizeText": __m["src/drishti_layout-rules.js"].sizeText, "rowsFromPixels": __m["src/drishti_layout-rules.js"].rowsFromPixels, "snap": __m["src/drishti_layout-rules.js"].snap, "clampRect": __m["src/drishti_layout-rules.js"].clampRect, "overlaps": __m["src/drishti_layout-rules.js"].overlaps, "settle": __m["src/drishti_layout-rules.js"].settle, "bounds": __m["src/drishti_layout-rules.js"].bounds, "ALIGN_EDGES": __m["src/drishti_layout-rules.js"].ALIGN_EDGES, "alignRects": __m["src/drishti_layout-rules.js"].alignRects, "distributeRects": __m["src/drishti_layout-rules.js"].distributeRects, "LayoutModel": __m["src/drishti_layout-model.js"].LayoutModel, "KEY_SCHEMES": __m["src/drishti_keymap.js"].KEY_SCHEMES, "designerBindings": __m["src/drishti_keymap.js"].designerBindings, "designerKeys": __m["src/drishti_keymap.js"].designerKeys, "keyHelp": __m["src/drishti_keymap.js"].keyHelp, "DragHub": __m["src/drishti_pointer.js"].DragHub, "sortableList": __m["src/drishti_pointer.js"].sortableList, "flowHit": __m["src/drishti_layout-flow.js"].flowHit, "showFlowDrop": __m["src/drishti_layout-flow.js"].showFlowDrop, "clearFlowDrop": __m["src/drishti_layout-flow.js"].clearFlowDrop, "LayoutCanvas": __m["src/drishti_layout-canvas.js"].LayoutCanvas, "clamp": __lib("drishti-kernel").clamp, "searchPalette": __m["src/drishti_palette.js"].searchPalette, "paletteGroups": __m["src/drishti_palette.js"].paletteGroups, "entryAttrs": __m["src/drishti_palette.js"].entryAttrs, "Palette": __m["src/drishti_palette.js"].Palette, "commonValues": __m["src/drishti_inspector.js"].commonValues, "sharedSchema": __m["src/drishti_inspector.js"].sharedSchema, "Inspector": __m["src/drishti_inspector.js"].Inspector, "flattenTree": __lib("drishti-tree-core").flattenTree, "findNode": __lib("drishti-tree-core").findNode, "isWithin": __lib("drishti-tree-core").isWithin, "moveNode": __lib("drishti-tree-core").moveNode, "Outline": __lib("drishti-tree-core").TreeOutline, "yamlUnquote": __m["src/drishti_yaml-read.js"].yamlUnquote, "parseYamlTree": __m["src/drishti_yaml-read.js"].parseYamlTree, "yamlGet": __m["src/drishti_yaml-read.js"].yamlGet, "yamlPlain": __m["src/drishti_yaml-read.js"].yamlPlain, "yamlChain": __m["src/drishti_yaml-read.js"].yamlChain, "yamlContext": __m["src/drishti_yaml-read.js"].yamlContext, "yamlScalar": __m["src/drishti_yaml-write.js"].yamlScalar, "dumpYaml": __m["src/drishti_yaml-write.js"].dumpYaml, "yamlRanges": __m["src/drishti_yaml-write.js"].yamlRanges, "pathAtLine": __m["src/drishti_yaml-write.js"].pathAtLine, "RACHANA_FUNCTION_ARGS": __m["src/drishti_yaml-assist.js"].RACHANA_FUNCTION_ARGS, "RACHANA_FUNCTION_HELP": __m["src/drishti_yaml-assist.js"].RACHANA_FUNCTION_HELP, "YamlSchema": __m["src/drishti_yaml-assist.js"].YamlSchema, "yamlPlace": __m["src/drishti_yaml-assist.js"].yamlPlace, "yamlCompletions": __m["src/drishti_yaml-assist.js"].yamlCompletions, "yamlCheck": __m["src/drishti_yaml-assist.js"].yamlCheck, "yamlHelp": __m["src/drishti_yaml-assist.js"].yamlHelp, "readYaml": __m["src/drishti_yaml-pane.js"].readYaml, "YamlPane": __m["src/drishti_yaml-pane.js"].YamlPane, "SHELL_ACTIONS": __m["src/drishti_shell.js"].SHELL_ACTIONS, "SHELL_MODES": __m["src/drishti_shell.js"].SHELL_MODES, "SHELL_LAYOUTS": __m["src/drishti_shell.js"].SHELL_LAYOUTS, "SHELL_FKEYS": __m["src/drishti_shell.js"].SHELL_FKEYS, "statusWords": __m["src/drishti_shell.js"].statusWords, "DesignerShell": __m["src/drishti_shell.js"].DesignerShell, "PANE_IDS": __m["src/drishti_pane-layout.js"].PANE_IDS, "PANE_ARRANGEMENTS": __m["src/drishti_pane-layout.js"].PANE_ARRANGEMENTS, "PANE_DEFAULT": __m["src/drishti_pane-layout.js"].PANE_DEFAULT, "PANE_BREAKPOINTS": __m["src/drishti_pane-layout.js"].PANE_BREAKPOINTS, "PANE_PHONE_ORDER": __m["src/drishti_pane-layout.js"].PANE_PHONE_ORDER, "paneSize": __m["src/drishti_pane-layout.js"].paneSize, "layoutFor": __m["src/drishti_pane-layout.js"].layoutFor, "nextPane": __m["src/drishti_pane-layout.js"].nextPane, "DESIGNER_ELEMENTS": __m["src/drishti_designer-element.js"].DESIGNER_ELEMENTS, "defineDesignerElements": __m["src/drishti_designer-element.js"].defineDesignerElements };
+    return { "install": install, "CommandStack": __m["src/drishti_commands.js"].CommandStack, "SnapshotHistory": __m["src/drishti_commands.js"].SnapshotHistory, "Selection": __m["src/drishti_selection.js"].Selection, "GRID": __m["src/drishti_layout-rules.js"].GRID, "MAX_H": __m["src/drishti_layout-rules.js"].MAX_H, "DEFAULT_MIN_SPAN": __m["src/drishti_layout-rules.js"].DEFAULT_MIN_SPAN, "clampSpan": __m["src/drishti_layout-rules.js"].clampSpan, "clampHeight": __m["src/drishti_layout-rules.js"].clampHeight, "hideRefused": __m["src/drishti_layout-rules.js"].hideRefused, "sizeText": __m["src/drishti_layout-rules.js"].sizeText, "rowsFromPixels": __m["src/drishti_layout-rules.js"].rowsFromPixels, "snap": __m["src/drishti_layout-rules.js"].snap, "clampRect": __m["src/drishti_layout-rules.js"].clampRect, "overlaps": __m["src/drishti_layout-rules.js"].overlaps, "settle": __m["src/drishti_layout-rules.js"].settle, "bounds": __m["src/drishti_layout-rules.js"].bounds, "ALIGN_EDGES": __m["src/drishti_layout-rules.js"].ALIGN_EDGES, "alignRects": __m["src/drishti_layout-rules.js"].alignRects, "distributeRects": __m["src/drishti_layout-rules.js"].distributeRects, "LayoutModel": __m["src/drishti_layout-model.js"].LayoutModel, "KEY_SCHEMES": __m["src/drishti_keymap.js"].KEY_SCHEMES, "designerBindings": __m["src/drishti_keymap.js"].designerBindings, "designerKeys": __m["src/drishti_keymap.js"].designerKeys, "keyHelp": __m["src/drishti_keymap.js"].keyHelp, "DragHub": __m["src/drishti_pointer.js"].DragHub, "sortableList": __m["src/drishti_pointer.js"].sortableList, "flowHit": __m["src/drishti_layout-flow.js"].flowHit, "showFlowDrop": __m["src/drishti_layout-flow.js"].showFlowDrop, "clearFlowDrop": __m["src/drishti_layout-flow.js"].clearFlowDrop, "LayoutCanvas": __m["src/drishti_layout-canvas.js"].LayoutCanvas, "clamp": __lib("drishti-kernel").clamp, "searchPalette": __m["src/drishti_palette.js"].searchPalette, "paletteGroups": __m["src/drishti_palette.js"].paletteGroups, "entryAttrs": __m["src/drishti_palette.js"].entryAttrs, "Palette": __m["src/drishti_palette.js"].Palette, "commonValues": __m["src/drishti_inspector.js"].commonValues, "sharedSchema": __m["src/drishti_inspector.js"].sharedSchema, "Inspector": __m["src/drishti_inspector.js"].Inspector, "flattenTree": __lib("drishti-tree-core").flattenTree, "findNode": __lib("drishti-tree-core").findNode, "isWithin": __lib("drishti-tree-core").isWithin, "moveNode": __lib("drishti-tree-core").moveNode, "Outline": __lib("drishti-tree-core").TreeOutline, "yamlUnquote": __m["src/drishti_yaml-read.js"].yamlUnquote, "parseYamlTree": __m["src/drishti_yaml-read.js"].parseYamlTree, "yamlGet": __m["src/drishti_yaml-read.js"].yamlGet, "yamlPlain": __m["src/drishti_yaml-read.js"].yamlPlain, "yamlChain": __m["src/drishti_yaml-read.js"].yamlChain, "yamlContext": __m["src/drishti_yaml-read.js"].yamlContext, "yamlScalar": __m["src/drishti_yaml-write.js"].yamlScalar, "dumpYaml": __m["src/drishti_yaml-write.js"].dumpYaml, "yamlRanges": __m["src/drishti_yaml-write.js"].yamlRanges, "pathAtLine": __m["src/drishti_yaml-write.js"].pathAtLine, "setKey": __m["src/drishti_yaml-write.js"].setKey, "setKeyText": __m["src/drishti_yaml-write.js"].setKeyText, "removeKey": __m["src/drishti_yaml-write.js"].removeKey, "insertItem": __m["src/drishti_yaml-write.js"].insertItem, "insertItemText": __m["src/drishti_yaml-write.js"].insertItemText, "removeItem": __m["src/drishti_yaml-write.js"].removeItem, "moveItem": __m["src/drishti_yaml-write.js"].moveItem, "RACHANA_FUNCTION_ARGS": __m["src/drishti_yaml-assist.js"].RACHANA_FUNCTION_ARGS, "RACHANA_FUNCTION_HELP": __m["src/drishti_yaml-assist.js"].RACHANA_FUNCTION_HELP, "YamlSchema": __m["src/drishti_yaml-assist.js"].YamlSchema, "yamlPlace": __m["src/drishti_yaml-assist.js"].yamlPlace, "yamlCompletions": __m["src/drishti_yaml-assist.js"].yamlCompletions, "yamlCheck": __m["src/drishti_yaml-assist.js"].yamlCheck, "yamlHelp": __m["src/drishti_yaml-assist.js"].yamlHelp, "readYaml": __m["src/drishti_yaml-pane.js"].readYaml, "YamlPane": __m["src/drishti_yaml-pane.js"].YamlPane, "SHELL_ACTIONS": __m["src/drishti_shell.js"].SHELL_ACTIONS, "SHELL_MODES": __m["src/drishti_shell.js"].SHELL_MODES, "SHELL_LAYOUTS": __m["src/drishti_shell.js"].SHELL_LAYOUTS, "SHELL_FKEYS": __m["src/drishti_shell.js"].SHELL_FKEYS, "statusWords": __m["src/drishti_shell.js"].statusWords, "DesignerShell": __m["src/drishti_shell.js"].DesignerShell, "PANE_IDS": __m["src/drishti_pane-layout.js"].PANE_IDS, "PANE_ARRANGEMENTS": __m["src/drishti_pane-layout.js"].PANE_ARRANGEMENTS, "PANE_DEFAULT": __m["src/drishti_pane-layout.js"].PANE_DEFAULT, "PANE_BREAKPOINTS": __m["src/drishti_pane-layout.js"].PANE_BREAKPOINTS, "PANE_PHONE_ORDER": __m["src/drishti_pane-layout.js"].PANE_PHONE_ORDER, "paneSize": __m["src/drishti_pane-layout.js"].paneSize, "layoutFor": __m["src/drishti_pane-layout.js"].layoutFor, "nextPane": __m["src/drishti_pane-layout.js"].nextPane, "DESIGNER_ELEMENTS": __m["src/drishti_designer-element.js"].DESIGNER_ELEMENTS, "defineDesignerElements": __m["src/drishti_designer-element.js"].defineDesignerElements };
   })();
   return Object.freeze(Object.assign({ library: "drishti-designer", version: "3.9.0" }, __m["src/drishti_index.js"]));
+});
+/* ---- drishti-grid-clipboard 3.9.0 ---- */
+/* drishti-grid-clipboard 3.9.0: Drishti Elements. GENERATED by tools/elements/build.py from drishti-grid-clipboard/src/ (edit the modules, then
+   run the build; a static test refuses a stale bundle). A classic script: it registers the library as
+   window.Drishti.elements.grid_clipboard (and .libs["drishti-grid-clipboard"]); under Node it is the CommonJS module of the same API. */
+(function (root, factory) {
+  'use strict';
+  var D = root.Drishti = root.Drishti || {}, E = D.elements = D.elements || {}, libs = E.libs = E.libs || {};
+  var cs = typeof document !== 'undefined' && document.currentScript;
+  if (!E.base && cs && cs.src) { E.base = cs.src.replace(/[^/]*\/[^/]*(\?.*)?$/, ''); }   /* .../elements/ */
+  var needs = {"drishti-kernel": "../drishti-kernel/drishti_kernel.js"};
+  var lib = function (name) {
+    if (libs[name]) { return libs[name]; }
+    if (typeof module === 'object' && module && typeof require === 'function' && needs[name]) { return require(needs[name]); }
+    throw new Error("drishti-grid-clipboard" + ' needs ' + name + ': load it first (Drishti.elements.load)');
+  };
+  if (libs["drishti-grid-clipboard"]) { if (typeof module === 'object' && module) { module.exports = libs["drishti-grid-clipboard"]; } return; }
+  var api = factory(lib);
+  libs["drishti-grid-clipboard"] = api; E["grid_clipboard"] = api;
+  if (typeof module === 'object' && module && module.exports) { module.exports = api; }
+  if (api.install) { api.install(root); }
+})(typeof window !== 'undefined' ? window : globalThis, function (__lib) {
+  'use strict';
+  var __m = {};
+  /* ---- src/drishti_html.js ---- */
+  __m["src/drishti_html.js"] = (function () {
+    var escapeHtml = __lib("drishti-kernel").escapeHtml;
+    const NAMED = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' };
+    function plainText(html) {
+      return html.replace(/<br\s*\/?>/gi, '\n').replace(/<[^>]*>/g, '').replace(/\r\n?/g, '\n')
+        .replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (m, n) => (n[0] === '#' ? String.fromCodePoint(n[1] === 'x' || n[1] === 'X' ? parseInt(n.slice(2), 16) : +n.slice(1)) : NAMED[n.toLowerCase()] !== undefined ? NAMED[n.toLowerCase()] : m)).trim();
+    }
+    function toHtmlTable(grid) {
+      return '<table>' + grid.map((r) => '<tr>' + r.map((v) => '<td>' + (v === null || v === undefined ? '' : escapeHtml(v).replace(/\n/g, '<br>')) + '</td>').join('') + '</tr>').join('') + '</table>';
+    }
+    function parseHtmlTable(html) {
+      const m = /<table[\s>][\s\S]*?<\/table\s*>/i.exec(String(html || '')) || /<table[\s>][\s\S]*/i.exec(String(html || ''));
+      if (!m) { return null; }
+      const rows = [], carry = [];   // carry: column -> {left, text} for a rowspan
+      const trs = m[0].split(/<tr[\s>]/i).slice(1);
+      trs.forEach((tr) => {
+        const row = [], cellRe = /<t[dh]([^>]*)>([\s\S]*?)(?=<\/t[dh]\s*>|<t[dh][\s>]|<\/tr|$)/gi;
+        let c, col = 0;
+        const take = () => { while (carry[col] && carry[col].left > 0) { row[col] = carry[col].text; carry[col].left--; col++; } };
+        take();
+        while ((c = cellRe.exec(tr))) {
+          const attrs = c[1] || '', text = plainText(c[2]), cs = Math.max(1, +(/colspan\s*=\s*["']?(\d+)/i.exec(attrs) || [0, 1])[1]), rs = Math.max(1, +(/rowspan\s*=\s*["']?(\d+)/i.exec(attrs) || [0, 1])[1]);
+          for (let k = 0; k < cs; k++) { row[col] = text; if (rs > 1) { carry[col] = { left: rs - 1, text: text }; } col++; }
+          take();
+        }
+        if (row.length) { for (let k = 0; k < row.length; k++) { if (row[k] === undefined) { row[k] = ''; } } rows.push(row); }
+      });
+      return rows.length ? rows : null;
+    }
+    return { "toHtmlTable": toHtmlTable, "parseHtmlTable": parseHtmlTable };
+  })();
+  /* ---- src/drishti_index.js ---- */
+  __m["src/drishti_index.js"] = (function () {
+    var provide = __lib("drishti-kernel").provide;
+    var toHtmlTable = __m["src/drishti_html.js"].toHtmlTable, parseHtmlTable = __m["src/drishti_html.js"].parseHtmlTable;
+    provide('grid.clipboard', 'html', Object.freeze({ toHtmlTable: toHtmlTable, parseHtmlTable: parseHtmlTable }));
+    return { "toHtmlTable": __m["src/drishti_html.js"].toHtmlTable, "parseHtmlTable": __m["src/drishti_html.js"].parseHtmlTable };
+  })();
+  return Object.freeze(Object.assign({ library: "drishti-grid-clipboard", version: "3.9.0" }, __m["src/drishti_index.js"]));
+});
+/* ---- drishti-grid-fill 3.9.0 ---- */
+/* drishti-grid-fill 3.9.0: Drishti Elements. GENERATED by tools/elements/build.py from drishti-grid-fill/src/ (edit the modules, then
+   run the build; a static test refuses a stale bundle). A classic script: it registers the library as
+   window.Drishti.elements.grid_fill (and .libs["drishti-grid-fill"]); under Node it is the CommonJS module of the same API. */
+(function (root, factory) {
+  'use strict';
+  var D = root.Drishti = root.Drishti || {}, E = D.elements = D.elements || {}, libs = E.libs = E.libs || {};
+  var cs = typeof document !== 'undefined' && document.currentScript;
+  if (!E.base && cs && cs.src) { E.base = cs.src.replace(/[^/]*\/[^/]*(\?.*)?$/, ''); }   /* .../elements/ */
+  var needs = {"drishti-kernel": "../drishti-kernel/drishti_kernel.js"};
+  var lib = function (name) {
+    if (libs[name]) { return libs[name]; }
+    if (typeof module === 'object' && module && typeof require === 'function' && needs[name]) { return require(needs[name]); }
+    throw new Error("drishti-grid-fill" + ' needs ' + name + ': load it first (Drishti.elements.load)');
+  };
+  if (libs["drishti-grid-fill"]) { if (typeof module === 'object' && module) { module.exports = libs["drishti-grid-fill"]; } return; }
+  var api = factory(lib);
+  libs["drishti-grid-fill"] = api; E["grid_fill"] = api;
+  if (typeof module === 'object' && module && module.exports) { module.exports = api; }
+  if (api.install) { api.install(root); }
+})(typeof window !== 'undefined' ? window : globalThis, function (__lib) {
+  'use strict';
+  var __m = {};
+  /* ---- src/drishti_series.js ---- */
+  __m["src/drishti_series.js"] = (function () {
+    const DAY = 86400000;
+    const ISO = /^\d{4}-\d{2}-\d{2}$/;
+    function masked(v) { return v !== null && typeof v === 'object' && v.$masked === true; }
+    function days(s) { const t = Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10)); return Math.round(t / DAY); }
+    function isoOf(d) { return new Date(d * DAY).toISOString().slice(0, 10); }
+    function series(values, count) {
+      const n = values.length, out = [];
+      if (!n || count <= 0) { return { kind: 'copy', values: out }; }
+      if (!values.some(masked) && n >= 2 && values.every((v) => typeof v === 'number' && isFinite(v))) {
+        const step = (values[n - 1] - values[0]) / (n - 1);
+        for (let k = 1; k <= count; k++) { out.push(Math.round((values[n - 1] + step * k) * 1e9) / 1e9); }
+        return { kind: 'number', values: out };
+      }
+      if (!values.some(masked) && values.every((v) => typeof v === 'string' && ISO.test(v) && !isNaN(days(v)))) {
+        const d = values.map(days), step = n >= 2 ? (d[n - 1] - d[0]) / (n - 1) : 1;
+        for (let k = 1; k <= count; k++) { out.push(isoOf(Math.round(d[n - 1] + step * k))); }
+        return { kind: 'date', values: out };
+      }
+      for (let k = 0; k < count; k++) { const v = values[k % n]; out.push(masked(v) ? null : v); }
+      return { kind: 'copy', values: out };
+    }
+    return { "series": series };
+  })();
+  /* ---- src/drishti_fill.js ---- */
+  __m["src/drishti_fill.js"] = (function () {
+    var series = __m["src/drishti_series.js"].series;
+    function fillWords(res, verb) {
+      const bits = [verb + ' ' + res.filled + (res.filled === 1 ? ' cell' : ' cells')];
+      if (res.skipped) { bits.push(res.skipped + ' cannot be edited'); }
+      if (res.problems.length) { bits.push(res.problems.length + ' not valid: ' + res.problems[0].message); }
+      return bits.join('; ');
+    }
+    function commit(model, cells, skipped) {
+      const plan = model.editing.plan(cells);
+      return model.editing.apply(plan.edits, 'api').then((tx) => ({ transaction: tx.edits.length ? tx : null, filled: plan.edits.length, skipped: skipped, problems: plan.problems }));
+    }
+    function writes(model, lines, mode) {
+      const cells = [];
+      let skipped = 0;
+      lines.forEach((ln) => {
+        const src = ln.source.map((p) => model.cellValue(p[0], p[1]));
+        const vals = mode === 'copy' ? ln.target.map((x, k) => src[0]) : series(src, ln.target.length).values;
+        ln.target.forEach((p, k) => {
+          if (vals[k] === null || vals[k] === undefined) { return; }
+          if (!model.editing.canEdit(p[0], p[1])) { skipped++; return; }
+          cells.push({ r: p[0], c: p[1], value: vals[k] });
+        });
+      });
+      return { cells: cells, skipped: skipped };
+    }
+    function fillRange(model, range, dir, count) {
+      const R = model.rowCount(), C = model.shownColumns().length, vertical = dir === 'down' || dir === 'up', lines = [];
+      const a = vertical ? range.c1 : range.r1, b = vertical ? range.c2 : range.r2;
+      for (let x = a; x <= b; x++) {
+        const source = [], target = [];
+        if (dir === 'down') { for (let r = range.r1; r <= range.r2; r++) { source.push([r, x]); } for (let k = 1; k <= count && range.r2 + k < R; k++) { target.push([range.r2 + k, x]); } }
+        if (dir === 'up') { for (let r = range.r2; r >= range.r1; r--) { source.push([r, x]); } for (let k = 1; k <= count && range.r1 - k >= 0; k++) { target.push([range.r1 - k, x]); } }
+        if (dir === 'right') { for (let c = range.c1; c <= range.c2; c++) { source.push([x, c]); } for (let k = 1; k <= count && range.c2 + k < C; k++) { target.push([x, range.c2 + k]); } }
+        if (dir === 'left') { for (let c = range.c2; c >= range.c1; c--) { source.push([x, c]); } for (let k = 1; k <= count && range.c1 - k >= 0; k++) { target.push([x, range.c1 - k]); } }
+        lines.push({ source: source, target: target });
+      }
+      const w = writes(model, lines, 'series');
+      return commit(model, w.cells, w.skipped);
+    }
+    function fillCopy(model, range, dir) {
+      const lines = [];
+      if (dir === 'down') { for (let c = range.c1; c <= range.c2; c++) { const t = []; for (let r = range.r1 + 1; r <= range.r2; r++) { t.push([r, c]); } lines.push({ source: [[range.r1, c]], target: t }); } }
+      else { for (let r = range.r1; r <= range.r2; r++) { const t = []; for (let c = range.c1 + 1; c <= range.c2; c++) { t.push([r, c]); } lines.push({ source: [[r, range.c1]], target: t }); } }
+      const w = writes(model, lines, 'copy');
+      return commit(model, w.cells, w.skipped);
+    }
+    return { "fillWords": fillWords, "fillRange": fillRange, "fillCopy": fillCopy };
+  })();
+  /* ---- src/drishti_fill-ui.js ---- */
+  __m["src/drishti_fill-ui.js"] = (function () {
+    var fillRange = __m["src/drishti_fill.js"].fillRange, fillCopy = __m["src/drishti_fill.js"].fillCopy, fillWords = __m["src/drishti_fill.js"].fillWords;
+    function rangeOf(m) {
+      const g = m.selection.ranges[m.selection.ranges.length - 1], f = m.navigator.focus;
+      if (g) { return { r1: Math.min(g.r1, g.r2), r2: Math.max(g.r1, g.r2), c1: Math.min(g.c1, g.c2), c2: Math.max(g.c1, g.c2) }; }
+      return f ? { r1: f.row, r2: f.row, c1: f.col, c2: f.col } : null;
+    }
+    function dragTarget(g, r, c) {
+      const inCols = c >= g.c1 && c <= g.c2, inRows = r >= g.r1 && r <= g.r2;
+      if (inCols && r > g.r2) { return { dir: 'down', count: r - g.r2 }; }
+      if (inCols && r < g.r1) { return { dir: 'up', count: g.r1 - r }; }
+      if (inRows && c > g.c2) { return { dir: 'right', count: c - g.c2 }; }
+      if (inRows && c < g.c1) { return { dir: 'left', count: g.c1 - c }; }
+      return null;
+    }
+    function attach(view) {
+      const m = view.model, sc = view.body.scroller, doc = view.doc, win = doc.defaultView;
+      const handle = doc.createElement('span');
+      handle.className = 'dg-fill-handle';
+      handle.setAttribute('aria-hidden', 'true');
+      handle.setAttribute('data-fill-handle', '');
+      const st = handle.style;
+      st.position = 'absolute'; st.width = '8px'; st.height = '8px'; st.background = 'var(--d-accent)'; st.border = '1px solid var(--d-surface)';
+      st.cursor = 'crosshair'; st.zIndex = '5'; st.display = 'none'; st.touchAction = 'none';
+      sc.appendChild(handle);
+      let raf = 0, drag = null;
+      const run = (p, verb, g) => p.then((res) => {
+        if (res.filled && g) { const f = res.filled; m.selection.startRange(g.r1, g.c1); m.selection.extendRange(g.r2, g.c2); void f; }
+        view.say(fillWords(res, verb));
+        view.emitView('filled', { filled: res.filled, skipped: res.skipped, problems: res.problems.length });
+        return res;
+      }, (e) => { view.say('Not filled: ' + e.message); return null; });
+      const place = () => {
+        raf = 0;
+        const g = rangeOf(m), cell = g && !m.pivotMode ? view.cellEl(g.r2, g.c2) : null;
+        if (!cell || m.selection.ranges.length === 0) { st.display = 'none'; return; }
+        const a = cell.getBoundingClientRect(), b = sc.getBoundingClientRect();
+        st.left = Math.round(a.right - b.left + sc.scrollLeft - 5) + 'px'; st.top = Math.round(a.bottom - b.top + sc.scrollTop - 5) + 'px'; st.display = 'block';
+      };
+      const later = () => { if (!raf) { raf = win.requestAnimationFrame(place); } };
+      m.selection.events.on('changed', later);
+      m.events.on('changed', later);
+      sc.addEventListener('scroll', later);
+      handle.addEventListener('pointerdown', (e) => {
+        const g = rangeOf(m);
+        if (!g || e.button !== 0) { return; }
+        e.preventDefault(); e.stopPropagation();
+        drag = { range: g, hit: null };
+        handle.setPointerCapture(e.pointerId);
+      });
+      handle.addEventListener('pointermove', (e) => {
+        if (!drag) { return; }
+        const t = doc.elementFromPoint(e.clientX, e.clientY), cell = t && t.closest ? t.closest('.dg-cell') : null;
+        drag.hit = cell && sc.contains(cell) && cell.dataset.pinned === undefined ? dragTarget(drag.range, +cell.dataset.r, +cell.dataset.c) : null;
+      });
+      const finish = (e) => {
+        if (!drag) { return; }
+        const d = drag;
+        drag = null;
+        try { handle.releasePointerCapture(e.pointerId); } catch (err) { /* silent: the capture was already released */ }
+        if (!d.hit) { return; }
+        const g = d.range, h = d.hit;
+        const grown = { r1: g.r1 - (h.dir === 'up' ? h.count : 0), r2: g.r2 + (h.dir === 'down' ? h.count : 0), c1: g.c1 - (h.dir === 'left' ? h.count : 0), c2: g.c2 + (h.dir === 'right' ? h.count : 0) };
+        run(fillRange(m, g, h.dir, h.count), 'Filled', grown);
+      };
+      handle.addEventListener('pointerup', finish);
+      handle.addEventListener('pointercancel', () => { drag = null; });
+      sc.addEventListener('keydown', (e) => {
+        const k = e.key;
+        if (!(e.ctrlKey || e.metaKey) || e.altKey || e.shiftKey || (k !== 'd' && k !== 'D' && k !== 'r' && k !== 'R')) { return; }
+        if (e.target !== sc && e.target.closest && e.target.closest('.dg-editor')) { return; }
+        const g = rangeOf(m);
+        e.preventDefault();                                   // the browser's own Ctrl+D (bookmark) and Ctrl+R (reload) are not for the grid's focus
+        e.stopPropagation();
+        if (!g || m.pivotMode) { return; }
+        const down = k === 'd' || k === 'D';
+        if (down ? g.r2 === g.r1 : g.c2 === g.c1) { view.say('Select a range of two or more ' + (down ? 'rows' : 'columns') + ' to fill'); return; }
+        run(fillCopy(m, g, down ? 'down' : 'right'), down ? 'Filled down' : 'Filled right', null);
+      }, true);
+      later();
+      return { place: place, handle: handle };
+    }
+    return { "dragTarget": dragTarget, "attach": attach };
+  })();
+  /* ---- src/drishti_index.js ---- */
+  __m["src/drishti_index.js"] = (function () {
+    var provide = __lib("drishti-kernel").provide;
+    var series = __m["src/drishti_series.js"].series;
+    var fillRange = __m["src/drishti_fill.js"].fillRange, fillCopy = __m["src/drishti_fill.js"].fillCopy;
+    var attach = __m["src/drishti_fill-ui.js"].attach, dragTarget = __m["src/drishti_fill-ui.js"].dragTarget;
+    provide('grid.fill', 'fill', Object.freeze({ series: series, fillRange: fillRange, fillCopy: fillCopy, attach: attach, dragTarget: dragTarget }));
+    return { "series": __m["src/drishti_series.js"].series, "fillRange": __m["src/drishti_fill.js"].fillRange, "fillCopy": __m["src/drishti_fill.js"].fillCopy, "attach": __m["src/drishti_fill-ui.js"].attach, "dragTarget": __m["src/drishti_fill-ui.js"].dragTarget };
+  })();
+  return Object.freeze(Object.assign({ library: "drishti-grid-fill", version: "3.9.0" }, __m["src/drishti_index.js"]));
 });
 /* ---- drishti-grid-groups 3.9.0 ---- */
 /* drishti-grid-groups 3.9.0: Drishti Elements. GENERATED by tools/elements/build.py from drishti-grid-groups/src/ (edit the modules, then
@@ -31529,10 +32446,10 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
         this.frame = o.frame; this.clock = o.clock || null;
         this.debounce = o.debounce === undefined ? 150 : o.debounce;
         this._schedule = o.schedule || ((fn, ms) => setTimeout(fn, ms)); this._cancel = o.cancel || ((h) => clearTimeout(h));
-        this.toWire = o.toWire || ((t) => t); this.fallback = o.fallback || null; this.bus = o.bus || null; this._models = new Map(); this._listeners = new Map();
+        this.toWire = o.toWire || ((t) => t); this.fallback = o.fallback || null; this.bus = o.bus || null; this.retry = Object.assign({ retries: 1, delay: 250 }, o.retry); this._models = new Map(); this._listeners = new Map();
         this._panels = new Map(); this._ctx = new Map(); this._seq = 0; this._timer = null; this._pending = new Set(); this._asked = new Map();
         this._marks = new Map(); this._markFns = []; this._ac = null;
-        this._hist = { undo: [], redo: [] }; this._last = null; this._changeFns = []; this._askFns = []; this._answerFns = []; this._settleFns = []; this._counts = new Map(); this._inflight = new Set(); this._stats = { asks: 0, reads: 0, aborted: 0, dropped: 0 };
+        this._hist = { undo: [], redo: [] }; this._last = null; this._changeFns = []; this._askFns = []; this._answerFns = []; this._settleFns = []; this._counts = new Map(); this._inflight = new Set(); this._stats = { asks: 0, reads: 0, aborted: 0, dropped: 0, retries: 0 };
         this._offClock = this.clock ? this.clock.onChange(() => this._step()) : null;
       }
       get stats() { return Object.assign({}, this._stats); }
@@ -31659,6 +32576,8 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
         if (rows === null) { this._counts.forEach((n) => { if (rows === null) { rows = n; } }); }
         this._settleFns.slice().forEach((fn) => fn({ change: change, rows: rows, counts: counts }));
       }
+      state() { return this._snapshot(); }
+      setState(snap) { this._remember(); this._restore(snap, 'state'); }
       _snapshot() { const out = []; this._ctx.forEach((g, group) => g.forEach((c, id) => out.push([group, id, c]))); return out; }
       _remember() { this._hist.undo.push(this._snapshot()); if (this._hist.undo.length > HISTORY) { this._hist.undo.shift(); } this._hist.redo.length = 0; }
       _restore(snap, type) {
@@ -31792,7 +32711,15 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
         if (!this.frame.reader) { return; }
         this._stats.reads++;
         let a;
-        try { a = await this.frame.reader({ entry: entry, query: request.query && { filter: this.toWire(request.query.filter) }, asOf: at.value, signal: ac.signal }); } catch (e) { if (ac.signal.aborted || (e && e.aborted)) { return; } throw e; }
+        for (let k = 0; ; k++) {
+          try { a = await this.frame.reader({ entry: entry, query: request.query && { filter: this.toWire(request.query.filter) }, asOf: at.value, signal: ac.signal }); break; } catch (e) {
+            if (ac.signal.aborted || (e && e.aborted)) { return; }
+            if (k >= this.retry.retries || (e && e.status >= 400 && e.status < 500)) { throw e; }
+            this._stats.retries++;
+            await new Promise((ok) => { const t = this._schedule(ok, this.retry.delay); ac.signal.addEventListener('abort', () => { this._cancel(t); ok(); }, { once: true }); });
+            if (ac.signal.aborted) { return; }
+          }
+        }
         if (ac.signal.aborted || seq !== this._seq) { this._stats.dropped++; return; }
         this.frame.ingest(entry, request, a);
       }
@@ -31904,6 +32831,7 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
         return p.tree ? bitsOf(table, p.tree) : null;
       }
       row(i) { const t = this.table; return t ? t.rowView(i) : null; }
+      rows() { const t = this.table; return t ? Array.from(this.indices(), (i) => t.rowView(i)) : []; }
       on(type, fn) {
         if (type !== 'change') { throw new Error('a frame view has one event: change'); }
         this._on.push(fn);
@@ -32224,1075 +33152,6 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
     return { "NAMES": __m["src/drishti_interact.js"].NAMES, "PAGE_GROUP": __m["src/drishti_interact.js"].PAGE_GROUP, "DEFAULT_BRUSH": __m["src/drishti_interact.js"].DEFAULT_BRUSH, "readInteract": __m["src/drishti_interact.js"].readInteract, "entryOf": __m["src/drishti_interact.js"].entryOf, "clockWordOf": __m["src/drishti_interact.js"].clockWordOf, "fieldLabel": __m["src/drishti_interact.js"].fieldLabel, "keysContext": __m["src/drishti_contexts.js"].keysContext, "filterContext": __m["src/drishti_contexts.js"].filterContext, "rangeContext": __m["src/drishti_contexts.js"].rangeContext, "pickContext": __m["src/drishti_contexts.js"].pickContext, "isContext": __m["src/drishti_contexts.js"].isContext, "treeOf": __m["src/drishti_contexts.js"].treeOf, "andTrees": __m["src/drishti_contexts.js"].andTrees, "treeKey": __m["src/drishti_contexts.js"].treeKey, "bitsOf": __m["src/drishti_contexts.js"].bitsOf, "fieldsOf": __m["src/drishti_contexts.js"].fieldsOf, "pruneTree": __m["src/drishti_contexts.js"].pruneTree, "FilterRefused": __m["src/drishti_contexts.js"].FilterRefused, "MARK_NAMES": __m["src/drishti_marks.js"].MARK_NAMES, "marksOf": __m["src/drishti_marks.js"].marksOf, "withMarks": __m["src/drishti_marks.js"].withMarks, "sameVersion": __m["src/drishti_marks.js"].sameVersion, "markWords": __m["src/drishti_marks.js"].markWords, "officialRefusal": __m["src/drishti_marks.js"].officialRefusal, "PageClock": __m["src/drishti_clock.js"].PageClock, "PageFrame": __m["src/drishti_page-frame.js"].PageFrame, "FrameView": __m["src/drishti_page-frame.js"].FrameView, "LIMITS": __m["src/drishti_page-frame.js"].LIMITS, "slotKey": __m["src/drishti_page-frame.js"].slotKey, "LinkCoordinator": __m["src/drishti_coordinator.js"].LinkCoordinator, "MarkPills": __m["src/drishti_mark-pills.js"].MarkPills, "pillsOf": __m["src/drishti_mark-pills.js"].pillsOf, "partialNote": __m["src/drishti_mark-pills.js"].partialNote, "ageText": __m["src/drishti_mark-pills.js"].ageText, "PILL_ORDER": __m["src/drishti_mark-pills.js"].PILL_ORDER, "ROW_LISTING": __m["src/drishti_mark-pills.js"].ROW_LISTING, "MAX_PILLS": __m["src/drishti_mark-pills.js"].MAX_PILLS, "linkedPainter": __m["src/drishti_painter.js"].linkedPainter };
   })();
   return Object.freeze(Object.assign({ library: "drishti-linked", version: "3.9.0" }, __m["src/drishti_index.js"]));
-});
-/* ---- drishti-chart-report 3.9.0 ---- */
-/* drishti-chart-report 3.9.0: Drishti Elements. GENERATED by tools/elements/build.py from drishti-chart-report/src/ (edit the modules, then
-   run the build; a static test refuses a stale bundle). A classic script: it registers the library as
-   window.Drishti.elements.chart_report (and .libs["drishti-chart-report"]); under Node it is the CommonJS module of the same API. */
-(function (root, factory) {
-  'use strict';
-  var D = root.Drishti = root.Drishti || {}, E = D.elements = D.elements || {}, libs = E.libs = E.libs || {};
-  var cs = typeof document !== 'undefined' && document.currentScript;
-  if (!E.base && cs && cs.src) { E.base = cs.src.replace(/[^/]*\/[^/]*(\?.*)?$/, ''); }   /* .../elements/ */
-  var needs = {"drishti-kernel": "../drishti-kernel/drishti_kernel.js", "drishti-values": "../drishti-values/drishti_values.js", "drishti-chart-core": "../drishti-chart-core/drishti_chart_core.js"};
-  var lib = function (name) {
-    if (libs[name]) { return libs[name]; }
-    if (typeof module === 'object' && module && typeof require === 'function' && needs[name]) { return require(needs[name]); }
-    throw new Error("drishti-chart-report" + ' needs ' + name + ': load it first (Drishti.elements.load)');
-  };
-  if (libs["drishti-chart-report"]) { if (typeof module === 'object' && module) { module.exports = libs["drishti-chart-report"]; } return; }
-  var api = factory(lib);
-  libs["drishti-chart-report"] = api; E["chart_report"] = api;
-  if (typeof module === 'object' && module && module.exports) { module.exports = api; }
-  if (api.install) { api.install(root); }
-})(typeof window !== 'undefined' ? window : globalThis, function (__lib) {
-  'use strict';
-  var __m = {};
-  /* ---- src/drishti_chart-report-kinds.js ---- */
-  __m["src/drishti_chart-report-kinds.js"] = (function () {
-    var maskText = __lib("drishti-values").maskText, restrictedValue = __lib("drishti-values").restrictedValue;
-    const HEX = /^#[0-9a-fA-F]{6}$/;
-    const REPORT_NO_DATA = 'No data for this selection. If you expected rows: the filters may exclude them, or none of your roles has access to the rows here (ask the owner of the data).';
-    function reportTable(res) {
-      const names = res.columns.map((c) => c.name);
-      const masked = new Set((res.meta && res.meta.masked) || []);
-      const reasons = (res.meta && res.meta.maskReasons) || {};            // column name to the reason word the host registered
-      return { names, rows: res.rows, masked, at: (n) => names.indexOf(n), isMasked: (n) => masked.has(n),
-        restricted: (n) => maskText(restrictedValue(reasons[n])) };       // "Restricted (<word>)": what a tooltip and the text alternative say
-    }
-    function valueAxisFormat(axis, f) {
-      const va = (f && f.valueAxis) || {};
-      if (typeof va.min === 'number') { axis.min = va.min; }
-      if (typeof va.max === 'number') { axis.max = va.max; }
-      if (va.log) { axis.type = 'log'; axis.logBase = 10; }
-      if (va.gridlines === false) { axis.splitLine = Object.assign({}, axis.splitLine, { show: false }); }
-      if (va.gridlines === true) { axis.splitLine = Object.assign({}, axis.splitLine, { show: true }); }
-      if (va.show === false) { axis.show = false; }
-      return axis;
-    }
-    function categoryAxisFormat(axis, f) {
-      const ca = (f && f.categoryAxis) || {};
-      if (typeof ca.rotate === 'number') { axis.axisLabel = Object.assign({}, axis.axisLabel, { rotate: ca.rotate }); }
-      if (ca.show === false) { axis.show = false; }
-      return axis;
-    }
-    function labelEvery(f, count) {
-      const d = f && typeof f.labelDensity === 'number' ? f.labelDensity : 100;
-      return d >= 100 || count <= 1 ? 1 : Math.max(1, Math.round(100 / Math.max(1, d)));
-    }
-    function labelPosition(f, horizontal) {
-      const p = f && f.labelPosition;
-      if (p === 'inside' || p === 'centre') { return 'inside'; }
-      return horizontal ? 'right' : 'top';
-    }
-    function percentOf(series, count) {
-      const totals = new Array(count).fill(0);
-      series.forEach((s) => s.values.forEach((v, i) => { if (typeof v === 'number') { totals[i] += Math.abs(v); } }));
-      return series.map((s) => Object.assign({}, s, { values: s.values.map((v, i) => (typeof v === 'number' && totals[i] ? v / totals[i] : null)) }));
-    }
-    function seriesColour(f, name, measure) {
-      const m = (f && f.seriesColours) || {};
-      const c = m[name] || m[measure];
-      return HEX.test(c || '') ? c : null;
-    }
-    function reportBase(spec, env, o) {
-      const t = env.t;
-      const f = spec.format || {};
-      return Object.assign({
-        color: env.palette,
-        animation: false,
-        textStyle: { color: t.ink, fontFamily: t.mono, fontSize: 11 },
-        tooltip: { confine: true, renderMode: 'richText', backgroundColor: t.surface, borderColor: t.border, textStyle: { color: t.ink, fontFamily: t.mono, fontSize: 11 } },
-        legend: o.legend === false ? { show: false } : { show: true, bottom: 0, textStyle: { color: t.muted, fontSize: 10 }, type: 'scroll' },
-        grid: { left: 8, right: 16, top: f.axisTitles && f.axisTitles.y && !o.horizontal ? 28 : 12, bottom: o.legend === false ? 8 : 30, containLabel: true }
-      }, o.extra || {});
-    }
-    function reportAxis(t) {
-      return {
-        axisLine: { lineStyle: { color: t.border } }, axisTick: { lineStyle: { color: t.border } }, axisLabel: { color: t.muted, fontFamily: t.mono, fontSize: 10 },
-        splitLine: { lineStyle: { color: t.border, opacity: 0.5 } }, nameTextStyle: { color: t.muted, fontSize: 10 }
-      };
-    }
-    const tipOf = (spec, env) => reportBase(spec, env, {}).tooltip;
-    const fmtOf = (env, tb, measure) => (v) => env.fmt(v, env.numFmt(measure), tb.isMasked(measure));
-    function valueAxis(spec, env, measure) {
-      const t = env.t, nf = env.numFmt(measure);
-      return Object.assign({ type: 'value', name: (spec.format && spec.format.axisTitles && spec.format.axisTitles.y) || '' }, reportAxis(t),
-        { axisLabel: { color: t.muted, fontFamily: t.mono, fontSize: 10, formatter: (v) => (nf === 'pct' ? env.fmt(v, 'pct') : env.compact(v)) } });
-    }
-    function reportSeries(spec, res, other) {
-      const tb = reportTable(res);
-      const axis = (spec.wells.axis || spec.wells.rows || [])[0];
-      const legend = (spec.wells.legend || [])[0];
-      const measures = (spec.wells.values || []).concat(other || []);
-      const ai = tb.at(axis);
-      const cats = [], labels = [];
-      const seen = new Map();
-      tb.rows.forEach((r) => { const k = String(r[ai]); if (!seen.has(k)) { seen.set(k, cats.length); cats.push(r[ai]); labels.push(r[ai] == null ? '–' : tb.isMasked(axis) ? tb.restricted(axis) : String(r[ai])); } });
-      const series = [];
-      if (legend && tb.at(legend) >= 0) {
-        const li = tb.at(legend), mi = tb.at(measures[0]);
-        const by = new Map();
-        tb.rows.forEach((r) => {
-          const key = String(r[li]);
-          if (!by.has(key)) { by.set(key, { name: key, measure: measures[0], values: new Array(cats.length).fill(null) }); }
-          by.get(key).values[seen.get(String(r[ai]))] = r[mi];
-        });
-        by.forEach((s) => series.push(s));
-      } else {
-        measures.forEach((m) => {
-          const mi = tb.at(m);
-          const values = new Array(cats.length).fill(null);
-          tb.rows.forEach((r) => { values[seen.get(String(r[ai]))] = r[mi]; });
-          series.push({ name: m, measure: m, values });
-        });
-      }
-      return { tb, axis, cats, labels, series, seen };
-    }
-    function reportMarks(field, s, env) {
-      const items = s.cats.map((v, i) => ({
-        value: v, label: s.labels[i],
-        text: s.labels[i] + ': ' + s.series.map((x) => (s.series.length > 1 ? x.name + ' ' : '') + (s.tb.isMasked(x.measure) ? s.tb.restricted(x.measure) : env.fmt(x.values[i], env.numFmt(x.measure)))).join(', ')
-      }));
-      return { field, items, byName: (n) => items.find((m) => m.label === n) };
-    }
-    const noMarks = () => ({ field: null, items: [], byName: () => null });
-    function tip(env, s) {
-      return (p) => {
-        const list = Array.isArray(p) ? p : [p];
-        const lines = list.filter((x) => x.seriesName !== '__highlight').map((x) => {
-          const sr = s.series.find((q) => q.name === x.seriesName) || s.series[0];
-          if (s.tb.isMasked(sr.measure)) { return x.seriesName + ': ' + s.tb.restricted(sr.measure); }
-          return x.seriesName + ': ' + env.fmt(typeof x.value === 'number' ? x.value : x.value && x.value[1], env.numFmt(sr.measure));
-        });
-        return list[0].name + '\n' + lines.join('\n');
-      };
-    }
-    function selectedSet(env, spec) {
-      const s = env.selected && env.selected.visual === spec.id ? env.selected.values.map(String) : [];
-      return s.length ? new Set(s) : null;
-    }
-    function toneOf(spec, env, tb) {
-      const i = spec.tone ? tb.at(spec.tone) : -1;
-      return i < 0 || !env.toneColour ? () => null : (row) => (row && typeof row[i] === 'string' ? env.toneColour(row[i]) : null);
-    }
-    const empty = (text) => ({ empty: text || REPORT_NO_DATA });
-    function category(spec, res, env) {
-      const f = spec.format || {};
-      const t = env.t;
-      const type = spec.type;
-      const horizontal = type === 'bar';
-      let s = reportSeries(spec, res, type === 'combo' ? spec.wells.secondary || [] : []);
-      if (!s.cats.length) { return empty(); }
-      const percent = !!f.percent && ['bar', 'column', 'area'].indexOf(type) >= 0;
-      if (percent) { s = Object.assign({}, s, { series: percentOf(s.series, s.cats.length) }); }
-      const sel = selectedSet(env, spec);
-      const hl = res.highlight ? reportSeries(spec, res.highlight, []) : null;
-      const fixed = typeof f.colour === 'string' && HEX.test(f.colour) ? f.colour : null;
-      const count = s.series.length;
-      const secondary = type === 'combo' ? new Set(spec.wells.secondary || []) : new Set();
-      const toneColour = toneOf(spec, env, s.tb);
-      const styler = percent || !env.styler ? null : env.styler(s.tb);
-      const axisField = s.axis;
-      const every = labelEvery(f, s.cats.length);
-      const series = [];
-      s.series.forEach((sr, si) => {
-        const isLine = type === 'line' || type === 'area' || secondary.has(sr.measure);
-        const base = seriesColour(f, sr.name, sr.measure) || (fixed && count === 1 ? fixed : env.palette[si % env.palette.length]);
-        const rows = s.tb.rows;
-        const data = sr.values.map((v, i) => {
-          const row = rows.find((r) => String(r[s.tb.at(axisField)]) === String(s.cats[i])) || null;
-          const cond = (styler ? styler.point(sr.measure, v, row) || styler.point(axisField, s.cats[i], row) : null) || (secondary.has(sr.measure) ? null : toneColour(row));
-          const faded = (sel && !sel.has(String(s.cats[i]))) || !!hl;
-          return { value: v, itemStyle: { color: cond || base, opacity: faded ? 0.35 : 1 } };
-        });
-        series.push({
-          name: sr.name, type: isLine ? 'line' : 'bar', data, yAxisIndex: secondary.has(sr.measure) ? 1 : 0, smooth: !!f.smooth, symbol: 'circle', symbolSize: 5,
-          areaStyle: type === 'area' ? { opacity: hl ? 0.1 : 0.25 } : undefined, stack: (f.stacked || percent) && !isLine || percent && type === 'area' ? 'total' : undefined,
-          lineStyle: { color: base, width: 2, opacity: hl && isLine ? 0.35 : 1 }, emphasis: { focus: 'none' },
-          label: { show: !!f.labels, position: labelPosition(f, horizontal), color: t.ink, fontSize: 10, formatter: (p) => (p.dataIndex % every ? '' : percent ? Math.round(p.value * 100) + '%' : env.compact(p.value)) },
-          barMaxWidth: 36
-        });
-        if (hl) {                                                                       // the highlighted part over the faded whole
-          const hs = hl.series[si] || { values: [] };
-          const vals = s.cats.map((c) => { const i = hl.seen.get(String(c)); return i == null || !hs.values ? null : hs.values[i]; });
-          series.push(isLine ? { name: '__highlight', type: 'line', data: vals, smooth: !!f.smooth, symbol: 'circle', symbolSize: 6, lineStyle: { color: base, width: 3 }, itemStyle: { color: base },
-            areaStyle: type === 'area' ? { opacity: 0.3, color: base } : undefined, silent: true, z: 5, tooltip: { show: false }, yAxisIndex: secondary.has(sr.measure) ? 1 : 0 }
-            : { name: '__highlight', type: 'bar', data: vals.map((v) => ({ value: v, itemStyle: { color: base } })), barGap: '-100%', barMaxWidth: 36, silent: true, z: 5, tooltip: { show: false } });
-        }
-      });
-      const cat = categoryAxisFormat(Object.assign({ type: 'category', data: s.labels, inverse: horizontal, name: (f.axisTitles && f.axisTitles.x) || '' }, reportAxis(t)), f);
-      const val = valueAxisFormat(valueAxis(spec, env, s.series[0].measure), f);
-      if (percent) { val.max = 1; val.axisLabel = Object.assign({}, val.axisLabel, { formatter: (v) => Math.round(v * 100) + '%' }); }
-      const axes = horizontal ? { xAxis: val, yAxis: cat } : { xAxis: cat, yAxis: type === 'combo' && secondary.size ? [val, valueAxisFormat(valueAxis(spec, env, [...secondary][0]), {})] : val };
-      const legendShown = !!(count > 1 || (spec.wells.legend || []).length) && f.legend !== 'none' && f.legend !== false;
-      const option = reportBase(spec, env, { horizontal, legend: legendShown, extra: Object.assign(axes, { series, tooltip: Object.assign(tipOf(spec, env), { trigger: 'axis', axisPointer: { type: 'shadow' }, formatter: tip(env, s) }) }) });
-      if (legendShown) {
-        option.legend = Object.assign({}, option.legend, f.legend === 'right' ? { right: 0, top: 'middle', orient: 'vertical', bottom: undefined } : f.legend === 'top' ? { top: 0, bottom: undefined } : {});
-        if (f.legend === 'top') { option.grid.top = 28; option.grid.bottom = 8; }
-      }
-      return { option, marks: reportMarks(s.axis, s, env) };
-    }
-    function multiples(spec, res, env) {
-      const f = spec.format || {};
-      const mf = f.multiples || {};
-      const split = (spec.wells.split || [])[0];
-      const tb = reportTable(res);
-      const si = tb.at(split);
-      const whole = Object.assign({}, spec, { wells: Object.assign({}, spec.wells, { split: [] }) });
-      if (si < 0 || !tb.rows.length) { return category(whole, res, env); }
-      const groups = new Map();
-      tb.rows.forEach((r) => { const k = r[si] == null ? '–' : String(r[si]); if (!groups.has(k)) { groups.set(k, []); } groups.get(k).push(r); });
-      const max = Math.max(2, Math.min(24, mf.max || 12));
-      const keys = [...groups.keys()].sort().slice(0, max);
-      const cols = Math.max(1, Math.min(6, mf.columns || Math.min(3, keys.length)));
-      const rowsN = Math.ceil(keys.length / cols);
-      const t = env.t;
-      const horizontal = spec.type === 'bar';
-      const shared = mf.sharedAxis !== false;
-      const grids = [], xAxes = [], yAxes = [], titles = [], series = [];
-      let lo = 0, hi = 0;
-      const parts = keys.map((k) => reportSeries(whole, Object.assign({}, res, { rows: groups.get(k) }), []));
-      parts.forEach((s) => s.series.forEach((sr) => sr.values.forEach((v) => { if (typeof v === 'number') { lo = Math.min(lo, v); hi = Math.max(hi, v); } })));
-      const allCats = [];
-      parts.forEach((s) => s.labels.forEach((l) => { if (allCats.indexOf(l) < 0) { allCats.push(l); } }));
-      const gapX = 3, gapY = 4, head = Math.min(9, 24 / rowsN);                       // percentages of the chart: the gaps and the line for each small chart's title
-      const w = (100 - gapX * (cols + 1)) / cols, hgt = (100 - gapY * (rowsN + 1)) / rowsN;
-      keys.forEach((k, i) => {
-        const c = i % cols, r = Math.floor(i / cols);
-        const left = gapX + c * (w + gapX), top = gapY + r * (hgt + gapY);
-        grids.push({ left: left + '%', top: (top + head) + '%', width: w + '%', height: Math.max(5, hgt - head) + '%', containLabel: true });
-        titles.push({ text: k, left: (left + w / 2) + '%', top: top + '%', textAlign: 'center', textStyle: { color: t.ink, fontSize: 11, fontWeight: 600 } });
-        const s = parts[i];
-        const values = (sr) => allCats.map((l) => { const j = s.labels.indexOf(l); return j < 0 ? null : sr.values[j]; });
-        const cat = categoryAxisFormat(Object.assign({ type: 'category', data: allCats, gridIndex: i, inverse: horizontal }, reportAxis(t), { axisLabel: { color: t.muted, fontSize: 9, hideOverlap: true } }), f);
-        const val = valueAxisFormat(Object.assign({ type: 'value', gridIndex: i, splitNumber: 3 }, reportAxis(t), { axisLabel: { color: t.muted, fontSize: 9, formatter: (v) => env.compact(v) } }), f);
-        if (shared && val.min === undefined) { val.min = lo; }
-        if (shared && val.max === undefined) { val.max = hi; }
-        if (horizontal) { xAxes.push(val); yAxes.push(cat); } else { xAxes.push(cat); yAxes.push(val); }
-        s.series.forEach((sr, sj) => {
-          const isLine = spec.type === 'line' || spec.type === 'area';
-          const colour = seriesColour(f, sr.name, sr.measure) || env.palette[sj % env.palette.length];
-          series.push({ name: sr.name, type: isLine ? 'line' : 'bar', xAxisIndex: i, yAxisIndex: i, data: values(sr), stack: f.stacked && !isLine ? 'total-' + i : undefined, smooth: !!f.smooth,
-            symbol: 'circle', symbolSize: 4, areaStyle: spec.type === 'area' ? { opacity: 0.25 } : undefined, itemStyle: { color: colour }, lineStyle: { color: colour, width: 2 }, barMaxWidth: 24,
-            label: { show: !!f.labels, position: horizontal ? 'right' : 'top', color: t.ink, fontSize: 9, formatter: (p) => env.compact(p.value) } });
-        });
-      });
-      const legendShown = (parts[0] && parts[0].series.length > 1) && f.legend !== 'none';
-      const option = reportBase(spec, env, { legend: legendShown, extra: { grid: grids, xAxis: xAxes, yAxis: yAxes, title: titles, series,
-        tooltip: Object.assign(tipOf(spec, env), { trigger: 'axis', axisPointer: { type: 'shadow' } }) } });
-      const first = parts[0];
-      const rawOf = new Map();                                              // the marks are the categories of every small chart
-      parts.forEach((s) => s.labels.forEach((l, j) => { if (!rawOf.has(l)) { rawOf.set(l, s.cats[j]); } }));
-      const marks = reportMarks(first.axis, { tb, axis: first.axis, cats: allCats.map((l) => rawOf.get(l)), labels: allCats, series: [] }, env);
-      const words = env.label ? env.label(split) : split;
-      return { option, marks, alt: spec.alt || (spec.title || spec.type) + ': ' + keys.length + ' small charts, one per ' + words,
-        multiples: { count: keys.length, split, rows: rowsN, cut: groups.size > keys.length ? { shown: keys.length, of: groups.size, words } : null } };
-    }
-    function pie(spec, res, env) {
-      const f = spec.format || {};
-      const s = reportSeries(spec, res, []);
-      if (!s.cats.length) { return empty(); }
-      const sel = selectedSet(env, spec);
-      const sr = s.series[0];
-      const total = sr.values.reduce((a, v) => a + (typeof v === 'number' ? Math.max(v, 0) : 0), 0);
-      const toneColour = toneOf(spec, env, s.tb), ai = s.tb.at(s.axis);
-      const colourOf = (l, i) => toneColour(s.tb.rows.find((r) => String(r[ai]) === String(s.cats[i]))) || seriesColour(f, l, l);
-      const data = s.labels.map((l, i) => ({ name: l, value: sr.values[i], itemStyle: Object.assign({ opacity: sel && !sel.has(String(s.cats[i])) ? 0.35 : 1 }, colourOf(l, i) ? { color: colourOf(l, i) } : {}) }));
-      const lab = { percent: '{d}%', value: (p) => env.compact(p.value), name: '{b}', 'name-percent': '{b}: {d}%' }[f.labelStyle || 'name-percent'];
-      const option = reportBase(spec, env, {
-        legend: f.legend !== 'none', extra: {
-          tooltip: Object.assign(tipOf(spec, env), { trigger: 'item', formatter: (p) => p.name + ': ' + fmtOf(env, s.tb, sr.measure)(p.value) + ' (' + (total ? Math.round(100 * p.value / total) : 0) + '%)' }),
-          series: [{ type: 'pie', radius: spec.type === 'donut' ? ['45%', '70%'] : [0, '70%'], center: ['50%', '45%'], data, label: { show: !!f.labels, color: env.t.ink, fontSize: 10, formatter: lab }, itemStyle: { borderColor: env.t.surface, borderWidth: 1 } }]
-        }
-      });
-      return { option, marks: reportMarks(s.axis, s, env) };
-    }
-    function waterfall(spec, res, env) {
-      const f = spec.format || {};
-      const t = env.t;
-      const s = reportSeries(spec, res, []);
-      if (!s.cats.length) { return empty(); }
-      const sr = s.series[0];
-      const steps = [];
-      let run = 0;
-      sr.values.forEach((v, i) => { const d = typeof v === 'number' ? v : 0; steps.push({ label: s.labels[i], from: run, to: run + d, delta: d }); run += d; });
-      steps.push({ label: 'Total', from: 0, to: run, delta: run, total: true });
-      const item = (params, api) => {
-        const i = api.value(0), a = api.coord([i, api.value(1)]), b = api.coord([i, api.value(2)]);
-        const w = api.size([1, 0])[0] * 0.6;
-        return { type: 'rect', shape: { x: a[0] - w / 2, y: Math.min(a[1], b[1]), width: w, height: Math.max(1, Math.abs(a[1] - b[1])) }, style: api.style({ fill: steps[i].total ? t.link : steps[i].delta >= 0 ? t.pos : t.neg }) };
-      };
-      const option = reportBase(spec, env, {
-        legend: false, extra: {
-          xAxis: Object.assign({ type: 'category', data: steps.map((x) => x.label) }, reportAxis(t)), yAxis: valueAxis(spec, env, sr.measure),
-          tooltip: Object.assign(tipOf(spec, env), { trigger: 'item', formatter: (p) => { const x = steps[p.value[0]]; return x.label + '\n' + (x.total ? 'Total ' : 'Change ') + fmtOf(env, s.tb, sr.measure)(x.delta); } }),
-          series: [{ type: 'custom', renderItem: item, data: steps.map((x, i) => [i, x.from, x.to]), encode: { x: 0, y: [1, 2] }, label: { show: !!f.labels, position: 'top' } }]
-        }
-      });
-      return { option, marks: reportMarks(s.axis, s, env) };
-    }
-    function treemap(spec, res, env) {
-      const tb = reportTable(res);
-      const axes = spec.wells.axis || [];
-      const m = spec.wells.values[0], mi = tb.at(m);
-      const cols = axes.map((a) => tb.at(a));
-      if (!tb.rows.length) { return empty(); }
-      const roots = new Map();
-      tb.rows.forEach((r) => {
-        const v = typeof r[mi] === 'number' ? Math.max(r[mi], 0) : 0;
-        const k0 = String(r[cols[0]]);
-        if (!roots.has(k0)) { roots.set(k0, { name: k0, raw: r[cols[0]], value: 0, children: [] }); }
-        const node = roots.get(k0);
-        node.value += v;
-        if (cols.length > 1) { node.children.push({ name: String(r[cols[1]]), raw: r[cols[1]], value: v }); }
-      });
-      const data = [...roots.values()].map((n) => (cols.length > 1 ? n : { name: n.name, value: n.value, raw: n.raw }));
-      const f = fmtOf(env, tb, m);
-      const items = data.map((n) => ({ value: n.raw !== undefined ? n.raw : n.name, label: n.name, text: n.name + ': ' + f(n.value) }));
-      const option = reportBase(spec, env, {
-        legend: false, extra: {
-          tooltip: Object.assign(tipOf(spec, env), { formatter: (p) => p.name + ': ' + f(p.value) }),
-          series: [{ type: 'treemap', data, roam: false, nodeClick: false, breadcrumb: { show: false }, label: { color: env.t.ink, fontSize: 11 }, itemStyle: { borderColor: env.t.surface, borderWidth: 1 }, levels: [{ itemStyle: { borderWidth: 2, borderColor: env.t.surface, gapWidth: 2 } }] }]
-        }
-      });
-      return { option, marks: { field: axes[0], items, byName: (n) => items.find((x) => x.label === n) } };
-    }
-    function heatmap(spec, res, env) {
-      const tb = reportTable(res);
-      const xf = spec.wells.axis[0], yf = spec.wells.legend[0], m = spec.wells.values[0];
-      const xi = tb.at(xf), yi = tb.at(yf), mi = tb.at(m);
-      if (!tb.rows.length) { return empty(); }
-      const xs = [], ys = [], rowOf = (r) => (yi >= 0 ? String(r[yi]) : '');            // without a second field the grid is one row
-      tb.rows.forEach((r) => { if (xs.indexOf(String(r[xi])) < 0) { xs.push(String(r[xi])); } if (ys.indexOf(rowOf(r)) < 0) { ys.push(rowOf(r)); } });
-      const vals = tb.rows.map((r) => [xs.indexOf(String(r[xi])), ys.indexOf(rowOf(r)), r[mi]]);
-      const nums = vals.map((v) => v[2]).filter((v) => typeof v === 'number');
-      const t = env.t;
-      const option = reportBase(spec, env, {
-        legend: false, extra: {
-          grid: { left: 8, right: 16, top: 10, bottom: 46, containLabel: true },
-          xAxis: Object.assign({ type: 'category', data: xs, splitArea: { show: true } }, reportAxis(t)), yAxis: Object.assign({ type: 'category', data: ys, splitArea: { show: true } }, reportAxis(t)),
-          visualMap: { min: Math.min(0, ...nums), max: Math.max(1, ...nums), calculable: false, orient: 'horizontal', left: 'center', bottom: 0, inRange: { color: [t['surface-2'] || t.surface, t.link] }, textStyle: { color: t.muted, fontSize: 10 } },
-          tooltip: Object.assign(tipOf(spec, env), { formatter: (p) => xs[p.value[0]] + ' / ' + ys[p.value[1]] + ': ' + fmtOf(env, tb, m)(p.value[2]) }),
-          series: [{ type: 'heatmap', data: vals, label: { show: !!(spec.format && spec.format.labels), color: t.ink, fontSize: 10, formatter: (p) => env.compact(p.value[2]) } }]
-        }
-      });
-      const items = xs.map((x) => ({ value: x, label: x, text: x }));
-      return { option, marks: { field: xf, items, byName: (n) => items.find((q) => q.label === n) } };
-    }
-    function scatter(spec, res, env) {
-      const tb = reportTable(res);
-      const d = (spec.wells.details || [])[0], xm = spec.wells.x[0], ym = spec.wells.y[0], sm = (spec.wells.size || [])[0], gm = (spec.wells.legend || [])[0];
-      if (!tb.rows.length) { return empty(); }
-      const di = d ? tb.at(d) : -1, xi = tb.at(xm), yi = tb.at(ym), si = sm ? tb.at(sm) : -1, gi = gm ? tb.at(gm) : -1;
-      const sizes = si >= 0 ? tb.rows.map((r) => Math.abs(Number(r[si]) || 0)) : [];
-      const maxS = Math.max(1, ...sizes);
-      const t = env.t;
-      const fx = (v) => env.fmt(v, env.numFmt(xm)), fy = (v) => env.fmt(v, env.numFmt(ym));
-      const nameOf = (r, n) => (di >= 0 ? String(r[di]) : gi >= 0 ? String(r[gi]) : String(n + 1));
-      const groups = [];                                                  // `by`: one series, one palette colour per member, in the order they come
-      if (gi >= 0) { tb.rows.forEach((r) => { if (groups.indexOf(String(r[gi])) < 0) { groups.push(String(r[gi])); } }); }
-      const point = (r, n) => ({ name: nameOf(r, n), value: [r[xi], r[yi]], symbolSize: si >= 0 ? 8 + 28 * Math.sqrt(Math.abs(Number(r[si]) || 0) / maxS) : 10 });
-      const lab = { formatter: (v) => env.compact(v), color: t.muted, fontSize: 10 };
-      const series = gi < 0 ? [{ type: 'scatter', data: tb.rows.map(point), itemStyle: { color: env.palette[0], opacity: 0.8 } }]
-        : groups.map((g, k) => ({ type: 'scatter', name: g, data: tb.rows.filter((r) => String(r[gi]) === g).map(point), itemStyle: { color: env.palette[k % env.palette.length], opacity: 0.8 } }));
-      const option = reportBase(spec, env, {
-        legend: groups.length > 1, extra: {
-          xAxis: Object.assign({ type: 'value', name: xm, nameLocation: 'middle', nameGap: 26 }, reportAxis(t), { axisLabel: lab }),
-          yAxis: Object.assign({ type: 'value', name: ym }, reportAxis(t), { axisLabel: lab }),
-          grid: { left: 8, right: 16, top: 24, bottom: groups.length > 1 ? 56 : 34, containLabel: true },
-          tooltip: Object.assign(tipOf(spec, env), { formatter: (p) => p.name + '\n' + xm + ': ' + fx(p.value[0]) + '\n' + ym + ': ' + fy(p.value[1]) }),
-          series: series
-        }
-      });
-      const items = tb.rows.map((r, n) => ({ value: di >= 0 ? r[di] : nameOf(r, n), label: nameOf(r, n), text: nameOf(r, n) + ': ' + fx(r[xi]) + ', ' + fy(r[yi]) }));
-      return { option, marks: { field: d || gm || null, items, byName: (n) => items.find((q) => q.label === n) } };
-    }
-    function gauge(spec, res, env) {
-      const tb = reportTable(res);
-      const m = spec.wells.values[0], row = tb.rows[0] || [];
-      const value = row[tb.at(m)];
-      const tm = (spec.wells.target || [])[0];
-      const target = tm ? row[tb.at(tm)] : null;
-      const f = spec.format || {};
-      if (typeof value !== 'number') { return empty(tb.isMasked(m) ? tb.restricted(m) : 'No value.'); }
-      const max = typeof f.max === 'number' ? f.max : typeof target === 'number' ? target * 1.25 : Math.max(Math.abs(value) * 1.25, 1);
-      const min = typeof f.min === 'number' ? f.min : 0;
-      const t = env.t;
-      const nf = env.numFmt(m);
-      const option = reportBase(spec, env, {
-        legend: false, extra: {
-          series: [{
-            type: 'gauge', min, max, startAngle: 200, endAngle: -20, radius: '95%', center: ['50%', '62%'], progress: { show: true, width: 12, itemStyle: { color: t.link } },
-            axisLine: { lineStyle: { width: 12, color: [[1, t.border]] } }, pointer: { show: false }, axisTick: { show: false }, splitLine: { show: false },
-            axisLabel: { color: t.muted, fontSize: 9, distance: 16, formatter: (v) => env.compact(v) }, anchor: { show: false },
-            detail: { valueAnimation: false, formatter: () => env.fmt(value, nf), color: t.ink, fontSize: 20, offsetCenter: [0, '10%'] },
-            title: { show: false }, data: [{ value }]
-          }]
-        }
-      });
-      option.tooltip = { show: false };
-      return { option, marks: noMarks(), alt: spec.alt || (spec.title + ': ' + env.fmt(value, nf) + (typeof target === 'number' ? ' of target ' + env.fmt(target, nf) : '')) };
-    }
-    function rolling(spec, res, env) {
-      const tb = reportTable(res);
-      const f = spec.format || {};
-      const limit = Math.max(5, Math.min(1000, Number(f.window) || 120));
-      const store = env.rolling;
-      const key = env.rollingKey || spec.id;
-      const buf = (store[key] = store[key] || { t: [], series: {} });
-      const row = tb.rows[0] || [];
-      buf.t.push(new Date().toTimeString().slice(0, 8));
-      (spec.wells.values || []).forEach((m) => {
-        const v = row[tb.at(m)];
-        (buf.series[m] = buf.series[m] || []).push(typeof v === 'number' ? v : null);
-      });
-      while (buf.t.length > limit) { buf.t.shift(); Object.keys(buf.series).forEach((k) => buf.series[k].shift()); }
-      const t = env.t;
-      const measures = spec.wells.values || [];
-      const series = measures.map((m, i) => ({
-        name: m, type: 'line', data: buf.series[m] || [], showSymbol: false, smooth: !!f.smooth, lineStyle: { color: env.palette[i % env.palette.length], width: 2 }, itemStyle: { color: env.palette[i % env.palette.length] }
-      }));
-      const option = reportBase(spec, env, {
-        legend: measures.length > 1, extra: {
-          xAxis: Object.assign({ type: 'category', data: buf.t, boundaryGap: false }, reportAxis(t)), yAxis: valueAxis(spec, env, measures[0]), series,
-          tooltip: Object.assign(tipOf(spec, env), { trigger: 'axis', formatter: (p) => { const l = Array.isArray(p) ? p : [p]; return l[0].name + '\n' + l.map((x) => x.seriesName + ': ' + env.fmt(x.value, env.numFmt(x.seriesName))).join('\n'); } })
-        }
-      });
-      const last = (m) => fmtOf(env, tb, m)((buf.series[m] || []).slice(-1)[0]);
-      return { option, marks: noMarks(), alt: (spec.alt || spec.title || 'Rolling chart') + ': ' + measures.map((m) => m + ' ' + last(m)).join(', '), label: true };
-    }
-    function funnel(spec, res, env) {
-      const f = spec.format || {};
-      const s = reportSeries(spec, res, []);
-      if (!s.cats.length) { return empty(); }
-      const sr = s.series[0];
-      const sel = selectedSet(env, spec);
-      const toneColour = toneOf(spec, env, s.tb), ai = s.tb.at(s.axis);
-      const data = s.labels.map((l, i) => { const c = toneColour(s.tb.rows.find((r) => String(r[ai]) === String(s.cats[i]))); return { name: l, value: typeof sr.values[i] === 'number' ? sr.values[i] : 0, itemStyle: Object.assign({ opacity: sel && !sel.has(String(s.cats[i])) ? 0.35 : 1 }, c ? { color: c } : {}) }; });
-      const t = env.t;
-      const option = reportBase(spec, env, {
-        legend: false, extra: {
-          tooltip: Object.assign(tipOf(spec, env), { trigger: 'item', formatter: (p) => p.name + ': ' + fmtOf(env, s.tb, sr.measure)(p.value) }),
-          series: [{ type: 'funnel', sort: f.sort === 'none' ? 'none' : 'descending', left: '4%', right: '4%', top: 8, bottom: 8, gap: 2, data,
-            label: { show: f.labels !== false, color: t.ink, fontSize: 11, position: 'inside', formatter: (p) => p.name + '  ' + env.compact(p.value) }, itemStyle: { borderColor: t.surface, borderWidth: 1 } }]
-        }
-      });
-      return { option, marks: reportMarks(s.axis, s, env) };
-    }
-    function histogram(spec, res, env) {
-      const tb = reportTable(res);
-      const bi = tb.at('bin'), ci = tb.at('count');
-      const measure = (spec.wells.values || [])[0];
-      if (tb.isMasked('count')) { return empty(tb.restricted('count')); }
-      if (res.meta && (res.meta.masked || []).indexOf(measure) >= 0) { return empty(tb.restricted(measure)); }
-      if (!tb.rows.length) { return empty(); }
-      const t = env.t;
-      const f = spec.format || {};
-      const fi = tb.at('from');
-      const bands = tb.rows.map((r) => String(r[bi]));
-      const labels = tb.rows.map((r) => (fi >= 0 && typeof r[fi] === 'number' ? env.compact(r[fi]) : String(r[bi])));          // the axis names where a bar starts; the tip says the whole band
-      const lab = { color: t.muted, fontFamily: t.mono, fontSize: 10, hideOverlap: true };
-      const option = reportBase(spec, env, {
-        legend: false, extra: {
-          xAxis: Object.assign({ type: 'category', data: labels, name: (f.axisTitles && f.axisTitles.x) || (measure ? measure + ' (where a bar starts)' : ''), nameLocation: 'middle', nameGap: 26 }, reportAxis(t), { axisLabel: lab }),
-          yAxis: Object.assign({ type: 'value', name: (f.axisTitles && f.axisTitles.y) || 'count' }, reportAxis(t)),
-          grid: { left: 8, right: 16, top: 24, bottom: 38, containLabel: true },
-          tooltip: Object.assign(tipOf(spec, env), { trigger: 'axis', axisPointer: { type: 'shadow' }, formatter: (p) => { const x = Array.isArray(p) ? p[0] : p; return bands[x.dataIndex] + '\n' + env.compact(x.value) + ' in this band'; } }),
-          series: [{ type: 'bar', data: tb.rows.map((r) => r[ci]), barCategoryGap: '4%', itemStyle: { color: env.palette[0] }, label: { show: !!f.labels, position: 'top', color: t.ink, fontSize: 10 } }]
-        }
-      });
-      return { option, marks: noMarks() };
-    }
-    function box(spec, res, env) {
-      const tb = reportTable(res);
-      const measure = (spec.wells.values || [])[0];
-      const field = (spec.wells.axis || [])[0] || null;
-      if (res.meta && (res.meta.masked || []).indexOf(measure) >= 0) { return empty(tb.restricted(measure)); }
-      if (!tb.rows.length) { return empty(); }
-      const t = env.t;
-      const nf = env.numFmt(measure), F = (v) => env.fmt(v, nf);
-      const names = tb.rows.map((r) => String(r[0]));
-      const boxes = tb.rows.map((r) => [r[1], r[2], r[3], r[4], r[5]]);
-      const outliers = [];
-      tb.rows.forEach((r, i) => String(r[7] || '').split(',').map((x) => x.trim()).filter((x) => x !== '' && !isNaN(Number(x))).forEach((x) => outliers.push([i, Number(x)])));
-      const sel = selectedSet(env, spec), toneColour = toneOf(spec, env, tb);
-      const option = reportBase(spec, env, {
-        legend: false, extra: {
-          xAxis: Object.assign({ type: 'category', data: names, boundaryGap: true }, reportAxis(t)),
-          yAxis: valueAxis(spec, env, measure),
-          tooltip: Object.assign(tipOf(spec, env), { trigger: 'item', formatter: (p) => {
-            if (p.seriesType === 'scatter') { return names[p.value[0]] + '\noutlier ' + F(p.value[1]); }
-            const r = tb.rows[p.dataIndex];
-            return String(r[0]) + '\nmax ' + F(r[5]) + '\nQ3 ' + F(r[4]) + '\nmedian ' + F(r[3]) + '\nQ1 ' + F(r[2]) + '\nmin ' + F(r[1]) + (r.length > 6 ? '\nn ' + r[6] : '');
-          } }),
-          series: [
-            { type: 'boxplot', data: boxes.map((b, i) => Object.assign({ value: b, itemStyle: Object.assign({ opacity: sel && !sel.has(names[i]) ? 0.35 : 1 }, toneColour(tb.rows[i]) ? { borderColor: toneColour(tb.rows[i]) } : {}) })), itemStyle: { color: t['surface-2'] || t.surface, borderColor: env.palette[0], borderWidth: 2 }, boxWidth: ['20%', '60%'] },
-            { type: 'scatter', data: outliers, symbolSize: 6, itemStyle: { color: env.palette[1] || env.palette[0] } }
-          ]
-        }
-      });
-      const items = names.map((n, i) => ({ value: tb.rows[i][0], label: n, text: n + ': median ' + F(tb.rows[i][3]) + ', ' + F(tb.rows[i][1]) + ' to ' + F(tb.rows[i][5]) + (tb.rows[i].length > 6 ? ', ' + tb.rows[i][6] + ' members' : '') }));
-      return { option, marks: { field: field && tb.names[0] === field ? field : null, items: field ? items : [], byName: (n) => (field ? items.find((q) => q.label === n) : null) } };
-    }
-    function calendar(spec, res, env) {
-      const tb = reportTable(res);
-      const xf = (spec.wells.axis || [])[0], m = (spec.wells.values || [])[0];
-      const xi = tb.at(xf), mi = tb.at(m), t = env.t;
-      const days = tb.rows.filter((r) => typeof r[xi] === 'string' && /^\d{4}-\d{2}-\d{2}/.test(r[xi])).map((r) => [String(r[xi]).slice(0, 10), r[mi], r]);
-      if (!days.length) { return empty(); }
-      const dates = days.map((d) => d[0]).sort(), sel = selectedSet(env, spec);
-      const nums = days.map((d) => d[1]).filter((v) => typeof v === 'number');
-      const F = (v) => env.fmt(v, env.numFmt(m), tb.isMasked(m));
-      const option = reportBase(spec, env, { legend: false, extra: {
-        tooltip: Object.assign(tipOf(spec, env), { formatter: (p) => p.value[0] + ': ' + F(p.value[1]) }),
-        visualMap: { min: Math.min(0, ...nums), max: Math.max(1, ...nums), calculable: false, orient: 'horizontal', left: 'center', bottom: 0, inRange: { color: [t['surface-2'] || t.surface, t.link] }, textStyle: { color: t.muted, fontSize: 10 } },
-        calendar: { range: [dates[0], dates[dates.length - 1]], top: 24, left: 36, right: 12, bottom: 40, cellSize: ['auto', 14], itemStyle: { borderWidth: 1, borderColor: t.border }, splitLine: { lineStyle: { color: t.border } },
-          yearLabel: { color: t.muted, fontSize: 10 }, monthLabel: { color: t.muted, fontSize: 10 }, dayLabel: { color: t.muted, fontSize: 10, firstDay: 1 } },
-        series: [{ type: 'heatmap', coordinateSystem: 'calendar', data: days.map((d) => ({ value: [d[0], d[1]], itemStyle: sel && !sel.has(d[0]) ? { opacity: 0.35 } : undefined })) }]
-      } });
-      const items = days.map((d) => ({ value: d[0], label: d[0], text: d[0] + ': ' + F(d[1]) }));
-      return { option, marks: { field: xf, items, byName: (n) => items.find((q) => q.label === n) } };
-    }
-    const splitOr = (spec, res, env) => ((spec.wells.split || []).length ? multiples(spec, res, env) : category(spec, res, env));
-    const KINDS = { 'live-chart': rolling, bar: splitOr, column: splitOr, line: splitOr, area: splitOr, combo: category, pie, donut: pie, waterfall, treemap, heatmap, scatter,
-      bubble: scatter, funnel, histogram, box, gauge, calendar };
-    const REPORT_CHART_KINDS = Object.freeze(Object.keys(KINDS).concat(['map']));
-    function reportOption(spec, res, env) {
-      const fn = KINDS[spec.type];
-      return fn ? fn(spec, res, env) : null;
-    }
-    function sparklineOption(categories, values, colour) {
-      return { animation: false, grid: { left: 2, right: 2, top: 2, bottom: 2 }, xAxis: { type: 'category', show: false, data: categories }, yAxis: { type: 'value', show: false, scale: true },
-        series: [{ type: 'line', data: values, showSymbol: false, lineStyle: { color: colour, width: 2 }, areaStyle: { opacity: 0.15, color: colour } }] };
-    }
-    function reportBrush(spec, option, marks, env) {
-      const xa = Array.isArray(option.xAxis) ? option.xAxis[0] : option.xAxis;
-      if (!xa || ['line', 'area', 'histogram', 'scatter', 'bubble'].indexOf(spec.type) < 0) { return null; }
-      if (spec.type === 'histogram') {
-        const field = (spec.wells.axis || [])[0];
-        return !field || xa.type !== 'value' ? null : (a, b) => ({ field, values: [a, b], range: true, label: env.compact(a) + ' to ' + env.compact(b) });
-      }
-      if (spec.type === 'scatter' || spec.type === 'bubble') {
-        const data = (option.series[0] && option.series[0].data) || [];
-        return !marks.field ? null : (a, b) => {
-          const vs = [];
-          data.forEach((d, i) => { const x = Array.isArray(d) ? d[0] : (d.value || [])[0]; if (typeof x === 'number' && x >= a && x <= b && marks.items[i]) { vs.push(marks.items[i].value); } });
-          return vs.length ? { field: marks.field, values: vs, label: vs.length + ' points' } : null;
-        };
-      }
-      return !marks.field ? null : (a, b) => {
-        const lo = Math.max(0, Math.ceil(a)), hi = Math.min(marks.items.length - 1, Math.floor(b));
-        return lo > hi ? null : { field: marks.field, values: [marks.items[lo].value, marks.items[hi].value], range: true, label: marks.items[lo].label + ' to ' + marks.items[hi].label };
-      };
-    }
-    return { "REPORT_NO_DATA": REPORT_NO_DATA, "reportTable": reportTable, "valueAxisFormat": valueAxisFormat, "categoryAxisFormat": categoryAxisFormat, "labelEvery": labelEvery, "labelPosition": labelPosition, "percentOf": percentOf, "seriesColour": seriesColour, "reportBase": reportBase, "reportAxis": reportAxis, "reportSeries": reportSeries, "reportMarks": reportMarks, "REPORT_CHART_KINDS": REPORT_CHART_KINDS, "reportOption": reportOption, "sparklineOption": sparklineOption, "reportBrush": reportBrush };
-  })();
-  /* ---- src/drishti_chart-report.js ---- */
-  __m["src/drishti_chart-report.js"] = (function () {
-    var finite = __lib("drishti-kernel").isFiniteNumber;
-    var rangeBrush = __lib("drishti-chart-core").rangeBrush;
-    var reportOption = __m["src/drishti_chart-report-kinds.js"].reportOption, reportBrush = __m["src/drishti_chart-report-kinds.js"].reportBrush, reportBase = __m["src/drishti_chart-report-kinds.js"].reportBase, reportTable = __m["src/drishti_chart-report-kinds.js"].reportTable, sparklineOption = __m["src/drishti_chart-report-kinds.js"].sparklineOption, REPORT_NO_DATA = __m["src/drishti_chart-report-kinds.js"].REPORT_NO_DATA;
-    const CLASSES = { chart: 'dc-report', empty: 'dc-report-empty', live: 'dc-sr-only', crumb: 'dc-map-crumb', up: 'dc-map-up', here: 'dc-map-here', note: 'dc-map-note' };
-    const engineOf = (o) => (o && o.echarts) || (typeof window !== 'undefined' ? window.echarts : null);
-    const clsOf = (env, k) => (env && env.classes && env.classes[k]) || CLASSES[k];
-    const NONE = { dispose() {}, resize() {} };
-    function make(doc, tag, cls, attrs, text) {
-      const e = doc.createElement(tag);
-      if (cls) { e.className = cls; }
-      Object.keys(attrs || {}).forEach((k) => { if (attrs[k] !== undefined && attrs[k] !== null) { e.setAttribute(k, attrs[k]); } });
-      if (text !== undefined) { e.textContent = text; }
-      return e;
-    }
-    function clear(el) { while (el.firstChild) { el.removeChild(el.firstChild); } return el; }
-    function reportNote(host, text, env) {
-      clear(host).appendChild(make(host.ownerDocument, 'p', clsOf(env, 'empty'), { role: 'status' }, text));
-      return NONE;
-    }
-    class OptionChart {
-      constructor(el, o) {
-        this.el = el;
-        this.o = o || {};
-        this.E = engineOf(this.o);
-        if (!this.E) { throw new Error('drishti-chart needs ECharts (vendor/echarts/echarts.min.js): load it first'); }
-        const size = this.o.width ? { width: this.o.width, height: this.o.height } : {};
-        this.engine = this.E.init(el, null, Object.assign({ renderer: this.o.renderer || 'canvas' }, size));
-      }
-      get disposed() { return !this.engine || this.engine.isDisposed(); }
-      draw(option, merge) { this.engine.setOption(option, !merge); return this; }
-      resize() { if (!this.disposed) { this.engine.resize(); } }
-      dispose() { if (!this.disposed) { this.engine.dispose(); } }
-      on(name, fn) { this.engine.on(name, fn); }
-      tip(seriesIndex, dataIndex) { this.engine.dispatchAction({ type: 'showTip', seriesIndex, dataIndex }); }
-      highlight(dataIndex, on) { this.engine.dispatchAction({ type: on ? 'highlight' : 'downplay', seriesIndex: 0, dataIndex }); }
-      svg(background) {
-        this.engine.setOption({ backgroundColor: background });
-        const text = this.engine.renderToSVGString ? this.engine.renderToSVGString() : decodeURIComponent(this.engine.getDataURL({ type: 'svg' }).split(',')[1]);
-        this.engine.setOption({ backgroundColor: 'transparent' });
-        return text;
-      }
-      static png(doc, option, o) {
-        const box = make(doc, 'div', o.cls || 'dc-offscreen');
-        doc.body.appendChild(box);
-        const c = new OptionChart(box, { renderer: 'canvas', width: o.width, height: o.height, echarts: o.echarts });
-        c.draw(option);
-        const url = c.engine.getDataURL({ type: 'png', pixelRatio: 2, backgroundColor: o.background });
-        c.dispose();
-        box.remove();
-        return url;
-      }
-    }
-    function drawOption(host, option, o) {
-      o = o || {};
-      if (!engineOf(o)) { return reportNote(host, 'The chart library did not load.', o); }
-      clear(host);
-      const box = make(host.ownerDocument, 'div', o.cls || CLASSES.chart, Object.assign({ role: 'img', 'aria-label': o.label || 'Chart' }, o.attrs || {}));
-      host.appendChild(box);
-      const c = new OptionChart(box, { echarts: o.echarts }).draw(option);
-      box.setAttribute('data-ready', '1');
-      return { dispose() { c.dispose(); }, resize() { c.resize(); } };
-    }
-    function mountReport(host, built, spec, env) {
-      if (!engineOf(env)) { return reportNote(host, 'The chart library did not load.', env); }
-      const doc = host.ownerDocument, option = built.option, marks = built.marks;
-      const sig = spec.type + ':' + spec.id;
-      const prev = env.update ? Array.prototype.find.call(host.children, (c) => c.classList.contains(clsOf(env, 'chart').split(' ')[0])) : null;
-      if (prev && prev.__chart && !prev.__chart.disposed && prev.__sig === sig) {
-        prev.__state.marks = marks;
-        prev.__chart.draw(option);
-        if (built.alt) { prev.setAttribute('aria-label', built.alt); }
-        return prev.__handle;
-      }
-      clear(host);
-      const box = make(doc, 'div', clsOf(env, 'chart'), { tabindex: env.interactive ? '0' : '-1', role: 'img', 'aria-label': built.alt || spec.alt || spec.title || spec.type });
-      host.appendChild(box);
-      const chart = new OptionChart(box, { echarts: env.echarts }).draw(option);
-      const state = { marks };
-      box.__chart = chart; box.__sig = sig; box.__state = state;
-      let cursor = -1;
-      const live = make(doc, 'span', clsOf(env, 'live'), { role: 'status', 'aria-live': 'polite' });
-      host.appendChild(live);
-      const openMark = (m, x, y) => { if (env.interactive && env.onMark && m) { env.onMark({ visual: spec.id, field: state.marks.field, value: m.value, label: m.label }, { x, y, el: box }); } };
-      const markOf = (p) => (p.name ? state.marks.byName(p.name) : null) || state.marks.items[p.seriesType === 'heatmap' || p.seriesType === 'custom' ? (p.value || [])[0] : p.dataIndex];
-      if (env.onHover) {                                                                // a tooltip page: the hovered mark, after a short pause
-        chart.on('mouseover', (p) => {
-          const m = markOf(p), ev = p.event && p.event.event;
-          if (m) { env.onHover({ visual: spec.id, field: state.marks.field, value: m.value, label: m.label }, { x: ev ? ev.clientX : 0, y: ev ? ev.clientY : 0, el: box }); }
-        });
-        chart.on('mouseout', () => { if (env.onHoverEnd) { env.onHoverEnd(); } });
-        chart.on('globalout', () => { if (env.onHoverEnd) { env.onHoverEnd(); } });
-      }
-      chart.on('click', (p) => {
-        const m = markOf(p), ev = p.event && p.event.event;
-        if (m && state.marks.pick && state.marks.pick(m, p)) { return; }              // a map that opens a country's regions on a click (pick: true when that was all)
-        openMark(m, ev ? ev.clientX : 0, ev ? ev.clientY : 0);
-      });
-      box.addEventListener('keydown', (e) => {
-        const items = state.marks.items;
-        if (!env.interactive || !items.length) { return; }
-        if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
-          e.preventDefault();
-          const step = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : -1;
-          if (cursor >= 0) { chart.highlight(cursor, false); }
-          cursor = (cursor + step + items.length) % items.length;
-          chart.highlight(cursor, true);
-          live.textContent = items[cursor].text;
-        } else if ((e.key === 'Enter' || e.key === ' ') && cursor >= 0) {
-          e.preventDefault();
-          const r = box.getBoundingClientRect();
-          openMark(items[cursor], r.left + r.width / 2, r.top + r.height / 2);
-        } else if (e.key === 'Escape') { cursor = -1; }
-      });
-      const brushed = env.interactive && env.onBrush ? reportBrush(spec, option, marks, env) : null;
-      if (brushed) {                                                                     // linked brushing: what a drag selects is the report's
-        box.__clearBrush = rangeBrush(chart.engine, () => true, env.t['accent-soft'] || 'rgba(127,127,127,0.18)', (a, b) => { const sel = brushed(a, b); if (sel) { env.onBrush(sel); } });
-      }
-      const handle = { dispose() { chart.dispose(); }, resize() { chart.resize(); } };
-      box.__handle = handle;
-      return handle;
-    }
-    function drawReport(host, spec, res, env) {
-      if (spec.type === 'map') { return reportMap(host, spec, res, env); }
-      const built = reportOption(spec, res, env);
-      return built ? drawBuilt(host, spec, built, env) : null;
-    }
-    function drawBuilt(host, spec, built, env) {
-      if (built.empty) { return reportNote(host, built.empty, env); }
-      const handle = mountReport(host, built, spec, env);
-      const box = host.querySelector(':scope > .' + clsOf(env, 'chart').split(' ')[0]);
-      if (built.multiples && box) {
-        const m = built.multiples;
-        box.setAttribute('data-multiples', String(m.count));
-        box.setAttribute('data-split', m.split);
-        box.style.minHeight = Math.max(160, m.rows * 140) + 'px';
-        if (m.cut) { host.appendChild(make(host.ownerDocument, 'p', clsOf(env, 'cut'), { 'data-multiples-cut': String(m.cut.of) }, 'The first ' + m.cut.shown + ' of ' + m.cut.of + ' values of ' + m.cut.words + ' (Format, Small multiples, Most charts).')); }
-      }
-      return handle;
-    }
-    function sparkline(el, categories, values, colour, o) {
-      if (!engineOf(o)) { return NONE; }
-      const c = new OptionChart(el, { echarts: o && o.echarts }).draw(sparklineOption(categories, values, colour));
-      return { dispose() { c.dispose(); }, resize() { c.resize(); } };
-    }
-    const ISO_REGION = /^([A-Za-z]{2})-[A-Za-z0-9]{1,3}$/;
-    const mapLevel = {};                                    // visual id -> the iso3 of the country its map has opened; null: the world
-    function place(G, w, raw) {
-      if (raw == null) { return null; }
-      const s = String(raw).trim();
-      const m = ISO_REGION.exec(s);
-      if (m) {
-        const c = G.find(w, m[1]);
-        if (c) { return { c, region: s.toUpperCase() }; }
-      }
-      const c = G.find(w, s);
-      return c ? { c, region: null } : null;
-    }
-    function startLevel(G, w, spec) {
-      const f = spec.format || {};
-      if (!f.level || String(f.level).toLowerCase() === 'world') { return null; }
-      const c = G.find(w, f.level);
-      return c ? c.iso3 : null;
-    }
-    function selectedOf(env, spec) {
-      const s = env.selected && env.selected.visual === spec.id ? env.selected.values.map(String) : [];
-      return s.length ? new Set(s) : null;
-    }
-    function drawPoints(host, spec, env, tb, w, o) {
-      const lat = tb.at((spec.wells.latitude || [])[0]), lon = tb.at((spec.wells.longitude || [])[0]);
-      const label = (spec.wells.details || [])[0];
-      const di = label ? tb.at(label) : -1;
-      const pts = tb.rows.filter((r) => typeof r[lat] === 'number' && typeof r[lon] === 'number');
-      const nameOf = (r) => (di >= 0 ? String(r[di]) : r[lat] + ', ' + r[lon]);
-      const g = env.geo.option({ level: 'world', geo: w, t: env.t, items: [], numText: (v) => env.compact(v),
-        bubbles: pts.map((r) => ({ lon: r[lon], lat: r[lat], value: Math.abs(Number(r[o.mi]) || 0), name: nameOf(r), text: o.text(r[o.mi]) })) });
-      g.series = g.series.filter((x) => x.name !== 'places');                      // the shapes alone under the points: no country is a mark here
-      g.geo.silent = true;
-      const bub = g.series.find((x) => x.name === 'bubbles');
-      if (bub) { bub.itemStyle = { color: env.palette[0], opacity: 0.8 }; }
-      const option = Object.assign(reportBase(spec, env, { legend: false }), g);
-      const items = pts.map((r) => ({ value: di >= 0 ? r[di] : nameOf(r), label: nameOf(r), text: nameOf(r) + ': ' + o.text(r[o.mi]) }));
-      return mountReport(host, { option, marks: { field: label || null, items: label ? items : [], byName: (n) => (label ? items.find((x) => x.label === n) : null) } }, spec, env);
-    }
-    function drawPlaces(host, spec, env, tb, w, o) {
-      const G = env.geo, doc = host.ownerDocument;
-      const { loc, mi, text } = o;
-      const f = spec.format || {};
-      const li = tb.at(loc);
-      const drill = f.drill !== false;
-      if (!(spec.id in mapLevel)) { mapLevel[spec.id] = startLevel(G, w, spec); }
-      const level = mapLevel[spec.id];                       // an iso3, or null for the world
-      const parsed = tb.rows.map((r) => ({ raw: r[li], p: place(G, w, r[li]), v: typeof r[mi] === 'number' ? r[mi] : null })).filter((x) => x.raw != null);
-      const missing = parsed.filter((x) => !x.p).map((x) => String(x.raw));
-      const sel = selectedOf(env, spec);
-      let inner = NONE;
-      let dead = false;
-      const redraw = () => { inner.dispose(); inner = drawPlaces(host, spec, env, tb, w, o) || inner; };
-      const crumb = (country) => {
-        if (!drill && !country) { return; }
-        const nav = make(doc, 'nav', clsOf(env, 'crumb'), { 'aria-label': 'Map level' });
-        const world = make(doc, 'button', clsOf(env, 'up'), { type: 'button', 'data-map-up': '' }, 'World');
-        world.addEventListener('click', () => { mapLevel[spec.id] = null; redraw(); });
-        if (!country) { nav.appendChild(make(doc, 'span', clsOf(env, 'here'), { 'aria-current': 'location' }, 'World')); }
-        else { nav.appendChild(world); nav.appendChild(make(doc, 'span', '', { 'aria-hidden': 'true' }, ' › ')); nav.appendChild(make(doc, 'span', clsOf(env, 'here'), { 'aria-current': 'location' }, country.name)); }
-        host.insertBefore(nav, host.firstChild);
-      };
-      const finish = (handle) => {
-        inner = handle || inner;
-        if (missing.length) { const u = [...new Set(missing)]; host.appendChild(make(doc, 'p', clsOf(env, 'note'), { 'data-map-missing': u.join(',') }, 'Not on the map: ' + u.join(', ') + ' (a country or region code is expected).')); }
-      };
-      const mk = (geo, lvl, items, marks) => {
-        const keep = sel ? marks.items.filter((m) => m.value != null && sel.has(String(m.value))).map((m) => m.iso) : null;
-        const g = G.option({ level: lvl, geo, t: env.t, items, clickable: items.map((i) => i.code), linked: !!env.interactive, numText: (v) => env.compact(v), selected: keep,
-          openText: 'click to select' + (drill && lvl === 'world' ? ' and open its regions' : ''), closedText: 'no figure' });
-        return mountReport(host, { option: Object.assign(reportBase(spec, env, { legend: false }), g), marks }, spec, env);
-      };
-      if (!level) {
-        const by = new Map();
-        parsed.filter((x) => x.p).forEach((x) => {
-          const k = x.p.c.iso3;
-          const e = by.get(k) || { c: x.p.c, v: null, raw: null, regional: true };
-          if (typeof x.v === 'number') { e.v = (e.v || 0) + x.v; }
-          if (!x.p.region && e.raw == null) { e.raw = x.raw; e.regional = false; }
-          by.set(k, e);
-        });
-        const items = [], list = [];
-        by.forEach((e, k) => {
-          items.push({ code: k, value: e.v, text: text(e.v) });
-          list.push({ value: e.raw, label: e.c.name, iso: k, text: e.c.name + ': ' + text(e.v) + (e.regional ? ' (all regions)' : '') });
-        });
-        const marks = { field: loc, items: list, byName: (n) => list.find((x) => x.iso === n) };
-        marks.pick = (mark) => {
-          if (!drill || !mark) { return false; }
-          mapLevel[spec.id] = mark.iso;
-          const selects = mark.value != null && env.interactive && env.onMark;          // a selection redraws the visual itself; otherwise redraw here
-          if (!selects) { redraw(); }
-          return !selects;
-        };
-        finish(mk(w, 'world', items, marks));
-        crumb(null);
-        return { dispose() { dead = true; inner.dispose(); }, resize() { inner.resize(); } };
-      }
-      const country = w.by.iso3[level];
-      reportNote(host, 'Loading the regions of ' + (country ? country.name : level) + '…', env);
-      G.region(level).then((geo) => {
-        if (dead) { return; }
-        clear(host);
-        const seen = new Map();
-        parsed.filter((x) => x.p && x.p.c.iso3 === level && x.p.region).forEach((x) => {
-          const code = x.p.region;
-          if (!geo.by.code[code]) { missing.push(String(x.raw)); return; }
-          const e = seen.get(code) || { v: null, raw: x.raw };
-          if (typeof x.v === 'number') { e.v = (e.v || 0) + x.v; }
-          seen.set(code, e);
-        });
-        const items = [], list = [];
-        seen.forEach((e, code) => {
-          const name = geo.by.code[code].name;
-          items.push({ code, value: e.v, text: text(e.v) });
-          list.push({ value: e.raw, label: name, iso: code, text: name + ': ' + text(e.v) });
-        });
-        finish(mk(geo, 'region', items, { field: loc, items: list, byName: (n) => list.find((x) => x.iso === n) }));
-        crumb(country);
-        if (!items.length) { host.appendChild(make(doc, 'p', clsOf(env, 'note'), { 'data-map-noregions': level }, 'No figures at region level for ' + (country ? country.name : level) + ': the location field holds countries, not their regions.')); }
-      }).catch(() => {
-        if (dead) { return; }
-        mapLevel[spec.id] = null;                             // a country with no region file: back to the world, and say so
-        redraw();
-        host.appendChild(make(doc, 'p', clsOf(env, 'note'), { 'data-map-noregions': level }, 'No regions are available for ' + (country ? country.name : level) + '.'));
-      });
-      return { dispose() { dead = true; inner.dispose(); }, resize() { inner.resize(); } };
-    }
-    function reportMap(host, spec, res, env) {
-      if (!engineOf(env)) { return reportNote(host, 'The chart library did not load.', env); }
-      if (!env.geo) { return reportNote(host, 'The map data did not load.', env); }
-      reportNote(host, 'Loading the map…', env);
-      let inner = NONE;
-      let dead = false;
-      Promise.resolve(env.geo.world()).then((w) => {
-        if (dead) { return; }
-        const tb = reportTable(res);
-        const measure = (spec.wells.values || [])[0];
-        const mi = tb.at(measure);
-        const masked = tb.isMasked(measure), nf = env.numFmt(measure);
-        const text = (v) => env.fmt(v, nf, masked);
-        host.querySelectorAll(':scope > .' + clsOf(env, 'note').split(' ')[0] + ', :scope > .' + clsOf(env, 'crumb').split(' ')[0]).forEach((n) => n.remove());
-        if (!tb.rows.length) { inner = reportNote(host, REPORT_NO_DATA, env); return; }
-        const loc = (spec.wells.location || [])[0];
-        inner = (loc ? drawPlaces(host, spec, env, tb, w, { loc, mi, text }) : drawPoints(host, spec, env, tb, w, { mi, text })) || inner;
-      }).catch(() => { if (!dead) { reportNote(host, 'The map data did not load.', env); } });
-      return { dispose() { dead = true; inner.dispose(); }, resize() { inner.resize(); } };
-    }
-    const DROP = ['formatter', 'extraCssText', 'appendToBody', 'valueFormatter'];
-    function clean(o) {
-      if (Array.isArray(o)) { return o.map(clean); }
-      if (o && typeof o === 'object') {
-        const out = {};
-        Object.keys(o).forEach((k) => { if (DROP.indexOf(k) < 0) { out[k] = clean(o[k]); } });
-        return out;
-      }
-      return o;
-    }
-    function pythonOption(option, t) {
-      const out = Object.assign({ backgroundColor: 'transparent', animation: false }, clean(option));
-      if (!t || !t.ink) { return out; }
-      const each = (v, fn) => { (Array.isArray(v) ? v : v ? [v] : []).forEach(fn); };
-      const text = (o, key, color) => { o[key] = o[key] || {}; if (!o[key].color) { o[key].color = color; } };
-      each(out.title, (x) => text(x, 'textStyle', t.ink));
-      each(out.legend, (x) => text(x, 'textStyle', t.muted));
-      ['xAxis', 'yAxis'].forEach((k) => each(out[k], (a) => {
-        text(a, 'axisLabel', t.muted); text(a, 'nameTextStyle', t.muted);
-        a.axisLine = a.axisLine || {}; a.axisLine.lineStyle = Object.assign({ color: t.border }, a.axisLine.lineStyle);
-        a.splitLine = a.splitLine || {}; a.splitLine.lineStyle = Object.assign({ color: t.border, opacity: 0.5 }, a.splitLine.lineStyle);
-      }));
-      out.textStyle = Object.assign({ color: t.muted }, out.textStyle);
-      return out;
-    }
-    function measureBarsOption(res, title, t, colour) {
-      t = t || {};
-      const by = res.by || [];
-      const names = res.rows.map((r) => (by.length ? r.slice(0, by.length).map((v) => (v == null ? '(blank)' : String(v))).join(' / ') : (res.measure || title || 'value')));
-      const values = res.rows.map((r) => r[r.length - 1]);
-      const axis = { axisLine: { lineStyle: { color: t.border } }, axisLabel: { color: t.muted, fontSize: 10 }, nameTextStyle: { color: t.muted, fontSize: 10 }, splitLine: { lineStyle: { color: t.border, opacity: 0.5 } } };
-      const label = res.measure || title || 'value';
-      return {
-        grid: { left: 56, right: 16, top: 24, bottom: 36 },
-        tooltip: { trigger: 'axis', formatter: (ps) => { const l = Array.isArray(ps) ? ps : [ps], e = globalThis.document.createElement('div');
-          e.textContent = String(l[0].axisValueLabel === undefined ? l[0].name : l[0].axisValueLabel) + ': ' + l.map((p) => (p.seriesName ? p.seriesName + ' ' : '') + String(p.value)).join(', '); return e; } },
-        xAxis: Object.assign({ type: 'category', data: names, name: by.join(' / ') }, axis), yAxis: Object.assign({ type: 'value', name: label }, axis),
-        series: [{ type: 'bar', name: label, data: values, itemStyle: { color: colour || '#4f7cff' } }]
-      };
-    }
-    function tableChartPalette(t) { return t.palette && t.palette.length ? t.palette.slice() : [t.link, t.accent, t.ok, t.neg, t.warn, t.bad, t.muted, t.ink].filter(Boolean); }
-    function sizer(data) {
-      const zs = data.map((p) => p[2]).filter(finite), lo = Math.min.apply(null, zs.concat([0])), hi = Math.max.apply(null, zs.concat([1]));
-      return (p) => (finite(p[2]) && hi > lo ? 4 + 20 * (p[2] - lo) / (hi - lo) : 6);
-    }
-    function tableChartOption(model, settings, t, o) {
-      const fmtValue = o.fmt;
-      const pal = tableChartPalette(t), many = model.series.length > pal.length, stacked = settings.bars === 'stacked' || (settings.type === 'area' && !!settings.split);
-      const colorOf = (d, i) => (d.others ? t.faint : pal[i % pal.length]);
-      const dashOf = (i) => (i < pal.length ? 'solid' : ['dashed', 'dotted'][Math.floor(i / pal.length - 1) % 2]);
-      const ax = { axisLine: { lineStyle: { color: t.border } }, axisLabel: { color: t.muted, fontFamily: t.mono, fontSize: 10 },
-        splitLine: { lineStyle: { color: t.border, opacity: 0.5 } }, nameTextStyle: { color: t.muted, fontSize: 10 } };
-      const tipOf = (params) => {
-        const doc = globalThis.document, list = Array.isArray(params) ? params : [params];
-        const box = doc.createElement('div'), head = doc.createElement('div');
-        head.style.fontWeight = '600';
-        const first = list[0] || {};
-        head.textContent = String(first.axisValueLabel !== undefined ? first.axisValueLabel : first.name === undefined ? '' : first.name);
-        box.appendChild(head);
-        list.forEach((p) => {
-          const d = model.series[settings.type === 'pie' ? 0 : p.seriesIndex] || {}, row = doc.createElement('div'), sw = doc.createElement('i'), b = doc.createElement('b');
-          sw.style.cssText = 'display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:' + (typeof p.color === 'string' ? p.color : 'currentColor');
-          b.style.marginLeft = '12px';
-          b.textContent = fmtValue(Array.isArray(p.value) ? p.value[p.value.length - 1] : p.value, d.fmt || null);
-          row.style.display = 'flex'; row.style.justifyContent = 'space-between';
-          const label = doc.createElement('span');
-          label.append(sw, doc.createTextNode(p.seriesName || ''));
-          row.append(label, b);
-          box.appendChild(row);
-        });
-        return box;
-      };
-      const tip = { backgroundColor: t.surface, borderColor: t.border, textStyle: { color: t.ink, fontFamily: t.mono, fontSize: 11 }, formatter: tipOf };
-      const base = { animation: false, aria: { enabled: true, label: { description: o.description } }, tooltip: Object.assign({ trigger: model.axis === 'value' ? 'item' : 'axis' }, tip),
-        legend: { show: model.series.length > 1, type: 'scroll', top: 0, textStyle: { color: t.muted, fontSize: 11 }, pageTextStyle: { color: t.muted } } };
-      if (many) { base.aria.decal = { show: true }; }
-      if (settings.type === 'pie') {
-        const d0 = model.series[0] || { data: [] };
-        base.tooltip = Object.assign({ trigger: 'item' }, tip);
-        base.legend.show = true;
-        base.series = [{ type: 'pie', name: d0.label, radius: settings.donut ? ['45%', '70%'] : '70%', avoidLabelOverlap: true,
-          label: { show: settings.labels || model.x.length <= 8, color: t.ink }, labelLine: { lineStyle: { color: t.border } },
-          itemStyle: { borderColor: t.surface, borderWidth: 1 },
-          data: model.x.map((k, j) => ({ name: k, value: d0.data[j], itemStyle: { color: model.others[j] ? t.faint : pal[j % pal.length] } })) }];
-        return base;
-      }
-      const right = model.series.some((d) => d.axis === 'right');
-      const yname = (side) => model.series.filter((d) => d.axis === side).map((d) => d.label).filter((v, i, a) => a.indexOf(v) === i).join(', ');
-      const fmtOf = (side) => { const d = model.series.filter((x) => x.axis === side)[0]; return d ? d.fmt : null; };
-      const valueAxis = (side) => {
-        const f = fmtOf(side);
-        return Object.assign({ type: 'value', name: yname(side), position: side, scale: settings.type === 'scatter' }, ax,
-          { axisLabel: Object.assign({}, ax.axisLabel, { formatter: (v) => fmtValue(v, f) }) }, side === 'right' ? { splitLine: { show: false } } : {},
-          settings.percent ? { max: 1 } : {});
-      };
-      const xAxis = model.axis === 'time' ? Object.assign({ type: 'time', name: model.xLabel }, ax)
-        : model.axis === 'value' ? Object.assign({ type: 'value', name: model.xLabel, scale: true }, ax)
-          : Object.assign({ type: 'category', name: model.xLabel, data: model.x }, ax, { axisLabel: Object.assign({}, ax.axisLabel, { hideOverlap: true }) });
-      const yAxis = right ? [valueAxis('left'), valueAxis('right')] : [valueAxis('left')];
-      if (model.horizontal) { base.xAxis = yAxis[0]; base.yAxis = Object.assign(xAxis, { inverse: true }); } else {
-        base.xAxis = Object.assign(xAxis, { nameLocation: 'middle', nameGap: 28 });          // the X's name under its labels, clear of a right axis
-        base.yAxis = yAxis;
-      }
-      base.grid = { left: model.horizontal ? 140 : 56, right: right ? 56 : 20, top: model.series.length > 1 ? 40 : 28, bottom: model.horizontal ? 40 : 48, containLabel: true };
-      const signTone = model.series.length === 1 && model.series[0].type === 'bar' && model.series[0].data.some((v) => finite(v) && v < 0);
-      base.series = model.series.map((d, i) => {
-        const color = colorOf(d, i), type = d.type === 'area' ? 'line' : d.type;
-        let data = model.axis === 'time' ? d.data.map((v, j) => [model.x[j], v]) : model.axis === 'value' ? d.data : d.data.slice();
-        if (signTone && !model.horizontal) { data = data.map((v, j) => (finite(v) && v < 0 ? { value: model.axis === 'time' ? [model.x[j], v] : v, itemStyle: { color: t.neg } } : v)); }
-        const s = { type, name: d.name, data, yAxisIndex: model.horizontal ? undefined : (d.axis === 'right' && right ? 1 : 0), itemStyle: { color },
-          label: { show: !!settings.labels, color: t.ink, fontSize: 10, formatter: (p) => fmtValue(Array.isArray(p.value) ? p.value[1] : p.value, d.fmt) } };
-        if (model.horizontal) { delete s.yAxisIndex; }
-        if (type === 'line') {
-          s.lineStyle = { color, type: dashOf(i), width: 2 };
-          s.smooth = false; s.step = false; s.connectNulls = settings.x.gaps !== 'break';
-          s.showSymbol = d.data.filter(finite).length <= 1 || d.data.length <= 60; s.symbolSize = d.data.filter(finite).length <= 1 ? 8 : 4;
-        }
-        if (d.type === 'area') { s.areaStyle = { color, opacity: 0.25 }; if (stacked) { s.stack = 'area-' + d.axis; } }
-        if (type === 'bar' && settings.bars === 'stacked') { s.stack = 'bar-' + d.axis; }
-        if (type === 'scatter') {
-          s.symbolSize = d.sized ? sizer(d.data) : 6;
-          s.tooltip = { formatter: (p) => { const e = globalThis.document.createElement('div'); e.textContent = d.name + ': ' + fmtValue(p.value[0], null) + ', ' + fmtValue(p.value[1], d.fmt); return e; } };
-        }
-        return s;
-      });
-      return base;
-    }
-    return { "reportNote": reportNote, "OptionChart": OptionChart, "drawOption": drawOption, "mountReport": mountReport, "drawReport": drawReport, "drawBuilt": drawBuilt, "sparkline": sparkline, "reportMap": reportMap, "pythonOption": pythonOption, "measureBarsOption": measureBarsOption, "tableChartPalette": tableChartPalette, "tableChartOption": tableChartOption, "REPORT_CHART_KINDS": __m["src/drishti_chart-report-kinds.js"].REPORT_CHART_KINDS, "REPORT_NO_DATA": __m["src/drishti_chart-report-kinds.js"].REPORT_NO_DATA, "reportTable": __m["src/drishti_chart-report-kinds.js"].reportTable, "reportSeries": __m["src/drishti_chart-report-kinds.js"].reportSeries, "reportMarks": __m["src/drishti_chart-report-kinds.js"].reportMarks, "reportOption": __m["src/drishti_chart-report-kinds.js"].reportOption, "reportBase": __m["src/drishti_chart-report-kinds.js"].reportBase, "reportAxis": __m["src/drishti_chart-report-kinds.js"].reportAxis, "reportBrush": __m["src/drishti_chart-report-kinds.js"].reportBrush, "sparklineOption": __m["src/drishti_chart-report-kinds.js"].sparklineOption, "valueAxisFormat": __m["src/drishti_chart-report-kinds.js"].valueAxisFormat, "categoryAxisFormat": __m["src/drishti_chart-report-kinds.js"].categoryAxisFormat, "labelEvery": __m["src/drishti_chart-report-kinds.js"].labelEvery, "labelPosition": __m["src/drishti_chart-report-kinds.js"].labelPosition, "percentOf": __m["src/drishti_chart-report-kinds.js"].percentOf, "seriesColour": __m["src/drishti_chart-report-kinds.js"].seriesColour };
-  })();
-  /* ---- src/drishti_chart-report-panel.js ---- */
-  __m["src/drishti_chart-report-panel.js"] = (function () {
-    var isMasked = __lib("drishti-values").isMasked;
-    var reportOption = __m["src/drishti_chart-report-kinds.js"].reportOption;
-    var drawBuilt = __m["src/drishti_chart-report.js"].drawBuilt;
-    const PANEL_REPORT_TYPES = Object.freeze(['bar', 'line', 'area', 'pie', 'donut', 'heatmap', 'combo', 'funnel', 'box', 'calendar', 'histogram', 'scatter']);
-    const list = (v) => (Array.isArray(v) ? v : v === undefined || v === null ? [] : [v]);
-    const field = (m) => (m && typeof m === 'object' ? m.field : m);
-    function histogramRows(rows, field, n) {
-      if (rows.length && rows[0] && 'bin' in rows[0] && 'count' in rows[0]) { return rows; }
-      const xs = rows.map((r) => r[field]).filter((v) => typeof v === 'number' && isFinite(v));
-      if (!xs.length) { return []; }
-      let lo = Math.min.apply(null, xs), hi = Math.max.apply(null, xs);
-      if (hi === lo) { lo -= 0.5; hi += 0.5; }
-      const k = n > 0 ? Math.round(n) : 20, w = (hi - lo) / k, out = [];
-      for (let i = 0; i < k; i++) { const a = lo + i * w, b = i === k - 1 ? hi : lo + (i + 1) * w; out.push({ bin: a + ' to ' + b, from: a, to: b, count: 0 }); }
-      xs.forEach((v) => { out[Math.min(k - 1, Math.floor((v - lo) / w))].count++; });
-      return out;
-    }
-    function viaReport(d) {
-      const t = d.type || 'bar';
-      return PANEL_REPORT_TYPES.indexOf(t) >= 0 && list(d.y).length > 0;
-    }
-    function reportType(d) {
-      const t = d.type || 'bar';
-      return t === 'bar' && d.horizontal !== true ? 'column' : t;
-    }
-    function panelVisual(d, rows, o) {
-      o = o || {};
-      const type = d.type || 'bar', y = list(d.y).map(field).filter(Boolean), second = list(d.secondary).map(field).filter(Boolean);
-      const values = type === 'box' ? [y[2] || y[0]] : type === 'funnel' || type === 'calendar' ? y.slice(0, 1) : y;
-      const wells = { axis: d.x ? [d.x] : [], legend: d.by && type !== 'funnel' ? [d.by] : [], values, split: d.split ? [d.split] : [], secondary: type === 'combo' ? second : [] };
-      if (type === 'scatter') { Object.assign(wells, { x: d.x ? [d.x] : [], y: y.slice(0, 1), details: [], size: y[1] ? [y[1]] : [] }); }
-      const held = [];                                                    // a histogram's figure the viewer may not see: the note says so (the rows hold no number)
-      if (type === 'histogram') { if (rows.length && rows.every((r) => isMasked(r[y[0]]))) { held.push(rows[0][y[0]]); } rows = histogramRows(rows, y[0], d.bins); }
-      const names = [];
-      const add = (n) => { if (n && names.indexOf(n) < 0) { names.push(n); } };
-      [d.x, d.by, d.split].forEach(add);
-      (type === 'box' ? y.slice(0, 5) : type === 'histogram' ? ['bin', 'count', 'from', 'to'].concat(values) : values.concat(wells.secondary)).forEach(add);
-      if (type === 'scatter') { wells.size.forEach(add); }
-      [d.highlight, d.toneBy, d.selected].forEach(add);
-      const at = (n) => names.indexOf(n);
-      const masked = new Set(), reasons = {};
-      const table = rows.map((r) => names.map((n) => {
-        const v = r[n];
-        if (isMasked(v)) { masked.add(n); if (v.reason) { reasons[n] = v.reason; } return null; }
-        return v === undefined ? null : v;
-      }));
-      if (held.length) { masked.add(y[0]); if (held[0].reason) { reasons[y[0]] = held[0].reason; } }
-      const meta = masked.size ? { masked: Array.from(masked), maskReasons: reasons } : {};
-      const res = { columns: names.map((n) => ({ name: n })), rows: table, meta };
-      if (d.highlight && at(d.highlight) >= 0 && values.length) {              // the part of the first figure that belongs to the linked selection, over the faded whole
-        const hi = at(d.highlight), mi = at(values[0]);
-        res.highlight = { columns: res.columns, rows: table.map((r) => names.map((n, i) => (i === mi ? r[hi] : wells.secondary.indexOf(n) >= 0 || values.indexOf(n) >= 0 ? null : r[i]))), meta };
-      }
-      const format = { stacked: d.stack === 'sum', percent: d.stack === 'percent', axisTitles: { x: d.xLabel || '', y: d.yLabel || '' }, sort: type === 'funnel' ? 'none' : undefined, labels: type === 'funnel' ? true : undefined };
-      const spec = { id: o.id || 'chart', type: reportType(d), title: o.title || '', wells, format, tone: d.toneBy || undefined };
-      let selected = null;
-      if (d.selected && at(d.selected) >= 0 && d.x && at(d.x) >= 0) {
-        const si = at(d.selected), xi = at(d.x);
-        const keys = table.filter((r) => r[si] === true || r[si] === 'true' || r[si] === 1).map((r) => String(r[xi]));
-        if (keys.length) { selected = { visual: spec.id, values: keys }; }
-      }
-      return { spec, res, selected };
-    }
-    function panelOption(d, rows, env, o) {
-      const v = panelVisual(d, rows, o);
-      return reportOption(v.spec, v.res, v.selected ? Object.assign({}, env, { selected: v.selected }) : env);
-    }
-    function drawPanel(host, d, rows, env, o) {
-      const v = panelVisual(d, rows, o), e = v.selected ? Object.assign({}, env, { selected: v.selected }) : env;
-      const built = reportOption(v.spec, v.res, e);
-      return built ? drawBuilt(host, v.spec, built, e) : null;
-    }
-    return { "PANEL_REPORT_TYPES": PANEL_REPORT_TYPES, "histogramRows": histogramRows, "viaReport": viaReport, "panelVisual": panelVisual, "panelOption": panelOption, "drawPanel": drawPanel };
-  })();
-  /* ---- src/drishti_index.js ---- */
-  __m["src/drishti_index.js"] = (function () {
-
-    return Object.assign({}, __m["src/drishti_chart-report.js"], { "PANEL_REPORT_TYPES": __m["src/drishti_chart-report-panel.js"].PANEL_REPORT_TYPES, "viaReport": __m["src/drishti_chart-report-panel.js"].viaReport, "panelVisual": __m["src/drishti_chart-report-panel.js"].panelVisual, "panelOption": __m["src/drishti_chart-report-panel.js"].panelOption, "drawPanel": __m["src/drishti_chart-report-panel.js"].drawPanel });
-  })();
-  return Object.freeze(Object.assign({ library: "drishti-chart-report", version: "3.9.0" }, __m["src/drishti_index.js"]));
 });
 /* ---- drishti-graph 3.9.0 ---- */
 /* drishti-graph 3.9.0: Drishti Elements. PACK: the old name is this one file: drishti-graph-core, drishti-graph-table, then the old name's own registration. A library whose
@@ -35662,6 +35521,2068 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
   return Object.freeze(Object.assign({ library: "drishti-graph", version: "3.9.0" }, __m["src/drishti_index.js"]));
   }, true);
 })(typeof window !== 'undefined' ? window : globalThis);
+/* ---- drishti-designer-graph 3.9.0 ---- */
+/* drishti-designer-graph 3.9.0: Drishti Elements. GENERATED by tools/elements/build.py from drishti-designer-graph/src/ (edit the modules, then
+   run the build; a static test refuses a stale bundle). A classic script: it registers the library as
+   window.Drishti.elements.designer_graph (and .libs["drishti-designer-graph"]); under Node it is the CommonJS module of the same API. */
+(function (root, factory) {
+  'use strict';
+  var D = root.Drishti = root.Drishti || {}, E = D.elements = D.elements || {}, libs = E.libs = E.libs || {};
+  var cs = typeof document !== 'undefined' && document.currentScript;
+  if (!E.base && cs && cs.src) { E.base = cs.src.replace(/[^/]*\/[^/]*(\?.*)?$/, ''); }   /* .../elements/ */
+  var needs = {"drishti-kernel": "../drishti-kernel/drishti_kernel.js", "drishti-designer": "../drishti-designer/drishti_designer.js", "drishti-graph-core": "../drishti-graph-core/drishti_graph_core.js"};
+  var lib = function (name) {
+    if (libs[name]) { return libs[name]; }
+    if (typeof module === 'object' && module && typeof require === 'function' && needs[name]) { return require(needs[name]); }
+    throw new Error("drishti-designer-graph" + ' needs ' + name + ': load it first (Drishti.elements.load)');
+  };
+  if (libs["drishti-designer-graph"]) { if (typeof module === 'object' && module) { module.exports = libs["drishti-designer-graph"]; } return; }
+  var api = factory(lib);
+  libs["drishti-designer-graph"] = api; E["designer_graph"] = api;
+  if (typeof module === 'object' && module && module.exports) { module.exports = api; }
+  if (api.install) { api.install(root); }
+})(typeof window !== 'undefined' ? window : globalThis, function (__lib) {
+  'use strict';
+  var __m = {};
+  /* ---- src/drishti_graph-doc.js ---- */
+  __m["src/drishti_graph-doc.js"] = (function () {
+    var EventBus = __lib("drishti-kernel").EventBus;
+    var alignRects = __lib("drishti-designer").alignRects;
+    var layout = __lib("drishti-graph-core").layout;
+    const NODE_W = 168;
+    const NODE_HEAD = 30;
+    const PORT_ROW = 26;
+    const NODE_FOOT = 8;
+    const GRID_PX = 24;
+    function nodeSize(node, kinds) {
+      const k = kinds[node.kind] || { ports: [] }, ins = k.ports.filter((p) => p.dir === 'in').length, outs = k.ports.filter((p) => p.dir === 'out').length;
+      return { w: k.w || NODE_W, h: NODE_HEAD + Math.max(1, ins, outs) * PORT_ROW + NODE_FOOT };
+    }
+    function portPoint(node, portId, kinds) {
+      const k = kinds[node.kind];
+      const p = k && k.ports.find((x) => x.id === portId);
+      if (!p) { return null; }
+      const same = k.ports.filter((x) => x.dir === p.dir), i = same.indexOf(p), s = nodeSize(node, kinds);
+      return { x: node.at.x + (p.dir === 'out' ? s.w : 0), y: node.at.y + NODE_HEAD + i * PORT_ROW + PORT_ROW / 2, dir: p.dir };
+    }
+    function splitEnd(end) {
+      const s = String(end), i = s.lastIndexOf('.');
+      return i < 0 ? { node: s, port: '' } : { node: s.slice(0, i), port: s.slice(i + 1) };
+    }
+    function applyOps(text, ops, write) {
+      let cur = text;
+      for (const op of ops) {
+        const f = write[op.op];
+        if (typeof f !== 'function') { return { error: 'the patch primitive ' + op.op + ' is not there', op }; }
+        const r = op.op === 'setKey' ? f(cur, op.path, op.key, op.value) : op.op === 'removeKey' ? f(cur, op.path, op.key) : op.op === 'insertItem' ? f(cur, op.path, op.at, op.value)
+          : op.op === 'removeItem' ? f(cur, op.path, op.at) : f(cur, op.path, op.from, op.to);
+        if (r.error) { return { error: r.error, op }; }
+        cur = r.text;
+      }
+      return { text: cur };
+    }
+    const copy = (v) => JSON.parse(JSON.stringify(v));
+    class GraphDoc {
+      constructor(o) {
+        if (!o || !o.kinds || !o.stack) { throw new Error('a graph document needs kinds and the designer\'s command stack'); }
+        this.kinds = o.kinds;
+        this.stack = o.stack;
+        this.rule = o.rule || null;
+        this.paths = Object.assign({ nodes: 'nodes', edges: 'edges' }, o.paths);
+        this.events = new EventBus();
+        this.nodes = [];
+        this.edges = [];
+        this.markers = {};
+        this.seq = 0;
+        this.suspended = 0;
+        if (o.nodes || o.edges) { this.load({ nodes: o.nodes || [], edges: o.edges || [] }); }
+      }
+      on(name, fn) { return this.events.on(name, fn); }
+      load(d) {
+        this.nodes = (d.nodes || []).map((n) => Object.assign({}, copy(n), { at: { x: Math.round((n.at && n.at.x) || 0), y: Math.round((n.at && n.at.y) || 0) } }));
+        this.edges = (d.edges || []).map((e) => copy(e));
+        this.edges.forEach((e) => { if (!e.id) { e.id = this.freshId('e', this.edges); } });
+        this.events.emit('change', { how: 'load' });
+      }
+      toDocument() { return { nodes: copy(this.nodes), edges: copy(this.edges) }; }
+      node(id) { return this.nodes.find((n) => n.id === id) || null; }
+      edge(id) { return this.edges.find((e) => e.id === id) || null; }
+      has(id) { return !!(this.node(id) || this.edge(id)); }
+      typeOf(id) { return this.node(id) ? 'node' : this.edge(id) ? 'edge' : null; }
+      freshId(prefix, list) {
+        let id;
+        do { id = prefix + (++this.seq); } while (this.has(id) || list.some((x) => x.id === id));
+        return id;
+      }
+      portOf(end) {
+        const s = splitEnd(end), n = this.node(s.node), k = n && this.kinds[n.kind], p = k && k.ports.find((x) => x.id === s.port);
+        return p ? { node: n, port: p, kind: k } : null;
+      }
+      box(id) { const n = this.node(id); return n ? Object.assign({ x: n.at.x, y: n.at.y }, nodeSize(n, this.kinds)) : null; }
+      refuse(from, to, ignoreEdge) {
+        const a = this.portOf(from), b = this.portOf(to);
+        if (!a || !b) { return 'There is no such port.'; }
+        if (a.port.dir !== 'out' || b.port.dir !== 'in') { return 'A message goes from an output to an input.'; }
+        if (a.node === b.node) { return a.node.label + ' cannot send to itself.'; }
+        if (a.port.type !== 'any' && b.port.type !== 'any' && a.port.type !== b.port.type) { return a.port.label + ' carries ' + a.port.type + ' but ' + b.port.label + ' takes ' + b.port.type + '.'; }
+        if (this.edges.some((e) => e.id !== ignoreEdge && e.from === from && e.to === to)) { return 'Already connected.'; }
+        return this.rule ? this.rule({ from, to, fromNode: a.node, toNode: b.node }, this) || null : null;
+      }
+      candidates(end, nodeId) {
+        const a = this.portOf(end), n = this.node(nodeId), k = n && this.kinds[n.kind];
+        if (!a || !k) { return []; }
+        return k.ports.filter((p) => p.dir !== a.port.dir).map((p) => ({ end: n.id + '.' + p.id, port: p }))
+          .filter((c) => !(a.port.dir === 'out' ? this.refuse(end, c.end) : this.refuse(c.end, end)));
+      }
+      list(name) { return name === 'nodes' ? this.nodes : this.edges; }
+      apply(s, how, label) {
+        const ops = [], list = this.list(s.list), path = this.paths[s.list];
+        let inv;
+        if (s.t === 'ins') {
+          list.splice(s.at, 0, copy(s.value));
+          ops.push({ op: 'insertItem', path, at: s.at, value: copy(s.value) });
+          inv = { t: 'del', list: s.list, at: s.at };
+        } else if (s.t === 'del') {
+          const gone = list.splice(s.at, 1)[0];
+          ops.push({ op: 'removeItem', path, at: s.at });
+          inv = { t: 'ins', list: s.list, at: s.at, value: gone };
+        } else {
+          const i = list.findIndex((x) => x.id === s.id), item = list[i], before = copy(item[s.key]);
+          if (s.value === undefined) { delete item[s.key]; ops.push({ op: 'removeKey', path: path + '[' + i + ']', key: s.key }); }
+          else { item[s.key] = copy(s.value); ops.push({ op: 'setKey', path: path + '[' + i + ']', key: s.key, value: copy(s.value) }); }
+          inv = { t: 'key', list: s.list, id: s.id, key: s.key, value: before };
+        }
+        if (!this.suspended) { this.events.emit('ops', { ops, how, label }); }
+        return inv;
+      }
+      step(label, steps, mergeKey) {
+        if (!steps.length) { return false; }
+        let undoList = null, first = true;
+        this.stack.run({ label, mergeKey,
+          redo: () => { const how = first ? 'run' : 'redo'; first = false; undoList = []; steps.forEach((s) => { undoList.unshift(this.apply(s, how, label)); }); this.events.emit('change', { how }); },
+          undo: () => { undoList.forEach((s) => this.apply(s, 'undo', label)); undoList = null; this.events.emit('change', { how: 'undo' }); } });
+        return true;
+      }
+      addNode(kind, at, extra) {
+        const k = this.kinds[kind];
+        if (!k) { return null; }
+        const id = (extra && extra.id) || this.freshId(kind.replace(/[^\w-]/g, '') + '-', this.nodes);
+        const n = Object.assign({ id, kind, label: k.label }, extra, { at: { x: Math.max(0, Math.round(at.x)), y: Math.max(0, Math.round(at.y)) } });
+        n.id = id;
+        this.step('Add ' + n.label, [{ t: 'ins', list: 'nodes', at: this.nodes.length, value: n }]);
+        return id;
+      }
+      remove(ids) {
+        const nodeIds = ids.filter((id) => this.node(id)), edgeIds = new Set(ids.filter((id) => this.edge(id)));
+        this.edges.forEach((e) => { if (nodeIds.indexOf(splitEnd(e.from).node) >= 0 || nodeIds.indexOf(splitEnd(e.to).node) >= 0) { edgeIds.add(e.id); } });
+        const steps = [];
+        this.edges.map((e, i) => [e, i]).filter((x) => edgeIds.has(x[0].id)).reverse().forEach((x) => steps.push({ t: 'del', list: 'edges', at: x[1] }));
+        this.nodes.map((n, i) => [n, i]).filter((x) => nodeIds.indexOf(x[0].id) >= 0).reverse().forEach((x) => steps.push({ t: 'del', list: 'nodes', at: x[1] }));
+        const what = nodeIds.length ? (nodeIds.length === 1 ? 'Delete ' + this.node(nodeIds[0]).label : 'Delete ' + nodeIds.length + ' nodes') : edgeIds.size === 1 ? 'Delete a connection' : 'Delete ' + edgeIds.size + ' connections';
+        this.step(what, steps);
+        return nodeIds.length + edgeIds.size;
+      }
+      move(ids, dx, dy, o) {
+        const steps = ids.map((id) => this.node(id)).filter(Boolean).map((n) => ({ t: 'key', list: 'nodes', id: n.id, key: 'at', value: { x: Math.max(0, n.at.x + dx), y: Math.max(0, n.at.y + dy) } }))
+          .filter((s) => { const n = this.node(s.id); return s.value.x !== n.at.x || s.value.y !== n.at.y; });
+        return this.step(steps.length > 1 ? 'Move ' + steps.length + ' nodes' : 'Move ' + (steps.length ? this.node(steps[0].id).label : 'a node'), steps, o && o.merge ? 'move:' + ids.join(',') : undefined);
+      }
+      place(places, label) {
+        const steps = Object.keys(places).filter((id) => this.node(id)).map((id) => ({ t: 'key', list: 'nodes', id, key: 'at', value: { x: Math.max(0, Math.round(places[id].x)), y: Math.max(0, Math.round(places[id].y)) } }))
+          .filter((s) => { const n = this.node(s.id); return s.value.x !== n.at.x || s.value.y !== n.at.y; });
+        return this.step(label, steps);
+      }
+      connect(from, to) {
+        const why = this.refuse(from, to);
+        if (why) { return { ok: false, id: null, why }; }
+        const id = this.freshId('e', this.edges);
+        this.step('Connect ' + this.portOf(from).node.label + ' to ' + this.portOf(to).node.label, [{ t: 'ins', list: 'edges', at: this.edges.length, value: { id, from, to } }]);
+        return { ok: true, id, why: null };
+      }
+      reconnect(edgeId, end, target) {
+        const e = this.edge(edgeId);
+        if (!e) { return { ok: false, why: 'There is no such connection.' }; }
+        const from = end === 'from' ? target : e.from, to = end === 'to' ? target : e.to, why = this.refuse(from, to, edgeId);
+        if (why) { return { ok: false, why }; }
+        this.step('Reconnect to ' + this.portOf(target).node.label, [{ t: 'key', list: 'edges', id: edgeId, key: end, value: target }]);
+        return { ok: true, why: null };
+      }
+      rename(id, label) { const n = this.node(id); return !!n && n.label !== label && this.step('Rename ' + n.label, [{ t: 'key', list: 'nodes', id, key: 'label', value: label }], 'rename:' + id); }
+      align(ids, edge) {
+        const ns = ids.map((id) => this.node(id)).filter(Boolean);
+        if (ns.length < 2) { return false; }
+        const rects = ns.map((n) => Object.assign({ x: n.at.x, y: n.at.y }, nodeSize(n, this.kinds))), out = alignRects(rects, edge), places = {};
+        ns.forEach((n, i) => { places[n.id] = { x: out[i].x, y: out[i].y }; });
+        return this.place(places, 'Align ' + ns.length + ' nodes ' + edge);
+      }
+      autoLayout(name, o) {
+        o = o || {};
+        const only = o.only && o.only.length > 1 ? new Set(o.only) : null, ns = this.nodes.filter((n) => !only || only.has(n.id));
+        if (!ns.length) { return false; }
+        const g = { nodes: ns.map((n) => ({ id: n.id })), edges: this.edges.map((e) => ({ source: splitEnd(e.from).node, target: splitEnd(e.to).node })).filter((e) => ns.some((n) => n.id === e.source) && ns.some((n) => n.id === e.target)) };
+        const dir = o.direction || 'LR', pos = layout(name || 'layered', g, { direction: dir, seed: 7 }).positions;
+        const sx = dir === 'TB' ? 3 : 1.5, sy = dir === 'TB' ? 1.4 : 1.9;
+        const raw = ns.map((n) => pos.get(n.id) || { x: 0, y: 0 }), minX = Math.min(...raw.map((p) => p.x)), minY = Math.min(...raw.map((p) => p.y));
+        const ox = only ? Math.min(...ns.map((n) => n.at.x)) : GRID_PX, oy = only ? Math.min(...ns.map((n) => n.at.y)) : GRID_PX, places = {};
+        ns.forEach((n, i) => { places[n.id] = { x: ox + (raw[i].x - minX) * sx, y: oy + (raw[i].y - minY) * sy }; });
+        return this.place(places, 'Arrange ' + ns.length + ' nodes (' + (name || 'layered') + ')');
+      }
+      setMarkers(byId) {
+        this.markers = {};
+        Object.keys(byId || {}).forEach((id) => { const l = [].concat(byId[id]).filter((m) => m && m.text); if (l.length && this.has(id)) { this.markers[id] = l; } });
+        const c = this.markerCounts();
+        this.events.emit('markers', c);
+        return c;
+      }
+      markerCounts() {
+        let errors = 0, warnings = 0;
+        Object.keys(this.markers).forEach((id) => this.markers[id].forEach((m) => { if (m.level === 'error') { errors++; } else { warnings++; } }));
+        return { errors, warnings };
+      }
+      outline() {
+        return this.nodes.map((n) => ({ id: n.id, label: n.label, detail: (this.kinds[n.kind] || {}).label || n.kind,
+          children: this.edges.filter((e) => splitEnd(e.from).node === n.id).map((e) => { const t = this.node(splitEnd(e.to).node); return { id: e.id, label: '→ ' + (t ? t.label : e.to), detail: e.from.slice(n.id.length + 1) + ' to ' + e.to.slice((t ? t.id : '').length + 1) }; }) }));
+      }
+    }
+    return { "NODE_W": NODE_W, "NODE_HEAD": NODE_HEAD, "PORT_ROW": PORT_ROW, "NODE_FOOT": NODE_FOOT, "GRID_PX": GRID_PX, "nodeSize": nodeSize, "portPoint": portPoint, "splitEnd": splitEnd, "applyOps": applyOps, "GraphDoc": GraphDoc };
+  })();
+  /* ---- src/drishti_graph-canvas.js ---- */
+  __m["src/drishti_graph-canvas.js"] = (function () {
+    var EventBus = __lib("drishti-kernel").EventBus, SVG_NS = __lib("drishti-kernel").SVG_NS, announce = __lib("drishti-kernel").announce, h = __lib("drishti-kernel").h, buttonEl = __lib("drishti-kernel").buttonEl;
+    var designerKeys = __lib("drishti-designer").designerKeys;
+    var neighbourInDirection = __lib("drishti-graph-core").neighbourInDirection;
+    var NODE_HEAD = __m["src/drishti_graph-doc.js"].NODE_HEAD, PORT_ROW = __m["src/drishti_graph-doc.js"].PORT_ROW, GRID_PX = __m["src/drishti_graph-doc.js"].GRID_PX, nodeSize = __m["src/drishti_graph-doc.js"].nodeSize, portPoint = __m["src/drishti_graph-doc.js"].portPoint, splitEnd = __m["src/drishti_graph-doc.js"].splitEnd;
+    const MINI_W = 168, MINI_H = 104;
+    const GRAPH_KEYS = Object.freeze({
+      'ArrowLeft': { type: 'nav', dir: 'left' }, 'ArrowRight': { type: 'nav', dir: 'right' }, 'ArrowUp': { type: 'nav', dir: 'up' }, 'ArrowDown': { type: 'nav', dir: 'down' },
+      'Alt+ArrowLeft': { type: 'move', dx: -1, dy: 0 }, 'Alt+ArrowRight': { type: 'move', dx: 1, dy: 0 }, 'Alt+ArrowUp': { type: 'move', dx: 0, dy: -1 }, 'Alt+ArrowDown': { type: 'move', dx: 0, dy: 1 },
+      'Shift+ArrowLeft': null, 'Shift+ArrowRight': null, 'Shift+ArrowUp': null, 'Shift+ArrowDown': null, '-': null, '=': null, '+': null, 'A': null,
+      'Space': { type: 'toggle' }, 'C': { type: 'connect' }, 'R': { type: 'reconnect', end: 'to' }, 'Shift+R': { type: 'reconnect', end: 'from' }, 'E': { type: 'edges' }, 'L': { type: 'arrange' },
+      'Mod+Shift+ArrowLeft': { type: 'align', edge: 'left' }, 'Mod+Shift+ArrowRight': { type: 'align', edge: 'right' }, 'Mod+Shift+ArrowUp': { type: 'align', edge: 'top' }, 'Mod+Shift+ArrowDown': { type: 'align', edge: 'bottom' },
+      'Mod+D': null, 'Mod+C': null, 'Mod+X': null, 'Mod+V': null, 'Mod+G': null, 'Mod+Shift+G': null, 'Mod+]': null, 'Mod+[': null, 'Mod+Shift+]': null, 'Mod+Shift+[': null
+    });
+    const ALIGN_WORDS = { left: 'Left edges', right: 'Right edges', top: 'Top edges', bottom: 'Bottom edges', center: 'Centres, vertical line', middle: 'Centres, horizontal line' };
+    const ARRANGE = [['layered', 'LR', 'Layered, left to right'], ['layered', 'TB', 'Layered, top to bottom'], ['radial', 'LR', 'Radial'], ['circular', 'LR', 'Circular']];
+    const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
+    class GraphCanvas {
+      constructor(el, o) {
+        if (!o || !o.doc || !o.selection || !o.hub) { throw new Error('a graph canvas needs a document, the designer\'s selection and its drag hub'); }
+        this.el = el;
+        this.doc = el.ownerDocument;
+        this.o = Object.assign({ label: 'Graph canvas', readOnly: false, toolbar: true, minimap: true }, o);
+        this.g = o.doc;
+        this.sel = o.selection;
+        this.hub = o.hub;
+        this.events = new EventBus();
+        this.els = new Map();
+        this.edgeEls = new Map();
+        this.preview = null;
+        this.mode = null;
+        this.target = null;
+        this.key = designerKeys('select', GRAPH_KEYS);
+        this.offs = [];
+        this.build();
+        this.offs.push(this.g.on('change', () => this.render()));
+        this.offs.push(this.g.on('markers', (c) => this.markersChanged(c)));
+        this.offs.push(this.sel.on('change', (s) => { this.mark(); this.events.emit('select', s); if (s.source === 'key' || s.source === 'outline') { this.focusPrimary(); } }));
+        this.offs.push(this.g.stack.on('change', () => this.tools()));
+        this.wire();
+        this.render();
+      }
+      on(name, fn) { return this.events.on(name, fn); }
+      build() {
+        const d = this.doc, el = this.el;
+        el.classList.add('dg-canvas');
+        this.toolbar = this.o.toolbar ? this.buildToolbar() : null;
+        this.statusEl = h(d, 'div', { cls: 'dg-status', attrs: { 'aria-hidden': 'true' } });
+        this.world = h(d, 'div', { cls: 'dg-world' });
+        this.svg = this.svgEl('svg', { class: 'dg-edges', 'aria-hidden': 'true' });
+        this.edgeLayer = this.svgEl('g', {});
+        this.tempEdge = this.svgEl('path', { class: 'dg-temp', hidden: 'hidden' });
+        this.svg.append(this.edgeLayer, this.tempEdge);
+        this.marquee = h(d, 'div', { cls: 'dg-marquee', attrs: { hidden: true, 'aria-hidden': 'true' } });
+        this.world.append(this.svg, this.marquee);
+        this.scroll = h(d, 'div', { cls: 'dg-scroll', attrs: { role: 'application', 'aria-label': this.o.label, 'aria-roledescription': 'graph canvas', tabindex: '0' } }, [this.world]);
+        this.choose = h(d, 'div', { cls: 'dg-choose', attrs: { role: 'listbox', tabindex: '-1', hidden: true } });
+        this.mini = this.o.minimap ? this.buildMini() : null;
+        el.append(...[this.toolbar, this.statusEl, this.scroll, this.mini, this.choose].filter(Boolean));
+      }
+      svgEl(tag, attrs) {
+        const e = this.doc.createElementNS(SVG_NS, tag);
+        Object.keys(attrs || {}).forEach((k) => { if (attrs[k] !== null && attrs[k] !== undefined) { e.setAttribute(k, attrs[k]); } });
+        return e;
+      }
+      buildToolbar() {
+        const d = this.doc, btn = (id, text, title, fn) => { const b = buttonEl(d, { cls: 'dg-btn', text, attrs: { 'data-dg': id, title } }); b.addEventListener('click', fn); return b; };
+        const pick = (id, label, items, fn) => {
+          const s = h(d, 'select', { cls: 'dg-select', attrs: { 'aria-label': label, 'data-dg': id } }, [h(d, 'option', { text: label, attrs: { value: '' } })].concat(items.map((x) => h(d, 'option', { text: x[1], attrs: { value: x[0] } }))));
+          s.addEventListener('change', () => { const v = s.value; s.value = ''; if (v) { fn(v); } });
+          return s;
+        };
+        this.btn = {
+          undo: btn('undo', 'Undo', 'Undo (Ctrl+Z)', () => this.run({ type: 'undo' })), redo: btn('redo', 'Redo', 'Redo (Ctrl+Y)', () => this.run({ type: 'redo' })),
+          connect: btn('connect', 'Connect', 'Connect the selected node to another (C)', () => this.run({ type: 'connect' })),
+          del: btn('delete', 'Delete', 'Delete the selection (Delete)', () => this.run({ type: 'delete' }))
+        };
+        this.alignSel = pick('align', 'Align', Object.keys(ALIGN_WORDS).map((k) => [k, ALIGN_WORDS[k]]), (v) => this.run({ type: 'align', edge: v }));
+        this.arrangeSel = pick('arrange', 'Arrange', ARRANGE.map((a, i) => [String(i), a[2]]), (v) => this.arrange(ARRANGE[+v]));
+        return h(d, 'div', { cls: 'dg-toolbar', attrs: { role: 'toolbar', 'aria-label': this.o.label + ' tools' } }, [this.btn.undo, this.btn.redo, this.btn.connect, this.btn.del, this.alignSel, this.arrangeSel]);
+      }
+      buildMini() {
+        const d = this.doc;
+        this.miniSvg = this.svgEl('svg', { class: 'dg-mini-svg', viewBox: '0 0 ' + MINI_W + ' ' + MINI_H, width: String(MINI_W), height: String(MINI_H), 'aria-hidden': 'true' });
+        return h(d, 'div', { cls: 'dg-mini', attrs: { 'aria-hidden': 'true' } }, [this.miniSvg]);
+      }
+      tools() {
+        if (!this.toolbar) { return; }
+        const s = this.g.stack.state(), ids = this.sel.list(), nodes = ids.filter((i) => this.g.node(i));
+        const ro = this.o.readOnly;
+        this.btn.undo.disabled = ro || !s.canUndo; this.btn.redo.disabled = ro || !s.canRedo;
+        this.btn.undo.title = s.canUndo ? 'Undo ' + s.undoLabel + ' (Ctrl+Z)' : 'Nothing to undo'; this.btn.redo.title = s.canRedo ? 'Redo ' + s.redoLabel + ' (Ctrl+Y)' : 'Nothing to redo';
+        this.btn.connect.disabled = ro || nodes.length !== 1; this.btn.del.disabled = ro || !ids.length;
+        this.alignSel.disabled = ro || nodes.length < 2; this.arrangeSel.disabled = ro || !this.g.nodes.length;
+      }
+      at(n) { const p = this.preview && this.preview[n.id]; return p ? { id: n.id, kind: n.kind, at: p } : n; }
+      render() {
+        const g = this.g, ids = new Set(g.nodes.map((n) => n.id));
+        this.els.forEach((e, id) => { if (!ids.has(id)) { e.remove(); this.els.delete(id); } });
+        let right = 0, bottom = 0;
+        g.nodes.forEach((n) => {
+          let e = this.els.get(n.id);
+          if (!e) { e = this.makeNode(n); this.els.set(n.id, e); this.world.appendChild(e); }
+          this.fill(e, n);
+          const p = this.at(n), s = nodeSize(n, g.kinds);
+          e.style.setProperty('left', p.at.x + 'px'); e.style.setProperty('top', p.at.y + 'px'); e.style.setProperty('width', s.w + 'px'); e.style.setProperty('height', s.h + 'px');
+          right = Math.max(right, p.at.x + s.w); bottom = Math.max(bottom, p.at.y + s.h);
+        });
+        this.world.style.setProperty('width', (right + 160) + 'px'); this.world.style.setProperty('height', (bottom + 120) + 'px');
+        this.svg.setAttribute('width', String(right + 160)); this.svg.setAttribute('height', String(bottom + 120));
+        this.drawEdges();
+        this.sel.prune((id) => g.has(id));
+        this.mark();
+        this.drawMini();
+        this.tools();
+        this.events.emit('rendered', { nodes: g.nodes.length, edges: g.edges.length });
+      }
+      makeNode(n) {
+        const d = this.doc, k = this.g.kinds[n.kind] || { ports: [] };
+        const e = h(d, 'div', { cls: 'dg-node', attrs: { role: 'group', tabindex: '-1', 'data-dg-node': n.id, 'data-kind': n.kind } }, [
+          h(d, 'div', { cls: 'dg-head' }, [h(d, 'span', { cls: 'dg-title' }), h(d, 'span', { cls: 'dg-kind', text: k.label || n.kind }), h(d, 'span', { cls: 'dg-badge', attrs: { hidden: true } })])]);
+        ['in', 'out'].forEach((dir) => k.ports.filter((p) => p.dir === dir).forEach((p, i) => {
+          const b = buttonEl(d, { cls: 'dg-port dg-' + dir, attrs: { tabindex: '-1', 'data-end': n.id + '.' + p.id, 'data-dir': dir, 'data-type': p.type, 'aria-label': '' } }, [
+            h(d, 'span', { cls: 'dg-dot', attrs: { 'aria-hidden': 'true' } }), h(d, 'span', { cls: 'dg-plabel', text: p.label, attrs: { 'aria-hidden': 'true' } }), h(d, 'span', { cls: 'dg-ptype', text: p.type, attrs: { 'aria-hidden': 'true' } })]);
+          b.style.setProperty('top', (NODE_HEAD + i * PORT_ROW) + 'px'); b.style.setProperty('height', PORT_ROW + 'px');
+          e.appendChild(b);
+        }));
+        return e;
+      }
+      fill(e, n) {
+        const g = this.g, k = g.kinds[n.kind] || { ports: [] }, ms = g.markers[n.id] || [];
+        e.querySelector('.dg-title').textContent = n.label;
+        const worst = ms.some((m) => m.level === 'error') ? 'error' : ms.length ? 'warning' : '';
+        e.classList.toggle('dg-error', worst === 'error'); e.classList.toggle('dg-warning', worst === 'warning');
+        const badge = e.querySelector('.dg-badge');
+        badge.hidden = !worst; badge.textContent = worst ? (worst === 'error' ? 'Error' : 'Warning') + (ms.length > 1 ? ' ×' + ms.length : '') : '';
+        badge.title = ms.map((m) => m.text).join('\n');
+        e.querySelectorAll('.dg-port').forEach((b) => {
+          const end = b.getAttribute('data-end'), p = k.ports.find((x) => x.id === splitEnd(end).port), used = g.edges.filter((x) => x.from === end || x.to === end).length;
+          b.setAttribute('aria-label', n.label + ', ' + (p.dir === 'out' ? 'output ' : 'input ') + p.label + ', ' + p.type + (used ? ', ' + plural(used, 'connection') : ', not connected') + '. Press to start a connection.');
+          b.classList.toggle('dg-used', used > 0);
+        });
+        e.setAttribute('aria-label', this.describe(n));
+      }
+      describe(n) {
+        const g = this.g, out = g.edges.filter((e) => splitEnd(e.from).node === n.id), inn = g.edges.filter((e) => splitEnd(e.to).node === n.id), ms = g.markers[n.id] || [];
+        const name = (end) => { const t = g.node(splitEnd(end).node); return t ? t.label : end; };
+        return n.label + ', ' + ((g.kinds[n.kind] || {}).label || n.kind) + '. ' + (this.sel.has(n.id) ? 'Selected. ' : '') + plural(inn.length, 'incoming connection') + (inn.length ? ' from ' + inn.map((e) => name(e.from)).join(', ') : '') + '; '
+          + plural(out.length, 'outgoing connection') + (out.length ? ' to ' + out.map((e) => name(e.to)).join(', ') : '') + '.' + ms.map((m) => ' ' + (m.level === 'error' ? 'Error' : 'Warning') + ': ' + m.text).join('');
+      }
+      edgePath(a, b) {
+        const dx = Math.max(48, Math.abs(b.x - a.x) / 2);
+        return 'M' + a.x + ' ' + a.y + ' C' + (a.x + dx) + ' ' + a.y + ' ' + (b.x - dx) + ' ' + b.y + ' ' + b.x + ' ' + b.y;
+      }
+      point(end) { const s = splitEnd(end), n = this.g.node(s.node); return n ? portPoint(this.at(n), s.port, this.g.kinds) : null; }
+      drawEdges() {
+        const g = this.g, seen = new Set();
+        g.edges.forEach((e) => {
+          const a = this.point(e.from), b = this.point(e.to);
+          if (!a || !b) { return; }
+          seen.add(e.id);
+          let ge = this.edgeEls.get(e.id);
+          if (!ge) {
+            ge = this.svgEl('g', { class: 'dg-edge', 'data-dg-edge': e.id });
+            ge.append(this.svgEl('path', { class: 'dg-hit' }), this.svgEl('path', { class: 'dg-line' }), this.svgEl('path', { class: 'dg-arrow' }), this.svgEl('g', { class: 'dg-emark' }));
+            this.edgeEls.set(e.id, ge); this.edgeLayer.appendChild(ge);
+          }
+          const d = this.edgePath(a, b);
+          ge.children[0].setAttribute('d', d); ge.children[1].setAttribute('d', d);
+          ge.children[2].setAttribute('d', 'M' + b.x + ' ' + b.y + ' l-10 -5.5 v11 z');
+          const ms = g.markers[e.id] || [], worst = ms.some((m) => m.level === 'error') ? 'error' : ms.length ? 'warning' : '', mk = ge.children[3];
+          ge.setAttribute('class', 'dg-edge' + (worst ? ' dg-' + worst : '') + (this.sel.has(e.id) ? ' dg-selected' : ''));
+          mk.textContent = '';
+          if (worst) {
+            mk.appendChild(this.svgEl('rect', { x: String((a.x + b.x) / 2 - 22), y: String((a.y + b.y) / 2 - 9), width: '44', height: '18', rx: '9' }));
+            const t = this.svgEl('text', { x: String((a.x + b.x) / 2), y: String((a.y + b.y) / 2 + 4), 'text-anchor': 'middle' }); t.textContent = worst === 'error' ? 'Error' : 'Warn';
+            const ti = this.svgEl('title', {}); ti.textContent = ms.map((m) => m.text).join('\n'); mk.append(t, ti);
+          }
+        });
+        this.edgeEls.forEach((ge, id) => { if (!seen.has(id)) { ge.remove(); this.edgeEls.delete(id); } });
+      }
+      drawMini() {
+        if (!this.miniSvg) { return; }
+        const g = this.g, boxes = g.nodes.map((n) => g.box(n.id)), W = Math.max(400, ...boxes.map((b) => b.x + b.w + 40)), H = Math.max(240, ...boxes.map((b) => b.y + b.h + 40)), k = Math.min(MINI_W / W, MINI_H / H);
+        this.miniK = k;
+        this.miniSvg.textContent = '';
+        boxes.forEach((b, i) => { const n = g.nodes[i], ms = g.markers[n.id]; this.miniSvg.appendChild(this.svgEl('rect', { class: 'dg-mn' + (this.sel.has(n.id) ? ' dg-selected' : '') + (ms ? ' dg-error' : ''), x: String(b.x * k), y: String(b.y * k), width: String(Math.max(3, b.w * k)), height: String(Math.max(2, b.h * k)) })); });
+        this.viewRect = this.svgEl('rect', { class: 'dg-view' });
+        this.miniSvg.appendChild(this.viewRect);
+        this.drawView();
+      }
+      drawView() {
+        if (!this.viewRect) { return; }
+        const s = this.scroll, k = this.miniK || 1;
+        this.viewRect.setAttribute('x', String(s.scrollLeft * k)); this.viewRect.setAttribute('y', String(s.scrollTop * k));
+        this.viewRect.setAttribute('width', String(Math.min(MINI_W, (s.clientWidth || 400) * k))); this.viewRect.setAttribute('height', String(Math.min(MINI_H, (s.clientHeight || 300) * k)));
+      }
+      mark() {
+        const cur = this.currentNode();
+        this.els.forEach((e, id) => {
+          e.classList.toggle('dg-selected', this.sel.has(id)); e.classList.toggle('dg-target', !!this.target && this.target.node === id);
+          e.setAttribute('tabindex', cur === id ? '0' : '-1');
+          const n = this.g.node(id); if (n) { e.setAttribute('aria-label', this.describe(n)); }
+        });
+        this.edgeEls.forEach((ge, id) => ge.classList.toggle('dg-selected', this.sel.has(id)));
+        this.scroll.setAttribute('tabindex', this.els.size ? '-1' : '0');
+        this.drawHandles();
+        this.drawMini();
+        this.tools();
+      }
+      currentNode() {
+        const p = this.sel.primary();
+        if (p && this.g.node(p)) { return p; }
+        const e = p && this.g.edge(p);
+        if (e) { return splitEnd(e.from).node; }
+        return this.g.nodes.length ? this.g.nodes[0].id : null;
+      }
+      focusPrimary() { const id = this.currentNode(), e = id && this.els.get(id); if (e) { e.focus({ preventScroll: false }); } }
+      say(text) { this.statusEl.textContent = text; announce(text, { document: this.doc }); this.events.emit('status', { text }); }
+      markersChanged(c) {
+        this.render();
+        const list = [];
+        Object.keys(this.g.markers).forEach((id) => { const n = this.g.node(id), what = n ? n.label : 'a connection'; this.g.markers[id].forEach((m) => list.push((m.level === 'error' ? 'Error' : 'Warning') + ' on ' + what + ': ' + m.text)); });
+        this.say(c.errors + c.warnings ? plural(c.errors, 'error') + ' and ' + plural(c.warnings, 'warning') + '. ' + list.slice(0, 3).join('. ') + (list.length > 3 ? '. And ' + (list.length - 3) + ' more.' : '') : 'No problems found.');
+      }
+      local(x, y) { const r = this.scroll.getBoundingClientRect(); return { x: x - r.left + this.scroll.scrollLeft, y: y - r.top + this.scroll.scrollTop }; }
+      wire() {
+        const on = (t, ev, fn) => { t.addEventListener(ev, fn); this.offs.push(() => t.removeEventListener(ev, fn)); };
+        const hub = this.hub, ro = () => this.o.readOnly;
+        this.offs.push(hub.draggable(this.world, { handle: '.dg-head, .dg-port, .dg-handle', payload: (e) => {
+          if (ro() || this.mode) { return null; }
+          const port = e.target.closest('.dg-port'), hd = e.target.closest('.dg-handle'), node = e.target.closest('.dg-node');
+          if (hd) { return { graph: 'reconnect', edge: hd.getAttribute('data-edge'), end: hd.getAttribute('data-end'), label: 'Connection' }; }
+          if (port) { return { graph: 'connect', end: port.getAttribute('data-end'), dir: port.getAttribute('data-dir'), x0: e.clientX, y0: e.clientY, label: 'Connect from ' + port.getAttribute('data-end') }; }
+          if (!node) { return null; }
+          const id = node.getAttribute('data-dg-node');
+          if (!this.sel.has(id)) { this.sel.pick(id, e.shiftKey || e.ctrlKey || e.metaKey, 'canvas'); }
+          return { graph: 'move', ids: this.sel.list().filter((i) => this.g.node(i)), x0: e.clientX, y0: e.clientY, label: this.sel.size() > 1 ? plural(this.sel.size(), 'node') : (this.g.node(id) || {}).label };
+        }, label: (p) => p.label || '' }));
+        this.offs.push(hub.draggable(this.scroll, { payload: (e) => {
+          if (e.pointerType === 'touch' || this.mode || (e.target !== this.scroll && e.target !== this.world && e.target !== this.svg)) { return null; }
+          const p = this.local(e.clientX, e.clientY);
+          return { graph: 'marquee', x0: p.x, y0: p.y, add: e.shiftKey || e.ctrlKey || e.metaKey, base: this.sel.list(), label: 'Select' };
+        }, label: () => 'Select' }));
+        this.scroll.style.setProperty('touch-action', 'pan-x pan-y');                       // draggable() made it none: a finger scrolls the world
+        this.world.style.setProperty('touch-action', 'pan-x pan-y');
+        this.offs.push(hub.target({ el: this.scroll, accepts: (p) => !ro() && (!!p.graph || !!p.palette),
+          over: (x, y, p) => this.over(x, y, p), leave: () => this.leave(), drop: (x, y, p) => this.drop(x, y, p) }));
+        on(this.world, 'click', (e) => this.click(e));
+        on(this.el, 'keydown', (e) => this.keydown(e));
+        on(this.scroll, 'scroll', () => this.drawView());
+        if (this.mini) {
+          const go = (e) => { const r = this.miniSvg.getBoundingClientRect(), k = this.miniK || 1; this.scroll.scrollLeft = (e.clientX - r.left) / k - this.scroll.clientWidth / 2; this.scroll.scrollTop = (e.clientY - r.top) / k - this.scroll.clientHeight / 2; };
+          on(this.mini, 'pointerdown', (e) => { go(e); const mv = (ev) => go(ev), up = () => { this.doc.removeEventListener('pointermove', mv); this.doc.removeEventListener('pointerup', up); }; this.doc.addEventListener('pointermove', mv); this.doc.addEventListener('pointerup', up); });
+        }
+        on(this.choose, 'keydown', (e) => this.chooseKey(e));
+      }
+      over(x, y, p) {
+        const pt = this.local(x, y);
+        if (p.graph === 'move') {
+          const dx = Math.round(x - p.x0), dy = Math.round(y - p.y0);
+          this.preview = {};
+          p.ids.forEach((id) => { const n = this.g.node(id); if (n) { this.preview[id] = { x: Math.max(0, n.at.x + dx), y: Math.max(0, n.at.y + dy) }; } });
+          this.render();
+        } else if (p.graph === 'connect' || p.graph === 'reconnect') {
+          const fixed = p.graph === 'connect' ? p.end : (p.end === 'from' ? this.g.edge(p.edge).to : this.g.edge(p.edge).from), a = this.point(fixed);
+          const outFirst = p.graph === 'connect' ? p.dir === 'out' : p.end === 'to';
+          if (a) { this.tempEdge.removeAttribute('hidden'); this.tempEdge.setAttribute('d', outFirst ? this.edgePath(a, pt) : this.edgePath(pt, a)); }
+          const over = this.portUnder(x, y), end = over && over.getAttribute('data-end');
+          this.portFeedback(over, end ? this.pairRefusal(p, end) : null);
+        } else if (p.graph === 'marquee') {
+          const x1 = Math.min(p.x0, pt.x), y1 = Math.min(p.y0, pt.y), w = Math.abs(pt.x - p.x0), hh = Math.abs(pt.y - p.y0);
+          this.marquee.hidden = false;
+          this.marquee.style.setProperty('left', x1 + 'px'); this.marquee.style.setProperty('top', y1 + 'px'); this.marquee.style.setProperty('width', w + 'px'); this.marquee.style.setProperty('height', hh + 'px');
+          const inside = this.g.nodes.filter((n) => { const b = this.g.box(n.id); return b.x < x1 + w && b.x + b.w > x1 && b.y < y1 + hh && b.y + b.h > y1; }).map((n) => n.id);
+          this.sel.set(p.add ? p.base.concat(inside.filter((i) => p.base.indexOf(i) < 0)) : inside, 'canvas');
+        } else if (p.palette) {
+          this.marquee.hidden = false;
+          this.marquee.style.setProperty('left', pt.x + 'px'); this.marquee.style.setProperty('top', pt.y + 'px'); this.marquee.style.setProperty('width', '120px'); this.marquee.style.setProperty('height', '40px');
+        }
+      }
+      portUnder(x, y) { const p = this.under(x, y, '.dg-port'); return p && this.world.contains(p) ? p : null; }
+      under(x, y, sel) { const l = this.doc.elementsFromPoint(x, y); for (let i = 0; i < l.length; i++) { const m = l[i].closest && l[i].closest(sel); if (m) { return m; } } return null; }
+      pairRefusal(p, end) {
+        if (p.graph === 'connect') { return p.dir === 'out' ? this.g.refuse(p.end, end) : this.g.refuse(end, p.end); }
+        const e = this.g.edge(p.edge);
+        return this.g.refuse(p.end === 'from' ? end : e.from, p.end === 'to' ? end : e.to, e.id);
+      }
+      portFeedback(port, why) {
+        this.world.querySelectorAll('.dg-port.dg-fit, .dg-port.dg-nofit').forEach((b) => b.classList.remove('dg-fit', 'dg-nofit'));
+        if (port) { port.classList.add(why ? 'dg-nofit' : 'dg-fit'); if (why) { this.statusEl.textContent = why; } }
+      }
+      leave() {
+        this.preview = null; this.tempEdge.setAttribute('hidden', 'hidden'); this.marquee.hidden = true; this.portFeedback(null);
+        this.render();
+      }
+      drop(x, y, p) {
+        const pt = this.local(x, y), g = this.g;
+        if (p.graph === 'move') {
+          const dx = Math.round(x - p.x0), dy = Math.round(y - p.y0);
+          if (dx || dy) { g.move(p.ids, dx, dy); this.say(p.ids.length > 1 ? plural(p.ids.length, 'node') + ' moved.' : (g.node(p.ids[0]) || {}).label + ' moved.'); }
+        } else if (p.graph === 'connect' || p.graph === 'reconnect') {
+          const port = this.portUnder(x, y), end = port && port.getAttribute('data-end');
+          if (!end) {
+            const ne = this.under(x, y, '.dg-node');
+            if (ne && p.graph === 'connect') { this.finishOnNode(p.end, ne.getAttribute('data-dg-node')); }
+            return;
+          }
+          if (p.graph === 'connect') { this.joinEnds(p.dir === 'out' ? p.end : end, p.dir === 'out' ? end : p.end); } else { this.joinReconnect(p.edge, p.end, end); }
+        } else if (p.palette) {
+          this.addAt(p.palette, { x: pt.x, y: pt.y });
+        }
+      }
+      joinEnds(from, to) {
+        const r = this.g.connect(from, to);
+        if (r.ok) { this.sel.set(r.id, 'canvas'); this.say('Connected ' + this.g.portOf(from).node.label + ' to ' + this.g.portOf(to).node.label + '.'); } else { this.say(r.why); }
+        return r.ok;
+      }
+      joinReconnect(edgeId, end, target) {
+        const r = this.g.reconnect(edgeId, end, target);
+        this.say(r.ok ? 'Connection moved to ' + this.g.portOf(target).node.label + '.' : r.why);
+        return r.ok;
+      }
+      finishOnNode(end, nodeId) {
+        const c = this.g.candidates(end, nodeId);
+        if (!c.length) { this.say('Nothing on ' + this.g.node(nodeId).label + ' can connect to that port.'); return; }
+        if (c.length === 1) { this.pairOf(end, c[0].end); return; }
+        this.openChoose(c.map((x) => ({ id: x.end, label: x.port.label + ' (' + x.port.type + ')' })), 'Port of ' + this.g.node(nodeId).label, nodeId, (pick) => this.pairOf(end, pick));
+      }
+      pairOf(a, b) {
+        const pa = this.g.portOf(a);
+        return pa.port.dir === 'out' ? this.joinEnds(a, b) : this.joinEnds(b, a);
+      }
+      addAt(kind, at) {
+        const g = this.g;
+        if (!g.kinds[kind]) { return null; }
+        let p = at;
+        if (!p) {
+          const cur = this.currentNode(), b = cur && g.box(cur);
+          p = b ? { x: b.x + b.w + 72, y: b.y } : { x: GRID_PX, y: GRID_PX };
+          while (g.nodes.some((n) => Math.abs(n.at.x - p.x) < 40 && Math.abs(n.at.y - p.y) < 40)) { p = { x: p.x, y: p.y + 96 }; }
+        }
+        const id = g.addNode(kind, { x: Math.round(p.x / 8) * 8, y: Math.round(p.y / 8) * 8 });
+        if (id) { this.sel.set(id, 'key'); this.say('Added ' + g.node(id).label + '.'); }
+        return id;
+      }
+      click(e) {
+        const add = e.shiftKey || e.ctrlKey || e.metaKey, port = e.target.closest('.dg-port'), node = e.target.closest('.dg-node'), edge = e.target.closest('.dg-edge');
+        if (this.mode) {
+          if (port) { this.finishMode(port.getAttribute('data-end')); } else if (node) { this.finishOnNodeMode(node.getAttribute('data-dg-node')); }
+          return;
+        }
+        if (port && !this.o.readOnly) { this.beginAt(port.getAttribute('data-end')); return; }
+        if (node) { this.sel.pick(node.getAttribute('data-dg-node'), add, 'canvas'); node.focus({ preventScroll: true }); }
+        else if (edge) { this.sel.pick(edge.getAttribute('data-dg-edge'), add, 'canvas'); this.scroll.focus({ preventScroll: true }); this.sayEdge(edge.getAttribute('data-dg-edge')); }
+        else if (e.target === this.scroll || e.target === this.world || e.target === this.svg) { this.sel.clear(); }
+      }
+      sayEdge(id) {
+        const e = this.g.edge(id), a = e && this.g.portOf(e.from), b = e && this.g.portOf(e.to);
+        if (a && b) { this.say('Connection from ' + a.node.label + ' ' + a.port.label + ' to ' + b.node.label + ' ' + b.port.label + ' selected.'); }
+      }
+      keydown(e) {
+        if (e.target.closest && e.target.closest('input, textarea, [contenteditable]')) { return; }
+        if (e.target.closest && e.target.closest('.dg-toolbar')) { return; }
+        if (this.choose.contains(e.target)) { return; }
+        if ((e.key === 'Enter' || e.key === ' ') && e.target.closest && e.target.closest('.dg-port')) { return; }   // the port is a button: its click does it
+        const a = this.key(e);
+        if (!a) { return; }
+        if (this.run(a, e)) { e.preventDefault(); e.stopPropagation(); }
+      }
+      run(a, e) {
+        const g = this.g, ro = this.o.readOnly, ids = this.sel.list(), nodes = ids.filter((i) => g.node(i));
+        if (this.mode) { return this.modeKey(a); }
+        switch (a.type) {
+          case 'nav': return this.nav(a.dir);
+          case 'select': { const l = g.nodes; if (!l.length) { return false; } this.sel.set((a.dir === 'last' ? l[l.length - 1] : l[0]).id, 'key'); return true; }
+          case 'toggle': { const c = this.currentNode(); if (c) { this.sel.pick(c, true, 'key'); } return !!c; }
+          case 'selectAll': this.sel.set(g.nodes.map((n) => n.id), 'key'); this.say('All ' + plural(g.nodes.length, 'node') + ' selected.'); return true;
+          case 'escape': if (this.sel.size()) { this.sel.clear(); return true; } return false;
+          case 'open': { const p = this.sel.primary(); if (p) { this.events.emit('open', { id: p }); } return !!p; }
+          case 'undo': { if (ro) { return true; } const c = g.stack.undo(); this.say(c ? 'Undid ' + c.label + '.' : 'Nothing to undo.'); return true; }
+          case 'redo': { if (ro) { return true; } const c = g.stack.redo(); this.say(c ? 'Redid ' + c.label + '.' : 'Nothing to redo.'); return true; }
+          case 'delete': { if (ro || !ids.length) { return !!ids.length; } const n = g.remove(ids); this.say('Deleted ' + plural(n, 'item') + '.'); this.focusPrimary(); return true; }
+          case 'move': {
+            if (ro || !nodes.length) { return true; }
+            g.move(nodes, a.dx * GRID_PX, a.dy * GRID_PX, { merge: true });
+            this.say(nodes.length > 1 ? plural(nodes.length, 'node') + ' moved.' : g.node(nodes[0]).label + ' at ' + g.node(nodes[0]).at.x + ', ' + g.node(nodes[0]).at.y + '.');
+            return true;
+          }
+          case 'align': { if (ro) { return true; } if (nodes.length < 2) { this.say('Select two or more nodes to align them.'); return true; } g.align(nodes, a.edge); this.say(plural(nodes.length, 'node') + ' aligned: ' + ALIGN_WORDS[a.edge].toLowerCase() + '.'); return true; }
+          case 'arrange': if (!ro) { this.arrange(ARRANGE[0]); } return true;
+          case 'connect': { if (ro) { return true; } if (nodes.length !== 1) { this.say('Select one node, then press C to connect it.'); return true; } this.beginNode(nodes[0]); return true; }
+          case 'reconnect': { if (ro) { return true; } const p = this.sel.primary(); if (!p || !g.edge(p)) { this.say('Select a connection first (E walks the connections of a node).'); return true; } this.beginReconnect(p, a.end); return true; }
+          case 'edges': return this.walkEdges();
+          default: return false;
+        }
+      }
+      nav(dir) {
+        const cur = this.currentNode(), g = this.g;
+        if (!cur) { return false; }
+        const c = (id) => { const b = g.box(id); return { id, x: b.x + b.w / 2, y: b.y + b.h / 2 }; };
+        const next = neighbourInDirection(c(cur), g.nodes.filter((n) => n.id !== cur).map((n) => c(n.id)), dir);
+        if (next) { this.sel.set(next, 'key'); }                                            // the focus moves to it: its label is what is read
+        return true;
+      }
+      walkEdges() {
+        const cur = this.currentNode(), g = this.g;
+        if (!cur) { return false; }
+        const list = g.edges.filter((e) => splitEnd(e.to).node === cur).concat(g.edges.filter((e) => splitEnd(e.from).node === cur));
+        if (!list.length) { this.say(g.node(cur).label + ' has no connections.'); return true; }
+        const p = this.sel.primary(), i = list.findIndex((e) => e.id === p);
+        if (i === list.length - 1) { this.sel.set(cur, 'key'); return true; }
+        this.sel.set(list[i + 1].id, 'canvas'); this.sayEdge(list[i + 1].id);
+        return true;
+      }
+      arrange(a) {
+        const nodes = this.sel.list().filter((i) => this.g.node(i));
+        if (this.g.autoLayout(a[0], { direction: a[1], only: nodes.length > 1 ? nodes : null })) { this.say('Arranged ' + (nodes.length > 1 ? plural(nodes.length, 'node') : 'the graph') + ': ' + a[2].toLowerCase() + '.'); }
+      }
+      beginNode(nodeId) {
+        const g = this.g, n = g.node(nodeId), k = g.kinds[n.kind];
+        const ports = k.ports.filter((p) => g.nodes.some((o) => o.id !== nodeId && g.candidates(nodeId + '.' + p.id, o.id).length));
+        if (!ports.length) { this.say(n.label + ' has no port that can connect to another node.'); return; }
+        if (ports.length === 1) { this.beginAt(nodeId + '.' + ports[0].id); return; }
+        this.openChoose(ports.map((p) => ({ id: nodeId + '.' + p.id, label: (p.dir === 'out' ? 'Output ' : 'Input ') + p.label + ' (' + p.type + ')' })), 'Connect from a port of ' + n.label, nodeId, (end) => this.beginAt(end));
+      }
+      beginAt(end) {
+        const g = this.g, from = splitEnd(end).node, targets = g.nodes.filter((n) => n.id !== from && g.candidates(end, n.id).length);
+        if (!targets.length) { this.say('Nothing can connect to ' + g.portOf(end).port.label + ' of ' + g.node(from).label + '.'); return; }
+        this.mode = { kind: 'connect', end, targets: targets.map((n) => n.id) };
+        this.setTarget(this.nearest(from, this.mode.targets));
+        this.el.classList.add('dg-connecting');
+        this.say('Connecting ' + g.node(from).label + ' ' + g.portOf(end).port.label + '. Choose a target: arrows move, Enter connects, Escape cancels. ' + this.describeTarget());
+      }
+      beginReconnect(edgeId, endName) {
+        const g = this.g, e = g.edge(edgeId), fixed = endName === 'to' ? e.from : e.to;
+        const targets = g.nodes.filter((n) => n.id !== splitEnd(fixed).node && g.candidates(fixed, n.id).some((c) => !g.refuse(endName === 'to' ? fixed : c.end, endName === 'to' ? c.end : fixed, edgeId)));
+        if (!targets.length) { this.say('No other port fits that connection.'); return; }
+        this.mode = { kind: 'reconnect', edge: edgeId, end: endName, fixed, targets: targets.map((n) => n.id) };
+        this.setTarget(this.nearest(splitEnd(endName === 'to' ? e.to : e.from).node, this.mode.targets));
+        this.el.classList.add('dg-connecting');
+        this.say('Moving the ' + (endName === 'to' ? 'receiving' : 'sending') + ' end. Choose a node: arrows move, Enter chooses, Escape cancels. ' + this.describeTarget());
+      }
+      nearest(fromId, ids) {
+        const f = this.g.box(fromId), c = (id) => { const b = this.g.box(id); return Math.hypot(b.x - f.x, b.y - f.y) + (b.x > f.x ? 0 : 1e6); };      // a node to the right first: a message goes forward
+        return ids.slice().sort((a, b) => c(a) - c(b))[0];
+      }
+      setTarget(id) { this.target = id ? { node: id } : null; this.mark(); const e = id && this.els.get(id); if (e) { e.focus(); e.scrollIntoView && e.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } }
+      describeTarget() { const n = this.target && this.g.node(this.target.node); return n ? 'Target: ' + n.label + '.' : ''; }
+      modeKey(a) {
+        const m = this.mode;
+        if (a.type === 'escape') { this.cancelMode('Cancelled.'); return true; }
+        if (a.type === 'open') { this.finishOnNodeMode(this.target.node); return true; }
+        if (a.type === 'nav') {
+          const cur = this.target.node, ids = m.targets, c = (id) => { const b = this.g.box(id); return { id, x: b.x + b.w / 2, y: b.y + b.h / 2 }; };
+          let next = neighbourInDirection(c(cur), ids.filter((i) => i !== cur).map(c), a.dir);
+          if (!next) { const i = ids.indexOf(cur), step = a.dir === 'left' || a.dir === 'up' ? -1 : 1; next = ids[(i + step + ids.length) % ids.length]; }
+          this.setTarget(next); this.say(this.describeTarget());
+          return true;
+        }
+        return a.type !== 'undo' && a.type !== 'redo' ? true : false;
+      }
+      cancelMode(text) { this.mode = null; this.target = null; this.el.classList.remove('dg-connecting'); this.mark(); if (text) { this.say(text); } this.focusPrimary(); }
+      finishOnNodeMode(nodeId) {
+        const m = this.mode, g = this.g;
+        if (!m || m.targets.indexOf(nodeId) < 0) { this.say('That node cannot take this connection.'); return; }
+        const c = m.kind === 'connect' ? g.candidates(m.end, nodeId) : g.candidates(m.fixed, nodeId).filter((x) => !g.refuse(m.end === 'to' ? m.fixed : x.end, m.end === 'to' ? x.end : m.fixed, m.edge));
+        if (c.length === 1) { this.finishMode(c[0].end); return; }
+        this.openChoose(c.map((x) => ({ id: x.end, label: x.port.label + ' (' + x.port.type + ')' })), 'Port of ' + g.node(nodeId).label, nodeId, (end) => this.finishMode(end));
+      }
+      finishMode(end) {
+        const m = this.mode;
+        if (!m) { return; }
+        const ok = m.kind === 'connect' ? this.pairOf(m.end, end) : this.joinReconnect(m.edge, m.end, end);
+        if (ok) { this.cancelMode(null); }
+      }
+      openChoose(items, label, nearNode, done) {
+        const d = this.doc, c = this.choose;
+        this.chooseState = { items, done, i: 0, back: this.mode ? this.target && this.els.get(this.target.node) : this.els.get(nearNode) };
+        c.textContent = '';
+        c.setAttribute('aria-label', label);
+        items.forEach((it, i) => c.appendChild(h(d, 'div', { cls: 'dg-choice', text: it.label, attrs: { role: 'option', id: 'dg-ch-' + i, 'data-i': String(i), 'aria-selected': i === 0 ? 'true' : 'false' } })));
+        const b = this.g.box(nearNode), pr = this.scroll.getBoundingClientRect(), er = this.el.getBoundingClientRect();
+        c.hidden = false;
+        c.style.setProperty('left', Math.max(0, pr.left - er.left + b.x - this.scroll.scrollLeft + 12) + 'px'); c.style.setProperty('top', Math.max(0, pr.top - er.top + b.y - this.scroll.scrollTop + 36) + 'px');
+        c.setAttribute('aria-activedescendant', 'dg-ch-0');
+        c.focus();
+        c.onclick = (ev) => { const o = ev.target.closest('[data-i]'); if (o) { this.chooseState.i = +o.getAttribute('data-i'); this.chooseDone(true); } };
+        this.say(label + ': ' + plural(items.length, 'choice') + '. Arrows choose, Enter takes it, Escape cancels.');
+      }
+      chooseKey(e) {
+        const s = this.chooseState;
+        if (!s) { return; }
+        const move = (n) => { s.i = (s.i + n + s.items.length) % s.items.length; this.choose.querySelectorAll('[role=option]').forEach((o, i) => o.setAttribute('aria-selected', i === s.i ? 'true' : 'false')); this.choose.setAttribute('aria-activedescendant', 'dg-ch-' + s.i); this.say(s.items[s.i].label); };
+        if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { move(1); } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { move(-1); }
+        else if (e.key === 'Enter' || e.key === ' ') { this.chooseDone(true); } else if (e.key === 'Escape') { this.chooseDone(false); } else { return; }
+        e.preventDefault(); e.stopPropagation();
+      }
+      chooseDone(take) {
+        const s = this.chooseState;
+        this.chooseState = null; this.choose.hidden = true; this.choose.onclick = null;
+        if (s && s.back) { s.back.focus(); }
+        if (take && s) { s.done(s.items[s.i].id); } else if (this.mode) { this.cancelMode('Cancelled.'); }
+      }
+      drawHandles() {
+        this.world.querySelectorAll('.dg-handle').forEach((x) => x.remove());
+        const id = this.sel.primary(), e = id && this.g.edge(id);
+        if (!e || this.o.readOnly) { return; }
+        [['from', e.from], ['to', e.to]].forEach((x) => {
+          const p = this.point(x[1]);
+          if (!p) { return; }
+          const b = h(this.doc, 'span', { cls: 'dg-handle', attrs: { 'data-edge': id, 'data-end': x[0], 'aria-hidden': 'true', title: 'Drag to another port' } });
+          b.style.setProperty('left', p.x + 'px'); b.style.setProperty('top', p.y + 'px');
+          this.world.appendChild(b);
+        });
+      }
+      destroy() { this.offs.forEach((f) => f()); this.offs = []; this.el.textContent = ''; this.el.classList.remove('dg-canvas', 'dg-connecting'); }
+    }
+    return { "GRAPH_KEYS": GRAPH_KEYS, "GraphCanvas": GraphCanvas };
+  })();
+  /* ---- src/drishti_graph-entry.js ---- */
+  __m["src/drishti_graph-entry.js"] = (function () {
+
+    return { "NODE_W": __m["src/drishti_graph-doc.js"].NODE_W, "NODE_HEAD": __m["src/drishti_graph-doc.js"].NODE_HEAD, "PORT_ROW": __m["src/drishti_graph-doc.js"].PORT_ROW, "NODE_FOOT": __m["src/drishti_graph-doc.js"].NODE_FOOT, "GRID_PX": __m["src/drishti_graph-doc.js"].GRID_PX, "nodeSize": __m["src/drishti_graph-doc.js"].nodeSize, "portPoint": __m["src/drishti_graph-doc.js"].portPoint, "splitEnd": __m["src/drishti_graph-doc.js"].splitEnd, "applyOps": __m["src/drishti_graph-doc.js"].applyOps, "GraphDoc": __m["src/drishti_graph-doc.js"].GraphDoc, "GRAPH_KEYS": __m["src/drishti_graph-canvas.js"].GRAPH_KEYS, "GraphCanvas": __m["src/drishti_graph-canvas.js"].GraphCanvas };
+  })();
+  return Object.freeze(Object.assign({ library: "drishti-designer-graph", version: "3.9.0" }, __m["src/drishti_graph-entry.js"]));
+});
+/* ---- drishti-grid-export 3.9.0 ---- */
+/* drishti-grid-export 3.9.0: Drishti Elements. GENERATED by tools/elements/build.py from drishti-grid-export/src/ (edit the modules, then
+   run the build; a static test refuses a stale bundle). A classic script: it registers the library as
+   window.Drishti.elements.grid_export (and .libs["drishti-grid-export"]); under Node it is the CommonJS module of the same API. */
+(function (root, factory) {
+  'use strict';
+  var D = root.Drishti = root.Drishti || {}, E = D.elements = D.elements || {}, libs = E.libs = E.libs || {};
+  var cs = typeof document !== 'undefined' && document.currentScript;
+  if (!E.base && cs && cs.src) { E.base = cs.src.replace(/[^/]*\/[^/]*(\?.*)?$/, ''); }   /* .../elements/ */
+  var needs = {"drishti-kernel": "../drishti-kernel/drishti_kernel.js", "drishti-values": "../drishti-values/drishti_values.js", "drishti-grid-model": "../drishti-grid-model/drishti_grid_model.js"};
+  var lib = function (name) {
+    if (libs[name]) { return libs[name]; }
+    if (typeof module === 'object' && module && typeof require === 'function' && needs[name]) { return require(needs[name]); }
+    throw new Error("drishti-grid-export" + ' needs ' + name + ': load it first (Drishti.elements.load)');
+  };
+  if (libs["drishti-grid-export"]) { if (typeof module === 'object' && module) { module.exports = libs["drishti-grid-export"]; } return; }
+  var api = factory(lib);
+  libs["drishti-grid-export"] = api; E["grid_export"] = api;
+  if (typeof module === 'object' && module && module.exports) { module.exports = api; }
+  if (api.install) { api.install(root); }
+})(typeof window !== 'undefined' ? window : globalThis, function (__lib) {
+  'use strict';
+  var __m = {};
+  /* ---- src/drishti_formats.js ---- */
+  __m["src/drishti_formats.js"] = (function () {
+    var toCsv = __lib("drishti-values").toCsv;
+    function tableOf(model) { return model.toTable(); }
+    const toCsvWith = toCsv;
+    async function serverExport(model, hook, o) {
+      if (typeof hook !== 'function') { throw new Error('serverExport needs the host\'s function'); }
+      o = o || {};
+      const state = model.getState();
+      return hook({ format: o.format || 'xlsx', sheetName: o.sheetName || 'Data', state: state, columns: model.shownColumns().map((c) => c.field || c.header),
+        sort: state.sort, filters: state.filters, rowCount: model.rowCount() });
+    }
+    return { "tableOf": tableOf, "toCsvWith": toCsvWith, "serverExport": serverExport };
+  })();
+  /* ---- src/drishti_zip.js ---- */
+  __m["src/drishti_zip.js"] = (function () {
+    var crc32 = __lib("drishti-grid-model").crc32, zipStore = __lib("drishti-grid-model").zipStore;
+    async function deflateRaw(bytes) {
+      if (typeof CompressionStream === 'undefined') { return null; }
+      const out = await new Response(new Blob([bytes]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer();
+      return new Uint8Array(out);
+    }
+    async function zipEntries(files, o) {
+      const out = [];
+      for (const f of files) {
+        const raw = typeof f.data === 'string' ? new TextEncoder().encode(f.data) : f.data, d = o && o.deflate ? await deflateRaw(raw) : null;
+        out.push(d && d.length < raw.length ? { name: f.name, data: d, method: 8, size: raw.length, crc: crc32(raw) } : { name: f.name, data: raw });
+      }
+      return zipStore(out);
+    }
+    return { "deflateRaw": deflateRaw, "zipEntries": zipEntries };
+  })();
+  /* ---- src/drishti_workbook.js ---- */
+  __m["src/drishti_workbook.js"] = (function () {
+    var escapeHtml = __lib("drishti-kernel").escapeHtml;
+    var isoDate = __lib("drishti-values").isoDate;
+    var excelFormat = __lib("drishti-grid-model").excelFormat, zipStore = __lib("drishti-grid-model").zipStore, XLSX_TYPE = __lib("drishti-grid-model").XLSX_TYPE;
+    var zipEntries = __m["src/drishti_zip.js"].zipEntries;
+    const WORKBOOK_TYPE = XLSX_TYPE;
+    const XML = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n';
+    const NS = 'http://schemas.openxmlformats.org/spreadsheetml/2006/main';
+    const esc = (s) => escapeHtml(s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, '');
+    const colName = (i) => { let s = ''; for (let n = i; n >= 0; n = Math.floor(n / 26) - 1) { s = String.fromCharCode(65 + (n % 26)) + s; } return s; };
+    const serial = (v) => {
+      const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(v instanceof Date ? isoDate(v) : String(v));
+      return m ? (Date.UTC(+m[1], +m[2] - 1, +m[3]) - Date.UTC(1899, 11, 30)) / 86400000 : null;
+    };
+    const argb = (c) => { const s = String(c || '').replace('#', '').toUpperCase(); return /^[0-9A-F]{6}$/.test(s) ? 'FF' + s : /^[0-9A-F]{8}$/.test(s) ? s : null; };
+    const TOTALS = Object.freeze({ sum: 109, avg: 101, min: 105, max: 104, count: 103 });
+    class Styles {
+      constructor() {
+        this.fonts = [['', 0, 0, null]]; this.fills = [null, 'gray125']; this.borders = [0, 1]; this.fmts = []; this.xfs = [{ n: 0, f: 0, l: 0, b: 0, a: '' }]; this.seen = { '': 0 };
+      }
+      get(s) {
+        s = s || {};
+        const key = JSON.stringify([s.fmt || '', !!s.bold, !!s.italic, s.color || '', s.fill || '', !!s.border, s.align || '', !!s.wrap]);
+        if (key in this.seen) { return this.seen[key]; }
+        const idx = (list, v) => { const k = JSON.stringify(v); let i = list.findIndex((x) => JSON.stringify(x) === k); if (i < 0) { i = list.push(v) - 1; } return i; };
+        const font = idx(this.fonts, ['', s.bold ? 1 : 0, s.italic ? 1 : 0, argb(s.color)]);
+        const fill = s.fill && argb(s.fill) ? idx(this.fills, argb(s.fill)) : 0;
+        const border = s.border ? 1 : 0;
+        let n = 0;
+        if (s.fmt) { n = 164 + idx(this.fmts, s.fmt); }
+        const a = (s.align ? ' horizontal="' + esc(s.align) + '"' : '') + (s.wrap ? ' wrapText="1"' : '');
+        this.xfs.push({ n: n, f: font, l: fill, b: border, a: a });
+        return (this.seen[key] = this.xfs.length - 1);
+      }
+      xml() {
+        const fonts = this.fonts.map((f) => '<font>' + (f[1] ? '<b/>' : '') + (f[2] ? '<i/>' : '') + '<sz val="11"/>' + (f[3] ? '<color rgb="' + f[3] + '"/>' : '') + '<name val="Calibri"/></font>').join('');
+        const fills = this.fills.map((f) => '<fill>' + (f === null ? '<patternFill patternType="none"/>' : f === 'gray125' ? '<patternFill patternType="gray125"/>'
+          : '<patternFill patternType="solid"><fgColor rgb="' + f + '"/><bgColor indexed="64"/></patternFill>') + '</fill>').join('');
+        const side = (n) => '<' + n + ' style="thin"><color rgb="FFBFBFBF"/></' + n + '>';
+        const borders = '<border><left/><right/><top/><bottom/><diagonal/></border><border>' + side('left') + side('right') + side('top') + side('bottom') + '<diagonal/></border>';
+        const xfs = this.xfs.map((x) => '<xf numFmtId="' + x.n + '" fontId="' + x.f + '" fillId="' + x.l + '" borderId="' + x.b + '" xfId="0"' + (x.n ? ' applyNumberFormat="1"' : '')
+          + (x.f ? ' applyFont="1"' : '') + (x.l ? ' applyFill="1"' : '') + (x.b ? ' applyBorder="1"' : '') + (x.a ? ' applyAlignment="1"><alignment' + x.a + '/></xf>' : '/>')).join('');
+        return XML + '<styleSheet xmlns="' + NS + '">' + (this.fmts.length ? '<numFmts count="' + this.fmts.length + '">'
+          + this.fmts.map((f, i) => '<numFmt numFmtId="' + (164 + i) + '" formatCode="' + esc(f) + '"/>').join('') + '</numFmts>' : '')
+          + '<fonts count="' + this.fonts.length + '">' + fonts + '</fonts><fills count="' + this.fills.length + '">' + fills + '</fills><borders count="2">' + borders + '</borders>'
+          + '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="' + this.xfs.length + '">' + xfs + '</cellXfs></styleSheet>';
+      }
+    }
+    function cellXml(ref, v, col, style, st) {
+      const s = style ? ' s="' + style + '"' : '';
+      if (v === null || v === undefined || v === '') { return style ? '<c r="' + ref + '"' + s + '/>' : ''; }
+      if (typeof v === 'object' && !(v instanceof Date) && typeof v.f === 'string') {         // a formula and the figure to show until it is calculated
+        const shown = v.v;
+        const t = typeof shown === 'string' ? ' t="str"' : typeof shown === 'boolean' ? ' t="b"' : '';
+        return '<c r="' + ref + '"' + t + s + '><f>' + esc(v.f.replace(/^=/, '')) + '</f>' + (shown === undefined || shown === null ? '' : '<v>' + esc(typeof shown === 'boolean' ? (shown ? 1 : 0) : shown) + '</v>') + '</c>';
+      }
+      if (typeof v === 'number' && isFinite(v)) { return '<c r="' + ref + '"' + s + '><v>' + v + '</v></c>'; }
+      if (col.type === 'date' && serial(v) !== null) { return '<c r="' + ref + '"' + s + '><v>' + serial(v) + '</v></c>'; }
+      if (typeof v === 'boolean') { return '<c r="' + ref + '" t="b"' + s + '><v>' + (v ? 1 : 0) + '</v></c>'; }
+      return '<c r="' + ref + '" t="inlineStr"' + s + '><is><t xml:space="preserve">' + esc(v) + '</t></is></c>';
+    }
+    function sheetXml(t, st, o, lists, index) {
+      const cols = t.columns, n = cols.length, last = colName(Math.max(0, n - 1));
+      const hs = o.header === false ? null : Object.assign({ bold: true, border: !!o.borders }, o.header || {});
+      const rows = [], merges = [], valid = [];
+      let r = 0;
+      const push = (cells, attrs) => { rows.push('<row r="' + r + '"' + (attrs || '') + '>' + cells + '</row>'); };
+      if (t.title) {
+        r++; merges.push('A' + r + ':' + last + r);
+        push(cellXml('A' + r, t.title, {}, st.get({ bold: true, align: 'left' })), ' ht="22" customHeight="1"');
+      }
+      if (t.groups && t.groups.length) {
+        r++;
+        const cells = [];
+        t.groups.forEach((g) => {
+          const a = Math.max(0, g.from | 0), b = Math.min(n - 1, g.to === undefined ? a : g.to | 0), sid = st.get(Object.assign({ bold: true, align: 'center', border: !!o.borders }, g.style || hs));
+          for (let c = a; c <= b; c++) { cells.push(c === a ? cellXml(colName(c) + r, g.header, {}, sid) : '<c r="' + colName(c) + r + '" s="' + sid + '"/>'); }
+          if (b > a) { merges.push(colName(a) + r + ':' + colName(b) + r); }
+        });
+        push(cells.join(''));
+      }
+      r++;
+      const headRow = r;
+      if (hs) { push(cols.map((c, i) => cellXml(colName(i) + r, c.header, {}, st.get(Object.assign({}, hs, { wrap: !!c.wrap })))).join('')); }
+      else { r--; }
+      const first = r + 1;
+      const xfFor = cols.map((c) => excelFormat(c));
+      t.rows.forEach((row, ri) => {
+        r++;
+        const rs = Object.assign({}, t.rowStyles && t.rowStyles[ri], t.bold && t.bold[ri] ? { bold: true } : null), level = t.levels ? t.levels[ri] || 0 : 0;
+        push(row.map((v, ci) => cellXml(colName(ci) + r, v, cols[ci], st.get(Object.assign({ fmt: xfFor[ci], border: !!o.borders }, rs)))).join(''),
+          level ? ' outlineLevel="' + Math.min(7, level) + '"' : '');
+      });
+      const lastBody = r;
+      let totalRow = 0;
+      if (t.totals && lastBody >= first) {                                                    // SUBTOTAL: a filtered view totals the rows it shows
+        totalRow = ++r;
+        const sums = cols.map((c, ci) => {
+          const how = t.totals === true ? (c.type === 'number' ? 'sum' : null) : t.totals[c.field || c.header] || t.totals[ci];
+          if (!how) { return cellXml(colName(ci) + r, ci === 0 ? 'Total' : null, c, st.get({ bold: true, border: !!o.borders })); }
+          if (!TOTALS[how]) { throw new Error('no total "' + how + '" (' + Object.keys(TOTALS).join(', ') + ')'); }
+          const nums = t.rows.map((x) => (x[ci] && typeof x[ci] === 'object' && 'f' in x[ci] ? x[ci].v : x[ci])).filter((x) => typeof x === 'number' && isFinite(x));
+          const v = how === 'sum' ? nums.reduce((a, b) => a + b, 0) : how === 'count' ? t.rows.filter((x) => x[ci] !== null && x[ci] !== '' && x[ci] !== undefined).length
+            : how === 'avg' ? (nums.length ? nums.reduce((a, b) => a + b, 0) / nums.length : 0) : how === 'min' ? Math.min(...nums) : Math.max(...nums);
+          return cellXml(colName(ci) + r, { f: 'SUBTOTAL(' + TOTALS[how] + ',' + colName(ci) + first + ':' + colName(ci) + lastBody + ')', v: isFinite(v) ? v : 0 }, c,
+            st.get({ fmt: xfFor[ci], bold: true, border: !!o.borders }));
+        });
+        push(sums.join(''));
+      }
+      cols.forEach((c, ci) => {                                                               // list validation over the body rows
+        if (!Array.isArray(c.list) || !c.list.length || lastBody < first) { return; }
+        const text = c.list.map((x) => String(x).replace(/,/g, ' ')).join(',');
+        let f;
+        if (text.length <= 250) { f = '"' + esc(text) + '"'; } else {                         // too long for the cell: the members go in a hidden sheet
+          const at = lists.push(c.list) - 1;
+          f = "'_lists'!$" + colName(at) + '$1:$' + colName(at) + '$' + c.list.length;
+        }
+        valid.push('<dataValidation type="list" allowBlank="1" showErrorMessage="1" sqref="' + colName(ci) + first + ':' + colName(ci) + lastBody + '"><formula1>' + f + '</formula1></dataValidation>');
+      });
+      const fr = t.freeze === undefined ? (hs ? headRow : 0) : (t.freeze && t.freeze.rows) | 0, fc = (t.freeze && t.freeze.cols) | 0;
+      const pane = fr || fc ? '<pane' + (fc ? ' xSplit="' + fc + '"' : '') + (fr ? ' ySplit="' + fr + '"' : '') + ' topLeftCell="' + colName(fc) + (fr + 1) + '" activePane="'
+        + (fr && fc ? 'bottomRight' : fr ? 'bottomLeft' : 'topRight') + '" state="frozen"/>' : '';
+      const maxLevel = Math.max(0, ...(t.levels || [0]));
+      const widths = '<cols>' + cols.map((c, i) => '<col min="' + (i + 1) + '" max="' + (i + 1) + '" width="' + Math.max(8, Math.min(60, Math.round((c.width || 120) / 7))) + '" customWidth="1"/>').join('') + '</cols>';
+      const filterRef = 'A' + headRow + ':' + last + (totalRow ? lastBody : r);
+      const wantFilter = o.filter !== false && hs && n && lastBody >= first && !t.title;
+      const xml = XML + '<worksheet xmlns="' + NS + '">' + (maxLevel ? '<sheetPr><outlinePr summaryBelow="' + (o.summaryBelow ? 1 : 0) + '"/></sheetPr>' : '')
+        + '<dimension ref="A1:' + last + Math.max(1, r) + '"/><sheetViews><sheetView workbookViewId="0"' + (index === 0 ? ' tabSelected="1"' : '') + '>' + pane + '</sheetView></sheetViews>'
+        + '<sheetFormatPr defaultRowHeight="15"' + (maxLevel ? ' outlineLevelRow="' + Math.min(7, maxLevel) + '"' : '') + '/>' + (n ? widths : '')
+        + '<sheetData>' + rows.join('') + '</sheetData>' + (wantFilter ? '<autoFilter ref="' + filterRef + '"/>' : '')
+        + (merges.length ? '<mergeCells count="' + merges.length + '">' + merges.map((m) => '<mergeCell ref="' + m + '"/>').join('') + '</mergeCells>' : '')
+        + (valid.length ? '<dataValidations count="' + valid.length + '">' + valid.join('') + '</dataValidations>' : '') + '</worksheet>';
+      return { xml: xml, filter: wantFilter ? filterRef : null };
+    }
+    function workbookParts(sheets, o) {
+      o = o || {};
+      if (!Array.isArray(sheets) || !sheets.length) { throw new Error('a workbook needs at least one sheet'); }
+      const st = new Styles(), lists = [], names = [];
+      const made = sheets.map((t, i) => {
+        let nm = String(t.name || 'Sheet' + (i + 1)).replace(/[\\/?*[\]:]/g, ' ').slice(0, 31) || 'Sheet' + (i + 1);
+        for (let k = 2; names.indexOf(nm.toLowerCase()) >= 0; k++) { nm = nm.slice(0, 28) + ' ' + k; }
+        names.push(nm.toLowerCase());
+        return Object.assign({ name: nm }, sheetXml(t, st, o, lists, i));
+      });
+      const all = made.map((m) => m.xml);
+      if (lists.length) {
+        all.push(XML + '<worksheet xmlns="' + NS + '"><sheetData>' + Array.from({ length: Math.max(...lists.map((l) => l.length)) }, (x, ri) => '<row r="' + (ri + 1) + '">'
+          + lists.map((l, ci) => l[ri] === undefined ? '' : '<c r="' + colName(ci) + (ri + 1) + '" t="inlineStr"><is><t>' + esc(l[ri]) + '</t></is></c>').join('') + '</row>').join('') + '</sheetData></worksheet>');
+        made.push({ name: '_lists', hidden: true });
+      }
+      const sheetTags = made.map((m, i) => '<sheet name="' + esc(m.name) + '" sheetId="' + (i + 1) + '"' + (m.hidden ? ' state="hidden"' : '') + ' r:id="rId' + (i + 1) + '"/>').join('');
+      const defined = made.map((m, i) => m.filter ? '<definedName name="_xlnm._FilterDatabase" localSheetId="' + i + '" hidden="1">\'' + m.name.replace(/'/g, "''") + '\'!'
+        + m.filter.replace(/([A-Z]+)(\d+)/g, '$$$1$$$2') + '</definedName>' : '').join('');
+      const REL = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships';
+      const title = o.title || made[0].name;
+      return [
+        { name: '[Content_Types].xml', data: XML + '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'
+          + '<Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>'
+          + made.map((m, i) => '<Override PartName="/xl/worksheets/sheet' + (i + 1) + '.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>').join('')
+          + '<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>'
+          + '<Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/></Types>' },
+        { name: '_rels/.rels', data: XML + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="' + REL + '/officeDocument" Target="xl/workbook.xml"/>'
+          + '<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/></Relationships>' },
+        { name: 'docProps/core.xml', data: XML + '<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:title>' + esc(title) + '</dc:title></cp:coreProperties>' },
+        { name: 'xl/workbook.xml', data: XML + '<workbook xmlns="' + NS + '" xmlns:r="' + REL + '"><sheets>' + sheetTags + '</sheets>' + (defined ? '<definedNames>' + defined + '</definedNames>' : '') + '<calcPr calcId="191029" fullCalcOnLoad="1"/></workbook>' },
+        { name: 'xl/_rels/workbook.xml.rels', data: XML + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+          + made.map((m, i) => '<Relationship Id="rId' + (i + 1) + '" Type="' + REL + '/worksheet" Target="worksheets/sheet' + (i + 1) + '.xml"/>').join('')
+          + '<Relationship Id="rId' + (made.length + 1) + '" Type="' + REL + '/styles" Target="styles.xml"/></Relationships>' }
+      ].concat(all.map((x, i) => ({ name: 'xl/worksheets/sheet' + (i + 1) + '.xml', data: x })), [{ name: 'xl/styles.xml', data: st.xml() }]);
+    }
+    function toWorkbook(sheets, o) { return zipStore(workbookParts(sheets, o)); }
+    function toWorkbookDeflated(sheets, o) { return zipEntries(workbookParts(sheets, o), { deflate: true }); }
+    return { "WORKBOOK_TYPE": WORKBOOK_TYPE, "workbookParts": workbookParts, "toWorkbook": toWorkbook, "toWorkbookDeflated": toWorkbookDeflated };
+  })();
+  /* ---- src/drishti_index.js ---- */
+  __m["src/drishti_index.js"] = (function () {
+    var provide = __lib("drishti-kernel").provide;
+    var toWorkbook = __m["src/drishti_workbook.js"].toWorkbook, toWorkbookDeflated = __m["src/drishti_workbook.js"].toWorkbookDeflated, WORKBOOK_TYPE = __m["src/drishti_workbook.js"].WORKBOOK_TYPE;
+    var toCsvWith = __m["src/drishti_formats.js"].toCsvWith, serverExport = __m["src/drishti_formats.js"].serverExport, tableOf = __m["src/drishti_formats.js"].tableOf;
+    provide('grid.export', 'workbook', Object.freeze({ toWorkbook: toWorkbook, toWorkbookDeflated: toWorkbookDeflated, toCsvWith: toCsvWith, serverExport: serverExport, tableOf: tableOf, type: WORKBOOK_TYPE }));
+    return { "toWorkbook": __m["src/drishti_workbook.js"].toWorkbook, "toWorkbookDeflated": __m["src/drishti_workbook.js"].toWorkbookDeflated, "WORKBOOK_TYPE": __m["src/drishti_workbook.js"].WORKBOOK_TYPE, "toCsvWith": __m["src/drishti_formats.js"].toCsvWith, "serverExport": __m["src/drishti_formats.js"].serverExport, "tableOf": __m["src/drishti_formats.js"].tableOf, "deflateRaw": __m["src/drishti_zip.js"].deflateRaw, "zipEntries": __m["src/drishti_zip.js"].zipEntries };
+  })();
+  return Object.freeze(Object.assign({ library: "drishti-grid-export", version: "3.9.0" }, __m["src/drishti_index.js"]));
+});
+/* ---- drishti-chart-report 3.9.0 ---- */
+/* drishti-chart-report 3.9.0: Drishti Elements. GENERATED by tools/elements/build.py from drishti-chart-report/src/ (edit the modules, then
+   run the build; a static test refuses a stale bundle). A classic script: it registers the library as
+   window.Drishti.elements.chart_report (and .libs["drishti-chart-report"]); under Node it is the CommonJS module of the same API. */
+(function (root, factory) {
+  'use strict';
+  var D = root.Drishti = root.Drishti || {}, E = D.elements = D.elements || {}, libs = E.libs = E.libs || {};
+  var cs = typeof document !== 'undefined' && document.currentScript;
+  if (!E.base && cs && cs.src) { E.base = cs.src.replace(/[^/]*\/[^/]*(\?.*)?$/, ''); }   /* .../elements/ */
+  var needs = {"drishti-kernel": "../drishti-kernel/drishti_kernel.js", "drishti-values": "../drishti-values/drishti_values.js", "drishti-chart-core": "../drishti-chart-core/drishti_chart_core.js"};
+  var lib = function (name) {
+    if (libs[name]) { return libs[name]; }
+    if (typeof module === 'object' && module && typeof require === 'function' && needs[name]) { return require(needs[name]); }
+    throw new Error("drishti-chart-report" + ' needs ' + name + ': load it first (Drishti.elements.load)');
+  };
+  if (libs["drishti-chart-report"]) { if (typeof module === 'object' && module) { module.exports = libs["drishti-chart-report"]; } return; }
+  var api = factory(lib);
+  libs["drishti-chart-report"] = api; E["chart_report"] = api;
+  if (typeof module === 'object' && module && module.exports) { module.exports = api; }
+  if (api.install) { api.install(root); }
+})(typeof window !== 'undefined' ? window : globalThis, function (__lib) {
+  'use strict';
+  var __m = {};
+  /* ---- src/drishti_chart-report-kinds.js ---- */
+  __m["src/drishti_chart-report-kinds.js"] = (function () {
+    var maskText = __lib("drishti-values").maskText, restrictedValue = __lib("drishti-values").restrictedValue;
+    const HEX = /^#[0-9a-fA-F]{6}$/;
+    const REPORT_NO_DATA = 'No data for this selection. If you expected rows: the filters may exclude them, or none of your roles has access to the rows here (ask the owner of the data).';
+    function reportTable(res) {
+      const names = res.columns.map((c) => c.name);
+      const masked = new Set((res.meta && res.meta.masked) || []);
+      const reasons = (res.meta && res.meta.maskReasons) || {};            // column name to the reason word the host registered
+      return { names, rows: res.rows, masked, at: (n) => names.indexOf(n), isMasked: (n) => masked.has(n),
+        restricted: (n) => maskText(restrictedValue(reasons[n])) };       // "Restricted (<word>)": what a tooltip and the text alternative say
+    }
+    function valueAxisFormat(axis, f) {
+      const va = (f && f.valueAxis) || {};
+      if (typeof va.min === 'number') { axis.min = va.min; }
+      if (typeof va.max === 'number') { axis.max = va.max; }
+      if (va.log) { axis.type = 'log'; axis.logBase = 10; }
+      if (va.gridlines === false) { axis.splitLine = Object.assign({}, axis.splitLine, { show: false }); }
+      if (va.gridlines === true) { axis.splitLine = Object.assign({}, axis.splitLine, { show: true }); }
+      if (va.show === false) { axis.show = false; }
+      return axis;
+    }
+    function categoryAxisFormat(axis, f) {
+      const ca = (f && f.categoryAxis) || {};
+      if (typeof ca.rotate === 'number') { axis.axisLabel = Object.assign({}, axis.axisLabel, { rotate: ca.rotate }); }
+      if (ca.show === false) { axis.show = false; }
+      return axis;
+    }
+    function labelEvery(f, count) {
+      const d = f && typeof f.labelDensity === 'number' ? f.labelDensity : 100;
+      return d >= 100 || count <= 1 ? 1 : Math.max(1, Math.round(100 / Math.max(1, d)));
+    }
+    function labelPosition(f, horizontal) {
+      const p = f && f.labelPosition;
+      if (p === 'inside' || p === 'centre') { return 'inside'; }
+      return horizontal ? 'right' : 'top';
+    }
+    function percentOf(series, count) {
+      const totals = new Array(count).fill(0);
+      series.forEach((s) => s.values.forEach((v, i) => { if (typeof v === 'number') { totals[i] += Math.abs(v); } }));
+      return series.map((s) => Object.assign({}, s, { values: s.values.map((v, i) => (typeof v === 'number' && totals[i] ? v / totals[i] : null)) }));
+    }
+    function seriesColour(f, name, measure) {
+      const m = (f && f.seriesColours) || {};
+      const c = m[name] || m[measure];
+      return HEX.test(c || '') ? c : null;
+    }
+    function reportBase(spec, env, o) {
+      const t = env.t;
+      const f = spec.format || {};
+      return Object.assign({
+        color: env.palette,
+        animation: false,
+        textStyle: { color: t.ink, fontFamily: t.mono, fontSize: 11 },
+        tooltip: { confine: true, renderMode: 'richText', backgroundColor: t.surface, borderColor: t.border, textStyle: { color: t.ink, fontFamily: t.mono, fontSize: 11 } },
+        legend: o.legend === false ? { show: false } : { show: true, bottom: 0, textStyle: { color: t.muted, fontSize: 10 }, type: 'scroll' },
+        grid: { left: 8, right: 16, top: f.axisTitles && f.axisTitles.y && !o.horizontal ? 28 : 12, bottom: o.legend === false ? 8 : 30, containLabel: true }
+      }, o.extra || {});
+    }
+    function reportAxis(t) {
+      return {
+        axisLine: { lineStyle: { color: t.border } }, axisTick: { lineStyle: { color: t.border } }, axisLabel: { color: t.muted, fontFamily: t.mono, fontSize: 10 },
+        splitLine: { lineStyle: { color: t.border, opacity: 0.5 } }, nameTextStyle: { color: t.muted, fontSize: 10 }
+      };
+    }
+    const tipOf = (spec, env) => reportBase(spec, env, {}).tooltip;
+    const fmtOf = (env, tb, measure) => (v) => env.fmt(v, env.numFmt(measure), tb.isMasked(measure));
+    function valueAxis(spec, env, measure) {
+      const t = env.t, nf = env.numFmt(measure);
+      return Object.assign({ type: 'value', name: (spec.format && spec.format.axisTitles && spec.format.axisTitles.y) || '' }, reportAxis(t),
+        { axisLabel: { color: t.muted, fontFamily: t.mono, fontSize: 10, formatter: (v) => (nf === 'pct' ? env.fmt(v, 'pct') : env.compact(v)) } });
+    }
+    function reportSeries(spec, res, other) {
+      const tb = reportTable(res);
+      const axis = (spec.wells.axis || spec.wells.rows || [])[0];
+      const legend = (spec.wells.legend || [])[0];
+      const measures = (spec.wells.values || []).concat(other || []);
+      const ai = tb.at(axis);
+      const cats = [], labels = [];
+      const seen = new Map();
+      tb.rows.forEach((r) => { const k = String(r[ai]); if (!seen.has(k)) { seen.set(k, cats.length); cats.push(r[ai]); labels.push(r[ai] == null ? '–' : tb.isMasked(axis) ? tb.restricted(axis) : String(r[ai])); } });
+      const series = [];
+      if (legend && tb.at(legend) >= 0) {
+        const li = tb.at(legend), mi = tb.at(measures[0]);
+        const by = new Map();
+        tb.rows.forEach((r) => {
+          const key = String(r[li]);
+          if (!by.has(key)) { by.set(key, { name: key, measure: measures[0], values: new Array(cats.length).fill(null) }); }
+          by.get(key).values[seen.get(String(r[ai]))] = r[mi];
+        });
+        by.forEach((s) => series.push(s));
+      } else {
+        measures.forEach((m) => {
+          const mi = tb.at(m);
+          const values = new Array(cats.length).fill(null);
+          tb.rows.forEach((r) => { values[seen.get(String(r[ai]))] = r[mi]; });
+          series.push({ name: m, measure: m, values });
+        });
+      }
+      return { tb, axis, cats, labels, series, seen };
+    }
+    function reportMarks(field, s, env) {
+      const items = s.cats.map((v, i) => ({
+        value: v, label: s.labels[i],
+        text: s.labels[i] + ': ' + s.series.map((x) => (s.series.length > 1 ? x.name + ' ' : '') + (s.tb.isMasked(x.measure) ? s.tb.restricted(x.measure) : env.fmt(x.values[i], env.numFmt(x.measure)))).join(', ')
+      }));
+      return { field, items, byName: (n) => items.find((m) => m.label === n) };
+    }
+    const noMarks = () => ({ field: null, items: [], byName: () => null });
+    function tip(env, s) {
+      return (p) => {
+        const list = Array.isArray(p) ? p : [p];
+        const lines = list.filter((x) => x.seriesName !== '__highlight').map((x) => {
+          const sr = s.series.find((q) => q.name === x.seriesName) || s.series[0];
+          if (s.tb.isMasked(sr.measure)) { return x.seriesName + ': ' + s.tb.restricted(sr.measure); }
+          return x.seriesName + ': ' + env.fmt(typeof x.value === 'number' ? x.value : x.value && x.value[1], env.numFmt(sr.measure));
+        });
+        return list[0].name + '\n' + lines.join('\n');
+      };
+    }
+    function selectedSet(env, spec) {
+      const s = env.selected && env.selected.visual === spec.id ? env.selected.values.map(String) : [];
+      return s.length ? new Set(s) : null;
+    }
+    function toneOf(spec, env, tb) {
+      const i = spec.tone ? tb.at(spec.tone) : -1;
+      return i < 0 || !env.toneColour ? () => null : (row) => (row && typeof row[i] === 'string' ? env.toneColour(row[i]) : null);
+    }
+    const empty = (text) => ({ empty: text || REPORT_NO_DATA });
+    function category(spec, res, env) {
+      const f = spec.format || {};
+      const t = env.t;
+      const type = spec.type;
+      const horizontal = type === 'bar';
+      let s = reportSeries(spec, res, type === 'combo' ? spec.wells.secondary || [] : []);
+      if (!s.cats.length) { return empty(); }
+      const percent = !!f.percent && ['bar', 'column', 'area'].indexOf(type) >= 0;
+      if (percent) { s = Object.assign({}, s, { series: percentOf(s.series, s.cats.length) }); }
+      const sel = selectedSet(env, spec);
+      const hl = res.highlight ? reportSeries(spec, res.highlight, []) : null;
+      const fixed = typeof f.colour === 'string' && HEX.test(f.colour) ? f.colour : null;
+      const count = s.series.length;
+      const secondary = type === 'combo' ? new Set(spec.wells.secondary || []) : new Set();
+      const toneColour = toneOf(spec, env, s.tb);
+      const styler = percent || !env.styler ? null : env.styler(s.tb);
+      const axisField = s.axis;
+      const every = labelEvery(f, s.cats.length);
+      const series = [];
+      s.series.forEach((sr, si) => {
+        const isLine = type === 'line' || type === 'area' || secondary.has(sr.measure);
+        const base = seriesColour(f, sr.name, sr.measure) || (fixed && count === 1 ? fixed : env.palette[si % env.palette.length]);
+        const rows = s.tb.rows;
+        const data = sr.values.map((v, i) => {
+          const row = rows.find((r) => String(r[s.tb.at(axisField)]) === String(s.cats[i])) || null;
+          const cond = (styler ? styler.point(sr.measure, v, row) || styler.point(axisField, s.cats[i], row) : null) || (secondary.has(sr.measure) ? null : toneColour(row));
+          const faded = (sel && !sel.has(String(s.cats[i]))) || !!hl;
+          return { value: v, itemStyle: { color: cond || base, opacity: faded ? 0.35 : 1 } };
+        });
+        series.push({
+          name: sr.name, type: isLine ? 'line' : 'bar', data, yAxisIndex: secondary.has(sr.measure) ? 1 : 0, smooth: !!f.smooth, symbol: 'circle', symbolSize: 5,
+          areaStyle: type === 'area' ? { opacity: hl ? 0.1 : 0.25 } : undefined, stack: (f.stacked || percent) && !isLine || percent && type === 'area' ? 'total' : undefined,
+          lineStyle: { color: base, width: 2, opacity: hl && isLine ? 0.35 : 1 }, emphasis: { focus: 'none' },
+          label: { show: !!f.labels, position: labelPosition(f, horizontal), color: t.ink, fontSize: 10, formatter: (p) => (p.dataIndex % every ? '' : percent ? Math.round(p.value * 100) + '%' : env.compact(p.value)) },
+          barMaxWidth: 36
+        });
+        if (hl) {                                                                       // the highlighted part over the faded whole
+          const hs = hl.series[si] || { values: [] };
+          const vals = s.cats.map((c) => { const i = hl.seen.get(String(c)); return i == null || !hs.values ? null : hs.values[i]; });
+          series.push(isLine ? { name: '__highlight', type: 'line', data: vals, smooth: !!f.smooth, symbol: 'circle', symbolSize: 6, lineStyle: { color: base, width: 3 }, itemStyle: { color: base },
+            areaStyle: type === 'area' ? { opacity: 0.3, color: base } : undefined, silent: true, z: 5, tooltip: { show: false }, yAxisIndex: secondary.has(sr.measure) ? 1 : 0 }
+            : { name: '__highlight', type: 'bar', data: vals.map((v) => ({ value: v, itemStyle: { color: base } })), barGap: '-100%', barMaxWidth: 36, silent: true, z: 5, tooltip: { show: false } });
+        }
+      });
+      const cat = categoryAxisFormat(Object.assign({ type: 'category', data: s.labels, inverse: horizontal, name: (f.axisTitles && f.axisTitles.x) || '' }, reportAxis(t)), f);
+      const val = valueAxisFormat(valueAxis(spec, env, s.series[0].measure), f);
+      if (percent) { val.max = 1; val.axisLabel = Object.assign({}, val.axisLabel, { formatter: (v) => Math.round(v * 100) + '%' }); }
+      const axes = horizontal ? { xAxis: val, yAxis: cat } : { xAxis: cat, yAxis: type === 'combo' && secondary.size ? [val, valueAxisFormat(valueAxis(spec, env, [...secondary][0]), {})] : val };
+      const legendShown = !!(count > 1 || (spec.wells.legend || []).length) && f.legend !== 'none' && f.legend !== false;
+      const option = reportBase(spec, env, { horizontal, legend: legendShown, extra: Object.assign(axes, { series, tooltip: Object.assign(tipOf(spec, env), { trigger: 'axis', axisPointer: { type: 'shadow' }, formatter: tip(env, s) }) }) });
+      if (legendShown) {
+        option.legend = Object.assign({}, option.legend, f.legend === 'right' ? { right: 0, top: 'middle', orient: 'vertical', bottom: undefined } : f.legend === 'top' ? { top: 0, bottom: undefined } : {});
+        if (f.legend === 'top') { option.grid.top = 28; option.grid.bottom = 8; }
+      }
+      return { option, marks: reportMarks(s.axis, s, env) };
+    }
+    function multiples(spec, res, env) {
+      const f = spec.format || {};
+      const mf = f.multiples || {};
+      const split = (spec.wells.split || [])[0];
+      const tb = reportTable(res);
+      const si = tb.at(split);
+      const whole = Object.assign({}, spec, { wells: Object.assign({}, spec.wells, { split: [] }) });
+      if (si < 0 || !tb.rows.length) { return category(whole, res, env); }
+      const groups = new Map();
+      tb.rows.forEach((r) => { const k = r[si] == null ? '–' : String(r[si]); if (!groups.has(k)) { groups.set(k, []); } groups.get(k).push(r); });
+      const max = Math.max(2, Math.min(24, mf.max || 12));
+      const keys = [...groups.keys()].sort().slice(0, max);
+      const cols = Math.max(1, Math.min(6, mf.columns || Math.min(3, keys.length)));
+      const rowsN = Math.ceil(keys.length / cols);
+      const t = env.t;
+      const horizontal = spec.type === 'bar';
+      const shared = mf.sharedAxis !== false;
+      const grids = [], xAxes = [], yAxes = [], titles = [], series = [];
+      let lo = 0, hi = 0;
+      const parts = keys.map((k) => reportSeries(whole, Object.assign({}, res, { rows: groups.get(k) }), []));
+      parts.forEach((s) => s.series.forEach((sr) => sr.values.forEach((v) => { if (typeof v === 'number') { lo = Math.min(lo, v); hi = Math.max(hi, v); } })));
+      const allCats = [];
+      parts.forEach((s) => s.labels.forEach((l) => { if (allCats.indexOf(l) < 0) { allCats.push(l); } }));
+      const gapX = 3, gapY = 4, head = Math.min(9, 24 / rowsN);                       // percentages of the chart: the gaps and the line for each small chart's title
+      const w = (100 - gapX * (cols + 1)) / cols, hgt = (100 - gapY * (rowsN + 1)) / rowsN;
+      keys.forEach((k, i) => {
+        const c = i % cols, r = Math.floor(i / cols);
+        const left = gapX + c * (w + gapX), top = gapY + r * (hgt + gapY);
+        grids.push({ left: left + '%', top: (top + head) + '%', width: w + '%', height: Math.max(5, hgt - head) + '%', containLabel: true });
+        titles.push({ text: k, left: (left + w / 2) + '%', top: top + '%', textAlign: 'center', textStyle: { color: t.ink, fontSize: 11, fontWeight: 600 } });
+        const s = parts[i];
+        const values = (sr) => allCats.map((l) => { const j = s.labels.indexOf(l); return j < 0 ? null : sr.values[j]; });
+        const cat = categoryAxisFormat(Object.assign({ type: 'category', data: allCats, gridIndex: i, inverse: horizontal }, reportAxis(t), { axisLabel: { color: t.muted, fontSize: 9, hideOverlap: true } }), f);
+        const val = valueAxisFormat(Object.assign({ type: 'value', gridIndex: i, splitNumber: 3 }, reportAxis(t), { axisLabel: { color: t.muted, fontSize: 9, formatter: (v) => env.compact(v) } }), f);
+        if (shared && val.min === undefined) { val.min = lo; }
+        if (shared && val.max === undefined) { val.max = hi; }
+        if (horizontal) { xAxes.push(val); yAxes.push(cat); } else { xAxes.push(cat); yAxes.push(val); }
+        s.series.forEach((sr, sj) => {
+          const isLine = spec.type === 'line' || spec.type === 'area';
+          const colour = seriesColour(f, sr.name, sr.measure) || env.palette[sj % env.palette.length];
+          series.push({ name: sr.name, type: isLine ? 'line' : 'bar', xAxisIndex: i, yAxisIndex: i, data: values(sr), stack: f.stacked && !isLine ? 'total-' + i : undefined, smooth: !!f.smooth,
+            symbol: 'circle', symbolSize: 4, areaStyle: spec.type === 'area' ? { opacity: 0.25 } : undefined, itemStyle: { color: colour }, lineStyle: { color: colour, width: 2 }, barMaxWidth: 24,
+            label: { show: !!f.labels, position: horizontal ? 'right' : 'top', color: t.ink, fontSize: 9, formatter: (p) => env.compact(p.value) } });
+        });
+      });
+      const legendShown = (parts[0] && parts[0].series.length > 1) && f.legend !== 'none';
+      const option = reportBase(spec, env, { legend: legendShown, extra: { grid: grids, xAxis: xAxes, yAxis: yAxes, title: titles, series,
+        tooltip: Object.assign(tipOf(spec, env), { trigger: 'axis', axisPointer: { type: 'shadow' } }) } });
+      const first = parts[0];
+      const rawOf = new Map();                                              // the marks are the categories of every small chart
+      parts.forEach((s) => s.labels.forEach((l, j) => { if (!rawOf.has(l)) { rawOf.set(l, s.cats[j]); } }));
+      const marks = reportMarks(first.axis, { tb, axis: first.axis, cats: allCats.map((l) => rawOf.get(l)), labels: allCats, series: [] }, env);
+      const words = env.label ? env.label(split) : split;
+      return { option, marks, alt: spec.alt || (spec.title || spec.type) + ': ' + keys.length + ' small charts, one per ' + words,
+        multiples: { count: keys.length, split, rows: rowsN, cut: groups.size > keys.length ? { shown: keys.length, of: groups.size, words } : null } };
+    }
+    function pie(spec, res, env) {
+      const f = spec.format || {};
+      const s = reportSeries(spec, res, []);
+      if (!s.cats.length) { return empty(); }
+      const sel = selectedSet(env, spec);
+      const sr = s.series[0];
+      const total = sr.values.reduce((a, v) => a + (typeof v === 'number' ? Math.max(v, 0) : 0), 0);
+      const toneColour = toneOf(spec, env, s.tb), ai = s.tb.at(s.axis);
+      const colourOf = (l, i) => toneColour(s.tb.rows.find((r) => String(r[ai]) === String(s.cats[i]))) || seriesColour(f, l, l);
+      const data = s.labels.map((l, i) => ({ name: l, value: sr.values[i], itemStyle: Object.assign({ opacity: sel && !sel.has(String(s.cats[i])) ? 0.35 : 1 }, colourOf(l, i) ? { color: colourOf(l, i) } : {}) }));
+      const lab = { percent: '{d}%', value: (p) => env.compact(p.value), name: '{b}', 'name-percent': '{b}: {d}%' }[f.labelStyle || 'name-percent'];
+      const option = reportBase(spec, env, {
+        legend: f.legend !== 'none', extra: {
+          tooltip: Object.assign(tipOf(spec, env), { trigger: 'item', formatter: (p) => p.name + ': ' + fmtOf(env, s.tb, sr.measure)(p.value) + ' (' + (total ? Math.round(100 * p.value / total) : 0) + '%)' }),
+          series: [{ type: 'pie', radius: spec.type === 'donut' ? ['45%', '70%'] : [0, '70%'], center: ['50%', '45%'], data, label: { show: !!f.labels, color: env.t.ink, fontSize: 10, formatter: lab }, itemStyle: { borderColor: env.t.surface, borderWidth: 1 } }]
+        }
+      });
+      return { option, marks: reportMarks(s.axis, s, env) };
+    }
+    function waterfall(spec, res, env) {
+      const f = spec.format || {};
+      const t = env.t;
+      const s = reportSeries(spec, res, []);
+      if (!s.cats.length) { return empty(); }
+      const sr = s.series[0];
+      const steps = [];
+      let run = 0;
+      sr.values.forEach((v, i) => { const d = typeof v === 'number' ? v : 0; steps.push({ label: s.labels[i], from: run, to: run + d, delta: d }); run += d; });
+      steps.push({ label: 'Total', from: 0, to: run, delta: run, total: true });
+      const item = (params, api) => {
+        const i = api.value(0), a = api.coord([i, api.value(1)]), b = api.coord([i, api.value(2)]);
+        const w = api.size([1, 0])[0] * 0.6;
+        return { type: 'rect', shape: { x: a[0] - w / 2, y: Math.min(a[1], b[1]), width: w, height: Math.max(1, Math.abs(a[1] - b[1])) }, style: api.style({ fill: steps[i].total ? t.link : steps[i].delta >= 0 ? t.pos : t.neg }) };
+      };
+      const option = reportBase(spec, env, {
+        legend: false, extra: {
+          xAxis: Object.assign({ type: 'category', data: steps.map((x) => x.label) }, reportAxis(t)), yAxis: valueAxis(spec, env, sr.measure),
+          tooltip: Object.assign(tipOf(spec, env), { trigger: 'item', formatter: (p) => { const x = steps[p.value[0]]; return x.label + '\n' + (x.total ? 'Total ' : 'Change ') + fmtOf(env, s.tb, sr.measure)(x.delta); } }),
+          series: [{ type: 'custom', renderItem: item, data: steps.map((x, i) => [i, x.from, x.to]), encode: { x: 0, y: [1, 2] }, label: { show: !!f.labels, position: 'top' } }]
+        }
+      });
+      return { option, marks: reportMarks(s.axis, s, env) };
+    }
+    function treemap(spec, res, env) {
+      const tb = reportTable(res);
+      const axes = spec.wells.axis || [];
+      const m = spec.wells.values[0], mi = tb.at(m);
+      const cols = axes.map((a) => tb.at(a));
+      if (!tb.rows.length) { return empty(); }
+      const roots = new Map();
+      tb.rows.forEach((r) => {
+        const v = typeof r[mi] === 'number' ? Math.max(r[mi], 0) : 0;
+        const k0 = String(r[cols[0]]);
+        if (!roots.has(k0)) { roots.set(k0, { name: k0, raw: r[cols[0]], value: 0, children: [] }); }
+        const node = roots.get(k0);
+        node.value += v;
+        if (cols.length > 1) { node.children.push({ name: String(r[cols[1]]), raw: r[cols[1]], value: v }); }
+      });
+      const data = [...roots.values()].map((n) => (cols.length > 1 ? n : { name: n.name, value: n.value, raw: n.raw }));
+      const f = fmtOf(env, tb, m);
+      const items = data.map((n) => ({ value: n.raw !== undefined ? n.raw : n.name, label: n.name, text: n.name + ': ' + f(n.value) }));
+      const option = reportBase(spec, env, {
+        legend: false, extra: {
+          tooltip: Object.assign(tipOf(spec, env), { formatter: (p) => p.name + ': ' + f(p.value) }),
+          series: [{ type: 'treemap', data, roam: false, nodeClick: false, breadcrumb: { show: false }, label: { color: env.t.ink, fontSize: 11 }, itemStyle: { borderColor: env.t.surface, borderWidth: 1 }, levels: [{ itemStyle: { borderWidth: 2, borderColor: env.t.surface, gapWidth: 2 } }] }]
+        }
+      });
+      return { option, marks: { field: axes[0], items, byName: (n) => items.find((x) => x.label === n) } };
+    }
+    function heatmap(spec, res, env) {
+      const tb = reportTable(res);
+      const xf = spec.wells.axis[0], yf = spec.wells.legend[0], m = spec.wells.values[0];
+      const xi = tb.at(xf), yi = tb.at(yf), mi = tb.at(m);
+      if (!tb.rows.length) { return empty(); }
+      const xs = [], ys = [], rowOf = (r) => (yi >= 0 ? String(r[yi]) : '');            // without a second field the grid is one row
+      tb.rows.forEach((r) => { if (xs.indexOf(String(r[xi])) < 0) { xs.push(String(r[xi])); } if (ys.indexOf(rowOf(r)) < 0) { ys.push(rowOf(r)); } });
+      const vals = tb.rows.map((r) => [xs.indexOf(String(r[xi])), ys.indexOf(rowOf(r)), r[mi]]);
+      const nums = vals.map((v) => v[2]).filter((v) => typeof v === 'number');
+      const t = env.t;
+      const option = reportBase(spec, env, {
+        legend: false, extra: {
+          grid: { left: 8, right: 16, top: 10, bottom: 46, containLabel: true },
+          xAxis: Object.assign({ type: 'category', data: xs, splitArea: { show: true } }, reportAxis(t)), yAxis: Object.assign({ type: 'category', data: ys, splitArea: { show: true } }, reportAxis(t)),
+          visualMap: { min: Math.min(0, ...nums), max: Math.max(1, ...nums), calculable: false, orient: 'horizontal', left: 'center', bottom: 0, inRange: { color: [t['surface-2'] || t.surface, t.link] }, textStyle: { color: t.muted, fontSize: 10 } },
+          tooltip: Object.assign(tipOf(spec, env), { formatter: (p) => xs[p.value[0]] + ' / ' + ys[p.value[1]] + ': ' + fmtOf(env, tb, m)(p.value[2]) }),
+          series: [{ type: 'heatmap', data: vals, label: { show: !!(spec.format && spec.format.labels), color: t.ink, fontSize: 10, formatter: (p) => env.compact(p.value[2]) } }]
+        }
+      });
+      const items = xs.map((x) => ({ value: x, label: x, text: x }));
+      return { option, marks: { field: xf, items, byName: (n) => items.find((q) => q.label === n) } };
+    }
+    function scatter(spec, res, env) {
+      const tb = reportTable(res);
+      const d = (spec.wells.details || [])[0], xm = spec.wells.x[0], ym = spec.wells.y[0], sm = (spec.wells.size || [])[0], gm = (spec.wells.legend || [])[0];
+      if (!tb.rows.length) { return empty(); }
+      const di = d ? tb.at(d) : -1, xi = tb.at(xm), yi = tb.at(ym), si = sm ? tb.at(sm) : -1, gi = gm ? tb.at(gm) : -1;
+      const sizes = si >= 0 ? tb.rows.map((r) => Math.abs(Number(r[si]) || 0)) : [];
+      const maxS = Math.max(1, ...sizes);
+      const t = env.t;
+      const fx = (v) => env.fmt(v, env.numFmt(xm)), fy = (v) => env.fmt(v, env.numFmt(ym));
+      const nameOf = (r, n) => (di >= 0 ? String(r[di]) : gi >= 0 ? String(r[gi]) : String(n + 1));
+      const groups = [];                                                  // `by`: one series, one palette colour per member, in the order they come
+      if (gi >= 0) { tb.rows.forEach((r) => { if (groups.indexOf(String(r[gi])) < 0) { groups.push(String(r[gi])); } }); }
+      const point = (r, n) => ({ name: nameOf(r, n), value: [r[xi], r[yi]], symbolSize: si >= 0 ? 8 + 28 * Math.sqrt(Math.abs(Number(r[si]) || 0) / maxS) : 10 });
+      const lab = { formatter: (v) => env.compact(v), color: t.muted, fontSize: 10 };
+      const series = gi < 0 ? [{ type: 'scatter', data: tb.rows.map(point), itemStyle: { color: env.palette[0], opacity: 0.8 } }]
+        : groups.map((g, k) => ({ type: 'scatter', name: g, data: tb.rows.filter((r) => String(r[gi]) === g).map(point), itemStyle: { color: env.palette[k % env.palette.length], opacity: 0.8 } }));
+      const option = reportBase(spec, env, {
+        legend: groups.length > 1, extra: {
+          xAxis: Object.assign({ type: 'value', name: xm, nameLocation: 'middle', nameGap: 26 }, reportAxis(t), { axisLabel: lab }),
+          yAxis: Object.assign({ type: 'value', name: ym }, reportAxis(t), { axisLabel: lab }),
+          grid: { left: 8, right: 16, top: 24, bottom: groups.length > 1 ? 56 : 34, containLabel: true },
+          tooltip: Object.assign(tipOf(spec, env), { formatter: (p) => p.name + '\n' + xm + ': ' + fx(p.value[0]) + '\n' + ym + ': ' + fy(p.value[1]) }),
+          series: series
+        }
+      });
+      const items = tb.rows.map((r, n) => ({ value: di >= 0 ? r[di] : nameOf(r, n), label: nameOf(r, n), text: nameOf(r, n) + ': ' + fx(r[xi]) + ', ' + fy(r[yi]) }));
+      return { option, marks: { field: d || gm || null, items, byName: (n) => items.find((q) => q.label === n) } };
+    }
+    function gauge(spec, res, env) {
+      const tb = reportTable(res);
+      const m = spec.wells.values[0], row = tb.rows[0] || [];
+      const value = row[tb.at(m)];
+      const tm = (spec.wells.target || [])[0];
+      const target = tm ? row[tb.at(tm)] : null;
+      const f = spec.format || {};
+      if (typeof value !== 'number') { return empty(tb.isMasked(m) ? tb.restricted(m) : 'No value.'); }
+      const max = typeof f.max === 'number' ? f.max : typeof target === 'number' ? target * 1.25 : Math.max(Math.abs(value) * 1.25, 1);
+      const min = typeof f.min === 'number' ? f.min : 0;
+      const t = env.t;
+      const nf = env.numFmt(m);
+      const option = reportBase(spec, env, {
+        legend: false, extra: {
+          series: [{
+            type: 'gauge', min, max, startAngle: 200, endAngle: -20, radius: '95%', center: ['50%', '62%'], progress: { show: true, width: 12, itemStyle: { color: t.link } },
+            axisLine: { lineStyle: { width: 12, color: [[1, t.border]] } }, pointer: { show: false }, axisTick: { show: false }, splitLine: { show: false },
+            axisLabel: { color: t.muted, fontSize: 9, distance: 16, formatter: (v) => env.compact(v) }, anchor: { show: false },
+            detail: { valueAnimation: false, formatter: () => env.fmt(value, nf), color: t.ink, fontSize: 20, offsetCenter: [0, '10%'] },
+            title: { show: false }, data: [{ value }]
+          }]
+        }
+      });
+      option.tooltip = { show: false };
+      return { option, marks: noMarks(), alt: spec.alt || (spec.title + ': ' + env.fmt(value, nf) + (typeof target === 'number' ? ' of target ' + env.fmt(target, nf) : '')) };
+    }
+    function rolling(spec, res, env) {
+      const tb = reportTable(res);
+      const f = spec.format || {};
+      const limit = Math.max(5, Math.min(1000, Number(f.window) || 120));
+      const store = env.rolling;
+      const key = env.rollingKey || spec.id;
+      const buf = (store[key] = store[key] || { t: [], series: {} });
+      const row = tb.rows[0] || [];
+      buf.t.push(new Date().toTimeString().slice(0, 8));
+      (spec.wells.values || []).forEach((m) => {
+        const v = row[tb.at(m)];
+        (buf.series[m] = buf.series[m] || []).push(typeof v === 'number' ? v : null);
+      });
+      while (buf.t.length > limit) { buf.t.shift(); Object.keys(buf.series).forEach((k) => buf.series[k].shift()); }
+      const t = env.t;
+      const measures = spec.wells.values || [];
+      const series = measures.map((m, i) => ({
+        name: m, type: 'line', data: buf.series[m] || [], showSymbol: false, smooth: !!f.smooth, lineStyle: { color: env.palette[i % env.palette.length], width: 2 }, itemStyle: { color: env.palette[i % env.palette.length] }
+      }));
+      const option = reportBase(spec, env, {
+        legend: measures.length > 1, extra: {
+          xAxis: Object.assign({ type: 'category', data: buf.t, boundaryGap: false }, reportAxis(t)), yAxis: valueAxis(spec, env, measures[0]), series,
+          tooltip: Object.assign(tipOf(spec, env), { trigger: 'axis', formatter: (p) => { const l = Array.isArray(p) ? p : [p]; return l[0].name + '\n' + l.map((x) => x.seriesName + ': ' + env.fmt(x.value, env.numFmt(x.seriesName))).join('\n'); } })
+        }
+      });
+      const last = (m) => fmtOf(env, tb, m)((buf.series[m] || []).slice(-1)[0]);
+      return { option, marks: noMarks(), alt: (spec.alt || spec.title || 'Rolling chart') + ': ' + measures.map((m) => m + ' ' + last(m)).join(', '), label: true };
+    }
+    function funnel(spec, res, env) {
+      const f = spec.format || {};
+      const s = reportSeries(spec, res, []);
+      if (!s.cats.length) { return empty(); }
+      const sr = s.series[0];
+      const sel = selectedSet(env, spec);
+      const toneColour = toneOf(spec, env, s.tb), ai = s.tb.at(s.axis);
+      const data = s.labels.map((l, i) => { const c = toneColour(s.tb.rows.find((r) => String(r[ai]) === String(s.cats[i]))); return { name: l, value: typeof sr.values[i] === 'number' ? sr.values[i] : 0, itemStyle: Object.assign({ opacity: sel && !sel.has(String(s.cats[i])) ? 0.35 : 1 }, c ? { color: c } : {}) }; });
+      const t = env.t;
+      const option = reportBase(spec, env, {
+        legend: false, extra: {
+          tooltip: Object.assign(tipOf(spec, env), { trigger: 'item', formatter: (p) => p.name + ': ' + fmtOf(env, s.tb, sr.measure)(p.value) }),
+          series: [{ type: 'funnel', sort: f.sort === 'none' ? 'none' : 'descending', left: '4%', right: '4%', top: 8, bottom: 8, gap: 2, data,
+            label: { show: f.labels !== false, color: t.ink, fontSize: 11, position: 'inside', formatter: (p) => p.name + '  ' + env.compact(p.value) }, itemStyle: { borderColor: t.surface, borderWidth: 1 } }]
+        }
+      });
+      return { option, marks: reportMarks(s.axis, s, env) };
+    }
+    function histogram(spec, res, env) {
+      const tb = reportTable(res);
+      const bi = tb.at('bin'), ci = tb.at('count');
+      const measure = (spec.wells.values || [])[0];
+      if (tb.isMasked('count')) { return empty(tb.restricted('count')); }
+      if (res.meta && (res.meta.masked || []).indexOf(measure) >= 0) { return empty(tb.restricted(measure)); }
+      if (!tb.rows.length) { return empty(); }
+      const t = env.t;
+      const f = spec.format || {};
+      const fi = tb.at('from');
+      const bands = tb.rows.map((r) => String(r[bi]));
+      const labels = tb.rows.map((r) => (fi >= 0 && typeof r[fi] === 'number' ? env.compact(r[fi]) : String(r[bi])));          // the axis names where a bar starts; the tip says the whole band
+      const lab = { color: t.muted, fontFamily: t.mono, fontSize: 10, hideOverlap: true };
+      const option = reportBase(spec, env, {
+        legend: false, extra: {
+          xAxis: Object.assign({ type: 'category', data: labels, name: (f.axisTitles && f.axisTitles.x) || (measure ? measure + ' (where a bar starts)' : ''), nameLocation: 'middle', nameGap: 26 }, reportAxis(t), { axisLabel: lab }),
+          yAxis: Object.assign({ type: 'value', name: (f.axisTitles && f.axisTitles.y) || 'count' }, reportAxis(t)),
+          grid: { left: 8, right: 16, top: 24, bottom: 38, containLabel: true },
+          tooltip: Object.assign(tipOf(spec, env), { trigger: 'axis', axisPointer: { type: 'shadow' }, formatter: (p) => { const x = Array.isArray(p) ? p[0] : p; return bands[x.dataIndex] + '\n' + env.compact(x.value) + ' in this band'; } }),
+          series: [{ type: 'bar', data: tb.rows.map((r) => r[ci]), barCategoryGap: '4%', itemStyle: { color: env.palette[0] }, label: { show: !!f.labels, position: 'top', color: t.ink, fontSize: 10 } }]
+        }
+      });
+      return { option, marks: noMarks() };
+    }
+    function box(spec, res, env) {
+      const tb = reportTable(res);
+      const measure = (spec.wells.values || [])[0];
+      const field = (spec.wells.axis || [])[0] || null;
+      if (res.meta && (res.meta.masked || []).indexOf(measure) >= 0) { return empty(tb.restricted(measure)); }
+      if (!tb.rows.length) { return empty(); }
+      const t = env.t;
+      const nf = env.numFmt(measure), F = (v) => env.fmt(v, nf);
+      const names = tb.rows.map((r) => String(r[0]));
+      const boxes = tb.rows.map((r) => [r[1], r[2], r[3], r[4], r[5]]);
+      const outliers = [];
+      tb.rows.forEach((r, i) => String(r[7] || '').split(',').map((x) => x.trim()).filter((x) => x !== '' && !isNaN(Number(x))).forEach((x) => outliers.push([i, Number(x)])));
+      const sel = selectedSet(env, spec), toneColour = toneOf(spec, env, tb);
+      const option = reportBase(spec, env, {
+        legend: false, extra: {
+          xAxis: Object.assign({ type: 'category', data: names, boundaryGap: true }, reportAxis(t)),
+          yAxis: valueAxis(spec, env, measure),
+          tooltip: Object.assign(tipOf(spec, env), { trigger: 'item', formatter: (p) => {
+            if (p.seriesType === 'scatter') { return names[p.value[0]] + '\noutlier ' + F(p.value[1]); }
+            const r = tb.rows[p.dataIndex];
+            return String(r[0]) + '\nmax ' + F(r[5]) + '\nQ3 ' + F(r[4]) + '\nmedian ' + F(r[3]) + '\nQ1 ' + F(r[2]) + '\nmin ' + F(r[1]) + (r.length > 6 ? '\nn ' + r[6] : '');
+          } }),
+          series: [
+            { type: 'boxplot', data: boxes.map((b, i) => Object.assign({ value: b, itemStyle: Object.assign({ opacity: sel && !sel.has(names[i]) ? 0.35 : 1 }, toneColour(tb.rows[i]) ? { borderColor: toneColour(tb.rows[i]) } : {}) })), itemStyle: { color: t['surface-2'] || t.surface, borderColor: env.palette[0], borderWidth: 2 }, boxWidth: ['20%', '60%'] },
+            { type: 'scatter', data: outliers, symbolSize: 6, itemStyle: { color: env.palette[1] || env.palette[0] } }
+          ]
+        }
+      });
+      const items = names.map((n, i) => ({ value: tb.rows[i][0], label: n, text: n + ': median ' + F(tb.rows[i][3]) + ', ' + F(tb.rows[i][1]) + ' to ' + F(tb.rows[i][5]) + (tb.rows[i].length > 6 ? ', ' + tb.rows[i][6] + ' members' : '') }));
+      return { option, marks: { field: field && tb.names[0] === field ? field : null, items: field ? items : [], byName: (n) => (field ? items.find((q) => q.label === n) : null) } };
+    }
+    function calendar(spec, res, env) {
+      const tb = reportTable(res);
+      const xf = (spec.wells.axis || [])[0], m = (spec.wells.values || [])[0];
+      const xi = tb.at(xf), mi = tb.at(m), t = env.t;
+      const days = tb.rows.filter((r) => typeof r[xi] === 'string' && /^\d{4}-\d{2}-\d{2}/.test(r[xi])).map((r) => [String(r[xi]).slice(0, 10), r[mi], r]);
+      if (!days.length) { return empty(); }
+      const dates = days.map((d) => d[0]).sort(), sel = selectedSet(env, spec);
+      const nums = days.map((d) => d[1]).filter((v) => typeof v === 'number');
+      const F = (v) => env.fmt(v, env.numFmt(m), tb.isMasked(m));
+      const option = reportBase(spec, env, { legend: false, extra: {
+        tooltip: Object.assign(tipOf(spec, env), { formatter: (p) => p.value[0] + ': ' + F(p.value[1]) }),
+        visualMap: { min: Math.min(0, ...nums), max: Math.max(1, ...nums), calculable: false, orient: 'horizontal', left: 'center', bottom: 0, inRange: { color: [t['surface-2'] || t.surface, t.link] }, textStyle: { color: t.muted, fontSize: 10 } },
+        calendar: { range: [dates[0], dates[dates.length - 1]], top: 24, left: 36, right: 12, bottom: 40, cellSize: ['auto', 14], itemStyle: { borderWidth: 1, borderColor: t.border }, splitLine: { lineStyle: { color: t.border } },
+          yearLabel: { color: t.muted, fontSize: 10 }, monthLabel: { color: t.muted, fontSize: 10 }, dayLabel: { color: t.muted, fontSize: 10, firstDay: 1 } },
+        series: [{ type: 'heatmap', coordinateSystem: 'calendar', data: days.map((d) => ({ value: [d[0], d[1]], itemStyle: sel && !sel.has(d[0]) ? { opacity: 0.35 } : undefined })) }]
+      } });
+      const items = days.map((d) => ({ value: d[0], label: d[0], text: d[0] + ': ' + F(d[1]) }));
+      return { option, marks: { field: xf, items, byName: (n) => items.find((q) => q.label === n) } };
+    }
+    const splitOr = (spec, res, env) => ((spec.wells.split || []).length ? multiples(spec, res, env) : category(spec, res, env));
+    const KINDS = { 'live-chart': rolling, bar: splitOr, column: splitOr, line: splitOr, area: splitOr, combo: category, pie, donut: pie, waterfall, treemap, heatmap, scatter,
+      bubble: scatter, funnel, histogram, box, gauge, calendar };
+    const REPORT_CHART_KINDS = Object.freeze(Object.keys(KINDS).concat(['map']));
+    function reportOption(spec, res, env) {
+      const fn = KINDS[spec.type];
+      return fn ? fn(spec, res, env) : null;
+    }
+    function sparklineOption(categories, values, colour) {
+      return { animation: false, grid: { left: 2, right: 2, top: 2, bottom: 2 }, xAxis: { type: 'category', show: false, data: categories }, yAxis: { type: 'value', show: false, scale: true },
+        series: [{ type: 'line', data: values, showSymbol: false, lineStyle: { color: colour, width: 2 }, areaStyle: { opacity: 0.15, color: colour } }] };
+    }
+    function reportBrush(spec, option, marks, env) {
+      const xa = Array.isArray(option.xAxis) ? option.xAxis[0] : option.xAxis;
+      if (!xa || ['line', 'area', 'histogram', 'scatter', 'bubble'].indexOf(spec.type) < 0) { return null; }
+      if (spec.type === 'histogram') {
+        const field = (spec.wells.axis || [])[0];
+        return !field || xa.type !== 'value' ? null : (a, b) => ({ field, values: [a, b], range: true, label: env.compact(a) + ' to ' + env.compact(b) });
+      }
+      if (spec.type === 'scatter' || spec.type === 'bubble') {
+        const data = (option.series[0] && option.series[0].data) || [];
+        return !marks.field ? null : (a, b) => {
+          const vs = [];
+          data.forEach((d, i) => { const x = Array.isArray(d) ? d[0] : (d.value || [])[0]; if (typeof x === 'number' && x >= a && x <= b && marks.items[i]) { vs.push(marks.items[i].value); } });
+          return vs.length ? { field: marks.field, values: vs, label: vs.length + ' points' } : null;
+        };
+      }
+      return !marks.field ? null : (a, b) => {
+        const lo = Math.max(0, Math.ceil(a)), hi = Math.min(marks.items.length - 1, Math.floor(b));
+        return lo > hi ? null : { field: marks.field, values: [marks.items[lo].value, marks.items[hi].value], range: true, label: marks.items[lo].label + ' to ' + marks.items[hi].label };
+      };
+    }
+    return { "REPORT_NO_DATA": REPORT_NO_DATA, "reportTable": reportTable, "valueAxisFormat": valueAxisFormat, "categoryAxisFormat": categoryAxisFormat, "labelEvery": labelEvery, "labelPosition": labelPosition, "percentOf": percentOf, "seriesColour": seriesColour, "reportBase": reportBase, "reportAxis": reportAxis, "reportSeries": reportSeries, "reportMarks": reportMarks, "REPORT_CHART_KINDS": REPORT_CHART_KINDS, "reportOption": reportOption, "sparklineOption": sparklineOption, "reportBrush": reportBrush };
+  })();
+  /* ---- src/drishti_chart-report.js ---- */
+  __m["src/drishti_chart-report.js"] = (function () {
+    var finite = __lib("drishti-kernel").isFiniteNumber;
+    var rangeBrush = __lib("drishti-chart-core").rangeBrush;
+    var reportOption = __m["src/drishti_chart-report-kinds.js"].reportOption, reportBrush = __m["src/drishti_chart-report-kinds.js"].reportBrush, reportBase = __m["src/drishti_chart-report-kinds.js"].reportBase, reportTable = __m["src/drishti_chart-report-kinds.js"].reportTable, sparklineOption = __m["src/drishti_chart-report-kinds.js"].sparklineOption, REPORT_NO_DATA = __m["src/drishti_chart-report-kinds.js"].REPORT_NO_DATA;
+    const CLASSES = { chart: 'dc-report', empty: 'dc-report-empty', live: 'dc-sr-only', crumb: 'dc-map-crumb', up: 'dc-map-up', here: 'dc-map-here', note: 'dc-map-note' };
+    const engineOf = (o) => (o && o.echarts) || (typeof window !== 'undefined' ? window.echarts : null);
+    const clsOf = (env, k) => (env && env.classes && env.classes[k]) || CLASSES[k];
+    const NONE = { dispose() {}, resize() {} };
+    function make(doc, tag, cls, attrs, text) {
+      const e = doc.createElement(tag);
+      if (cls) { e.className = cls; }
+      Object.keys(attrs || {}).forEach((k) => { if (attrs[k] !== undefined && attrs[k] !== null) { e.setAttribute(k, attrs[k]); } });
+      if (text !== undefined) { e.textContent = text; }
+      return e;
+    }
+    function clear(el) { while (el.firstChild) { el.removeChild(el.firstChild); } return el; }
+    function reportNote(host, text, env) {
+      clear(host).appendChild(make(host.ownerDocument, 'p', clsOf(env, 'empty'), { role: 'status' }, text));
+      return NONE;
+    }
+    class OptionChart {
+      constructor(el, o) {
+        this.el = el;
+        this.o = o || {};
+        this.E = engineOf(this.o);
+        if (!this.E) { throw new Error('drishti-chart needs ECharts (vendor/echarts/echarts.min.js): load it first'); }
+        const size = this.o.width ? { width: this.o.width, height: this.o.height } : {};
+        this.engine = this.E.init(el, null, Object.assign({ renderer: this.o.renderer || 'canvas' }, size));
+      }
+      get disposed() { return !this.engine || this.engine.isDisposed(); }
+      draw(option, merge) { this.engine.setOption(option, !merge); return this; }
+      resize() { if (!this.disposed) { this.engine.resize(); } }
+      dispose() { if (!this.disposed) { this.engine.dispose(); } }
+      on(name, fn) { this.engine.on(name, fn); }
+      tip(seriesIndex, dataIndex) { this.engine.dispatchAction({ type: 'showTip', seriesIndex, dataIndex }); }
+      highlight(dataIndex, on) { this.engine.dispatchAction({ type: on ? 'highlight' : 'downplay', seriesIndex: 0, dataIndex }); }
+      svg(background) {
+        this.engine.setOption({ backgroundColor: background });
+        const text = this.engine.renderToSVGString ? this.engine.renderToSVGString() : decodeURIComponent(this.engine.getDataURL({ type: 'svg' }).split(',')[1]);
+        this.engine.setOption({ backgroundColor: 'transparent' });
+        return text;
+      }
+      static png(doc, option, o) {
+        const box = make(doc, 'div', o.cls || 'dc-offscreen');
+        doc.body.appendChild(box);
+        const c = new OptionChart(box, { renderer: 'canvas', width: o.width, height: o.height, echarts: o.echarts });
+        c.draw(option);
+        const url = c.engine.getDataURL({ type: 'png', pixelRatio: 2, backgroundColor: o.background });
+        c.dispose();
+        box.remove();
+        return url;
+      }
+    }
+    function drawOption(host, option, o) {
+      o = o || {};
+      if (!engineOf(o)) { return reportNote(host, 'The chart library did not load.', o); }
+      clear(host);
+      const box = make(host.ownerDocument, 'div', o.cls || CLASSES.chart, Object.assign({ role: 'img', 'aria-label': o.label || 'Chart' }, o.attrs || {}));
+      host.appendChild(box);
+      const c = new OptionChart(box, { echarts: o.echarts }).draw(option);
+      box.setAttribute('data-ready', '1');
+      return { dispose() { c.dispose(); }, resize() { c.resize(); } };
+    }
+    function mountReport(host, built, spec, env) {
+      if (!engineOf(env)) { return reportNote(host, 'The chart library did not load.', env); }
+      const doc = host.ownerDocument, option = built.option, marks = built.marks;
+      const sig = spec.type + ':' + spec.id;
+      const prev = env.update ? Array.prototype.find.call(host.children, (c) => c.classList.contains(clsOf(env, 'chart').split(' ')[0])) : null;
+      if (prev && prev.__chart && !prev.__chart.disposed && prev.__sig === sig) {
+        prev.__state.marks = marks;
+        prev.__chart.draw(option);
+        if (built.alt) { prev.setAttribute('aria-label', built.alt); }
+        return prev.__handle;
+      }
+      clear(host);
+      const box = make(doc, 'div', clsOf(env, 'chart'), { tabindex: env.interactive ? '0' : '-1', role: 'img', 'aria-label': built.alt || spec.alt || spec.title || spec.type });
+      host.appendChild(box);
+      const chart = new OptionChart(box, { echarts: env.echarts }).draw(option);
+      const state = { marks };
+      box.__chart = chart; box.__sig = sig; box.__state = state;
+      let cursor = -1;
+      const live = make(doc, 'span', clsOf(env, 'live'), { role: 'status', 'aria-live': 'polite' });
+      host.appendChild(live);
+      const openMark = (m, x, y) => { if (env.interactive && env.onMark && m) { env.onMark({ visual: spec.id, field: state.marks.field, value: m.value, label: m.label }, { x, y, el: box }); } };
+      const markOf = (p) => (p.name ? state.marks.byName(p.name) : null) || state.marks.items[p.seriesType === 'heatmap' || p.seriesType === 'custom' ? (p.value || [])[0] : p.dataIndex];
+      if (env.onHover) {                                                                // a tooltip page: the hovered mark, after a short pause
+        chart.on('mouseover', (p) => {
+          const m = markOf(p), ev = p.event && p.event.event;
+          if (m) { env.onHover({ visual: spec.id, field: state.marks.field, value: m.value, label: m.label }, { x: ev ? ev.clientX : 0, y: ev ? ev.clientY : 0, el: box }); }
+        });
+        chart.on('mouseout', () => { if (env.onHoverEnd) { env.onHoverEnd(); } });
+        chart.on('globalout', () => { if (env.onHoverEnd) { env.onHoverEnd(); } });
+      }
+      chart.on('click', (p) => {
+        const m = markOf(p), ev = p.event && p.event.event;
+        if (m && state.marks.pick && state.marks.pick(m, p)) { return; }              // a map that opens a country's regions on a click (pick: true when that was all)
+        openMark(m, ev ? ev.clientX : 0, ev ? ev.clientY : 0);
+      });
+      box.addEventListener('keydown', (e) => {
+        const items = state.marks.items;
+        if (!env.interactive || !items.length) { return; }
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+          e.preventDefault();
+          const step = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : -1;
+          if (cursor >= 0) { chart.highlight(cursor, false); }
+          cursor = (cursor + step + items.length) % items.length;
+          chart.highlight(cursor, true);
+          live.textContent = items[cursor].text;
+        } else if ((e.key === 'Enter' || e.key === ' ') && cursor >= 0) {
+          e.preventDefault();
+          const r = box.getBoundingClientRect();
+          openMark(items[cursor], r.left + r.width / 2, r.top + r.height / 2);
+        } else if (e.key === 'Escape') { cursor = -1; }
+      });
+      const brushed = env.interactive && env.onBrush ? reportBrush(spec, option, marks, env) : null;
+      if (brushed) {                                                                     // linked brushing: what a drag selects is the report's
+        box.__clearBrush = rangeBrush(chart.engine, () => true, env.t['accent-soft'] || 'rgba(127,127,127,0.18)', (a, b) => { const sel = brushed(a, b); if (sel) { env.onBrush(sel); } });
+      }
+      const handle = { dispose() { chart.dispose(); }, resize() { chart.resize(); } };
+      box.__handle = handle;
+      return handle;
+    }
+    function drawReport(host, spec, res, env) {
+      if (spec.type === 'map') { return reportMap(host, spec, res, env); }
+      const built = reportOption(spec, res, env);
+      return built ? drawBuilt(host, spec, built, env) : null;
+    }
+    function drawBuilt(host, spec, built, env) {
+      if (built.empty) { return reportNote(host, built.empty, env); }
+      const handle = mountReport(host, built, spec, env);
+      const box = host.querySelector(':scope > .' + clsOf(env, 'chart').split(' ')[0]);
+      if (built.multiples && box) {
+        const m = built.multiples;
+        box.setAttribute('data-multiples', String(m.count));
+        box.setAttribute('data-split', m.split);
+        box.style.minHeight = Math.max(160, m.rows * 140) + 'px';
+        if (m.cut) { host.appendChild(make(host.ownerDocument, 'p', clsOf(env, 'cut'), { 'data-multiples-cut': String(m.cut.of) }, 'The first ' + m.cut.shown + ' of ' + m.cut.of + ' values of ' + m.cut.words + ' (Format, Small multiples, Most charts).')); }
+      }
+      return handle;
+    }
+    function sparkline(el, categories, values, colour, o) {
+      if (!engineOf(o)) { return NONE; }
+      const c = new OptionChart(el, { echarts: o && o.echarts }).draw(sparklineOption(categories, values, colour));
+      return { dispose() { c.dispose(); }, resize() { c.resize(); } };
+    }
+    const ISO_REGION = /^([A-Za-z]{2})-[A-Za-z0-9]{1,3}$/;
+    const mapLevel = {};                                    // visual id -> the iso3 of the country its map has opened; null: the world
+    function place(G, w, raw) {
+      if (raw == null) { return null; }
+      const s = String(raw).trim();
+      const m = ISO_REGION.exec(s);
+      if (m) {
+        const c = G.find(w, m[1]);
+        if (c) { return { c, region: s.toUpperCase() }; }
+      }
+      const c = G.find(w, s);
+      return c ? { c, region: null } : null;
+    }
+    function startLevel(G, w, spec) {
+      const f = spec.format || {};
+      if (!f.level || String(f.level).toLowerCase() === 'world') { return null; }
+      const c = G.find(w, f.level);
+      return c ? c.iso3 : null;
+    }
+    function selectedOf(env, spec) {
+      const s = env.selected && env.selected.visual === spec.id ? env.selected.values.map(String) : [];
+      return s.length ? new Set(s) : null;
+    }
+    function drawPoints(host, spec, env, tb, w, o) {
+      const lat = tb.at((spec.wells.latitude || [])[0]), lon = tb.at((spec.wells.longitude || [])[0]);
+      const label = (spec.wells.details || [])[0];
+      const di = label ? tb.at(label) : -1;
+      const pts = tb.rows.filter((r) => typeof r[lat] === 'number' && typeof r[lon] === 'number');
+      const nameOf = (r) => (di >= 0 ? String(r[di]) : r[lat] + ', ' + r[lon]);
+      const g = env.geo.option({ level: 'world', geo: w, t: env.t, items: [], numText: (v) => env.compact(v),
+        bubbles: pts.map((r) => ({ lon: r[lon], lat: r[lat], value: Math.abs(Number(r[o.mi]) || 0), name: nameOf(r), text: o.text(r[o.mi]) })) });
+      g.series = g.series.filter((x) => x.name !== 'places');                      // the shapes alone under the points: no country is a mark here
+      g.geo.silent = true;
+      const bub = g.series.find((x) => x.name === 'bubbles');
+      if (bub) { bub.itemStyle = { color: env.palette[0], opacity: 0.8 }; }
+      const option = Object.assign(reportBase(spec, env, { legend: false }), g);
+      const items = pts.map((r) => ({ value: di >= 0 ? r[di] : nameOf(r), label: nameOf(r), text: nameOf(r) + ': ' + o.text(r[o.mi]) }));
+      return mountReport(host, { option, marks: { field: label || null, items: label ? items : [], byName: (n) => (label ? items.find((x) => x.label === n) : null) } }, spec, env);
+    }
+    function drawPlaces(host, spec, env, tb, w, o) {
+      const G = env.geo, doc = host.ownerDocument;
+      const { loc, mi, text } = o;
+      const f = spec.format || {};
+      const li = tb.at(loc);
+      const drill = f.drill !== false;
+      if (!(spec.id in mapLevel)) { mapLevel[spec.id] = startLevel(G, w, spec); }
+      const level = mapLevel[spec.id];                       // an iso3, or null for the world
+      const parsed = tb.rows.map((r) => ({ raw: r[li], p: place(G, w, r[li]), v: typeof r[mi] === 'number' ? r[mi] : null })).filter((x) => x.raw != null);
+      const missing = parsed.filter((x) => !x.p).map((x) => String(x.raw));
+      const sel = selectedOf(env, spec);
+      let inner = NONE;
+      let dead = false;
+      const redraw = () => { inner.dispose(); inner = drawPlaces(host, spec, env, tb, w, o) || inner; };
+      const crumb = (country) => {
+        if (!drill && !country) { return; }
+        const nav = make(doc, 'nav', clsOf(env, 'crumb'), { 'aria-label': 'Map level' });
+        const world = make(doc, 'button', clsOf(env, 'up'), { type: 'button', 'data-map-up': '' }, 'World');
+        world.addEventListener('click', () => { mapLevel[spec.id] = null; redraw(); });
+        if (!country) { nav.appendChild(make(doc, 'span', clsOf(env, 'here'), { 'aria-current': 'location' }, 'World')); }
+        else { nav.appendChild(world); nav.appendChild(make(doc, 'span', '', { 'aria-hidden': 'true' }, ' › ')); nav.appendChild(make(doc, 'span', clsOf(env, 'here'), { 'aria-current': 'location' }, country.name)); }
+        host.insertBefore(nav, host.firstChild);
+      };
+      const finish = (handle) => {
+        inner = handle || inner;
+        if (missing.length) { const u = [...new Set(missing)]; host.appendChild(make(doc, 'p', clsOf(env, 'note'), { 'data-map-missing': u.join(',') }, 'Not on the map: ' + u.join(', ') + ' (a country or region code is expected).')); }
+      };
+      const mk = (geo, lvl, items, marks) => {
+        const keep = sel ? marks.items.filter((m) => m.value != null && sel.has(String(m.value))).map((m) => m.iso) : null;
+        const g = G.option({ level: lvl, geo, t: env.t, items, clickable: items.map((i) => i.code), linked: !!env.interactive, numText: (v) => env.compact(v), selected: keep,
+          openText: 'click to select' + (drill && lvl === 'world' ? ' and open its regions' : ''), closedText: 'no figure' });
+        return mountReport(host, { option: Object.assign(reportBase(spec, env, { legend: false }), g), marks }, spec, env);
+      };
+      if (!level) {
+        const by = new Map();
+        parsed.filter((x) => x.p).forEach((x) => {
+          const k = x.p.c.iso3;
+          const e = by.get(k) || { c: x.p.c, v: null, raw: null, regional: true };
+          if (typeof x.v === 'number') { e.v = (e.v || 0) + x.v; }
+          if (!x.p.region && e.raw == null) { e.raw = x.raw; e.regional = false; }
+          by.set(k, e);
+        });
+        const items = [], list = [];
+        by.forEach((e, k) => {
+          items.push({ code: k, value: e.v, text: text(e.v) });
+          list.push({ value: e.raw, label: e.c.name, iso: k, text: e.c.name + ': ' + text(e.v) + (e.regional ? ' (all regions)' : '') });
+        });
+        const marks = { field: loc, items: list, byName: (n) => list.find((x) => x.iso === n) };
+        marks.pick = (mark) => {
+          if (!drill || !mark) { return false; }
+          mapLevel[spec.id] = mark.iso;
+          const selects = mark.value != null && env.interactive && env.onMark;          // a selection redraws the visual itself; otherwise redraw here
+          if (!selects) { redraw(); }
+          return !selects;
+        };
+        finish(mk(w, 'world', items, marks));
+        crumb(null);
+        return { dispose() { dead = true; inner.dispose(); }, resize() { inner.resize(); } };
+      }
+      const country = w.by.iso3[level];
+      reportNote(host, 'Loading the regions of ' + (country ? country.name : level) + '…', env);
+      G.region(level).then((geo) => {
+        if (dead) { return; }
+        clear(host);
+        const seen = new Map();
+        parsed.filter((x) => x.p && x.p.c.iso3 === level && x.p.region).forEach((x) => {
+          const code = x.p.region;
+          if (!geo.by.code[code]) { missing.push(String(x.raw)); return; }
+          const e = seen.get(code) || { v: null, raw: x.raw };
+          if (typeof x.v === 'number') { e.v = (e.v || 0) + x.v; }
+          seen.set(code, e);
+        });
+        const items = [], list = [];
+        seen.forEach((e, code) => {
+          const name = geo.by.code[code].name;
+          items.push({ code, value: e.v, text: text(e.v) });
+          list.push({ value: e.raw, label: name, iso: code, text: name + ': ' + text(e.v) });
+        });
+        finish(mk(geo, 'region', items, { field: loc, items: list, byName: (n) => list.find((x) => x.iso === n) }));
+        crumb(country);
+        if (!items.length) { host.appendChild(make(doc, 'p', clsOf(env, 'note'), { 'data-map-noregions': level }, 'No figures at region level for ' + (country ? country.name : level) + ': the location field holds countries, not their regions.')); }
+      }).catch(() => {
+        if (dead) { return; }
+        mapLevel[spec.id] = null;                             // a country with no region file: back to the world, and say so
+        redraw();
+        host.appendChild(make(doc, 'p', clsOf(env, 'note'), { 'data-map-noregions': level }, 'No regions are available for ' + (country ? country.name : level) + '.'));
+      });
+      return { dispose() { dead = true; inner.dispose(); }, resize() { inner.resize(); } };
+    }
+    function reportMap(host, spec, res, env) {
+      if (!engineOf(env)) { return reportNote(host, 'The chart library did not load.', env); }
+      if (!env.geo) { return reportNote(host, 'The map data did not load.', env); }
+      reportNote(host, 'Loading the map…', env);
+      let inner = NONE;
+      let dead = false;
+      Promise.resolve(env.geo.world()).then((w) => {
+        if (dead) { return; }
+        const tb = reportTable(res);
+        const measure = (spec.wells.values || [])[0];
+        const mi = tb.at(measure);
+        const masked = tb.isMasked(measure), nf = env.numFmt(measure);
+        const text = (v) => env.fmt(v, nf, masked);
+        host.querySelectorAll(':scope > .' + clsOf(env, 'note').split(' ')[0] + ', :scope > .' + clsOf(env, 'crumb').split(' ')[0]).forEach((n) => n.remove());
+        if (!tb.rows.length) { inner = reportNote(host, REPORT_NO_DATA, env); return; }
+        const loc = (spec.wells.location || [])[0];
+        inner = (loc ? drawPlaces(host, spec, env, tb, w, { loc, mi, text }) : drawPoints(host, spec, env, tb, w, { mi, text })) || inner;
+      }).catch(() => { if (!dead) { reportNote(host, 'The map data did not load.', env); } });
+      return { dispose() { dead = true; inner.dispose(); }, resize() { inner.resize(); } };
+    }
+    const DROP = ['formatter', 'extraCssText', 'appendToBody', 'valueFormatter'];
+    function clean(o) {
+      if (Array.isArray(o)) { return o.map(clean); }
+      if (o && typeof o === 'object') {
+        const out = {};
+        Object.keys(o).forEach((k) => { if (DROP.indexOf(k) < 0) { out[k] = clean(o[k]); } });
+        return out;
+      }
+      return o;
+    }
+    function pythonOption(option, t) {
+      const out = Object.assign({ backgroundColor: 'transparent', animation: false }, clean(option));
+      if (!t || !t.ink) { return out; }
+      const each = (v, fn) => { (Array.isArray(v) ? v : v ? [v] : []).forEach(fn); };
+      const text = (o, key, color) => { o[key] = o[key] || {}; if (!o[key].color) { o[key].color = color; } };
+      each(out.title, (x) => text(x, 'textStyle', t.ink));
+      each(out.legend, (x) => text(x, 'textStyle', t.muted));
+      ['xAxis', 'yAxis'].forEach((k) => each(out[k], (a) => {
+        text(a, 'axisLabel', t.muted); text(a, 'nameTextStyle', t.muted);
+        a.axisLine = a.axisLine || {}; a.axisLine.lineStyle = Object.assign({ color: t.border }, a.axisLine.lineStyle);
+        a.splitLine = a.splitLine || {}; a.splitLine.lineStyle = Object.assign({ color: t.border, opacity: 0.5 }, a.splitLine.lineStyle);
+      }));
+      out.textStyle = Object.assign({ color: t.muted }, out.textStyle);
+      return out;
+    }
+    function measureBarsOption(res, title, t, colour) {
+      t = t || {};
+      const by = res.by || [];
+      const names = res.rows.map((r) => (by.length ? r.slice(0, by.length).map((v) => (v == null ? '(blank)' : String(v))).join(' / ') : (res.measure || title || 'value')));
+      const values = res.rows.map((r) => r[r.length - 1]);
+      const axis = { axisLine: { lineStyle: { color: t.border } }, axisLabel: { color: t.muted, fontSize: 10 }, nameTextStyle: { color: t.muted, fontSize: 10 }, splitLine: { lineStyle: { color: t.border, opacity: 0.5 } } };
+      const label = res.measure || title || 'value';
+      return {
+        grid: { left: 56, right: 16, top: 24, bottom: 36 },
+        tooltip: { trigger: 'axis', formatter: (ps) => { const l = Array.isArray(ps) ? ps : [ps], e = globalThis.document.createElement('div');
+          e.textContent = String(l[0].axisValueLabel === undefined ? l[0].name : l[0].axisValueLabel) + ': ' + l.map((p) => (p.seriesName ? p.seriesName + ' ' : '') + String(p.value)).join(', '); return e; } },
+        xAxis: Object.assign({ type: 'category', data: names, name: by.join(' / ') }, axis), yAxis: Object.assign({ type: 'value', name: label }, axis),
+        series: [{ type: 'bar', name: label, data: values, itemStyle: { color: colour || '#4f7cff' } }]
+      };
+    }
+    function tableChartPalette(t) { return t.palette && t.palette.length ? t.palette.slice() : [t.link, t.accent, t.ok, t.neg, t.warn, t.bad, t.muted, t.ink].filter(Boolean); }
+    function sizer(data) {
+      const zs = data.map((p) => p[2]).filter(finite), lo = Math.min.apply(null, zs.concat([0])), hi = Math.max.apply(null, zs.concat([1]));
+      return (p) => (finite(p[2]) && hi > lo ? 4 + 20 * (p[2] - lo) / (hi - lo) : 6);
+    }
+    function tableChartOption(model, settings, t, o) {
+      const fmtValue = o.fmt;
+      const pal = tableChartPalette(t), many = model.series.length > pal.length, stacked = settings.bars === 'stacked' || (settings.type === 'area' && !!settings.split);
+      const colorOf = (d, i) => (d.others ? t.faint : pal[i % pal.length]);
+      const dashOf = (i) => (i < pal.length ? 'solid' : ['dashed', 'dotted'][Math.floor(i / pal.length - 1) % 2]);
+      const ax = { axisLine: { lineStyle: { color: t.border } }, axisLabel: { color: t.muted, fontFamily: t.mono, fontSize: 10 },
+        splitLine: { lineStyle: { color: t.border, opacity: 0.5 } }, nameTextStyle: { color: t.muted, fontSize: 10 } };
+      const tipOf = (params) => {
+        const doc = globalThis.document, list = Array.isArray(params) ? params : [params];
+        const box = doc.createElement('div'), head = doc.createElement('div');
+        head.style.fontWeight = '600';
+        const first = list[0] || {};
+        head.textContent = String(first.axisValueLabel !== undefined ? first.axisValueLabel : first.name === undefined ? '' : first.name);
+        box.appendChild(head);
+        list.forEach((p) => {
+          const d = model.series[settings.type === 'pie' ? 0 : p.seriesIndex] || {}, row = doc.createElement('div'), sw = doc.createElement('i'), b = doc.createElement('b');
+          sw.style.cssText = 'display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:' + (typeof p.color === 'string' ? p.color : 'currentColor');
+          b.style.marginLeft = '12px';
+          b.textContent = fmtValue(Array.isArray(p.value) ? p.value[p.value.length - 1] : p.value, d.fmt || null);
+          row.style.display = 'flex'; row.style.justifyContent = 'space-between';
+          const label = doc.createElement('span');
+          label.append(sw, doc.createTextNode(p.seriesName || ''));
+          row.append(label, b);
+          box.appendChild(row);
+        });
+        return box;
+      };
+      const tip = { backgroundColor: t.surface, borderColor: t.border, textStyle: { color: t.ink, fontFamily: t.mono, fontSize: 11 }, formatter: tipOf };
+      const base = { animation: false, aria: { enabled: true, label: { description: o.description } }, tooltip: Object.assign({ trigger: model.axis === 'value' ? 'item' : 'axis' }, tip),
+        legend: { show: model.series.length > 1, type: 'scroll', top: 0, textStyle: { color: t.muted, fontSize: 11 }, pageTextStyle: { color: t.muted } } };
+      if (many) { base.aria.decal = { show: true }; }
+      if (settings.type === 'pie') {
+        const d0 = model.series[0] || { data: [] };
+        base.tooltip = Object.assign({ trigger: 'item' }, tip);
+        base.legend.show = true;
+        base.series = [{ type: 'pie', name: d0.label, radius: settings.donut ? ['45%', '70%'] : '70%', avoidLabelOverlap: true,
+          label: { show: settings.labels || model.x.length <= 8, color: t.ink }, labelLine: { lineStyle: { color: t.border } },
+          itemStyle: { borderColor: t.surface, borderWidth: 1 },
+          data: model.x.map((k, j) => ({ name: k, value: d0.data[j], itemStyle: { color: model.others[j] ? t.faint : pal[j % pal.length] } })) }];
+        return base;
+      }
+      const right = model.series.some((d) => d.axis === 'right');
+      const yname = (side) => model.series.filter((d) => d.axis === side).map((d) => d.label).filter((v, i, a) => a.indexOf(v) === i).join(', ');
+      const fmtOf = (side) => { const d = model.series.filter((x) => x.axis === side)[0]; return d ? d.fmt : null; };
+      const valueAxis = (side) => {
+        const f = fmtOf(side);
+        return Object.assign({ type: 'value', name: yname(side), position: side, scale: settings.type === 'scatter' }, ax,
+          { axisLabel: Object.assign({}, ax.axisLabel, { formatter: (v) => fmtValue(v, f) }) }, side === 'right' ? { splitLine: { show: false } } : {},
+          settings.percent ? { max: 1 } : {});
+      };
+      const xAxis = model.axis === 'time' ? Object.assign({ type: 'time', name: model.xLabel }, ax)
+        : model.axis === 'value' ? Object.assign({ type: 'value', name: model.xLabel, scale: true }, ax)
+          : Object.assign({ type: 'category', name: model.xLabel, data: model.x }, ax, { axisLabel: Object.assign({}, ax.axisLabel, { hideOverlap: true }) });
+      const yAxis = right ? [valueAxis('left'), valueAxis('right')] : [valueAxis('left')];
+      if (model.horizontal) { base.xAxis = yAxis[0]; base.yAxis = Object.assign(xAxis, { inverse: true }); } else {
+        base.xAxis = Object.assign(xAxis, { nameLocation: 'middle', nameGap: 28 });          // the X's name under its labels, clear of a right axis
+        base.yAxis = yAxis;
+      }
+      base.grid = { left: model.horizontal ? 140 : 56, right: right ? 56 : 20, top: model.series.length > 1 ? 40 : 28, bottom: model.horizontal ? 40 : 48, containLabel: true };
+      const signTone = model.series.length === 1 && model.series[0].type === 'bar' && model.series[0].data.some((v) => finite(v) && v < 0);
+      base.series = model.series.map((d, i) => {
+        const color = colorOf(d, i), type = d.type === 'area' ? 'line' : d.type;
+        let data = model.axis === 'time' ? d.data.map((v, j) => [model.x[j], v]) : model.axis === 'value' ? d.data : d.data.slice();
+        if (signTone && !model.horizontal) { data = data.map((v, j) => (finite(v) && v < 0 ? { value: model.axis === 'time' ? [model.x[j], v] : v, itemStyle: { color: t.neg } } : v)); }
+        const s = { type, name: d.name, data, yAxisIndex: model.horizontal ? undefined : (d.axis === 'right' && right ? 1 : 0), itemStyle: { color },
+          label: { show: !!settings.labels, color: t.ink, fontSize: 10, formatter: (p) => fmtValue(Array.isArray(p.value) ? p.value[1] : p.value, d.fmt) } };
+        if (model.horizontal) { delete s.yAxisIndex; }
+        if (type === 'line') {
+          s.lineStyle = { color, type: dashOf(i), width: 2 };
+          s.smooth = false; s.step = false; s.connectNulls = settings.x.gaps !== 'break';
+          s.showSymbol = d.data.filter(finite).length <= 1 || d.data.length <= 60; s.symbolSize = d.data.filter(finite).length <= 1 ? 8 : 4;
+        }
+        if (d.type === 'area') { s.areaStyle = { color, opacity: 0.25 }; if (stacked) { s.stack = 'area-' + d.axis; } }
+        if (type === 'bar' && settings.bars === 'stacked') { s.stack = 'bar-' + d.axis; }
+        if (type === 'scatter') {
+          s.symbolSize = d.sized ? sizer(d.data) : 6;
+          s.tooltip = { formatter: (p) => { const e = globalThis.document.createElement('div'); e.textContent = d.name + ': ' + fmtValue(p.value[0], null) + ', ' + fmtValue(p.value[1], d.fmt); return e; } };
+        }
+        return s;
+      });
+      return base;
+    }
+    return { "reportNote": reportNote, "OptionChart": OptionChart, "drawOption": drawOption, "mountReport": mountReport, "drawReport": drawReport, "drawBuilt": drawBuilt, "sparkline": sparkline, "reportMap": reportMap, "pythonOption": pythonOption, "measureBarsOption": measureBarsOption, "tableChartPalette": tableChartPalette, "tableChartOption": tableChartOption, "REPORT_CHART_KINDS": __m["src/drishti_chart-report-kinds.js"].REPORT_CHART_KINDS, "REPORT_NO_DATA": __m["src/drishti_chart-report-kinds.js"].REPORT_NO_DATA, "reportTable": __m["src/drishti_chart-report-kinds.js"].reportTable, "reportSeries": __m["src/drishti_chart-report-kinds.js"].reportSeries, "reportMarks": __m["src/drishti_chart-report-kinds.js"].reportMarks, "reportOption": __m["src/drishti_chart-report-kinds.js"].reportOption, "reportBase": __m["src/drishti_chart-report-kinds.js"].reportBase, "reportAxis": __m["src/drishti_chart-report-kinds.js"].reportAxis, "reportBrush": __m["src/drishti_chart-report-kinds.js"].reportBrush, "sparklineOption": __m["src/drishti_chart-report-kinds.js"].sparklineOption, "valueAxisFormat": __m["src/drishti_chart-report-kinds.js"].valueAxisFormat, "categoryAxisFormat": __m["src/drishti_chart-report-kinds.js"].categoryAxisFormat, "labelEvery": __m["src/drishti_chart-report-kinds.js"].labelEvery, "labelPosition": __m["src/drishti_chart-report-kinds.js"].labelPosition, "percentOf": __m["src/drishti_chart-report-kinds.js"].percentOf, "seriesColour": __m["src/drishti_chart-report-kinds.js"].seriesColour };
+  })();
+  /* ---- src/drishti_chart-report-panel.js ---- */
+  __m["src/drishti_chart-report-panel.js"] = (function () {
+    var isMasked = __lib("drishti-values").isMasked;
+    var reportOption = __m["src/drishti_chart-report-kinds.js"].reportOption;
+    var drawBuilt = __m["src/drishti_chart-report.js"].drawBuilt;
+    const PANEL_REPORT_TYPES = Object.freeze(['bar', 'line', 'area', 'pie', 'donut', 'heatmap', 'combo', 'funnel', 'box', 'calendar', 'histogram', 'scatter']);
+    const list = (v) => (Array.isArray(v) ? v : v === undefined || v === null ? [] : [v]);
+    const field = (m) => (m && typeof m === 'object' ? m.field : m);
+    function histogramRows(rows, field, n) {
+      if (rows.length && rows[0] && 'bin' in rows[0] && 'count' in rows[0]) { return rows; }
+      const xs = rows.map((r) => r[field]).filter((v) => typeof v === 'number' && isFinite(v));
+      if (!xs.length) { return []; }
+      let lo = Math.min.apply(null, xs), hi = Math.max.apply(null, xs);
+      if (hi === lo) { lo -= 0.5; hi += 0.5; }
+      const k = n > 0 ? Math.round(n) : 20, w = (hi - lo) / k, out = [];
+      for (let i = 0; i < k; i++) { const a = lo + i * w, b = i === k - 1 ? hi : lo + (i + 1) * w; out.push({ bin: a + ' to ' + b, from: a, to: b, count: 0 }); }
+      xs.forEach((v) => { out[Math.min(k - 1, Math.floor((v - lo) / w))].count++; });
+      return out;
+    }
+    function viaReport(d) {
+      const t = d.type || 'bar';
+      return PANEL_REPORT_TYPES.indexOf(t) >= 0 && list(d.y).length > 0;
+    }
+    function reportType(d) {
+      const t = d.type || 'bar';
+      return t === 'bar' && d.horizontal !== true ? 'column' : t;
+    }
+    function panelVisual(d, rows, o) {
+      o = o || {};
+      const type = d.type || 'bar', y = list(d.y).map(field).filter(Boolean), second = list(d.secondary).map(field).filter(Boolean);
+      const values = type === 'box' ? [y[2] || y[0]] : type === 'funnel' || type === 'calendar' ? y.slice(0, 1) : y;
+      const wells = { axis: d.x ? [d.x] : [], legend: d.by && type !== 'funnel' ? [d.by] : [], values, split: d.split ? [d.split] : [], secondary: type === 'combo' ? second : [] };
+      if (type === 'scatter') { Object.assign(wells, { x: d.x ? [d.x] : [], y: y.slice(0, 1), details: [], size: y[1] ? [y[1]] : [] }); }
+      const held = [];                                                    // a histogram's figure the viewer may not see: the note says so (the rows hold no number)
+      if (type === 'histogram') { if (rows.length && rows.every((r) => isMasked(r[y[0]]))) { held.push(rows[0][y[0]]); } rows = histogramRows(rows, y[0], d.bins); }
+      const names = [];
+      const add = (n) => { if (n && names.indexOf(n) < 0) { names.push(n); } };
+      [d.x, d.by, d.split].forEach(add);
+      (type === 'box' ? y.slice(0, 5) : type === 'histogram' ? ['bin', 'count', 'from', 'to'].concat(values) : values.concat(wells.secondary)).forEach(add);
+      if (type === 'scatter') { wells.size.forEach(add); }
+      [d.highlight, d.toneBy, d.selected].forEach(add);
+      const at = (n) => names.indexOf(n);
+      const masked = new Set(), reasons = {};
+      const table = rows.map((r) => names.map((n) => {
+        const v = r[n];
+        if (isMasked(v)) { masked.add(n); if (v.reason) { reasons[n] = v.reason; } return null; }
+        return v === undefined ? null : v;
+      }));
+      if (held.length) { masked.add(y[0]); if (held[0].reason) { reasons[y[0]] = held[0].reason; } }
+      const meta = masked.size ? { masked: Array.from(masked), maskReasons: reasons } : {};
+      const res = { columns: names.map((n) => ({ name: n })), rows: table, meta };
+      if (d.highlight && at(d.highlight) >= 0 && values.length) {              // the part of the first figure that belongs to the linked selection, over the faded whole
+        const hi = at(d.highlight), mi = at(values[0]);
+        res.highlight = { columns: res.columns, rows: table.map((r) => names.map((n, i) => (i === mi ? r[hi] : wells.secondary.indexOf(n) >= 0 || values.indexOf(n) >= 0 ? null : r[i]))), meta };
+      }
+      const format = { stacked: d.stack === 'sum', percent: d.stack === 'percent', axisTitles: { x: d.xLabel || '', y: d.yLabel || '' }, sort: type === 'funnel' ? 'none' : undefined, labels: type === 'funnel' ? true : undefined };
+      const spec = { id: o.id || 'chart', type: reportType(d), title: o.title || '', wells, format, tone: d.toneBy || undefined };
+      let selected = null;
+      if (d.selected && at(d.selected) >= 0 && d.x && at(d.x) >= 0) {
+        const si = at(d.selected), xi = at(d.x);
+        const keys = table.filter((r) => r[si] === true || r[si] === 'true' || r[si] === 1).map((r) => String(r[xi]));
+        if (keys.length) { selected = { visual: spec.id, values: keys }; }
+      }
+      return { spec, res, selected };
+    }
+    function panelOption(d, rows, env, o) {
+      const v = panelVisual(d, rows, o);
+      return reportOption(v.spec, v.res, v.selected ? Object.assign({}, env, { selected: v.selected }) : env);
+    }
+    function drawPanel(host, d, rows, env, o) {
+      const v = panelVisual(d, rows, o), e = v.selected ? Object.assign({}, env, { selected: v.selected }) : env;
+      const built = reportOption(v.spec, v.res, e);
+      return built ? drawBuilt(host, v.spec, built, e) : null;
+    }
+    return { "PANEL_REPORT_TYPES": PANEL_REPORT_TYPES, "histogramRows": histogramRows, "viaReport": viaReport, "panelVisual": panelVisual, "panelOption": panelOption, "drawPanel": drawPanel };
+  })();
+  /* ---- src/drishti_index.js ---- */
+  __m["src/drishti_index.js"] = (function () {
+
+    return Object.assign({}, __m["src/drishti_chart-report.js"], { "PANEL_REPORT_TYPES": __m["src/drishti_chart-report-panel.js"].PANEL_REPORT_TYPES, "viaReport": __m["src/drishti_chart-report-panel.js"].viaReport, "panelVisual": __m["src/drishti_chart-report-panel.js"].panelVisual, "panelOption": __m["src/drishti_chart-report-panel.js"].panelOption, "drawPanel": __m["src/drishti_chart-report-panel.js"].drawPanel });
+  })();
+  return Object.freeze(Object.assign({ library: "drishti-chart-report", version: "3.9.0" }, __m["src/drishti_index.js"]));
+});
 /* ---- drishti-events 3.9.0 ---- */
 /* drishti-events 3.9.0: Drishti Elements. PACK: the old name is this one file: drishti-events-core, drishti-events-link, then the old name's own registration. A library whose
    name is registered already keeps the first registration, so a page may mix old and new names. GENERATED by tools/elements/build.py. */
@@ -40270,10 +42191,10 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
   /* ---- src/drishti_views-schema.js ---- */
   __m["src/drishti_views-schema.js"] = (function () {
     const CONTRACT = "1.7";
-    const SCHEMA_SHA256 = "f0f3ebf6060a21d145cfdf9f46072ac53802592cddad09686241ef2d0dee3ecc";
+    const SCHEMA_SHA256 = "bb67d2cf70516fe8bf1f6c95a5ba88841694173f3b98f1c59c8bb204a2b06a14";
     const $n={"type":"null"},$i={"type":"integer"},$b={"type":"boolean"},$o={"type":"object"},$s={"type":"string"},$ns={"anyOf":[$s,$n]};
     const $k=(k,r)=>({"if":{"properties":{"kind":{"const":k}},"required":["kind"]},"then":{"properties":{"data":{"anyOf":[r,$n]}}}}),$X={"additionalProperties":false},$T={"type":"object"},$0={"$ref":"#/$defs/EffectView"},$1={"$ref":"#/$defs/Cell"},$2={"$ref":"#/$defs/Tone"},$3={"$ref":"#/$defs/LinkView"},$4={"$ref":"#/$defs/RouteRef"},$5={"$ref":"#/$defs/PanelView"},$6={"$ref":"#/$defs/ActionView"},$7={"$ref":"#/$defs/Measure"},$8={"$ref":"#/$defs/Fields"},$9={"$ref":"#/$defs/Row"},$10={"$ref":"#/$defs/ImageView"},$11={"$ref":"#/$defs/Notice"},$12={"$ref":"#/$defs/Alert"},$13={"$ref":"#/$defs/Table"},$14={"$ref":"#/$defs/Chart"},$15={"$ref":"#/$defs/Block"},$16={"$ref":"#/$defs/Grid"},$17={"$ref":"#/$defs/Span"},$18={"type":"array","items":$0},$19={"type":"array","items":$1},$20={"type":"array","items":$5},$21={"type":"array","items":$6},$22={"type":"array","items":$7},$23={"type":"array","items":$15},$24={"type":"array","items":$17},$25={"type":"array","items":$s};
-    const SCHEMA = Object.freeze({"$ref":"#/$defs/ViewModel","$defs":{"ViewModel":{...$T,"properties":{"ref":{"allOf":[{"$ref":"#/$defs/Ref"}]},"mnemonic":$s,"title":{"allOf":[{"$ref":"#/$defs/TitleView"}]},"strip":$19,"panels":$20,"keys":{"type":"array","items":{"$ref":"#/$defs/KeyView"}},"provenance":{"allOf":[{"$ref":"#/$defs/Provenance"}]},"timings":{...$T,"additionalProperties":{"anyOf":[{"type":"number"},$n]}},"controls":{"type":"array","items":{"$ref":"#/$defs/ControlView"}},"selects":{"type":"array","items":{"$ref":"#/$defs/SelectView"}},"layout":$o,"contract":$s,"phone":$o,"datasets":{...$T,"additionalProperties":{"$ref":"#/$defs/Dataset"}},"state":{"type":"array","items":{"$ref":"#/$defs/StateView"}},"maskReasons":{...$T,"additionalProperties":$s},"asOf":{"allOf":[{"$ref":"#/$defs/AsOf"}]},"historical":$b,"args":{"type":"array","items":{"$ref":"#/$defs/ArgView"}},"page":{"$ref":"#/$defs/PageView"},"overlays":{"type":"array","items":{"$ref":"#/$defs/OverlayView"}},"pageState":$12,"submit":{"type":"array","items":{"anyOf":[$o,$n]}}},"required":["ref","title","strip","panels","keys","provenance","timings","contract"],...$X},"Frame":{...$T,"properties":{"seq":$i,"generation":$i,"patches":{"anyOf":[{"type":"array","items":{"$ref":"#/$defs/Patch"}},$n]},"latencyMs":{"anyOf":[{"type":"number"},$n]},"p99Ms":{"anyOf":[{"type":"number"},$n]}},"required":["seq","generation","patches","latencyMs","p99Ms"],...$X},"Bar":{...$T,"properties":{"label":$ns,"value":{"anyOf":[{"type":"number"},$n]},"text":$ns,"tone":{"anyOf":[$2,$n]},"ev":$s,"set":$o,"on":{...$T,"additionalProperties":$18}},"required":["label","value","text","tone"],...$X},"Bars":{...$T,"properties":{"bars":{"type":"array","items":{"$ref":"#/$defs/Bar"}},"shape":$s,"total":$s},...$X},"Bin":{...$T,"properties":{"from":{"anyOf":[{"type":"number"},$n]},"to":{"anyOf":[{"type":"number"},$n]},"count":$i,"label":$ns},"required":["from","to","count","label"],...$X},"Candle":{...$T,"properties":{"x":$s,"open":{"anyOf":[{"type":"number"},$n]},"high":{"anyOf":[{"type":"number"},$n]},"low":{"anyOf":[{"type":"number"},$n]},"close":{"anyOf":[{"type":"number"},$n]},"volume":{"anyOf":[{"type":"number"},$n]},"openText":$s,"highText":$s,"lowText":$s,"closeText":$s,"volumeText":$s,"ev":$s,"set":$o,"on":{...$T,"additionalProperties":$18}},...$X},"Candles":{...$T,"properties":{"candles":{"type":"array","items":{"$ref":"#/$defs/Candle"}},"volume":$b,"last":$s,"change":$s,"tone":{"allOf":[$2]},"fmt":$s,"unit":$s},...$X},"Cell":{...$T,"properties":{"label":$s,"text":$s,"tone":{"allOf":[$2]},"link":{"allOf":[$3]},"emphasis":$b,"path":$s,"ev":$s,"set":$o,"on":$o,"masked":{"allOf":[{"$ref":"#/$defs/Masked"}]},"sub":$s,"route":{"allOf":[$4]}},...$X},"Chart":{...$T,"properties":{"x":$25,"series":{"type":"array","items":{"$ref":"#/$defs/Series"}},"mark":$s,"markText":$s,"limit":{"anyOf":[{"type":"number"},$n]},"limitLabel":$s,"source":{"allOf":[$3]},"unit":$s,"step":$b,"ev":$25,"set":{"type":"array","items":{"anyOf":[$o,$n]}},"on":{"type":"array","items":{"anyOf":[{...$T,"additionalProperties":$18},$n]}}},...$X},"ControlView":{...$T,"properties":{"id":$s,"kind":$s,"label":$s,"placement":$s,"panel":$s,"parent":$s,"options":{"type":"array","items":{"$ref":"#/$defs/Opt"}},"value":$s,"values":$25,"required":$b,"remember":$b,"min":$s,"max":$s,"step":$s,"range":$b,"reads":$25,"truncated":$b,"on":{...$T,"additionalProperties":$18},"page":$s},...$X},"Edge":{...$T,"properties":{"from":$s,"to":$s,"label":$s},...$X},"Event":{...$T,"properties":{"date":$s,"label":$s,"detail":$s,"status":$s,"tone":{"allOf":[$2]},"ev":$s,"set":$o,"on":{...$T,"additionalProperties":$18}},...$X},"Fields":{...$T,"properties":{"fields":{"anyOf":[$19,$n]},"ev":$s,"set":$o,"on":{...$T,"additionalProperties":$18}},"required":["fields"],...$X},"Gauge":{...$T,"properties":{"value":{"anyOf":[{"type":"number"},$n]},"max":{"anyOf":[{"type":"number"},$n]},"text":$ns,"label":$ns,"ev":$s,"set":$o,"on":{...$T,"additionalProperties":$18}},"required":["value","max","text","label"],...$X},"GeoLink":{...$T,"properties":{"kind":$s,"template":$s,"codes":$25,"note":$s},...$X},"GeoMap":{...$T,"properties":{"mode":{"enum":["world","region"]},"highlight":$s,"region":$s,"link":{"allOf":[{"$ref":"#/$defs/GeoLink"}]},"shade":{"allOf":[{"$ref":"#/$defs/GeoShade"}]},"unit":$s,"points":{"type":"array","items":{"$ref":"#/$defs/GeoPoint"}}},...$X},"GeoShade":{...$T,"properties":{"label":$s,"unit":$s,"items":{"type":"array","items":{"$ref":"#/$defs/ShadeItem"}},"note":$s},...$X},"Graph":{...$T,"properties":{"nodes":{"anyOf":[{"type":"array","items":{"$ref":"#/$defs/Node"}},$n]},"edges":{"anyOf":[{"type":"array","items":{"$ref":"#/$defs/Edge"}},$n]},"layout":{"anyOf":[{"enum":["tree","force"]},$n]},"more":$i},"required":["nodes","edges","layout","more"],...$X},"Histogram":{...$T,"properties":{"bins":{"type":"array","items":{"$ref":"#/$defs/Bin"}},"markers":{"type":"array","items":{"$ref":"#/$defs/Marker"}},"count":$i,"dropped":$i,"fmt":$s,"unit":$s},...$X},"KeyView":{...$T,"properties":{"key":$s,"label":$s,"action":{"enum":["panel","link","raw","impact","denied"]},"panel":$s,"link":{"allOf":[$3]}},...$X},"Level":{...$T,"properties":{"title":$ns,"columns":{"anyOf":[$25,$n]},"numeric":{"anyOf":[{"type":"array","items":$b},$n]}},"required":["title","columns","numeric"],...$X},"LinkItem":{...$T,"properties":{"label":$ns,"text":$ns,"link":{"anyOf":[$3,$n]},"badge":$ns,"status":{"anyOf":[{"enum":["resolved","pending","missing","denied","inactive"]},$n]}},"required":["label","text","link","badge","status"],...$X},"LinkView":{...$T,"properties":{"kind":$ns,"id":$ns,"mnemonic":$ns},"required":["kind","id","mnemonic"],...$X},"Links":{...$T,"properties":{"links":{"anyOf":[{"type":"array","items":{"$ref":"#/$defs/LinkItem"}},$n]}},"required":["links"],...$X},"Marker":{...$T,"properties":{"label":$ns,"value":{"anyOf":[{"type":"number"},$n]},"text":$ns,"tone":{"anyOf":[$2,$n]}},"required":["label","value","text","tone"],...$X},"Metric":{...$T,"properties":{"value":{"anyOf":[$1,$n]},"delta":{"anyOf":[$1,$n]},"unit":$ns,"caption":$ns,"ev":$s,"set":$o,"on":{...$T,"additionalProperties":$18}},"required":["value","delta","unit","caption"],...$X},"Node":{...$T,"properties":{"id":$s,"label":$s,"group":$s,"link":{"allOf":[$3]},"focus":$b},...$X},"Opt":{...$T,"properties":{"value":$ns,"label":$ns},"required":["value","label"],...$X},"PanelCompute":{...$T,"properties":{"state":{"enum":["ready","computing","stale","failed","refused"]},"requestId":$s,"connector":$s,"message":$s,"progress":$o,"hasResult":$b,"stamp":$o},...$X},"PanelData":{"anyOf":[$8,$13,{"$ref":"#/$defs/Tabs"},$14,{"$ref":"#/$defs/Bars"},{"$ref":"#/$defs/Links"},{"$ref":"#/$defs/Text"},{"$ref":"#/$defs/Surface"},{"$ref":"#/$defs/Metric"},{"$ref":"#/$defs/GeoMap"},{"$ref":"#/$defs/Gauge"},{"$ref":"#/$defs/Waterfall"},{"$ref":"#/$defs/Histogram"},{"$ref":"#/$defs/Scatter"},{"$ref":"#/$defs/Candles"},{"$ref":"#/$defs/Graph"},{"$ref":"#/$defs/Timeline"},{"$ref":"#/$defs/Pivot"},$16,{"$ref":"#/$defs/Tree"},{"$ref":"#/$defs/DataChart"},{"$ref":"#/$defs/FormPanel"},{"$ref":"#/$defs/Treemap"},{"$ref":"#/$defs/Bullet"},{"$ref":"#/$defs/SpansData"},{"$ref":"#/$defs/SequenceData"},{"$ref":"#/$defs/ThreadData"},{"$ref":"#/$defs/BoardData"},{"$ref":"#/$defs/Group"},{"$ref":"#/$defs/Prose"},{"$ref":"#/$defs/Image"},$12,{"$ref":"#/$defs/HostPanel"}]},"PanelProvenance":{...$T,"properties":{"source":$s,"kind":$s,"fetchedAt":$s,"updatedAt":$s,"staleAfter":$s,"stale":$b},...$X},"PanelView":{...$T,"properties":{"id":$s,"kind":{"enum":["kv","table","tabs","line","area","hbar","ladder","links","status","provenance","markdown","gauge","surface","waterfall","histogram","scatter","candlestick","graph","timeline","pivot","metric","map","grid","tree","chart","form","live","treemap","bullet","spans","sequence","thread","board","group","prose","image","alert","host"]},"title":$s,"code":$s,"key":$s,"area":$s,"inferred":$b,"explanation":$s,"data":{"allOf":[{"$ref":"#/$defs/PanelData"}]},"error":$s,"empty":$b,"span":$i,"height":$i,"denied":$s,"wire":{"allOf":[{"$ref":"#/$defs/Wire"}]},"refresh":{"allOf":[{"$ref":"#/$defs/RefreshView"}]},"form":$o,"provenance":{"allOf":[{"$ref":"#/$defs/PanelProvenance"}]},"compute":{"allOf":[{"$ref":"#/$defs/PanelCompute"}]},"actions":$21,"notices":{"type":"array","items":$11},"load":$s,"select":$s,"icon":$s,"landmark":$o,"interact":$o,"asOf":$s,"entry":$s},"required":["id","kind"],...$X,"allOf":[$k("kv",$8),$k("table",$13),$k("tabs",{"$ref":"#/$defs/Tabs"}),$k("line",$14),$k("area",$14),$k("hbar",{"$ref":"#/$defs/Bars"}),$k("ladder",$13),$k("links",{"$ref":"#/$defs/Links"}),$k("status",$8),$k("provenance",$8),$k("markdown",{"$ref":"#/$defs/Text"}),$k("gauge",{"$ref":"#/$defs/Gauge"}),$k("surface",{"$ref":"#/$defs/Surface"}),$k("waterfall",{"$ref":"#/$defs/Waterfall"}),$k("histogram",{"$ref":"#/$defs/Histogram"}),$k("scatter",{"$ref":"#/$defs/Scatter"}),$k("candlestick",{"$ref":"#/$defs/Candles"}),$k("graph",{"$ref":"#/$defs/Graph"}),$k("timeline",{"$ref":"#/$defs/Timeline"}),$k("pivot",{"$ref":"#/$defs/Pivot"}),$k("metric",{"$ref":"#/$defs/Metric"}),$k("map",{"$ref":"#/$defs/GeoMap"}),$k("grid",$16),$k("tree",{"$ref":"#/$defs/Tree"}),$k("chart",{"$ref":"#/$defs/DataChart"}),$k("form",{"$ref":"#/$defs/FormPanel"}),$k("live",$16),$k("treemap",{"$ref":"#/$defs/Treemap"}),$k("bullet",{"$ref":"#/$defs/Bullet"}),$k("spans",{"$ref":"#/$defs/SpansData"}),$k("sequence",{"$ref":"#/$defs/SequenceData"}),$k("thread",{"$ref":"#/$defs/ThreadData"}),$k("board",{"$ref":"#/$defs/BoardData"}),$k("group",{"$ref":"#/$defs/Group"}),$k("prose",{"$ref":"#/$defs/Prose"}),$k("image",{"$ref":"#/$defs/Image"}),$k("alert",$12),$k("host",{"$ref":"#/$defs/HostPanel"})]},"Patch":{...$T,"properties":{"op":{"enum":["strip","panel","provenance","deleted","restored","rows"]},"index":$i,"cell":{"allOf":[$1]},"panel":{"allOf":[$5]},"provenance":{"allOf":[{"$ref":"#/$defs/Provenance"}]},"at":{"type":"string","format":"date-time"},"dataset":$s,"reset":{"type":"array","items":{"anyOf":[$o,$n]}},"remove":$25,"update":{"type":"array","items":{"anyOf":[$o,$n]}},"add":{"type":"array","items":{"anyOf":[$o,$n]}}},"required":["op"],...$X},"Pivot":{...$T,"properties":{"by":$s,"columns":$25,"rows":{"type":"array","items":{"$ref":"#/$defs/PivotRow"}},"totals":$19,"agg":$s,"heat":$b,"min":{"anyOf":[{"type":"number"},$n]},"max":{"anyOf":[{"type":"number"},$n]},"more":$i,"levels":$25,"expand":$i,"across":$s},...$X},"PivotRow":{...$T,"properties":{"label":$s,"cells":$19,"values":{"type":"array","items":{"anyOf":[{"type":"number"},$n]}},"total":{"allOf":[$1]},"path":$25,"group":$b},...$X},"Point":{...$T,"properties":{"x":{"anyOf":[{"type":"number"},$n]},"y":{"anyOf":[{"type":"number"},$n]},"size":{"anyOf":[{"type":"number"},$n]},"xText":$s,"yText":$s,"label":$s,"group":$s,"link":{"allOf":[$3]},"ev":$s,"set":$o,"on":{...$T,"additionalProperties":$18}},...$X},"Provenance":{...$T,"properties":{"layout":$ns,"fingerprint":$ns,"source":$ns,"generation":$i,"fetchedAt":$ns,"live":$b,"businessDate":$ns,"updatedAt":$ns,"staleAfter":$ns,"stale":$b,"sutra":$ns,"masked":$i,"maskedPanels":{"anyOf":[$25,$n]},"partial":$b,"missing":$25},"required":["layout","fingerprint","source","generation","fetchedAt","live","businessDate","updatedAt","staleAfter","stale","sutra","masked","maskedPanels"],...$X},"Ref":{...$T,"properties":{"kind":$ns,"id":$ns},"required":["kind","id"],...$X},"RefreshView":{...$T,"properties":{"every":$i,"userCanPause":$b},"required":["every","userCanPause"],...$X},"Row":{...$T,"properties":{"cells":{"anyOf":[$19,$n]},"highlight":$b,"path":$ns,"children":{"type":"array","items":$9},"pick":$s,"crumb":$s,"kidsTotal":{"allOf":[$9]},"ev":$s,"set":$o,"on":{...$T,"additionalProperties":$18},"actions":$21},"required":["cells","highlight","path"],...$X},"Scatter":{...$T,"properties":{"points":{"type":"array","items":{"$ref":"#/$defs/Point"}},"groups":$25,"xLabel":$s,"yLabel":$s,"sized":$b,"more":$i},...$X},"SelectView":{...$T,"properties":{"panel":$ns,"by":$ns,"filter":{"anyOf":[$25,$n]}},"required":["panel","by","filter"],...$X},"StateView":{...$T,"properties":{"id":$ns,"value":{},"url":$b,"reads":{"anyOf":[$25,$n]}},"required":["id","value","url","reads"],...$X},"Series":{...$T,"properties":{"label":$ns,"values":{"anyOf":[{"type":"array","items":{"anyOf":[{"type":"number"},$n]}},$n]},"tone":$ns,"mark":$s,"axis":$s,"ev":$25},"required":["label","values","tone"],...$X},"ShadeItem":{...$T,"properties":{"code":$ns,"value":{"anyOf":[{"type":"number"},$n]},"text":$ns},"required":["code","value","text"],...$X},"Step":{...$T,"properties":{"label":$ns,"value":{"anyOf":[{"type":"number"},$n]},"from":{"anyOf":[{"type":"number"},$n]},"to":{"anyOf":[{"type":"number"},$n]},"text":$ns,"tone":{"anyOf":[$2,$n]},"total":$b,"ev":$s,"set":$o,"on":{...$T,"additionalProperties":$18}},"required":["label","value","from","to","text","tone","total"],...$X},"Surface":{...$T,"properties":{"x":$25,"y":$25,"z":{"type":"array","items":{"anyOf":[{"type":"array","items":{"anyOf":[{"type":"number"},$n]}},$n]}},"min":{"anyOf":[{"type":"number"},$n]},"max":{"anyOf":[{"type":"number"},$n]},"fmt":$s,"unit":$s,"view":{"enum":["heatmap","3d"]},"ev":{"type":"array","items":{"type":"array","items":$ns}},"set":{"type":"array","items":{"type":"array","items":{"anyOf":[$o,$n]}}},"on":{"type":"array","items":{"type":"array","items":{"anyOf":[$o,$n]}}}},...$X},"Tab":{...$T,"properties":{"title":$ns,"fields":{"anyOf":[$19,$n]},"panels":$20,"icon":$s},"required":["title","fields"],...$X},"Table":{...$T,"properties":{"columns":$25,"numeric":{"type":"array","items":$b},"rows":{"type":"array","items":$9},"total":{"allOf":[$9]},"more":$s,"search":$b,"pivot":$o,"expand":$i,"levels":{"type":"array","items":{"$ref":"#/$defs/Level"}},"root":$s,"emptyLabel":$s,"caption":$s,"rowActions":$b},...$X},"Tabs":{...$T,"properties":{"layout":{"anyOf":[{"enum":["tabs","columns"]},$n]},"tabs":{"anyOf":[{"type":"array","items":{"$ref":"#/$defs/Tab"}},$n]}},"required":["layout","tabs"],...$X},"Text":{...$T,"properties":{"text":$ns},"required":["text"],...$X},"Timeline":{...$T,"properties":{"events":{"anyOf":[{"type":"array","items":{"$ref":"#/$defs/Event"}},$n]},"more":$i,"moreLabel":$s},"required":["events","more"],...$X},"TitleView":{...$T,"properties":{"pill":$ns,"id":$ns,"with":{"anyOf":[$1,$n]}},"required":["pill","id","with"],...$X},"Tone":{"enum":["pos","neg","link","accent","ok","warn","bad","muted","inactive"]},"Waterfall":{...$T,"properties":{"steps":{"type":"array","items":{"$ref":"#/$defs/Step"}},"unit":$s},...$X},"Wire":{...$T,"properties":{"emits":{"type":"array","items":{"anyOf":[{...$T,"additionalProperties":$s},$n]}},"waits":$s,"children":{"type":"array","items":{"anyOf":[{...$T,"additionalProperties":$s},$n]}},"source":{...$T,"additionalProperties":$s},"parent":$s},...$X},"Dataset":{...$T,"properties":{"key":$25,"fields":{"type":"array","items":{"$ref":"#/$defs/DataField"}},"values":{"type":"array","items":{"anyOf":[{"type":"array","items":{}},$n]}},"rows":{"type":"array","items":{"anyOf":[$o,$n]}},"more":$i,"name":$s,"arrow":{"$ref":"#/$defs/ArrowRef"},"pages":{"$ref":"#/$defs/PagesRef"},"server":{"$ref":"#/$defs/ServerRef"},"live":{"$ref":"#/$defs/LiveRef"},"rdp":{"$ref":"#/$defs/RdpRef"},"feed":{"$ref":"#/$defs/FeedState"}},...$X},"DataField":{...$T,"properties":{"name":$s,"type":{"enum":["string","number","boolean","date","datetime"]},"label":$s,"fmt":$s},"required":["name"],...$X},"ArrowRef":{...$T,"properties":{"url":$s,"base64":$s},...$X},"PagesRef":{...$T,"properties":{"url":$s,"size":$i,"mode":{"enum":["offset","cursor"]},"total":$i,"sort":{"enum":["client","server"]},"filter":{"enum":["client","server"]}},...$X},"ServerRef":{...$T,"properties":{"url":$s},...$X},"Grid":{...$T,"properties":{"dataset":$s,"columns":{"type":"array","items":{"$ref":"#/$defs/GridColumn"}},"group":$25,"sort":{"type":"array","items":{"$ref":"#/$defs/SortKey"}},"pivot":{"allOf":[{"$ref":"#/$defs/GridPivot"}]},"search":$b,"emptyLabel":$s,"rowModel":{"enum":["columnar","client","auto"]}},"required":["dataset"],...$X},"GridColumn":{...$T,"properties":{"field":$s,"label":$s,"fmt":$s,"tone":$s,"width":$i,"pinned":{"enum":["left","right"]},"agg":{"enum":["sum","count","min","max","avg","first","last","distinct"]},"hidden":$b,"bar":$b},"required":["field"],...$X},"SortKey":{...$T,"properties":{"field":$s,"desc":$b},"required":["field"],...$X},"GridPivot":{...$T,"properties":{"rows":$25,"columns":$25,"values":$22},...$X},"Measure":{...$T,"properties":{"field":$s,"agg":{"enum":["sum","count","min","max","avg","first","last","distinct"]},"label":$s,"fmt":$s},"required":["field"],...$X},"Tree":{...$T,"properties":{"dataset":$s,"node":$s,"parent":$s,"path":$s,"label":$s,"measures":$22,"mode":{"enum":["grid","org","sunburst","icicle"]},"open":$i},"required":["dataset","node"],...$X},"DataChart":{...$T,"properties":{"dataset":$s,"type":{"enum":["bar","line","area","scatter","pie","donut","heatmap","histogram","combo","funnel","box","calendar"]},"x":$s,"y":$22,"by":$s,"stack":{"enum":["sum","percent"]},"horizontal":$b,"xLabel":$s,"yLabel":$s,"bins":$i,"limit":$i,"secondary":$22,"split":$s,"highlight":$s,"toneBy":$s,"selected":$s},"required":["dataset","type"],...$X},"GeoPoint":{...$T,"properties":{"label":$s,"lat":{"anyOf":[{"type":"number"},$n]},"lon":{"anyOf":[{"type":"number"},$n]},"value":{"anyOf":[{"type":"number"},$n]},"text":$s,"tone":{"allOf":[$2]},"link":{"allOf":[$3]}},"required":["lat","lon"],...$X},"EffectView":{...$T,"properties":{"do":{"enum":["set","toggle","clear","notify","host","open","close"]},"state":$s,"value":{},"text":$s,"tone":{"enum":["ok","warn","bad","accent"]},"action":$s,"with":$o,"event":$s,"withEvent":{...$T,"additionalProperties":$s},"overlay":$s},"required":["do"],...$X},"FormPanel":{...$T,"properties":{"values":$o,"submitLabel":$s,"cancelLabel":$s,"on":{...$T,"additionalProperties":$18}},"required":["values"],...$X},"ActionView":{...$T,"properties":{"id":$s,"label":$s,"icon":$s,"menu":$21,"tone":{"enum":["ok","warn","bad","accent"]},"confirm":{"anyOf":[$b,$s]},"requires":$s,"bulk":$b,"disabled":$s,"effects":$18},"required":["id","label","effects"],...$X},"FeedState":{...$T,"properties":{"state":{"enum":["live","waiting","stale","off"]},"since":$s,"reason":$s},"required":["state"],...$X},"LiveRef":{...$T,"properties":{"table":$s,"window":$i,"top":$b,"filter":$o,"edit":$s,"everyMs":$i,"tail":$i,"flash":{"enum":["changes"]}},"required":["table"],...$X},"Treemap":{...$T,"properties":{"cells":{"type":"array","items":{"$ref":"#/$defs/TreemapCell"}},"total":$s},"required":["cells"],...$X},"TreemapCell":{...$T,"properties":{"label":$s,"group":$s,"value":{"anyOf":[{"type":"number"},$n]},"text":$s,"tone":$2,"ev":$s,"set":$o},"required":["label","value","text"],...$X},"Bullet":{...$T,"properties":{"value":{"anyOf":[{"type":"number"},$n]},"text":$s,"label":$s,"min":{"anyOf":[{"type":"number"},$n]},"max":{"anyOf":[{"type":"number"},$n]},"bands":{"type":"array","items":{"$ref":"#/$defs/Band"}},"lower":{"anyOf":[{"type":"number"},$n]},"lowerText":$s,"upper":{"anyOf":[{"type":"number"},$n]},"upperText":$s,"tone":$2,"caption":$s},"required":["text","min","max","bands","tone"],...$X},"Band":{...$T,"properties":{"from":{"anyOf":[{"type":"number"},$n]},"to":{"anyOf":[{"type":"number"},$n]},"tone":{"anyOf":[$2,$n]}},"required":["from","to","tone"],...$X},"Notice":{...$T,"properties":{"id":{"type":"string","pattern":"^[A-Za-z0-9_-]{1,64}$"},"text":$s,"tone":{"enum":["muted","ok","warn","bad","accent"]},"icon":$s,"dismiss":$b},"required":["id","text"],...$X},"Masked":{...$T,"properties":{"$masked":{"const":true},"reason":{"type":"string","pattern":"^[A-Za-z0-9_-]{1,64}$"}},"required":["$masked"],...$X},"AsOf":{...$T,"properties":{"date":$s,"instant":$s,"position":$s},...$X},"SpansData":{...$T,"properties":{"dataset":$s,"id":$s,"start":$s,"end":$s,"parent":$s,"label":$s,"status":$s,"kind":$s,"after":$s,"mode":$s,"measures":{"type":"array","items":{"$ref":"#/$defs/SpanMeasure"}},"tones":{...$T,"additionalProperties":$s}},"required":["dataset","id","start","label"],...$X},"SpanMeasure":{...$T,"properties":{"field":$s,"label":$s,"fmt":$s,"additive":$b},"required":["field"],...$X},"SequenceData":{...$T,"properties":{"dataset":$s,"id":$s,"from":$s,"to":$s,"at":$s,"label":$s,"kind":$s,"status":$s,"critical":$s,"axis":$s,"participants":{"$ref":"#/$defs/Participants"},"statuses":{...$T,"additionalProperties":{"$ref":"#/$defs/WordStyle"}}},"required":["dataset","id","from","at","label"],...$X},"Participants":{...$T,"properties":{"dataset":$s,"id":$s,"label":$s,"group":$s},"required":["dataset","id","label"],...$X},"WordStyle":{...$T,"properties":{"label":$s,"tone":$s,"line":$s,"end":$s},"required":["label"],...$X},"ThreadData":{...$T,"properties":{"dataset":$s,"id":$s,"author":$s,"at":$s,"body":$s,"thread":$s,"role":$s,"state":$s,"labels":$s,"markup":$s,"states":{...$T,"additionalProperties":{"$ref":"#/$defs/ThreadState"}}},"required":["dataset","id","author","at","body"],...$X},"ThreadState":{...$T,"properties":{"label":$s,"tone":$s},"required":["label"],...$X},"BoardData":{...$T,"properties":{"dataset":$s,"id":$s,"column":$s,"title":$s,"columns":{"type":"array","items":{"$ref":"#/$defs/BoardColumn"}},"lane":$s,"chips":$25,"measure":$s,"fmt":$s,"counts":{"$ref":"#/$defs/BoardCounts"}},"required":["dataset","id","column","title","columns"],...$X},"BoardColumn":{...$T,"properties":{"value":$s,"label":$s},"required":["value"],...$X},"BoardCounts":{...$T,"properties":{"dataset":$s,"column":$s,"count":$s,"lane":$s},"required":["dataset","column","count"],...$X},"RdpRef":{...$T,"properties":{"table":$s,"query":$o,"base":$s},...$X},"ArgView":{...$T,"properties":{"id":$ns,"value":{},"given":$b,"reads":{"anyOf":[$25,$n]}},"required":["id","value","given","reads"],...$X},"Alert":{...$T,"properties":{"is":{"enum":["not-found","denied","unavailable","needs-data","needs-args","not-yet","soon","error","info"]},"tone":$2,"heading":$s,"text":$s,"code":$s,"hint":$s,"icon":$s,"links":{"type":"array","items":{"$ref":"#/$defs/AlertLink"}}},"required":["is","tone","text"],...$X},"AlertLink":{...$T,"properties":{"label":$ns,"link":{"anyOf":[$4,$n]}},"required":["label","link"],...$X},"RouteRef":{...$T,"properties":{"route":$s,"args":{...$T,"additionalProperties":$s},"target":{"enum":["same","new"]},"anchor":$s},...$X},"Group":{...$T,"properties":{"layout":{"anyOf":[{"enum":["stack","columns","grid"]},$n]},"groups":{"anyOf":[{"type":"array","items":{"$ref":"#/$defs/GroupItem"}},$n]},"more":$i},"required":["layout","groups","more"],...$X},"GroupItem":{...$T,"properties":{"title":$s,"panels":{"anyOf":[$20,$n]}},"required":["panels"],...$X},"Prose":{...$T,"properties":{"blocks":{"anyOf":[$23,$n]},"toc":{"type":"array","items":{"$ref":"#/$defs/TocEntry"}},"more":$i},"required":["blocks","more"],...$X},"Block":{...$T,"properties":{"is":{"enum":["heading","para","list","code","quote","table","rule","image"]},"level":$i,"anchor":$s,"spans":$24,"ordered":$b,"start":$i,"items":{"type":"array","items":{"anyOf":[$23,$n]}},"lang":$s,"text":$s,"blocks":$23,"columns":{"type":"array","items":{"$ref":"#/$defs/ProseColumn"}},"rows":{"type":"array","items":{"anyOf":[{"type":"array","items":{"anyOf":[$24,$n]}},$n]}},"image":$10},"required":["is"],...$X},"Span":{...$T,"properties":{"text":$ns,"em":$b,"strong":$b,"strike":$b,"code":$b,"br":$b,"href":$s,"route":$4,"image":$10},"required":["text"],...$X},"ImageView":{...$T,"properties":{"url":$s,"width":$i,"height":$i},...$X},"ProseColumn":{...$T,"properties":{"spans":$24,"align":{"enum":["left","center","right"]}},...$X},"TocEntry":{...$T,"properties":{"level":$i,"text":$ns,"anchor":$ns},"required":["level","text","anchor"],...$X},"Image":{...$T,"properties":{"image":$10,"alt":$s,"caption":$s,"fit":{"enum":["contain","cover","none"]},"link":$4},"required":["alt","fit"],...$X},"PageView":{...$T,"properties":{"title":$s,"breadcrumb":{"type":"array","items":{"$ref":"#/$defs/Crumb"}},"section":$s,"notices":{"type":"array","items":$11},"tools":$21,"chrome":{"enum":["full","bare","embed","print"]}},"required":["chrome"],...$X},"OverlayView":{...$T,"properties":{"id":$s,"kind":{"enum":["dialog","drawer"]},"title":$s,"size":{"enum":["s","m","l"]},"side":{"enum":["right","left"]},"dismiss":$b,"panels":$20,"on":{...$T,"properties":{"open":$18,"close":$18},...$X}},"required":["id","kind","title","dismiss","panels"],...$X},"HostPanel":{...$T,"properties":{"kind":$s,"options":{"anyOf":[$o,$n]},"alt":$s,"on":{...$T,"additionalProperties":$18}},"required":["kind","options","alt"],...$X},"FormAnswer":{...$T,"properties":{"outcome":{"enum":["sent","refused","cancelled"]},"problems":{"type":"array","items":{"$ref":"#/$defs/FormProblem"}},"effects":$18,"notice":$11,"go":$4},"required":["outcome"],...$X},"Crumb":{...$T,"properties":{"label":$s,"link":$4,"icon":$s},"required":["label"],...$X},"FormProblem":{...$T,"properties":{"field":$s,"message":$s,"severity":{"enum":["error","warn"]}},"required":["message","severity"],...$X}}});
+    const SCHEMA = Object.freeze({"$ref":"#/$defs/ViewModel","$defs":{"ViewModel":{...$T,"properties":{"ref":{"allOf":[{"$ref":"#/$defs/Ref"}]},"mnemonic":$s,"title":{"allOf":[{"$ref":"#/$defs/TitleView"}]},"strip":$19,"panels":$20,"keys":{"type":"array","items":{"$ref":"#/$defs/KeyView"}},"provenance":{"allOf":[{"$ref":"#/$defs/Provenance"}]},"timings":{...$T,"additionalProperties":{"anyOf":[{"type":"number"},$n]}},"controls":{"type":"array","items":{"$ref":"#/$defs/ControlView"}},"selects":{"type":"array","items":{"$ref":"#/$defs/SelectView"}},"layout":$o,"contract":$s,"phone":$o,"datasets":{...$T,"additionalProperties":{"$ref":"#/$defs/Dataset"}},"state":{"type":"array","items":{"$ref":"#/$defs/StateView"}},"maskReasons":{...$T,"additionalProperties":$s},"asOf":{"allOf":[{"$ref":"#/$defs/AsOf"}]},"historical":$b,"args":{"type":"array","items":{"$ref":"#/$defs/ArgView"}},"page":{"$ref":"#/$defs/PageView"},"overlays":{"type":"array","items":{"$ref":"#/$defs/OverlayView"}},"pageState":$12,"submit":{"type":"array","items":{"anyOf":[$o,$n]}}},"required":["ref","title","strip","panels","keys","provenance","timings","contract"],...$X},"Frame":{...$T,"properties":{"seq":$i,"generation":$i,"patches":{"anyOf":[{"type":"array","items":{"$ref":"#/$defs/Patch"}},$n]},"latencyMs":{"anyOf":[{"type":"number"},$n]},"p99Ms":{"anyOf":[{"type":"number"},$n]}},"required":["seq","generation","patches","latencyMs","p99Ms"],...$X},"Bar":{...$T,"properties":{"label":$ns,"value":{"anyOf":[{"type":"number"},$n]},"text":$ns,"tone":{"anyOf":[$2,$n]},"ev":$s,"set":$o,"on":{...$T,"additionalProperties":$18}},"required":["label","value","text","tone"],...$X},"Bars":{...$T,"properties":{"bars":{"type":"array","items":{"$ref":"#/$defs/Bar"}},"shape":$s,"total":$s},...$X},"Bin":{...$T,"properties":{"from":{"anyOf":[{"type":"number"},$n]},"to":{"anyOf":[{"type":"number"},$n]},"count":$i,"label":$ns},"required":["from","to","count","label"],...$X},"Candle":{...$T,"properties":{"x":$s,"open":{"anyOf":[{"type":"number"},$n]},"high":{"anyOf":[{"type":"number"},$n]},"low":{"anyOf":[{"type":"number"},$n]},"close":{"anyOf":[{"type":"number"},$n]},"volume":{"anyOf":[{"type":"number"},$n]},"openText":$s,"highText":$s,"lowText":$s,"closeText":$s,"volumeText":$s,"ev":$s,"set":$o,"on":{...$T,"additionalProperties":$18}},...$X},"Candles":{...$T,"properties":{"candles":{"type":"array","items":{"$ref":"#/$defs/Candle"}},"volume":$b,"last":$s,"change":$s,"tone":{"allOf":[$2]},"fmt":$s,"unit":$s},...$X},"Cell":{...$T,"properties":{"label":$s,"text":$s,"tone":{"allOf":[$2]},"link":{"allOf":[$3]},"emphasis":$b,"path":$s,"ev":$s,"set":$o,"on":$o,"masked":{"allOf":[{"$ref":"#/$defs/Masked"}]},"sub":$s,"route":{"allOf":[$4]},"bar":{"anyOf":[{"type":"number"},$n]},"level":{"anyOf":[{"type":"number"},$n]},"icon":$s},...$X},"Chart":{...$T,"properties":{"x":$25,"series":{"type":"array","items":{"$ref":"#/$defs/Series"}},"mark":$s,"markText":$s,"limit":{"anyOf":[{"type":"number"},$n]},"limitLabel":$s,"source":{"allOf":[$3]},"unit":$s,"step":$b,"ev":$25,"set":{"type":"array","items":{"anyOf":[$o,$n]}},"on":{"type":"array","items":{"anyOf":[{...$T,"additionalProperties":$18},$n]}}},...$X},"ControlView":{...$T,"properties":{"id":$s,"kind":$s,"label":$s,"placement":$s,"panel":$s,"parent":$s,"options":{"type":"array","items":{"$ref":"#/$defs/Opt"}},"value":$s,"values":$25,"required":$b,"remember":$b,"min":$s,"max":$s,"step":$s,"range":$b,"reads":$25,"truncated":$b,"on":{...$T,"additionalProperties":$18},"page":$s},...$X},"Edge":{...$T,"properties":{"from":$s,"to":$s,"label":$s},...$X},"Event":{...$T,"properties":{"date":$s,"label":$s,"detail":$s,"status":$s,"tone":{"allOf":[$2]},"ev":$s,"set":$o,"on":{...$T,"additionalProperties":$18}},...$X},"Fields":{...$T,"properties":{"fields":{"anyOf":[$19,$n]},"ev":$s,"set":$o,"on":{...$T,"additionalProperties":$18}},"required":["fields"],...$X},"Gauge":{...$T,"properties":{"value":{"anyOf":[{"type":"number"},$n]},"max":{"anyOf":[{"type":"number"},$n]},"text":$ns,"label":$ns,"ev":$s,"set":$o,"on":{...$T,"additionalProperties":$18},"min":{"anyOf":[{"type":"number"},$n]},"tone":$s},"required":["value","max","text","label"],...$X},"GeoLink":{...$T,"properties":{"kind":$s,"template":$s,"codes":$25,"note":$s},...$X},"GeoMap":{...$T,"properties":{"mode":{"enum":["world","region"]},"highlight":$s,"region":$s,"link":{"allOf":[{"$ref":"#/$defs/GeoLink"}]},"shade":{"allOf":[{"$ref":"#/$defs/GeoShade"}]},"unit":$s,"points":{"type":"array","items":{"$ref":"#/$defs/GeoPoint"}}},...$X},"GeoShade":{...$T,"properties":{"label":$s,"unit":$s,"items":{"type":"array","items":{"$ref":"#/$defs/ShadeItem"}},"note":$s},...$X},"Graph":{...$T,"properties":{"nodes":{"anyOf":[{"type":"array","items":{"$ref":"#/$defs/Node"}},$n]},"edges":{"anyOf":[{"type":"array","items":{"$ref":"#/$defs/Edge"}},$n]},"layout":{"anyOf":[{"enum":["tree","force"]},$n]},"more":$i},"required":["nodes","edges","layout","more"],...$X},"Histogram":{...$T,"properties":{"bins":{"type":"array","items":{"$ref":"#/$defs/Bin"}},"markers":{"type":"array","items":{"$ref":"#/$defs/Marker"}},"count":$i,"dropped":$i,"fmt":$s,"unit":$s},...$X},"KeyView":{...$T,"properties":{"key":$s,"label":$s,"action":{"enum":["panel","link","raw","impact","denied"]},"panel":$s,"link":{"allOf":[$3]}},...$X},"Level":{...$T,"properties":{"title":$ns,"columns":{"anyOf":[$25,$n]},"numeric":{"anyOf":[{"type":"array","items":$b},$n]}},"required":["title","columns","numeric"],...$X},"LinkItem":{...$T,"properties":{"label":$ns,"text":$ns,"link":{"anyOf":[$3,$n]},"badge":$ns,"status":{"anyOf":[{"enum":["resolved","pending","missing","denied","inactive"]},$n]}},"required":["label","text","link","badge","status"],...$X},"LinkView":{...$T,"properties":{"kind":$ns,"id":$ns,"mnemonic":$ns},"required":["kind","id","mnemonic"],...$X},"Links":{...$T,"properties":{"links":{"anyOf":[{"type":"array","items":{"$ref":"#/$defs/LinkItem"}},$n]}},"required":["links"],...$X},"Marker":{...$T,"properties":{"label":$ns,"value":{"anyOf":[{"type":"number"},$n]},"text":$ns,"tone":{"anyOf":[$2,$n]}},"required":["label","value","text","tone"],...$X},"Metric":{...$T,"properties":{"value":{"anyOf":[$1,$n]},"delta":{"anyOf":[$1,$n]},"unit":$ns,"caption":$ns,"ev":$s,"set":$o,"on":{...$T,"additionalProperties":$18},"spark":{"type":"array","items":{"anyOf":[{"type":"number"},$n]}}},"required":["value","delta","unit","caption"],...$X},"Node":{...$T,"properties":{"id":$s,"label":$s,"group":$s,"link":{"allOf":[$3]},"focus":$b},...$X},"Opt":{...$T,"properties":{"value":$ns,"label":$ns},"required":["value","label"],...$X},"PanelCompute":{...$T,"properties":{"state":{"enum":["ready","computing","stale","failed","refused"]},"requestId":$s,"connector":$s,"message":$s,"progress":$o,"hasResult":$b,"stamp":$o},...$X},"PanelData":{"anyOf":[$8,$13,{"$ref":"#/$defs/Tabs"},$14,{"$ref":"#/$defs/Bars"},{"$ref":"#/$defs/Links"},{"$ref":"#/$defs/Text"},{"$ref":"#/$defs/Surface"},{"$ref":"#/$defs/Metric"},{"$ref":"#/$defs/GeoMap"},{"$ref":"#/$defs/Gauge"},{"$ref":"#/$defs/Waterfall"},{"$ref":"#/$defs/Histogram"},{"$ref":"#/$defs/Scatter"},{"$ref":"#/$defs/Candles"},{"$ref":"#/$defs/Graph"},{"$ref":"#/$defs/Timeline"},{"$ref":"#/$defs/Pivot"},$16,{"$ref":"#/$defs/Tree"},{"$ref":"#/$defs/DataChart"},{"$ref":"#/$defs/FormPanel"},{"$ref":"#/$defs/Treemap"},{"$ref":"#/$defs/Bullet"},{"$ref":"#/$defs/SpansData"},{"$ref":"#/$defs/SequenceData"},{"$ref":"#/$defs/ThreadData"},{"$ref":"#/$defs/BoardData"},{"$ref":"#/$defs/Group"},{"$ref":"#/$defs/Prose"},{"$ref":"#/$defs/Image"},$12,{"$ref":"#/$defs/HostPanel"}]},"PanelProvenance":{...$T,"properties":{"source":$s,"kind":$s,"fetchedAt":$s,"updatedAt":$s,"staleAfter":$s,"stale":$b},...$X},"PanelView":{...$T,"properties":{"id":$s,"kind":{"enum":["kv","table","tabs","line","area","hbar","ladder","links","status","provenance","markdown","gauge","surface","waterfall","histogram","scatter","candlestick","graph","timeline","pivot","metric","map","grid","tree","chart","form","live","treemap","bullet","spans","sequence","thread","board","group","prose","image","alert","host"]},"title":$s,"code":$s,"key":$s,"area":$s,"inferred":$b,"explanation":$s,"data":{"allOf":[{"$ref":"#/$defs/PanelData"}]},"error":$s,"empty":$b,"span":$i,"height":$i,"denied":$s,"wire":{"allOf":[{"$ref":"#/$defs/Wire"}]},"refresh":{"allOf":[{"$ref":"#/$defs/RefreshView"}]},"form":$o,"provenance":{"allOf":[{"$ref":"#/$defs/PanelProvenance"}]},"compute":{"allOf":[{"$ref":"#/$defs/PanelCompute"}]},"actions":$21,"notices":{"type":"array","items":$11},"load":$s,"select":$s,"icon":$s,"landmark":$o,"interact":$o,"asOf":$s,"entry":$s},"required":["id","kind"],...$X,"allOf":[$k("kv",$8),$k("table",$13),$k("tabs",{"$ref":"#/$defs/Tabs"}),$k("line",$14),$k("area",$14),$k("hbar",{"$ref":"#/$defs/Bars"}),$k("ladder",$13),$k("links",{"$ref":"#/$defs/Links"}),$k("status",$8),$k("provenance",$8),$k("markdown",{"$ref":"#/$defs/Text"}),$k("gauge",{"$ref":"#/$defs/Gauge"}),$k("surface",{"$ref":"#/$defs/Surface"}),$k("waterfall",{"$ref":"#/$defs/Waterfall"}),$k("histogram",{"$ref":"#/$defs/Histogram"}),$k("scatter",{"$ref":"#/$defs/Scatter"}),$k("candlestick",{"$ref":"#/$defs/Candles"}),$k("graph",{"$ref":"#/$defs/Graph"}),$k("timeline",{"$ref":"#/$defs/Timeline"}),$k("pivot",{"$ref":"#/$defs/Pivot"}),$k("metric",{"$ref":"#/$defs/Metric"}),$k("map",{"$ref":"#/$defs/GeoMap"}),$k("grid",$16),$k("tree",{"$ref":"#/$defs/Tree"}),$k("chart",{"$ref":"#/$defs/DataChart"}),$k("form",{"$ref":"#/$defs/FormPanel"}),$k("live",$16),$k("treemap",{"$ref":"#/$defs/Treemap"}),$k("bullet",{"$ref":"#/$defs/Bullet"}),$k("spans",{"$ref":"#/$defs/SpansData"}),$k("sequence",{"$ref":"#/$defs/SequenceData"}),$k("thread",{"$ref":"#/$defs/ThreadData"}),$k("board",{"$ref":"#/$defs/BoardData"}),$k("group",{"$ref":"#/$defs/Group"}),$k("prose",{"$ref":"#/$defs/Prose"}),$k("image",{"$ref":"#/$defs/Image"}),$k("alert",$12),$k("host",{"$ref":"#/$defs/HostPanel"})]},"Patch":{...$T,"properties":{"op":{"enum":["strip","panel","provenance","deleted","restored","rows"]},"index":$i,"cell":{"allOf":[$1]},"panel":{"allOf":[$5]},"provenance":{"allOf":[{"$ref":"#/$defs/Provenance"}]},"at":{"type":"string","format":"date-time"},"dataset":$s,"reset":{"type":"array","items":{"anyOf":[$o,$n]}},"remove":$25,"update":{"type":"array","items":{"anyOf":[$o,$n]}},"add":{"type":"array","items":{"anyOf":[$o,$n]}}},"required":["op"],...$X},"Pivot":{...$T,"properties":{"by":$s,"columns":$25,"rows":{"type":"array","items":{"$ref":"#/$defs/PivotRow"}},"totals":$19,"agg":$s,"heat":$b,"min":{"anyOf":[{"type":"number"},$n]},"max":{"anyOf":[{"type":"number"},$n]},"more":$i,"levels":$25,"expand":$i,"across":$s},...$X},"PivotRow":{...$T,"properties":{"label":$s,"cells":$19,"values":{"type":"array","items":{"anyOf":[{"type":"number"},$n]}},"total":{"allOf":[$1]},"path":$25,"group":$b},...$X},"Point":{...$T,"properties":{"x":{"anyOf":[{"type":"number"},$n]},"y":{"anyOf":[{"type":"number"},$n]},"size":{"anyOf":[{"type":"number"},$n]},"xText":$s,"yText":$s,"label":$s,"group":$s,"link":{"allOf":[$3]},"ev":$s,"set":$o,"on":{...$T,"additionalProperties":$18}},...$X},"Provenance":{...$T,"properties":{"layout":$ns,"fingerprint":$ns,"source":$ns,"generation":$i,"fetchedAt":$ns,"live":$b,"businessDate":$ns,"updatedAt":$ns,"staleAfter":$ns,"stale":$b,"sutra":$ns,"masked":$i,"maskedPanels":{"anyOf":[$25,$n]},"partial":$b,"missing":$25},"required":["layout","fingerprint","source","generation","fetchedAt","live","businessDate","updatedAt","staleAfter","stale","sutra","masked","maskedPanels"],...$X},"Ref":{...$T,"properties":{"kind":$ns,"id":$ns},"required":["kind","id"],...$X},"RefreshView":{...$T,"properties":{"every":$i,"userCanPause":$b},"required":["every","userCanPause"],...$X},"Row":{...$T,"properties":{"cells":{"anyOf":[$19,$n]},"highlight":$b,"path":$ns,"children":{"type":"array","items":$9},"pick":$s,"crumb":$s,"kidsTotal":{"allOf":[$9]},"ev":$s,"set":$o,"on":{...$T,"additionalProperties":$18},"actions":$21},"required":["cells","highlight","path"],...$X},"Scatter":{...$T,"properties":{"points":{"type":"array","items":{"$ref":"#/$defs/Point"}},"groups":$25,"xLabel":$s,"yLabel":$s,"sized":$b,"more":$i},...$X},"SelectView":{...$T,"properties":{"panel":$ns,"by":$ns,"filter":{"anyOf":[$25,$n]}},"required":["panel","by","filter"],...$X},"StateView":{...$T,"properties":{"id":$ns,"value":{},"url":$b,"reads":{"anyOf":[$25,$n]}},"required":["id","value","url","reads"],...$X},"Series":{...$T,"properties":{"label":$ns,"values":{"anyOf":[{"type":"array","items":{"anyOf":[{"type":"number"},$n]}},$n]},"tone":$ns,"mark":$s,"axis":$s,"ev":$25},"required":["label","values","tone"],...$X},"ShadeItem":{...$T,"properties":{"code":$ns,"value":{"anyOf":[{"type":"number"},$n]},"text":$ns},"required":["code","value","text"],...$X},"Step":{...$T,"properties":{"label":$ns,"value":{"anyOf":[{"type":"number"},$n]},"from":{"anyOf":[{"type":"number"},$n]},"to":{"anyOf":[{"type":"number"},$n]},"text":$ns,"tone":{"anyOf":[$2,$n]},"total":$b,"ev":$s,"set":$o,"on":{...$T,"additionalProperties":$18}},"required":["label","value","from","to","text","tone","total"],...$X},"Surface":{...$T,"properties":{"x":$25,"y":$25,"z":{"type":"array","items":{"anyOf":[{"type":"array","items":{"anyOf":[{"type":"number"},$n]}},$n]}},"min":{"anyOf":[{"type":"number"},$n]},"max":{"anyOf":[{"type":"number"},$n]},"fmt":$s,"unit":$s,"view":{"enum":["heatmap","3d"]},"ev":{"type":"array","items":{"type":"array","items":$ns}},"set":{"type":"array","items":{"type":"array","items":{"anyOf":[$o,$n]}}},"on":{"type":"array","items":{"type":"array","items":{"anyOf":[$o,$n]}}}},...$X},"Tab":{...$T,"properties":{"title":$ns,"fields":{"anyOf":[$19,$n]},"panels":$20,"icon":$s},"required":["title","fields"],...$X},"Table":{...$T,"properties":{"columns":$25,"numeric":{"type":"array","items":$b},"rows":{"type":"array","items":$9},"total":{"allOf":[$9]},"more":$s,"search":$b,"pivot":$o,"expand":$i,"levels":{"type":"array","items":{"$ref":"#/$defs/Level"}},"root":$s,"emptyLabel":$s,"caption":$s,"rowActions":$b},...$X},"Tabs":{...$T,"properties":{"layout":{"anyOf":[{"enum":["tabs","columns"]},$n]},"tabs":{"anyOf":[{"type":"array","items":{"$ref":"#/$defs/Tab"}},$n]}},"required":["layout","tabs"],...$X},"Text":{...$T,"properties":{"text":$ns},"required":["text"],...$X},"Timeline":{...$T,"properties":{"events":{"anyOf":[{"type":"array","items":{"$ref":"#/$defs/Event"}},$n]},"more":$i,"moreLabel":$s},"required":["events","more"],...$X},"TitleView":{...$T,"properties":{"pill":$ns,"id":$ns,"with":{"anyOf":[$1,$n]}},"required":["pill","id","with"],...$X},"Tone":{"enum":["pos","neg","link","accent","ok","warn","bad","muted","inactive"]},"Waterfall":{...$T,"properties":{"steps":{"type":"array","items":{"$ref":"#/$defs/Step"}},"unit":$s},...$X},"Wire":{...$T,"properties":{"emits":{"type":"array","items":{"anyOf":[{...$T,"additionalProperties":$s},$n]}},"waits":$s,"children":{"type":"array","items":{"anyOf":[{...$T,"additionalProperties":$s},$n]}},"source":{...$T,"additionalProperties":$s},"parent":$s},...$X},"Dataset":{...$T,"properties":{"key":$25,"fields":{"type":"array","items":{"$ref":"#/$defs/DataField"}},"values":{"type":"array","items":{"anyOf":[{"type":"array","items":{}},$n]}},"rows":{"type":"array","items":{"anyOf":[$o,$n]}},"more":$i,"name":$s,"arrow":{"$ref":"#/$defs/ArrowRef"},"pages":{"$ref":"#/$defs/PagesRef"},"server":{"$ref":"#/$defs/ServerRef"},"live":{"$ref":"#/$defs/LiveRef"},"rdp":{"$ref":"#/$defs/RdpRef"},"feed":{"$ref":"#/$defs/FeedState"}},...$X},"DataField":{...$T,"properties":{"name":$s,"type":{"enum":["string","number","boolean","date","datetime"]},"label":$s,"fmt":$s},"required":["name"],...$X},"ArrowRef":{...$T,"properties":{"url":$s,"base64":$s},...$X},"PagesRef":{...$T,"properties":{"url":$s,"size":$i,"mode":{"enum":["offset","cursor"]},"total":$i,"sort":{"enum":["client","server"]},"filter":{"enum":["client","server"]}},...$X},"ServerRef":{...$T,"properties":{"url":$s},...$X},"Grid":{...$T,"properties":{"dataset":$s,"columns":{"type":"array","items":{"$ref":"#/$defs/GridColumn"}},"group":$25,"sort":{"type":"array","items":{"$ref":"#/$defs/SortKey"}},"pivot":{"allOf":[{"$ref":"#/$defs/GridPivot"}]},"search":$b,"emptyLabel":$s,"rowModel":{"enum":["columnar","client","auto"]}},"required":["dataset"],...$X},"GridColumn":{...$T,"properties":{"field":$s,"label":$s,"fmt":$s,"tone":$s,"width":$i,"pinned":{"enum":["left","right"]},"agg":{"enum":["sum","count","min","max","avg","first","last","distinct"]},"hidden":$b,"bar":$b},"required":["field"],...$X},"SortKey":{...$T,"properties":{"field":$s,"desc":$b},"required":["field"],...$X},"GridPivot":{...$T,"properties":{"rows":$25,"columns":$25,"values":$22},...$X},"Measure":{...$T,"properties":{"field":$s,"agg":{"enum":["sum","count","min","max","avg","first","last","distinct"]},"label":$s,"fmt":$s},"required":["field"],...$X},"Tree":{...$T,"properties":{"dataset":$s,"node":$s,"parent":$s,"path":$s,"label":$s,"measures":$22,"mode":{"enum":["grid","org","sunburst","icicle"]},"open":$i},"required":["dataset","node"],...$X},"DataChart":{...$T,"properties":{"dataset":$s,"type":{"enum":["bar","line","area","scatter","pie","donut","heatmap","histogram","combo","funnel","box","calendar"]},"x":$s,"y":$22,"by":$s,"stack":{"enum":["sum","percent"]},"horizontal":$b,"xLabel":$s,"yLabel":$s,"bins":$i,"limit":$i,"secondary":$22,"split":$s,"highlight":$s,"toneBy":$s,"selected":$s},"required":["dataset","type"],...$X},"GeoPoint":{...$T,"properties":{"label":$s,"lat":{"anyOf":[{"type":"number"},$n]},"lon":{"anyOf":[{"type":"number"},$n]},"value":{"anyOf":[{"type":"number"},$n]},"text":$s,"tone":{"allOf":[$2]},"link":{"allOf":[$3]}},"required":["lat","lon"],...$X},"EffectView":{...$T,"properties":{"do":{"enum":["set","toggle","clear","notify","host","open","close"]},"state":$s,"value":{},"text":$s,"tone":{"enum":["ok","warn","bad","accent"]},"action":$s,"with":$o,"event":$s,"withEvent":{...$T,"additionalProperties":$s},"overlay":$s},"required":["do"],...$X},"FormPanel":{...$T,"properties":{"values":$o,"submitLabel":$s,"cancelLabel":$s,"on":{...$T,"additionalProperties":$18}},"required":["values"],...$X},"ActionView":{...$T,"properties":{"id":$s,"label":$s,"icon":$s,"menu":$21,"tone":{"enum":["ok","warn","bad","accent"]},"confirm":{"anyOf":[$b,$s]},"requires":$s,"bulk":$b,"disabled":$s,"effects":$18},"required":["id","label","effects"],...$X},"FeedState":{...$T,"properties":{"state":{"enum":["live","waiting","stale","off"]},"since":$s,"reason":$s},"required":["state"],...$X},"LiveRef":{...$T,"properties":{"table":$s,"window":$i,"top":$b,"filter":$o,"edit":$s,"everyMs":$i,"tail":$i,"flash":{"enum":["changes"]}},"required":["table"],...$X},"Treemap":{...$T,"properties":{"cells":{"type":"array","items":{"$ref":"#/$defs/TreemapCell"}},"total":$s},"required":["cells"],...$X},"TreemapCell":{...$T,"properties":{"label":$s,"group":$s,"value":{"anyOf":[{"type":"number"},$n]},"text":$s,"tone":$2,"ev":$s,"set":$o},"required":["label","value","text"],...$X},"Bullet":{...$T,"properties":{"value":{"anyOf":[{"type":"number"},$n]},"text":$s,"label":$s,"min":{"anyOf":[{"type":"number"},$n]},"max":{"anyOf":[{"type":"number"},$n]},"bands":{"type":"array","items":{"$ref":"#/$defs/Band"}},"lower":{"anyOf":[{"type":"number"},$n]},"lowerText":$s,"upper":{"anyOf":[{"type":"number"},$n]},"upperText":$s,"tone":$2,"caption":$s},"required":["text","min","max","bands","tone"],...$X},"Band":{...$T,"properties":{"from":{"anyOf":[{"type":"number"},$n]},"to":{"anyOf":[{"type":"number"},$n]},"tone":{"anyOf":[$2,$n]}},"required":["from","to","tone"],...$X},"Notice":{...$T,"properties":{"id":{"type":"string","pattern":"^[A-Za-z0-9_-]{1,64}$"},"text":$s,"tone":{"enum":["muted","ok","warn","bad","accent"]},"icon":$s,"dismiss":$b},"required":["id","text"],...$X},"Masked":{...$T,"properties":{"$masked":{"const":true},"reason":{"type":"string","pattern":"^[A-Za-z0-9_-]{1,64}$"}},"required":["$masked"],...$X},"AsOf":{...$T,"properties":{"date":$s,"instant":$s,"position":$s},...$X},"SpansData":{...$T,"properties":{"dataset":$s,"id":$s,"start":$s,"end":$s,"parent":$s,"label":$s,"status":$s,"kind":$s,"after":$s,"mode":$s,"measures":{"type":"array","items":{"$ref":"#/$defs/SpanMeasure"}},"tones":{...$T,"additionalProperties":$s}},"required":["dataset","id","start","label"],...$X},"SpanMeasure":{...$T,"properties":{"field":$s,"label":$s,"fmt":$s,"additive":$b},"required":["field"],...$X},"SequenceData":{...$T,"properties":{"dataset":$s,"id":$s,"from":$s,"to":$s,"at":$s,"label":$s,"kind":$s,"status":$s,"critical":$s,"axis":$s,"participants":{"$ref":"#/$defs/Participants"},"statuses":{...$T,"additionalProperties":{"$ref":"#/$defs/WordStyle"}}},"required":["dataset","id","from","at","label"],...$X},"Participants":{...$T,"properties":{"dataset":$s,"id":$s,"label":$s,"group":$s},"required":["dataset","id","label"],...$X},"WordStyle":{...$T,"properties":{"label":$s,"tone":$s,"line":$s,"end":$s},"required":["label"],...$X},"ThreadData":{...$T,"properties":{"dataset":$s,"id":$s,"author":$s,"at":$s,"body":$s,"thread":$s,"role":$s,"state":$s,"labels":$s,"markup":$s,"states":{...$T,"additionalProperties":{"$ref":"#/$defs/ThreadState"}}},"required":["dataset","id","author","at","body"],...$X},"ThreadState":{...$T,"properties":{"label":$s,"tone":$s},"required":["label"],...$X},"BoardData":{...$T,"properties":{"dataset":$s,"id":$s,"column":$s,"title":$s,"columns":{"type":"array","items":{"$ref":"#/$defs/BoardColumn"}},"lane":$s,"chips":$25,"measure":$s,"fmt":$s,"counts":{"$ref":"#/$defs/BoardCounts"}},"required":["dataset","id","column","title","columns"],...$X},"BoardColumn":{...$T,"properties":{"value":$s,"label":$s},"required":["value"],...$X},"BoardCounts":{...$T,"properties":{"dataset":$s,"column":$s,"count":$s,"lane":$s},"required":["dataset","column","count"],...$X},"RdpRef":{...$T,"properties":{"table":$s,"query":$o,"base":$s},...$X},"ArgView":{...$T,"properties":{"id":$ns,"value":{},"given":$b,"reads":{"anyOf":[$25,$n]}},"required":["id","value","given","reads"],...$X},"Alert":{...$T,"properties":{"is":{"enum":["not-found","denied","unavailable","needs-data","needs-args","not-yet","soon","error","info"]},"tone":$2,"heading":$s,"text":$s,"code":$s,"hint":$s,"icon":$s,"links":{"type":"array","items":{"$ref":"#/$defs/AlertLink"}}},"required":["is","tone","text"],...$X},"AlertLink":{...$T,"properties":{"label":$ns,"link":{"anyOf":[$4,$n]}},"required":["label","link"],...$X},"RouteRef":{...$T,"properties":{"route":$s,"args":{...$T,"additionalProperties":$s},"target":{"enum":["same","new"]},"anchor":$s},...$X},"Group":{...$T,"properties":{"layout":{"anyOf":[{"enum":["stack","columns","grid"]},$n]},"groups":{"anyOf":[{"type":"array","items":{"$ref":"#/$defs/GroupItem"}},$n]},"more":$i},"required":["layout","groups","more"],...$X},"GroupItem":{...$T,"properties":{"title":$s,"panels":{"anyOf":[$20,$n]}},"required":["panels"],...$X},"Prose":{...$T,"properties":{"blocks":{"anyOf":[$23,$n]},"toc":{"type":"array","items":{"$ref":"#/$defs/TocEntry"}},"more":$i},"required":["blocks","more"],...$X},"Block":{...$T,"properties":{"is":{"enum":["heading","para","list","code","quote","table","rule","image"]},"level":$i,"anchor":$s,"spans":$24,"ordered":$b,"start":$i,"items":{"type":"array","items":{"anyOf":[$23,$n]}},"lang":$s,"text":$s,"blocks":$23,"columns":{"type":"array","items":{"$ref":"#/$defs/ProseColumn"}},"rows":{"type":"array","items":{"anyOf":[{"type":"array","items":{"anyOf":[$24,$n]}},$n]}},"image":$10},"required":["is"],...$X},"Span":{...$T,"properties":{"text":$ns,"em":$b,"strong":$b,"strike":$b,"code":$b,"br":$b,"href":$s,"route":$4,"image":$10},"required":["text"],...$X},"ImageView":{...$T,"properties":{"url":$s,"width":$i,"height":$i},...$X},"ProseColumn":{...$T,"properties":{"spans":$24,"align":{"enum":["left","center","right"]}},...$X},"TocEntry":{...$T,"properties":{"level":$i,"text":$ns,"anchor":$ns},"required":["level","text","anchor"],...$X},"Image":{...$T,"properties":{"image":$10,"alt":$s,"caption":$s,"fit":{"enum":["contain","cover","none"]},"link":$4},"required":["alt","fit"],...$X},"PageView":{...$T,"properties":{"title":$s,"breadcrumb":{"type":"array","items":{"$ref":"#/$defs/Crumb"}},"section":$s,"notices":{"type":"array","items":$11},"tools":$21,"chrome":{"enum":["full","bare","embed","print"]}},"required":["chrome"],...$X},"OverlayView":{...$T,"properties":{"id":$s,"kind":{"enum":["dialog","drawer"]},"title":$s,"size":{"enum":["s","m","l"]},"side":{"enum":["right","left"]},"dismiss":$b,"panels":$20,"on":{...$T,"properties":{"open":$18,"close":$18},...$X}},"required":["id","kind","title","dismiss","panels"],...$X},"HostPanel":{...$T,"properties":{"kind":$s,"options":{"anyOf":[$o,$n]},"alt":$s,"on":{...$T,"additionalProperties":$18}},"required":["kind","options","alt"],...$X},"FormAnswer":{...$T,"properties":{"outcome":{"enum":["sent","refused","cancelled"]},"problems":{"type":"array","items":{"$ref":"#/$defs/FormProblem"}},"effects":$18,"notice":$11,"go":$4},"required":["outcome"],...$X},"Crumb":{...$T,"properties":{"label":$s,"link":$4,"icon":$s},"required":["label"],...$X},"FormProblem":{...$T,"properties":{"field":$s,"message":$s,"severity":{"enum":["error","warn"]}},"required":["message","severity"],...$X}}});
     return { "CONTRACT": CONTRACT, "SCHEMA_SHA256": SCHEMA_SHA256, "SCHEMA": SCHEMA };
   })();
   /* ---- src/drishti_views-validate.js ---- */
@@ -40958,11 +42879,13 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
       return h(doc, 'button', { cls: 'dv-link dv-link-button', attrs: Object.assign({ type: 'button' }, attrs), on: { click: () => ctx.open(link) } }, [content]);
     }
     function cellMask(cell) { return cell && isMasked(cell.masked) ? cell.masked : null; }
+    function unit(v) { return typeof v === 'number' && isFinite(v) ? Math.max(0, Math.min(1, v)) : null; }
     function drawCell(ctx, cell, tag) {
       cell = cell || {};
       const items = textList(cell), url = items ? null : externalUrl(cell), inactive = cell.tone === 'inactive' && !cellMask(cell);
       const text = typeof cell.text === 'string' && cell.text !== '' ? cell.text : DASH, mask = cellMask(cell);
-      const cls = ['dv-cell', toneClass(cell.tone), cell.emphasis ? 'dv-emph' : '', mask ? 'dv-masked' : ''].filter(Boolean).join(' ');
+      const bar = unit(cell.bar), level = unit(cell.level);      // contract 1.7: the server's data bar and colour scale (0 to 1), never worked out here
+      const cls = ['dv-cell', toneClass(cell.tone), cell.emphasis ? 'dv-emph' : '', mask ? 'dv-masked' : '', bar !== null && !mask ? 'dv-cell-bar' : '', level !== null && !mask ? 'dv-cell-heat' : ''].filter(Boolean).join(' ');
       const doc = ctx.doc;
       let content = text;
       if (mask) { content = maskChip(doc, mask, { compact: true }); }
@@ -40974,6 +42897,9 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
       const inner = cell.link && typeof cell.link === 'object' ? linkTo(ctx, cell.link, content, mask ? maskLabel(mask) : undefined) : rhref ? h(doc, 'a', { cls: 'dv-link', text: text, attrs: { href: rhref, 'data-route': ref.route || null }, on: { click: (e) => { if (!ctx.route(ref)) { e.preventDefault(); } } } }) : content;
       const node = h(doc, tag || 'span', { cls: cls }, [inner]);
       if (typeof cell.path === 'string' && cell.path) { node.setAttribute('data-path', cell.path); }      // the explain and lineage hooks of a host read it
+      if (bar !== null && !mask) { node.style.setProperty('--dv-bar', String(bar)); }
+      if (level !== null && !mask) { node.style.setProperty('--dv-level', String(level)); }
+      if (typeof cell.icon === 'string' && cell.icon && !mask) { iconInto(ctx, node, cell.icon); }      // contract 1.7: an icon name of the one icon set; the text beside it names the thing
       if (typeof cell.sub === 'string' && cell.sub) { node.appendChild(h(doc, 'span', { cls: 'dv-sub', text: cell.sub })); }      // contract 1.5: a second, quieter line, never formatted or toned
       if (inactive) {                                  // colour is never the whole signal: the words, hidden visually, and a tooltip
         node.setAttribute('title', say(ctx.messages, 'inactiveTitle'));
@@ -40998,7 +42924,7 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
     function updateCell(ctx, node, cell) {
       cell = cell || {};
       const hadLink = !!node.querySelector('.dv-link'), hasLink = !!((cell.link && typeof cell.link === 'object') || (cell.route && typeof cell.route === 'object'));
-      if (hadLink || hasLink || cellMask(cell) || textList(cell) || externalUrl(cell) || cell.tone === 'inactive' || cell.sub || node.querySelector('.drishti-visually-hidden, .dv-chips, .dv-sub') || /(^|\s)dv-masked(\s|$)/.test(node.className)) {      // a link or a mask, before or now: drawn again
+      if (hadLink || hasLink || cellMask(cell) || textList(cell) || externalUrl(cell) || cell.tone === 'inactive' || cell.sub || unit(cell.bar) !== null || unit(cell.level) !== null || cell.icon || node.querySelector('.drishti-visually-hidden, .dv-chips, .dv-sub, .dv-ic') || /(^|\s)dv-cell-(bar|heat)(\s|$)/.test(node.className) || /(^|\s)dv-masked(\s|$)/.test(node.className)) {      // a link or a mask, before or now: drawn again
         const fresh = drawCell(ctx, cell, node.tagName.toLowerCase());
         node.replaceWith(fresh);
         return fresh;
@@ -41217,6 +43143,7 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
   __m["src/drishti_views-words.js"] = (function () {
     var h = __lib("drishti-kernel").h;
     var formatCount = __lib("drishti-values").formatCount;
+    var sparkline = __lib("drishti-visual").sparkline;
     var defineKind = __m["src/drishti_views-kinds.js"].defineKind;
     var drawCell = __m["src/drishti_views-cells.js"].drawCell, updateCell = __m["src/drishti_views-cells.js"].updateCell, linkTo = __m["src/drishti_views-cells.js"].linkTo, safeHref = __m["src/drishti_views-cells.js"].safeHref, toneClass = __m["src/drishti_views-cells.js"].toneClass, say = __m["src/drishti_views-cells.js"].say;
     var marksOf = __m["src/drishti_views-state.js"].marksOf, clickable = __m["src/drishti_views-state.js"].clickable;
@@ -41279,10 +43206,20 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
           if (vl) { box.append(h(doc, 'span', { cls: 'dv-metric-label', text: vl })); }
           const mv = m.value || {}, md = m.delta && typeof m.delta === 'object' ? m.delta : null;
           box.setAttribute('role', 'group');
+          if (Array.isArray(m.spark) && m.spark.length) { box.setAttribute('data-spark', m.spark.join(',')); } else { box.removeAttribute('data-spark'); }      // contract 1.7: what the series was, to see a change on a live patch
           box.setAttribute('aria-label', (panel.title || panel.id) + ': ' + (typeof mv.text === 'string' ? mv.text : '') + (m.unit ? ' ' + m.unit : '') + (md ? ', ' + say(ctx.messages, 'change') + ' ' + (md.text || '') : ''));
           const line = h(doc, 'div', { cls: 'dv-metric-line' }, [value, typeof m.unit === 'string' && m.unit ? h(doc, 'span', { cls: 'dv-metric-unit', text: m.unit }) : null]);
           box.append(line);
           if (m.delta) { const dl = drawCell(ctx, m.delta, 'span'); dl.classList.add('dv-metric-delta'); box.append(dl); }
+          const series = Array.isArray(m.spark) ? m.spark.filter((x) => typeof x === 'number' && isFinite(x)) : [];      // contract 1.7: the server's series, every point written
+          if (series.length > 1) {
+            const svg = sparkline(doc, series, undefined, 'dv');
+            svg.setAttribute('preserveAspectRatio', 'none');
+            svg.setAttribute('class', 'dv-spark dv-spark-m dv-metric-spark');
+            svg.setAttribute('role', 'img');
+            svg.setAttribute('aria-label', 'from ' + series[0] + ' to ' + series[series.length - 1]);
+            box.append(svg);
+          }
           if (typeof m.caption === 'string' && m.caption) { box.append(h(doc, 'div', { cls: 'dv-metric-caption', text: m.caption })); }
         };
         draw(d);
@@ -41292,7 +43229,7 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
           update(p) {
             const m = p.data || {}, v = box.querySelector('.dv-metric-value'), dl = box.querySelector('.dv-metric-delta');
             panel = p;
-            if (!v || !!m.delta !== !!dl || !!box.querySelector('.dv-metric-label') !== !!(m.value && m.value.label) || (m.value && m.value.label)) { draw(m); return; }
+            if (!v || !!m.delta !== !!dl || (Array.isArray(m.spark) && m.spark.length ? m.spark.join(',') : '') !== (box.getAttribute('data-spark') || '') || !!box.querySelector('.dv-metric-label') !== !!(m.value && m.value.label) || (m.value && m.value.label)) { draw(m); return; }
             const was = v.textContent, wasDelta = dl ? dl.textContent : '';
             const nv = updateCell(ctx, v, m.value);
             nv.classList.add('dv-metric-value');
@@ -44477,12 +46414,13 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
     };
     const gauge = {
       paint(body, panel, ctx) {
-        const doc = ctx.doc, d = panel.data, v = Number(d.value), max = Number(d.max) || 0;
-        const share = max > 0 && isFinite(v) ? Math.max(0, Math.min(1, v / max)) : 0;
+        const doc = ctx.doc, d = panel.data, v = Number(d.value), max = Number(d.max) || 0, min = typeof d.min === 'number' && isFinite(d.min) ? d.min : 0;      // contract 1.7: the dial starts at min
+        const span = max - min, share = span > 0 && isFinite(v) ? Math.max(0, Math.min(1, (v - min) / span)) : 0;
         const text = typeof d.text === 'string' && d.text ? d.text : str(d.value);
-        const meter = h(doc, 'div', { cls: 'dv-gauge', attrs: { role: 'meter', 'aria-valuemin': '0', 'aria-valuemax': str(max), 'aria-valuenow': isFinite(v) ? str(v) : null,
+        const own = typeof d.tone === 'string' && d.tone ? toneClass(d.tone) : '';      // contract 1.7: the server's tone; with none a 1.6 view keeps the dial's own 80 and 100 per cent colours
+        const meter = h(doc, 'div', { cls: 'dv-gauge', attrs: { role: 'meter', 'aria-valuemin': str(min), 'aria-valuemax': str(max), 'aria-valuenow': isFinite(v) ? str(v) : null,
           'aria-valuetext': text, 'aria-label': typeof d.label === 'string' && d.label ? d.label : (panel.title || panel.id) } },
-        [h(doc, 'span', { cls: 'dv-gauge-fill' + (share >= 1 ? ' dv-t-bad' : share >= 0.8 ? ' dv-t-warn' : ' dv-t-accent'), style: { '--dv-share': String(Math.round(share * 1000) / 1000) } })]);
+        [h(doc, 'span', { cls: 'dv-gauge-fill' + (typeof d.tone === 'string' && d.tone ? (own ? ' ' + own : ' dv-t-accent') : share >= 1 ? ' dv-t-bad' : share >= 0.8 ? ' dv-t-warn' : ' dv-t-accent'), style: { '--dv-share': String(Math.round(share * 1000) / 1000) } })]);
         const box = h(doc, 'div', { cls: 'dv-gauge-box' }, [h(doc, 'div', { cls: 'dv-gauge-text', text: text }), meter,
           typeof d.label === 'string' && d.label ? h(doc, 'div', { cls: 'dv-metric-caption', text: d.label }) : null]);
         body.appendChild(box);
@@ -48758,7 +50696,7 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
         this._now = o.now || (() => Date.now());
         this.rows = new Map(); this.names = o.names || null; this.version = null;
         this.paused = false; this.queue = []; this.waiting = 0; this.overflow = false; this._dirty = false; this._paintOn = false; this._askTimer = null; this._lastAsk = -Infinity; this._askDue = false;
-        this._dead = false; this._fns = []; this._el = null;
+        this._dead = false; this._fns = []; this._el = null; this._sinks = []; this._delta = { add: [], update: [], remove: [] };
         this.stats = { batches: 0, upserts: 0, removes: 0, stale: 0, asks: 0, writes: 0, resyncs: 0, queued: 0 };
         this._off = o.channel ? o.channel.subscribe({ hello: () => undefined, snapshot: (m) => this.load(m || {}), rows: (m) => this.onRows(m || {}), resync: () => this.resync('the server asked'),
           stale: (m) => this.onStale(m || {}), gone: () => this.onStale({ staleSince: this._now() }), error: () => undefined }) : null;
@@ -48798,14 +50736,17 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
           if (held && e.version < held.version) { return; }
           if (held && e.version === held.version && e.version !== 0) { return; }
           this.rows.set(id, e); this.stats.upserts++;
+          (held ? this._delta.update : this._delta.add).push(e.doc);
         });
-        (ev.removes || []).forEach((id) => { if (this.rows.delete(String(id))) { this.stats.removes++; } });
+        (ev.removes || []).forEach((id) => { if (this.rows.delete(String(id))) { this.stats.removes++; this._delta.remove.push(String(id)); } });
         if (ev.seq !== undefined) { this.version = { epoch: ev.epoch === undefined ? (v ? v.epoch : 0) : ev.epoch, seq: ev.seq }; }
         this._dirty = true;
         this._wantWrite();
         this._wantAsk();
       }
-      _wantWrite() { if (this._paintOn) { return; } this._paintOn = true; this._paint(() => { this._paintOn = false; if (this._dirty) { this._dirty = false; this._write(); } }); }
+      _wantWrite() { if (this._paintOn) { return; } this._paintOn = true; this._paint(() => { this._paintOn = false; if (this._dirty) { this._dirty = false; this._write(); this._sendDelta(); } }); }
+      onDelta(fn) { this._sinks.push(fn); return () => { this._sinks = this._sinks.filter((f) => f !== fn); }; }
+      _sendDelta() { const d = this._delta; this._delta = { add: [], update: [], remove: [] }; if (d.add.length || d.update.length || d.remove.length) { this._sinks.slice().forEach((fn) => fn(d)); } }
       _write() {
         const slot = this.frame.slotOf(this.entry);
         if (!slot || !slot.table || slot.mode === 'windowed') { return; }          // windowed or not held: the server's figures are all there is (asked again)
@@ -48872,18 +50813,149 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
         if (this._off) { this._off(); this._off = null; }
         if (this._offPause) { this._offPause(); this._offPause = null; }
         if (this._offClock) { this._offClock(); this._offClock = null; }
-        this._cancelAsk(); this.queue = []; this.rows.clear(); this._fns = [];
+        this._cancelAsk(); this.queue = []; this.rows.clear(); this._fns = []; this._sinks = [];
         if (this._el && this._el.parentNode) { this._el.parentNode.removeChild(this._el); }
         this._el = null;
       }
     }
-    return { "LiveDeltaAdapter": LiveDeltaAdapter };
+    return { "frameTimer": frameTimer, "LiveDeltaAdapter": LiveDeltaAdapter };
+  })();
+  /* ---- src/drishti_frame-bind.js ---- */
+  __m["src/drishti_frame-bind.js"] = (function () {
+    var frameTimer = __m["src/drishti_live-adapter.js"].frameTimer;
+    function perPaint(fn, paint) { let on = false; return () => { if (on) { return; } on = true; (paint || frameTimer)(() => { on = false; fn(); }); }; }
+    const plain = (r) => (r && typeof r.toObject === 'function' ? r.toObject() : r);
+    function bindChart(chart, view, o) {
+      o = o || {};
+      const put = () => {
+        chart.rows = view.rows();
+        if (chart.map) { chart.map.draw(); } else { chart.draw(); }
+        chart.emit('dataUpdated', { replaced: chart.rows.length, frame: true });
+      };
+      put();
+      const off = view.on('change', perPaint(put, o.paint));
+      return () => { off(); };
+    }
+    function bindTree(tree, view, o) {
+      o = o || {};
+      const put = () => tree.setData(Object.assign({}, o.source, { rows: view.rows().map(plain) }));
+      put();
+      const off = view.on('change', perPaint(put, o.paint));
+      return () => { off(); };
+    }
+    function bindGraph(graph, nodes, edges, o) {
+      o = o || {};
+      const put = () => graph.setData({ directed: o.directed, nodes: nodes.rows().map(plain), edges: edges.rows().map(plain) });
+      put();
+      const go = perPaint(put, o.paint), a = nodes.on('change', go), b = edges.on('change', go);
+      return () => { a(); b(); };
+    }
+    return { "bindChart": bindChart, "bindTree": bindTree, "bindGraph": bindGraph };
+  })();
+  /* ---- src/drishti_link-state.js ---- */
+  __m["src/drishti_link-state.js"] = (function () {
+    var isContext = __lib("drishti-linked").isContext;
+    const VERSION = 1;
+    function captureLinkState(co, clock) {
+      return { v: VERSION, brushes: co.state().map((e) => [e[0], e[1], e[2]]), asOf: clock ? clock.value : 'live', paused: !!(clock && clock.paused) };
+    }
+    function linkStateText(co, clock) { return JSON.stringify(captureLinkState(co, clock)); }
+    function restoreLinkState(co, clock, text) {
+      let st = text;
+      if (typeof text === 'string') { try { st = JSON.parse(text); } catch (e) { return { ok: false, brushes: 0, dropped: 0, reason: 'the state is not readable' }; } }
+      if (!st || st.v !== VERSION || !Array.isArray(st.brushes)) { return { ok: false, brushes: 0, dropped: 0, reason: 'the state is of another form' }; }
+      const keep = st.brushes.filter((e) => Array.isArray(e) && e.length === 3 && typeof e[0] === 'string' && typeof e[1] === 'string' && isContext(e[2]) && co.panelInfo(e[1]));
+      co.setState(keep);
+      if (clock) { if (st.asOf !== undefined) { clock.set(st.asOf); } clock.pause(!!st.paused); }
+      return { ok: true, brushes: keep.length, dropped: st.brushes.length - keep.length, reason: null };
+    }
+    function syncLinkState(co, clock, store) {
+      const saved = store.read();
+      if (saved) { restoreLinkState(co, clock, saved); }
+      let last = linkStateText(co, clock), muted = false;
+      const save = () => { if (muted) { return; } const t = linkStateText(co, clock); if (t !== last) { last = t; store.write(t); } };
+      const a = co.onChange(save), b = clock ? clock.onChange(save) : null, c = clock && clock.onPause ? clock.onPause(save) : null;
+      return () => { muted = true; a(); if (b) { b(); } if (c) { c(); } };
+    }
+    return { "captureLinkState": captureLinkState, "linkStateText": linkStateText, "restoreLinkState": restoreLinkState, "syncLinkState": syncLinkState };
+  })();
+  /* ---- src/drishti_live-chart.js ---- */
+  __m["src/drishti_live-chart.js"] = (function () {
+    var frameTimer = __m["src/drishti_live-adapter.js"].frameTimer;
+    function timeOf(v) {
+      if (typeof v === 'number') { return v; }
+      if (v instanceof Date) { return v.getTime(); }
+      const t = String(v);
+      return Date.parse(t.length === 10 ? t + 'T00:00:00Z' : t);
+    }
+    const numOf = (v) => { if (v === null || v === undefined || v === '') { return null; } const n = typeof v === 'number' ? v : Number(v); return Number.isFinite(n) ? n : null; };
+    const fieldName = (e) => (!e ? null : typeof e === 'string' ? e : e.field || null);
+    class LiveChart {
+      constructor(chart, o) {
+        o = o || {};
+        this.chart = chart; this._paint = o.paint || frameTimer; this._q = []; this._on = false; this._dead = false;
+        this.stats = { pushed: 0, applies: 0, incremental: 0, rebuilt: 0, dropped: 0 };
+      }
+      push(rows) { if (this._dead || !rows || !rows.length) { return; } this.stats.pushed += rows.length; this._q.push(rows); this._want(); }
+      delta(d) {
+        if (this._dead) { return; }
+        if ((d.update && d.update.length) || (d.remove && d.remove.length)) { this.flush(); this._rebuild({ add: d.add, update: d.update, remove: d.remove }); return; }
+        this.push(d.add);
+      }
+      _want() { if (this._on) { return; } this._on = true; this._paint(() => { this._on = false; this.flush(); }); }
+      flush() {
+        if (this._dead || !this._q.length) { return; }
+        const rows = [].concat.apply([], this._q);
+        this._q = [];
+        this.stats.applies++;
+        if (!this._increment(rows)) { this._rebuild({ add: rows }); }
+      }
+      _rebuild(tx) {
+        const c = this.chart, live = c.spec.live || {};
+        this.stats.rebuilt++;
+        if (live.keepMs && tx.add && tx.add.length) { const xf = fieldName(c.spec.x), at = (r) => timeOf(r[xf]), newest = tx.add.reduce((m, r) => Math.max(m, at(r)), -Infinity), keep = c.rows.filter((r) => newest - at(r) <= live.keepMs); c.rows.splice(0, c.rows.length, ...keep); }
+        c.apply(tx);
+      }
+      _plan() {
+        const c = this.chart, s = c.spec, b = c.built;
+        if (!b || !b.option || !c.engine || c.map || (s.kind !== 'line' && s.kind !== 'area')) { return null; }
+        const xt = s.x && s.x.type, time = xt === 'time' || xt === 'temporal';
+        if (!time && xt !== 'value' && xt !== 'quantitative') { return null; }
+        if (s.stack || s.sort || (s.frames && s.frames.field) || s.colourWhen || (s.marks && s.marks.length) || (s.series && s.series.by) || (s.colour && s.colour.field) || s.x.scale === 'log') { return null; }
+        const series = b.option.series, want = Array.isArray(s.series) ? s.series.length : 1;
+        if (!series || series.length !== want || !series.every((q) => q.type === 'line' && q.field && !q.mark && !q.helper && !q.markArea)) { return null; }
+        if (s.series && Array.isArray(s.series) && s.series.some((d) => d.interval)) { return null; }
+        return { series: series, time: time, xf: fieldName(s.x) };
+      }
+      _increment(rows) {
+        const c = this.chart, p = this._plan();
+        if (!p || !p.xf || c.rows !== c.drawn) { return false; }
+        const live = c.spec.live || {}, idf = c.spec.id || live.key, xs = rows.map((r) => (p.time ? timeOf(r[p.xf]) : numOf(r[p.xf])));
+        const head = p.series[0].data, last = head.length ? head[head.length - 1].value[0] : -Infinity;
+        for (let i = 0; i < xs.length; i++) { if (!Number.isFinite(xs[i]) || xs[i] <= (i ? xs[i - 1] : last)) { return false; } }
+        const base = c.rows.length;
+        rows.forEach((r) => c.rows.push(r));
+        p.series.forEach((s) => rows.forEach((r, k) => { const v = numOf(r[s.field]); if (v !== null) { s.data.push({ value: [xs[k], v], r: [base + k], ids: [idf && r[idf] !== undefined && r[idf] !== null ? String(r[idf]) : String(base + k)] }); } }));
+        let drop = live.keep && c.rows.length > live.keep ? c.rows.length - live.keep : 0;
+        if (live.keepMs) { const newest = xs[xs.length - 1]; while (drop < c.rows.length - 1 && newest - (p.time ? timeOf(c.rows[drop][p.xf]) : numOf(c.rows[drop][p.xf])) > live.keepMs) { drop++; } }
+        if (drop) {
+          c.rows.splice(0, drop); this.stats.dropped += drop;
+          p.series.forEach((s) => { let j = 0; while (j < s.data.length && s.data[j].r[0] < drop) { j++; } s.data.splice(0, j); s.data.forEach((d) => { d.r = [d.r[0] - drop]; }); });
+        }
+        c.engine.setOption({ series: p.series.map((s) => ({ data: s.data })) });
+        this.stats.incremental++;
+        c.emit('dataUpdated', { added: rows.length, dropped: drop, incremental: true });
+        return true;
+      }
+      dispose() { this._dead = true; this._q = []; }
+    }
+    return { "LiveChart": LiveChart };
   })();
   /* ---- src/drishti_live-entry.js ---- */
   __m["src/drishti_live-entry.js"] = (function () {
     var provide = __lib("drishti-kernel").provide;
     provide('linked.part', 'live', 'drishti-linked-live');
-    return { "LiveDeltaAdapter": __m["src/drishti_live-adapter.js"].LiveDeltaAdapter };
+    return { "LiveDeltaAdapter": __m["src/drishti_live-adapter.js"].LiveDeltaAdapter, "LiveChart": __m["src/drishti_live-chart.js"].LiveChart, "bindChart": __m["src/drishti_frame-bind.js"].bindChart, "bindTree": __m["src/drishti_frame-bind.js"].bindTree, "bindGraph": __m["src/drishti_frame-bind.js"].bindGraph, "captureLinkState": __m["src/drishti_link-state.js"].captureLinkState, "linkStateText": __m["src/drishti_link-state.js"].linkStateText, "restoreLinkState": __m["src/drishti_link-state.js"].restoreLinkState, "syncLinkState": __m["src/drishti_link-state.js"].syncLinkState };
   })();
   return Object.freeze(Object.assign({ library: "drishti-linked-live", version: "3.9.0" }, __m["src/drishti_live-entry.js"]));
 });

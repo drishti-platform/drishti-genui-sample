@@ -13,7 +13,7 @@
  *
  * See the LICENSE file in the root of this repository.
  */
-/* Drishti Elements 3.9.0, packed by tools/elements/cli.py pack: drishti-core 3.9.0, drishti-modules 3.9.0, drishti-inputs 3.9.0, drishti-inputs-approval 3.9.0, drishti-chart 3.9.0, drishti-grid 3.9.0, drishti-data 3.9.0, drishti-grid-columnar 3.9.0, drishti-grid-server 3.9.0, drishti-tree 3.9.0, drishti-tree-sequence 3.9.0, drishti-designer 3.9.0, drishti-grid-groups 3.9.0, drishti-linked 3.9.0, drishti-chart-report 3.9.0, drishti-graph 3.9.0, drishti-events 3.9.0, drishti-events-inspector 3.9.0, drishti-events-mock 3.9.0, drishti-icons 3.9.0, drishti-views 3.9.0, drishti-views-shell 3.9.0, drishti-linked-brush 3.9.0, drishti-linked-chips 3.9.0, drishti-views-board 3.9.0, drishti-views-dense 3.9.0, drishti-views-makers 3.9.0, drishti-views-overlays 3.9.0, drishti-views-pages 3.9.0, drishti-views-tabletools 3.9.0, drishti-views-threads 3.9.0, drishti-linked-live 3.9.0.
+/* Drishti Elements 3.9.0, packed by tools/elements/cli.py pack: drishti-core 3.9.0, drishti-modules 3.9.0, drishti-inputs 3.9.0, drishti-inputs-approval 3.9.0, drishti-chart 3.9.0, drishti-grid 3.9.0, drishti-data 3.9.0, drishti-grid-columnar 3.9.0, drishti-grid-server 3.9.0, drishti-tree 3.9.0, drishti-tree-sequence 3.9.0, drishti-designer 3.9.0, drishti-grid-clipboard 3.9.0, drishti-grid-fill 3.9.0, drishti-grid-groups 3.9.0, drishti-linked 3.9.0, drishti-graph 3.9.0, drishti-designer-graph 3.9.0, drishti-grid-export 3.9.0, drishti-chart-report 3.9.0, drishti-events 3.9.0, drishti-events-inspector 3.9.0, drishti-events-mock 3.9.0, drishti-icons 3.9.0, drishti-views 3.9.0, drishti-views-shell 3.9.0, drishti-linked-brush 3.9.0, drishti-linked-chips 3.9.0, drishti-views-board 3.9.0, drishti-views-dense 3.9.0, drishti-views-makers 3.9.0, drishti-views-overlays 3.9.0, drishti-views-pages 3.9.0, drishti-views-tabletools 3.9.0, drishti-views-threads 3.9.0, drishti-linked-live 3.9.0.
    Theme: every theme (data-theme on <html>; the default without one). Override a token after this sheet: :root { --d-accent: #0a6; } */
 /* ---- the design tokens ---- */
 /* Drishti design tokens. Colours are defined here and nowhere else.
@@ -1925,11 +1925,14 @@ div.dc-lgq { cursor: default; }
 .dg-sticky-row .dg-cell { background: var(--d-surface-2); }
 .dg-foot { position: sticky; bottom: 0; z-index: 4; background: var(--d-surface-2); border-top: 1px solid var(--d-border); }
 .dg-foot:empty { border-top: 0; }
+.dg-k-footer .dg-cell { border-top: 1px solid var(--d-border); }
+.dg-wide-row .dg-wide { box-shadow: none; overflow: hidden; text-overflow: ellipsis; }
+.dg-grand .dg-cell { font-weight: 700; border-top: 1px solid var(--d-border); }
 .dg-pinned-bottom .dg-cell { background: var(--d-surface-2); font-weight: 600; }
 .dg-hrow, .dg-row { display: flex; }
 .dg-gap { flex: none; }
-.dg-hcell { flex: none; position: relative; display: flex; align-items: center; gap: 4px; padding: 0 8px; overflow: hidden; white-space: nowrap; background: var(--d-surface-2);
-  color: var(--d-muted); font-weight: 600; border-bottom: 1px solid var(--d-border); border-right: 1px solid color-mix(in srgb, var(--d-border) 60%, transparent); }
+.dg-hcell { flex: none; position: relative; display: flex; align-items: center; gap: 4px; padding: 0 var(--dg-head-pad-x, var(--dg-pad-x, 8px)); overflow: hidden; white-space: nowrap; background: var(--dg-head-bg, var(--d-surface-2));
+  color: var(--d-muted); font-weight: 600; border-bottom: 1px solid var(--d-border); border-right: 1px solid var(--dg-col-line, color-mix(in srgb, var(--d-border) 60%, transparent)); }
 .dg-hcell.dg-leaf { cursor: pointer; }
 .dg-hcell.dg-leaf:hover { color: var(--d-ink); }
 .dg-hcell.dg-hgroup { color: var(--d-ink); }
@@ -1947,24 +1950,28 @@ div.dc-lgq { cursor: default; }
 .dg-edge { box-shadow: -6px 0 8px -6px rgba(0, 0, 0, 0.45), -1px 0 0 var(--d-border); }
 .dg-area { position: relative; }
 .dg-rows { position: absolute; left: 0; }
-.dg-cell { flex: none; display: flex; align-items: center; padding: 0 8px; overflow: hidden; white-space: nowrap; background-color: var(--d-surface);
-  border-bottom: 1px solid color-mix(in srgb, var(--d-border) 55%, transparent); cursor: cell; }
-.dg[data-density="comfortable"] .dg-cell, .dg[data-density="comfortable"] .dg-hcell { padding: 0 12px; }
-.dg[data-density="terminal"] .dg-cell, .dg[data-density="terminal"] .dg-hcell { padding: 0 6px; }
+.dg-cell { flex: none; display: flex; align-items: center; padding: 0 var(--dg-pad-x, 8px); overflow: hidden; white-space: nowrap; background-color: var(--d-surface);
+  border-bottom: 1px solid var(--dg-row-line, color-mix(in srgb, var(--d-border) 55%, transparent)); cursor: cell; }
+.dg[data-density="comfortable"] .dg-cell { padding: 0 var(--dg-pad-x, 12px); }
+.dg[data-density="comfortable"] .dg-hcell { padding: 0 var(--dg-head-pad-x, var(--dg-pad-x, 12px)); }
+.dg[data-density="terminal"] .dg-cell { padding: 0 var(--dg-pad-x, 6px); }
+.dg[data-density="terminal"] .dg-hcell { padding: 0 var(--dg-head-pad-x, var(--dg-pad-x, 6px)); }
+.dg-scroll { font-size: var(--dg-font-size, inherit); }
+.dg-k-leaf.dg-odd:not(.dg-selected) .dg-cell:not(.dg-in-range):not(.dg-cf):not(.dg-flash-up):not(.dg-flash-down) { background-color: var(--dg-stripe, var(--d-surface)); }
 .dg-cell.dg-num { justify-content: flex-end; }
 .dg-cell.dg-list-open { align-items: flex-start; white-space: normal; padding-top: 3px; padding-bottom: 3px; }   /* an expanded list: the row is taller, the chips sit in the cell */
 .dg-text { overflow: hidden; text-overflow: ellipsis; }
 .dg-cell.dg-wrap { align-items: flex-start; white-space: normal; padding-top: 4px; padding-bottom: 4px; }   /* a wrapping column: its words break, the row grows (measureWrapped) */
 .dg-cell.dg-wrap .dg-text { overflow: visible; text-overflow: clip; overflow-wrap: anywhere; }
-.dg-row:hover .dg-cell { box-shadow: inset 0 0 0 9999px var(--d-highlight); }
-.dg-k-group .dg-cell, .dg-parent .dg-cell, .dg-k-total .dg-cell { background-color: color-mix(in srgb, var(--d-surface-2) 70%, var(--d-bg-2)); font-weight: 600; }
+.dg-row:hover .dg-cell { box-shadow: inset 0 0 0 9999px var(--dg-hover, var(--d-highlight)); }
+.dg-k-group .dg-cell, .dg-parent .dg-cell, .dg-k-total .dg-cell, .dg-k-footer .dg-cell { background-color: color-mix(in srgb, var(--d-surface-2) 70%, var(--d-bg-2)); font-weight: 600; }
 .dg-k-header .dg-cell { color: var(--d-muted); font-weight: 600; }
 .dg-k-grand .dg-cell { background-color: var(--d-bg-2); font-weight: 700; border-top: 1px solid var(--d-faint); }
 .dg-cell.dg-total { font-weight: 600; }
 .dg-neg { color: var(--d-neg); }
 .dg-selected .dg-cell { background-color: color-mix(in srgb, var(--d-accent) 10%, var(--d-surface)); }
 .dg-cell.dg-in-range { background-color: color-mix(in srgb, var(--d-link) 20%, var(--d-surface)); }
-.dg-cell.dg-focus { outline: 2px solid var(--d-accent); outline-offset: -2px; }
+.dg-cell.dg-focus { outline: 2px solid var(--dg-accent, var(--d-accent)); outline-offset: -2px; }
 .dg-nadd .dg-text { text-decoration: underline dotted color-mix(in srgb, var(--d-accent) 70%, transparent); text-underline-offset: 3px; }
 .dg-tw { display: inline-block; width: 16px; flex: none; text-align: center; color: var(--d-faint); cursor: pointer; font-family: var(--d-font-mono); }
 .dg-tw:hover { color: var(--d-accent); }
@@ -2175,6 +2182,7 @@ div.dc-lgq { cursor: default; }
 .dg-live-chip[data-state="live"] { color: var(--d-ok); border-color: var(--d-ok); }
 .dg-live-chip[data-state="paused"], .dg-live-chip[data-state="reconnecting"], .dg-live-chip[data-state="connecting"] { color: var(--d-warn); border-color: var(--d-warn); }
 .dg-live-chip[data-state="ended"], .dg-live-chip[data-state="failed"] { color: var(--d-bad); border-color: var(--d-bad); }
+.dg-live-chip[data-tone="warn"] { color: var(--d-warn); border-color: var(--d-warn); }
 .dg-live-btn { background: transparent; border: 1px solid var(--d-border); border-radius: 7px; padding: 3px 10px; cursor: pointer; color: var(--d-ink); white-space: nowrap; font: inherit; }
 .dg-live-btn:hover, .dg-live-btn:focus-visible { border-color: var(--d-accent); }
 .dg-live-btn[aria-pressed="true"], .dg-live-btn[aria-expanded="true"] { background: var(--d-accent-tint); border-color: var(--d-accent); color: var(--d-accent); }
@@ -2242,7 +2250,15 @@ a.dg-live-id { -webkit-touch-callout: none; }
 .dg-cell-spark { height: 1.6em; }
 .dg-cell-spark-line { fill: none; stroke: var(--d-accent); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
 .dg-cell-spark-limit { stroke: var(--d-bad); stroke-dasharray: 4 3; vector-effect: non-scaling-stroke; }
-@media (forced-colors: active) { .dg-cell-spark-line { stroke: CanvasText; } }
+.dg-cell-spark-area { fill: var(--d-accent-tint); stroke: none; }
+.dg-cell-spark-col { stroke: none; }
+.dg-cell-spark-pos { fill: var(--d-ok); }
+.dg-cell-spark-neg { fill: var(--d-bad); }
+.dg-cell-spark-zero { stroke: var(--d-border); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.dg-cell-spark-mark { fill: var(--d-accent); stroke: var(--d-surface); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.dg-cell-spark-high { fill: var(--d-ok); }
+.dg-cell-spark-low { fill: var(--d-bad); }
+@media (forced-colors: active) { .dg-cell-spark-line { stroke: CanvasText; } .dg-cell-spark-pos, .dg-cell-spark-neg, .dg-cell-spark-mark { fill: CanvasText; } .dg-cell-spark-area { fill: GrayText; } }
 
 
 
@@ -3043,6 +3059,83 @@ h5 > .dl-pill, .dl-pop .dl-pill { cursor: default; }
 .dn-glyph-added { color: var(--d-ok); }
 .dn-glyph-removed { color: var(--d-bad); }
 .dn-glyph-changed { color: var(--d-warn); }
+/* ---- elements/drishti-designer-graph/drishti_designer-graph.css (drishti-designer-graph) ---- */
+/* The graph canvas of a designer. Every colour is a drishti-core token, so Parchment, Simple and Simple Dark (and every other theme) draw it;
+   an error or a warning is a word as well as a colour. Below 640 px the minimap goes, ports are finger-sized and the toolbar wraps. */
+.dg-canvas { position: relative; display: flex; flex-direction: column; gap: 6px; min-width: 0; color: var(--d-ink); }
+.dg-toolbar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.dg-btn, .dg-select { background: var(--d-surface-2); border: 1px solid var(--d-border); color: var(--d-ink); border-radius: var(--d-radius-control); padding: 4px 10px; font-size: 12px; cursor: pointer; min-height: 28px; }
+.dg-btn:disabled, .dg-select:disabled { opacity: .5; cursor: not-allowed; }
+.dg-btn:focus-visible, .dg-select:focus-visible, .dg-node:focus-visible, .dg-scroll:focus-visible, .dg-choose:focus-visible { outline: 2px solid var(--d-link); outline-offset: 1px; }
+.dg-status { min-height: 1.3em; font-size: 12px; color: var(--d-muted); overflow-wrap: anywhere; }
+.dg-scroll { position: relative; overflow: auto; height: 420px; min-height: 240px; background: var(--d-bg-2, var(--d-surface)); border: 1px solid var(--d-border); border-radius: var(--d-radius);
+  background-image: radial-gradient(var(--d-border) 1px, transparent 1px); background-size: 24px 24px; }
+.dg-world { position: relative; min-width: 100%; min-height: 100%; }
+.dg-edges { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
+.dg-edge .dg-hit { fill: none; stroke: transparent; stroke-width: 16; pointer-events: stroke; cursor: pointer; }
+.dg-edge .dg-line { fill: none; stroke: var(--d-muted); stroke-width: 2; pointer-events: none; }
+.dg-edge .dg-arrow { fill: var(--d-muted); pointer-events: none; }
+.dg-edge.dg-selected .dg-line { stroke: var(--d-link); stroke-width: 3.5; }
+.dg-edge.dg-selected .dg-arrow { fill: var(--d-link); }
+.dg-edge.dg-error .dg-line { stroke: var(--d-bad); stroke-dasharray: 7 4; }
+.dg-edge.dg-warning .dg-line { stroke: var(--d-warn); stroke-dasharray: 3 3; }
+.dg-edge.dg-error .dg-arrow { fill: var(--d-bad); }
+.dg-edge.dg-warning .dg-arrow { fill: var(--d-warn); }
+.dg-emark rect { fill: var(--d-surface); stroke: var(--d-bad); }
+.dg-warning .dg-emark rect { stroke: var(--d-warn); }
+.dg-emark text { fill: var(--d-ink); font-size: 11px; font-weight: 700; }
+.dg-temp { fill: none; stroke: var(--d-link); stroke-width: 2.5; stroke-dasharray: 6 4; }
+.dg-temp[hidden] { display: none; }
+.dg-node { position: absolute; box-sizing: border-box; background: var(--d-surface); border: 1.5px solid var(--d-border); border-radius: var(--d-radius); box-shadow: var(--d-shadow); user-select: none; }
+.dg-node.dg-selected { border-color: var(--d-link); box-shadow: 0 0 0 2px var(--d-link); }
+.dg-node.dg-target { border-color: var(--d-ok); box-shadow: 0 0 0 3px var(--d-ok); }
+.dg-node.dg-error { border-color: var(--d-bad); }
+.dg-node.dg-warning { border-color: var(--d-warn); }
+.dg-head { display: flex; align-items: baseline; gap: 6px; height: 30px; box-sizing: border-box; padding: 6px 10px 0; cursor: grab; touch-action: none; border-bottom: 1px solid var(--d-border); overflow: hidden; white-space: nowrap; }
+body.dd-dragging .dg-head { cursor: grabbing; }
+.dg-title { font-weight: 700; font-size: 13px; overflow: hidden; text-overflow: ellipsis; }
+.dg-kind { font-size: 10px; text-transform: uppercase; letter-spacing: .06em; color: var(--d-muted); margin-left: auto; }
+.dg-badge { font-size: 10px; font-weight: 700; padding: 0 5px; border-radius: var(--d-radius-pill); border: 1px solid var(--d-bad); color: var(--d-bad); }
+.dg-warning .dg-badge { border-color: var(--d-warn); color: var(--d-warn); }
+.dg-badge[hidden] { display: none; }
+.dg-port { position: absolute; width: 50%; display: flex; align-items: center; gap: 4px; background: none; border: 0; padding: 0 12px; color: var(--d-ink); font-size: 11px; cursor: crosshair; touch-action: none; }
+.dg-port.dg-in { left: 0; justify-content: flex-start; }
+.dg-port.dg-out { right: 0; justify-content: flex-end; flex-direction: row-reverse; }
+.dg-dot { position: absolute; top: 50%; width: 12px; height: 12px; margin-top: -6px; border-radius: 50%; background: var(--d-surface); border: 2px solid var(--d-muted); box-sizing: border-box; }
+.dg-in .dg-dot { left: -7px; }
+.dg-out .dg-dot { right: -7px; }
+.dg-port.dg-used .dg-dot { background: var(--d-muted); }
+.dg-port:hover .dg-dot, .dg-port:focus-visible .dg-dot { border-color: var(--d-link); }
+.dg-port.dg-fit .dg-dot { border-color: var(--d-ok); background: var(--d-ok); transform: scale(1.4); }
+.dg-port.dg-nofit .dg-dot { border-color: var(--d-bad); background: var(--d-bad); transform: scale(1.4); }
+.dg-ptype { font-size: 9px; color: var(--d-muted); }
+.dg-plabel { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dg-handle { position: absolute; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; background: var(--d-link); border: 2px solid var(--d-surface); cursor: grab; touch-action: none; z-index: 2; }
+.dg-marquee { position: absolute; border: 1px dashed var(--d-link); background: var(--d-surface-2); opacity: .6; pointer-events: none; z-index: 3; }
+.dg-marquee[hidden] { display: none; }
+.dg-mini { position: absolute; right: 10px; bottom: 10px; background: var(--d-surface); border: 1px solid var(--d-border); border-radius: var(--d-radius-4); opacity: .92; cursor: pointer; touch-action: none; }
+.dg-mini-svg { display: block; }
+.dg-mn { fill: var(--d-muted); }
+.dg-mn.dg-selected { fill: var(--d-link); }
+.dg-mn.dg-error { fill: var(--d-bad); }
+.dg-view { fill: none; stroke: var(--d-link); stroke-width: 1.5; }
+.dg-choose { position: absolute; z-index: 20; min-width: 200px; background: var(--d-surface); border: 1px solid var(--d-border); border-radius: var(--d-radius-4); box-shadow: var(--d-shadow); }
+.dg-choose[hidden] { display: none; }
+.dg-choice { padding: 8px 12px; cursor: pointer; font-size: 13px; }
+.dg-choice[aria-selected="true"], .dg-choice:hover { background: var(--d-fill-strong); color: var(--d-on-fill); }
+.dg-connecting .dg-node:not(.dg-target) { opacity: .85; }
+@media (max-width: 640px) {
+  .dg-mini { display: none; }
+  .dg-scroll { height: 360px; }
+  .dg-btn, .dg-select { min-height: 40px; padding: 6px 12px; font-size: 14px; }
+  .dg-port { font-size: 12px; }
+  .dg-dot { width: 18px; height: 18px; margin-top: -9px; }
+  .dg-in .dg-dot { left: -10px; }
+  .dg-out .dg-dot { right: -10px; }
+  .dg-handle { width: 26px; height: 26px; margin: -13px 0 0 -13px; }
+  .dg-ptype { display: none; }
+}
+@media (prefers-reduced-motion: no-preference) { .dg-dot { transition: transform .12s; } }
 /* ---- elements/drishti-events/drishti_events.css (drishti-events) ---- */
 /* drishti-events: the status badge (statusBadge). The words carry the state; the dot beside them repeats it in colour, never alone.
    Tokens only, so every theme works in dark and light. */
@@ -3161,6 +3254,9 @@ h5 > .dl-pill, .dl-pop .dl-pill { cursor: default; }
 /* chips, cells, tones: a tone is a colour from the theme and never the only sign */
 .dv-chip { display: inline-block; padding: 0 var(--d-sp-6); border: 1px solid currentColor; border-radius: var(--d-radius-pill); font-size: var(--d-fs-11); line-height: 1.5; }
 .dv-cell { font-variant-numeric: tabular-nums; }
+.dv-cell-bar { background: linear-gradient(to right, var(--d-accent-tint) calc(var(--dv-bar, 0) * 100%), transparent 0); }
+.dv-cell-heat { background: color-mix(in srgb, var(--d-accent) calc(var(--dv-level, 0) * 45%), transparent); }
+.dv-metric-spark { display: block; margin-top: var(--d-sp-4); color: var(--d-muted); }
 .dv-emph { font-weight: 700; }
 .dv-t-pos { color: var(--d-pos); } .dv-t-neg { color: var(--d-neg); } .dv-t-link { color: var(--d-link); } .dv-t-accent { color: var(--d-accent); }
 .dv-t-ok { color: var(--d-ok); } .dv-t-warn { color: var(--d-warn); } .dv-t-bad { color: var(--d-bad); } .dv-t-muted { color: var(--d-muted); }

@@ -206,7 +206,7 @@ export class ColumnarRowModel extends ClientRowModel {
       const values = [];
       for (const col of this.columns.all().filter((c) => c.aggFunc && c.type === 'number' && this.groupBy.indexOf(c.id) < 0)) {
         if (col.additive === false || !aggFunc(col.aggFunc) || !this.clientAggregation) { continue; }          // the server's figure: none here
-        if (!vec(col)) { return null; }
+        if (!vec(col) || aggFunc(col.aggFunc).members) { return null; }          // (a median, a percentile, a weighted average: from the members, in the client's own groups)
         values.push({ id: col.id, field: col.field, func: col.aggFunc });
       }
       spec.group = { by: by, values: values };
@@ -307,6 +307,7 @@ export class ColumnarRowModel extends ClientRowModel {
       g.pendingServer = g.serverCols.slice();
     }
     this.groupRoot = root;
+    this.sortGroups(root, valueCols);
     void group;
   }
 
@@ -451,5 +452,5 @@ provide('grid.rowModel', 'columnar', {
   priority: 20,
   match: (o) => !!(o.table || o.frame) || (!o.datasource && !o.treeData && !o.rowModel),    // the default for rows in the page (owner 12-06); rowModel: 'client' keeps plain rows
   create: (o, columns) => new ColumnarRowModel({ columns: columns, treeData: o.treeData, getDataPath: o.getDataPath, table: o.table, frame: o.frame, rows: o.rows, idField: o.idField, getRowId: o.getRowId,
-    clientAggregation: o.clientAggregation, groupDefaultExpanded: o.groupDefaultExpanded, worker: o.worker, workerRows: o.workerRows })
+    clientAggregation: o.clientAggregation, groupDefaultExpanded: o.groupDefaultExpanded, groupFooters: o.groupFooters, groupFooterLabel: o.groupFooterLabel, worker: o.worker, workerRows: o.workerRows })
 }, { replace: true });

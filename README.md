@@ -38,7 +38,7 @@ Settings are in `config.yaml` (product name, host, port, the mock business date,
 ## Guides
 
 [Deployment](docs/DEPLOYMENT_GUIDE.md) (install, configure users, agent, model providers, MCP, the Drishti connection and per-kind links, run, verify, upgrade; Linux,
-Windows and macOS; systemd, scheduled task, launchd; [the Windows walkthrough](docs/WINDOWS_DEPLOYMENT_1.2.2.md), numbered, PowerShell only, no `.exe`), [QA](docs/QA_GUIDE.md) (the test suites, what green looks like, the manual checks) and
+Windows and macOS; systemd, scheduled task, launchd; [the Windows walkthrough](docs/WINDOWS_DEPLOYMENT.md), numbered, PowerShell only, no `.exe`), [QA](docs/QA_GUIDE.md) (the test suites, what green looks like, the manual checks) and
 [IDE](docs/IDE_GUIDE.md) (PyCharm, IntelliJ IDEA and VS Code, with the launchers in `run-configs/` and `drishti-genui-sample.code-workspace`); each also as a PDF beside it.
 
 ## Sign in
@@ -445,7 +445,7 @@ the rows of the view as it opens (the kit's `framed.set_row_source`); the settle
 
 **When streaming is not possible** (the compiler is the browser check, or the vendored bundle is older than Rachana 1.6.0) the agent is not given the three
 tools and publishes the whole screen with `publish_ui` after the same check: the answer appears at once, as before this feature. A remote MCP server's stream
-would not reach this page, so the three tools are not offered in `mcp.mode: remote` either. (The bundle vendored is Rachana 1.7.0 (unreleased, branch `i10/develop`), language level 1.6; the tests use `tests/stream_engine.py`, a stand-in of the bundle's stream call that draws real panels from a real
+would not reach this page, so the three tools are not offered in `mcp.mode: remote` either. (The bundle vendored is Rachana 1.7.0, language level 1.6; the tests use `tests/stream_engine.py`, a stand-in of the bundle's stream call that draws real panels from a real
 compile.)
 
 **Links intact, embedded in place.** A streamed panel is the painter's own frame: the stage takes the host hooks and the link resolver of the settled screen,

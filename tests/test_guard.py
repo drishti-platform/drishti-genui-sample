@@ -18,7 +18,7 @@ EXEMPT = {
     "MEDIUM_POST.html": "the same write-up as HTML",
     "LINKEDIN_POST.md": "the owner's published LinkedIn post, unchanged since its publication; it names the platform",
     "LINKEDIN_POST.html": "the same post as HTML",
-    "WINDOWS_DEPLOYMENT_1.2.2.md": "the Windows walkthrough: it links to the framework's walkthrough and names its wheel pack and the optional live-data address of a Drishti server (documentation, not code)",
+    "WINDOWS_DEPLOYMENT.md": "the Windows walkthrough: it links to the framework's walkthrough and names its wheel pack and the optional live-data address of a Drishti server (documentation, not code)",
 }
 
 

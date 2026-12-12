@@ -231,10 +231,11 @@
   __m["src/drishti_marks.js"] = (function () {
     const MARK_NAMES = Object.freeze({
       partial: 'partial', thinned: 'thinned', thinnedIn: 'thinnedIn', thinnedOut: 'thinnedOut', method: 'method', rule: 'rule', cap: 'cap', rowsSeen: 'rowsSeen',
-      cut: 'cut', reason: 'reason', why: 'why', order: 'order'
+      cut: 'cut', reason: 'reason', why: 'why', order: 'order', asOf: 'asOf', staleSince: 'staleSince', count: 'count', highlighted: 'highlighted'
     });
     const text = (x) => (typeof x === 'string' ? x : null);
     const count = (x) => (typeof x === 'number' ? x : null);
+    const labels = (x) => (Array.isArray(x) ? x.map(String) : []);
     function marksOf(a) {
       a = a || {};
       const s = a.marks && typeof a.marks === 'object' ? a.marks : a, N = MARK_NAMES;
@@ -253,11 +254,13 @@
         thinnedOut: count(s[N.thinnedOut]),
         method: text(s[N.method]),
         rule: text(s[N.rule]),
+        asOf: text(s[N.asOf]),
+        staleSince: count(s[N.staleSince]),
+        count: count(s[N.count]),
+        highlighted: labels(s[N.highlighted]),
         historical: !!a.historical,
         stale: !!a.stale,
         liveOnly: !!a.liveOnly,
-        staleSince: count(a.staleSince),
-        asOf: text(a.asOf),
         notices: Array.isArray(a.asOfNotices) ? a.asOfNotices.map(String) : (Array.isArray(a.notices) ? a.notices.map(String) : [])
       });
     }
@@ -501,6 +504,13 @@
         this._abort();
         if (this._timer !== null) { this._cancel(this._timer); }
         this._timer = this._schedule(() => { this._timer = null; this._run(); }, this.debounce);
+      }
+      reask(entry) {
+        let n = 0;
+        this._seq++;
+        this._panels.forEach((p, id) => { if (p.entry === entry && (p.ask || (p.view && p.view.mode === 'windowed'))) { this._pending.add(id); n++; } });
+        if (n) { this._arm(); }
+        return n;
       }
       _abort() { if (this._ac) { this._ac.abort(); this._stats.aborted++; this._ac = null; } }
       _word(p) { const spec = p.entry ? this.frame.entry(p.entry) : null; return (spec && spec.asOf) || p.clockWord; }

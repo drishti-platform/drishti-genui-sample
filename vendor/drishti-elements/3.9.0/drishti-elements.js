@@ -13,7 +13,7 @@
  *
  * See the LICENSE file in the root of this repository.
  */
-/* Drishti Elements 3.9.0, packed by tools/elements/cli.py pack: drishti-core 3.9.0, drishti-modules 3.9.0, drishti-inputs 3.9.0, drishti-inputs-approval 3.9.0, drishti-chart 3.9.0, drishti-grid 3.9.0, drishti-data 3.9.0, drishti-grid-columnar 3.9.0, drishti-grid-server 3.9.0, drishti-tree 3.9.0, drishti-tree-sequence 3.9.0, drishti-designer 3.9.0, drishti-linked 3.9.0, drishti-chart-report 3.9.0, drishti-graph 3.9.0, drishti-events 3.9.0, drishti-events-inspector 3.9.0, drishti-events-mock 3.9.0, drishti-icons 3.9.0, drishti-views 3.9.0, drishti-views-shell 3.9.0, drishti-linked-brush 3.9.0, drishti-linked-chips 3.9.0, drishti-views-board 3.9.0, drishti-views-dense 3.9.0, drishti-views-makers 3.9.0, drishti-views-overlays 3.9.0, drishti-views-pages 3.9.0, drishti-views-tabletools 3.9.0, drishti-views-threads 3.9.0.
+/* Drishti Elements 3.9.0, packed by tools/elements/cli.py pack: drishti-core 3.9.0, drishti-modules 3.9.0, drishti-inputs 3.9.0, drishti-inputs-approval 3.9.0, drishti-chart 3.9.0, drishti-grid 3.9.0, drishti-data 3.9.0, drishti-grid-columnar 3.9.0, drishti-grid-server 3.9.0, drishti-tree 3.9.0, drishti-tree-sequence 3.9.0, drishti-designer 3.9.0, drishti-linked 3.9.0, drishti-chart-report 3.9.0, drishti-graph 3.9.0, drishti-events 3.9.0, drishti-events-inspector 3.9.0, drishti-events-mock 3.9.0, drishti-icons 3.9.0, drishti-views 3.9.0, drishti-views-shell 3.9.0, drishti-linked-brush 3.9.0, drishti-linked-chips 3.9.0, drishti-views-board 3.9.0, drishti-views-dense 3.9.0, drishti-views-makers 3.9.0, drishti-views-overlays 3.9.0, drishti-views-pages 3.9.0, drishti-views-tabletools 3.9.0, drishti-views-threads 3.9.0, drishti-linked-live 3.9.0.
    Engines inside: vendor/echarts/echarts.min.js. */
 (function (root) {
   'use strict';
@@ -453,11 +453,12 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
         "drishti-linked-chips": {"entry": "drishti-linked-chips/src/drishti_chips-entry.js", "requires": ["drishti-kernel", "drishti-linked"], "css": ["elements/drishti-linked-chips/drishti_linked-chips.css"], "provides": {"linked.part": ["chips"]}},
         "drishti-views-board": {"entry": "drishti-views-board/src/drishti_board.js", "requires": ["drishti-kernel", "drishti-values", "drishti-visual", "drishti-views-core"], "css": ["elements/drishti-views-board/drishti_views-board.css"], "provides": {"views.part": ["board"]}},
         "drishti-views-dense": {"entry": "drishti-views-dense/src/drishti_dense.js", "requires": ["drishti-kernel", "drishti-views-core"], "provides": {"views.part": ["dense"]}},
-        "drishti-views-makers": {"entry": "drishti-views-makers/src/drishti_makers.js", "requires": ["drishti-kernel", "drishti-values", "drishti-views-core", "drishti-views-kinds"], "uses": ["drishti-grid-columnar"], "provides": {"views.part": ["makers"]}},
+        "drishti-views-makers": {"entry": "drishti-views-makers/src/drishti_makers.js", "requires": ["drishti-kernel", "drishti-values", "drishti-views-core", "drishti-views-kinds"], "uses": ["drishti-grid-columnar", "drishti-chart"], "provides": {"views.part": ["makers"]}},
         "drishti-views-overlays": {"entry": "drishti-views-overlays/src/drishti_overlays.js", "requires": ["drishti-kernel", "drishti-views-core"], "css": ["elements/drishti-views-overlays/drishti_views-overlays.css"], "provides": {"views.part": ["overlays"]}},
         "drishti-views-pages": {"entry": "drishti-views-pages/src/drishti_pages.js", "requires": ["drishti-kernel", "drishti-values", "drishti-views-core", "drishti-views-kinds"], "css": ["elements/drishti-views-pages/drishti_views-pages.css"], "needs": ["views.part"], "provides": {"views.part": ["pages"]}},
         "drishti-views-tabletools": {"entry": "drishti-views-tabletools/src/drishti_tabletools.js", "requires": ["drishti-kernel", "drishti-views-core", "drishti-views-kinds"], "uses": ["drishti-tree"], "provides": {"views.part": ["tabletools"]}},
-        "drishti-views-threads": {"entry": "drishti-views-threads/src/drishti_threads.js", "requires": ["drishti-kernel", "drishti-values", "drishti-visual", "drishti-views-core"], "css": ["elements/drishti-views-threads/drishti_views-threads.css"], "provides": {"views.part": ["threads"]}}
+        "drishti-views-threads": {"entry": "drishti-views-threads/src/drishti_threads.js", "requires": ["drishti-kernel", "drishti-values", "drishti-visual", "drishti-views-core"], "css": ["elements/drishti-views-threads/drishti_views-threads.css"], "provides": {"views.part": ["threads"]}},
+        "drishti-linked-live": {"entry": "drishti-linked-live/src/drishti_live-entry.js", "requires": ["drishti-kernel", "drishti-linked"], "provides": {"linked.part": ["live"]}}
       }
     }));
     function expand(t) {
@@ -730,6 +731,7 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
           "--d-font-sans": "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
           "--d-font-mono": "ui-monospace, SFMono-Regular, \"JetBrains Mono\", Menlo, Consolas, monospace",
           "--d-radius": "10px",
+          "--d-radius-control": "999px",
           "--d-market-violet": "#a78bfa",
           "--d-trading-green": "#4fd18b",
           "--d-world-teal": "#4cc9b8",
@@ -777,6 +779,7 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
           "--d-font-sans": "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
           "--d-font-mono": "ui-monospace, SFMono-Regular, \"JetBrains Mono\", Menlo, Consolas, monospace",
           "--d-radius": "10px",
+          "--d-radius-control": "999px",
           "--d-market-violet": "#6d28d9",
           "--d-trading-green": "#1a7f4b",
           "--d-world-teal": "#0b7468",
@@ -826,6 +829,7 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
           "--d-font-sans": "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
           "--d-font-mono": "ui-monospace, SFMono-Regular, \"JetBrains Mono\", Menlo, Consolas, monospace",
           "--d-radius": "10px",
+          "--d-radius-control": "999px",
           "--d-market-violet": "#6d28d9",
           "--d-trading-green": "#1a7f4b",
           "--d-world-teal": "#0b7468",
@@ -875,6 +879,7 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
           "--d-font-sans": "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
           "--d-font-mono": "ui-monospace, SFMono-Regular, \"JetBrains Mono\", Menlo, Consolas, monospace",
           "--d-radius": "10px",
+          "--d-radius-control": "999px",
           "--d-market-violet": "#6d28d9",
           "--d-trading-green": "#1a7f4b",
           "--d-world-teal": "#0b7468",
@@ -924,6 +929,7 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
           "--d-font-sans": "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
           "--d-font-mono": "ui-monospace, SFMono-Regular, \"JetBrains Mono\", Menlo, Consolas, monospace",
           "--d-radius": "10px",
+          "--d-radius-control": "999px",
           "--d-market-violet": "#a78bfa",
           "--d-trading-green": "#4fd18b",
           "--d-world-teal": "#4cc9b8",
@@ -971,6 +977,7 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
           "--d-font-sans": "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
           "--d-font-mono": "ui-monospace, SFMono-Regular, \"JetBrains Mono\", Menlo, Consolas, monospace",
           "--d-radius": "10px",
+          "--d-radius-control": "999px",
           "--d-market-violet": "#6d28d9",
           "--d-trading-green": "#1a7f4b",
           "--d-world-teal": "#0b7468",
@@ -1020,6 +1027,7 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
           "--d-font-sans": "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
           "--d-font-mono": "ui-monospace, SFMono-Regular, \"JetBrains Mono\", Menlo, Consolas, monospace",
           "--d-radius": "10px",
+          "--d-radius-control": "999px",
           "--d-market-violet": "#a78bfa",
           "--d-trading-green": "#4fd18b",
           "--d-world-teal": "#4cc9b8",
@@ -1068,6 +1076,7 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
           "--d-font-sans": "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
           "--d-font-mono": "ui-monospace, SFMono-Regular, \"JetBrains Mono\", Menlo, Consolas, monospace",
           "--d-radius": "10px",
+          "--d-radius-control": "999px",
           "--d-market-violet": "#a78bfa",
           "--d-trading-green": "#4fd18b",
           "--d-world-teal": "#4cc9b8",
@@ -1115,6 +1124,7 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
           "--d-font-sans": "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
           "--d-font-mono": "ui-monospace, SFMono-Regular, \"JetBrains Mono\", Menlo, Consolas, monospace",
           "--d-radius": "10px",
+          "--d-radius-control": "999px",
           "--d-market-violet": "#a78bfa",
           "--d-trading-green": "#4fd18b",
           "--d-world-teal": "#4cc9b8",
@@ -1162,6 +1172,7 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
           "--d-font-sans": "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
           "--d-font-mono": "ui-monospace, SFMono-Regular, \"JetBrains Mono\", Menlo, Consolas, monospace",
           "--d-radius": "10px",
+          "--d-radius-control": "999px",
           "--d-market-violet": "#a78bfa",
           "--d-trading-green": "#4fd18b",
           "--d-world-teal": "#4cc9b8",
@@ -1209,6 +1220,7 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
           "--d-font-sans": "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
           "--d-font-mono": "ui-monospace, SFMono-Regular, \"JetBrains Mono\", Menlo, Consolas, monospace",
           "--d-radius": "8px",
+          "--d-radius-control": "6px",
           "--d-market-violet": "#6d28d9",
           "--d-trading-green": "#1a7f4b",
           "--d-world-teal": "#0b7468",
@@ -1266,6 +1278,7 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
           "--d-font-sans": "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
           "--d-font-mono": "ui-monospace, SFMono-Regular, \"JetBrains Mono\", Menlo, Consolas, monospace",
           "--d-radius": "8px",
+          "--d-radius-control": "6px",
           "--d-market-violet": "#a78bfa",
           "--d-trading-green": "#4fd18b",
           "--d-world-teal": "#4cc9b8",
@@ -31297,10 +31310,11 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
   __m["src/drishti_marks.js"] = (function () {
     const MARK_NAMES = Object.freeze({
       partial: 'partial', thinned: 'thinned', thinnedIn: 'thinnedIn', thinnedOut: 'thinnedOut', method: 'method', rule: 'rule', cap: 'cap', rowsSeen: 'rowsSeen',
-      cut: 'cut', reason: 'reason', why: 'why', order: 'order'
+      cut: 'cut', reason: 'reason', why: 'why', order: 'order', asOf: 'asOf', staleSince: 'staleSince', count: 'count', highlighted: 'highlighted'
     });
     const text = (x) => (typeof x === 'string' ? x : null);
     const count = (x) => (typeof x === 'number' ? x : null);
+    const labels = (x) => (Array.isArray(x) ? x.map(String) : []);
     function marksOf(a) {
       a = a || {};
       const s = a.marks && typeof a.marks === 'object' ? a.marks : a, N = MARK_NAMES;
@@ -31319,11 +31333,13 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
         thinnedOut: count(s[N.thinnedOut]),
         method: text(s[N.method]),
         rule: text(s[N.rule]),
+        asOf: text(s[N.asOf]),
+        staleSince: count(s[N.staleSince]),
+        count: count(s[N.count]),
+        highlighted: labels(s[N.highlighted]),
         historical: !!a.historical,
         stale: !!a.stale,
         liveOnly: !!a.liveOnly,
-        staleSince: count(a.staleSince),
-        asOf: text(a.asOf),
         notices: Array.isArray(a.asOfNotices) ? a.asOfNotices.map(String) : (Array.isArray(a.notices) ? a.notices.map(String) : [])
       });
     }
@@ -31567,6 +31583,13 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
         this._abort();
         if (this._timer !== null) { this._cancel(this._timer); }
         this._timer = this._schedule(() => { this._timer = null; this._run(); }, this.debounce);
+      }
+      reask(entry) {
+        let n = 0;
+        this._seq++;
+        this._panels.forEach((p, id) => { if (p.entry === entry && (p.ask || (p.view && p.view.mode === 'windowed'))) { this._pending.add(id); n++; } });
+        if (n) { this._arm(); }
+        return n;
       }
       _abort() { if (this._ac) { this._ac.abort(); this._stats.aborted++; this._ac = null; } }
       _word(p) { const spec = p.entry ? this.frame.entry(p.entry) : null; return (spec && spec.asOf) || p.clockWord; }
@@ -32196,6 +32219,10 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
       const s = env.selected && env.selected.visual === spec.id ? env.selected.values.map(String) : [];
       return s.length ? new Set(s) : null;
     }
+    function toneOf(spec, env, tb) {
+      const i = spec.tone ? tb.at(spec.tone) : -1;
+      return i < 0 || !env.toneColour ? () => null : (row) => (row && typeof row[i] === 'string' ? env.toneColour(row[i]) : null);
+    }
     const empty = (text) => ({ empty: text || REPORT_NO_DATA });
     function category(spec, res, env) {
       const f = spec.format || {};
@@ -32211,6 +32238,7 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
       const fixed = typeof f.colour === 'string' && HEX.test(f.colour) ? f.colour : null;
       const count = s.series.length;
       const secondary = type === 'combo' ? new Set(spec.wells.secondary || []) : new Set();
+      const toneColour = toneOf(spec, env, s.tb);
       const styler = percent || !env.styler ? null : env.styler(s.tb);
       const axisField = s.axis;
       const every = labelEvery(f, s.cats.length);
@@ -32221,7 +32249,7 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
         const rows = s.tb.rows;
         const data = sr.values.map((v, i) => {
           const row = rows.find((r) => String(r[s.tb.at(axisField)]) === String(s.cats[i])) || null;
-          const cond = styler ? styler.point(sr.measure, v, row) || styler.point(axisField, s.cats[i], row) : null;
+          const cond = (styler ? styler.point(sr.measure, v, row) || styler.point(axisField, s.cats[i], row) : null) || (secondary.has(sr.measure) ? null : toneColour(row));
           const faded = (sel && !sel.has(String(s.cats[i]))) || !!hl;
           return { value: v, itemStyle: { color: cond || base, opacity: faded ? 0.35 : 1 } };
         });
@@ -32315,7 +32343,9 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
       const sel = selectedSet(env, spec);
       const sr = s.series[0];
       const total = sr.values.reduce((a, v) => a + (typeof v === 'number' ? Math.max(v, 0) : 0), 0);
-      const data = s.labels.map((l, i) => ({ name: l, value: sr.values[i], itemStyle: Object.assign({ opacity: sel && !sel.has(String(s.cats[i])) ? 0.35 : 1 }, seriesColour(f, l, l) ? { color: seriesColour(f, l, l) } : {}) }));
+      const toneColour = toneOf(spec, env, s.tb), ai = s.tb.at(s.axis);
+      const colourOf = (l, i) => toneColour(s.tb.rows.find((r) => String(r[ai]) === String(s.cats[i]))) || seriesColour(f, l, l);
+      const data = s.labels.map((l, i) => ({ name: l, value: sr.values[i], itemStyle: Object.assign({ opacity: sel && !sel.has(String(s.cats[i])) ? 0.35 : 1 }, colourOf(l, i) ? { color: colourOf(l, i) } : {}) }));
       const lab = { percent: '{d}%', value: (p) => env.compact(p.value), name: '{b}', 'name-percent': '{b}: {d}%' }[f.labelStyle || 'name-percent'];
       const option = reportBase(spec, env, {
         legend: f.legend !== 'none', extra: {
@@ -32380,9 +32410,9 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
       const xf = spec.wells.axis[0], yf = spec.wells.legend[0], m = spec.wells.values[0];
       const xi = tb.at(xf), yi = tb.at(yf), mi = tb.at(m);
       if (!tb.rows.length) { return empty(); }
-      const xs = [], ys = [];
-      tb.rows.forEach((r) => { if (xs.indexOf(String(r[xi])) < 0) { xs.push(String(r[xi])); } if (ys.indexOf(String(r[yi])) < 0) { ys.push(String(r[yi])); } });
-      const vals = tb.rows.map((r) => [xs.indexOf(String(r[xi])), ys.indexOf(String(r[yi])), r[mi]]);
+      const xs = [], ys = [], rowOf = (r) => (yi >= 0 ? String(r[yi]) : '');            // without a second field the grid is one row
+      tb.rows.forEach((r) => { if (xs.indexOf(String(r[xi])) < 0) { xs.push(String(r[xi])); } if (ys.indexOf(rowOf(r)) < 0) { ys.push(rowOf(r)); } });
+      const vals = tb.rows.map((r) => [xs.indexOf(String(r[xi])), ys.indexOf(rowOf(r)), r[mi]]);
       const nums = vals.map((v) => v[2]).filter((v) => typeof v === 'number');
       const t = env.t;
       const option = reportBase(spec, env, {
@@ -32399,26 +32429,31 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
     }
     function scatter(spec, res, env) {
       const tb = reportTable(res);
-      const d = spec.wells.details[0], xm = spec.wells.x[0], ym = spec.wells.y[0], sm = (spec.wells.size || [])[0];
+      const d = (spec.wells.details || [])[0], xm = spec.wells.x[0], ym = spec.wells.y[0], sm = (spec.wells.size || [])[0], gm = (spec.wells.legend || [])[0];
       if (!tb.rows.length) { return empty(); }
-      const di = tb.at(d), xi = tb.at(xm), yi = tb.at(ym), si = sm ? tb.at(sm) : -1;
+      const di = d ? tb.at(d) : -1, xi = tb.at(xm), yi = tb.at(ym), si = sm ? tb.at(sm) : -1, gi = gm ? tb.at(gm) : -1;
       const sizes = si >= 0 ? tb.rows.map((r) => Math.abs(Number(r[si]) || 0)) : [];
       const maxS = Math.max(1, ...sizes);
       const t = env.t;
       const fx = (v) => env.fmt(v, env.numFmt(xm)), fy = (v) => env.fmt(v, env.numFmt(ym));
-      const data = tb.rows.map((r) => ({ name: String(r[di]), value: [r[xi], r[yi]], symbolSize: si >= 0 ? 8 + 28 * Math.sqrt(Math.abs(Number(r[si]) || 0) / maxS) : 10 }));
+      const nameOf = (r, n) => (di >= 0 ? String(r[di]) : gi >= 0 ? String(r[gi]) : String(n + 1));
+      const groups = [];                                                  // `by`: one series, one palette colour per member, in the order they come
+      if (gi >= 0) { tb.rows.forEach((r) => { if (groups.indexOf(String(r[gi])) < 0) { groups.push(String(r[gi])); } }); }
+      const point = (r, n) => ({ name: nameOf(r, n), value: [r[xi], r[yi]], symbolSize: si >= 0 ? 8 + 28 * Math.sqrt(Math.abs(Number(r[si]) || 0) / maxS) : 10 });
       const lab = { formatter: (v) => env.compact(v), color: t.muted, fontSize: 10 };
+      const series = gi < 0 ? [{ type: 'scatter', data: tb.rows.map(point), itemStyle: { color: env.palette[0], opacity: 0.8 } }]
+        : groups.map((g, k) => ({ type: 'scatter', name: g, data: tb.rows.filter((r) => String(r[gi]) === g).map(point), itemStyle: { color: env.palette[k % env.palette.length], opacity: 0.8 } }));
       const option = reportBase(spec, env, {
-        legend: false, extra: {
+        legend: groups.length > 1, extra: {
           xAxis: Object.assign({ type: 'value', name: xm, nameLocation: 'middle', nameGap: 26 }, reportAxis(t), { axisLabel: lab }),
           yAxis: Object.assign({ type: 'value', name: ym }, reportAxis(t), { axisLabel: lab }),
-          grid: { left: 8, right: 16, top: 24, bottom: 34, containLabel: true },
+          grid: { left: 8, right: 16, top: 24, bottom: groups.length > 1 ? 56 : 34, containLabel: true },
           tooltip: Object.assign(tipOf(spec, env), { formatter: (p) => p.name + '\n' + xm + ': ' + fx(p.value[0]) + '\n' + ym + ': ' + fy(p.value[1]) }),
-          series: [{ type: 'scatter', data, itemStyle: { color: env.palette[0], opacity: 0.8 } }]
+          series: series
         }
       });
-      const items = tb.rows.map((r) => ({ value: r[di], label: String(r[di]), text: String(r[di]) + ': ' + fx(r[xi]) + ', ' + fy(r[yi]) }));
-      return { option, marks: { field: d, items, byName: (n) => items.find((q) => q.label === n) } };
+      const items = tb.rows.map((r, n) => ({ value: di >= 0 ? r[di] : nameOf(r, n), label: nameOf(r, n), text: nameOf(r, n) + ': ' + fx(r[xi]) + ', ' + fy(r[yi]) }));
+      return { option, marks: { field: d || gm || null, items, byName: (n) => items.find((q) => q.label === n) } };
     }
     function gauge(spec, res, env) {
       const tb = reportTable(res);
@@ -32480,12 +32515,13 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
       if (!s.cats.length) { return empty(); }
       const sr = s.series[0];
       const sel = selectedSet(env, spec);
-      const data = s.labels.map((l, i) => ({ name: l, value: typeof sr.values[i] === 'number' ? sr.values[i] : 0, itemStyle: { opacity: sel && !sel.has(String(s.cats[i])) ? 0.35 : 1 } }));
+      const toneColour = toneOf(spec, env, s.tb), ai = s.tb.at(s.axis);
+      const data = s.labels.map((l, i) => { const c = toneColour(s.tb.rows.find((r) => String(r[ai]) === String(s.cats[i]))); return { name: l, value: typeof sr.values[i] === 'number' ? sr.values[i] : 0, itemStyle: Object.assign({ opacity: sel && !sel.has(String(s.cats[i])) ? 0.35 : 1 }, c ? { color: c } : {}) }; });
       const t = env.t;
       const option = reportBase(spec, env, {
         legend: false, extra: {
           tooltip: Object.assign(tipOf(spec, env), { trigger: 'item', formatter: (p) => p.name + ': ' + fmtOf(env, s.tb, sr.measure)(p.value) }),
-          series: [{ type: 'funnel', sort: 'descending', left: '4%', right: '4%', top: 8, bottom: 8, gap: 2, data,
+          series: [{ type: 'funnel', sort: f.sort === 'none' ? 'none' : 'descending', left: '4%', right: '4%', top: 8, bottom: 8, gap: 2, data,
             label: { show: f.labels !== false, color: t.ink, fontSize: 11, position: 'inside', formatter: (p) => p.name + '  ' + env.compact(p.value) }, itemStyle: { borderColor: t.surface, borderWidth: 1 } }]
         }
       });
@@ -32527,7 +32563,7 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
       const boxes = tb.rows.map((r) => [r[1], r[2], r[3], r[4], r[5]]);
       const outliers = [];
       tb.rows.forEach((r, i) => String(r[7] || '').split(',').map((x) => x.trim()).filter((x) => x !== '' && !isNaN(Number(x))).forEach((x) => outliers.push([i, Number(x)])));
-      const sel = selectedSet(env, spec);
+      const sel = selectedSet(env, spec), toneColour = toneOf(spec, env, tb);
       const option = reportBase(spec, env, {
         legend: false, extra: {
           xAxis: Object.assign({ type: 'category', data: names, boundaryGap: true }, reportAxis(t)),
@@ -32535,20 +32571,39 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
           tooltip: Object.assign(tipOf(spec, env), { trigger: 'item', formatter: (p) => {
             if (p.seriesType === 'scatter') { return names[p.value[0]] + '\noutlier ' + F(p.value[1]); }
             const r = tb.rows[p.dataIndex];
-            return String(r[0]) + '\nmax ' + F(r[5]) + '\nQ3 ' + F(r[4]) + '\nmedian ' + F(r[3]) + '\nQ1 ' + F(r[2]) + '\nmin ' + F(r[1]) + '\nn ' + r[6];
+            return String(r[0]) + '\nmax ' + F(r[5]) + '\nQ3 ' + F(r[4]) + '\nmedian ' + F(r[3]) + '\nQ1 ' + F(r[2]) + '\nmin ' + F(r[1]) + (r.length > 6 ? '\nn ' + r[6] : '');
           } }),
           series: [
-            { type: 'boxplot', data: boxes.map((b, i) => ({ value: b, itemStyle: { opacity: sel && !sel.has(names[i]) ? 0.35 : 1 } })), itemStyle: { color: t['surface-2'] || t.surface, borderColor: env.palette[0], borderWidth: 2 }, boxWidth: ['20%', '60%'] },
+            { type: 'boxplot', data: boxes.map((b, i) => Object.assign({ value: b, itemStyle: Object.assign({ opacity: sel && !sel.has(names[i]) ? 0.35 : 1 }, toneColour(tb.rows[i]) ? { borderColor: toneColour(tb.rows[i]) } : {}) })), itemStyle: { color: t['surface-2'] || t.surface, borderColor: env.palette[0], borderWidth: 2 }, boxWidth: ['20%', '60%'] },
             { type: 'scatter', data: outliers, symbolSize: 6, itemStyle: { color: env.palette[1] || env.palette[0] } }
           ]
         }
       });
-      const items = names.map((n, i) => ({ value: tb.rows[i][0], label: n, text: n + ': median ' + F(tb.rows[i][3]) + ', ' + F(tb.rows[i][1]) + ' to ' + F(tb.rows[i][5]) + ', ' + tb.rows[i][6] + ' members' }));
+      const items = names.map((n, i) => ({ value: tb.rows[i][0], label: n, text: n + ': median ' + F(tb.rows[i][3]) + ', ' + F(tb.rows[i][1]) + ' to ' + F(tb.rows[i][5]) + (tb.rows[i].length > 6 ? ', ' + tb.rows[i][6] + ' members' : '') }));
       return { option, marks: { field: field && tb.names[0] === field ? field : null, items: field ? items : [], byName: (n) => (field ? items.find((q) => q.label === n) : null) } };
+    }
+    function calendar(spec, res, env) {
+      const tb = reportTable(res);
+      const xf = (spec.wells.axis || [])[0], m = (spec.wells.values || [])[0];
+      const xi = tb.at(xf), mi = tb.at(m), t = env.t;
+      const days = tb.rows.filter((r) => typeof r[xi] === 'string' && /^\d{4}-\d{2}-\d{2}/.test(r[xi])).map((r) => [String(r[xi]).slice(0, 10), r[mi], r]);
+      if (!days.length) { return empty(); }
+      const dates = days.map((d) => d[0]).sort(), sel = selectedSet(env, spec);
+      const nums = days.map((d) => d[1]).filter((v) => typeof v === 'number');
+      const F = (v) => env.fmt(v, env.numFmt(m), tb.isMasked(m));
+      const option = reportBase(spec, env, { legend: false, extra: {
+        tooltip: Object.assign(tipOf(spec, env), { formatter: (p) => p.value[0] + ': ' + F(p.value[1]) }),
+        visualMap: { min: Math.min(0, ...nums), max: Math.max(1, ...nums), calculable: false, orient: 'horizontal', left: 'center', bottom: 0, inRange: { color: [t['surface-2'] || t.surface, t.link] }, textStyle: { color: t.muted, fontSize: 10 } },
+        calendar: { range: [dates[0], dates[dates.length - 1]], top: 24, left: 36, right: 12, bottom: 40, cellSize: ['auto', 14], itemStyle: { borderWidth: 1, borderColor: t.border }, splitLine: { lineStyle: { color: t.border } },
+          yearLabel: { color: t.muted, fontSize: 10 }, monthLabel: { color: t.muted, fontSize: 10 }, dayLabel: { color: t.muted, fontSize: 10, firstDay: 1 } },
+        series: [{ type: 'heatmap', coordinateSystem: 'calendar', data: days.map((d) => ({ value: [d[0], d[1]], itemStyle: sel && !sel.has(d[0]) ? { opacity: 0.35 } : undefined })) }]
+      } });
+      const items = days.map((d) => ({ value: d[0], label: d[0], text: d[0] + ': ' + F(d[1]) }));
+      return { option, marks: { field: xf, items, byName: (n) => items.find((q) => q.label === n) } };
     }
     const splitOr = (spec, res, env) => ((spec.wells.split || []).length ? multiples(spec, res, env) : category(spec, res, env));
     const KINDS = { 'live-chart': rolling, bar: splitOr, column: splitOr, line: splitOr, area: splitOr, combo: category, pie, donut: pie, waterfall, treemap, heatmap, scatter,
-      bubble: scatter, funnel, histogram, box, gauge };
+      bubble: scatter, funnel, histogram, box, gauge, calendar };
     const REPORT_CHART_KINDS = Object.freeze(Object.keys(KINDS).concat(['map']));
     function reportOption(spec, res, env) {
       const fn = KINDS[spec.type];
@@ -32706,7 +32761,9 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
     function drawReport(host, spec, res, env) {
       if (spec.type === 'map') { return reportMap(host, spec, res, env); }
       const built = reportOption(spec, res, env);
-      if (!built) { return null; }
+      return built ? drawBuilt(host, spec, built, env) : null;
+    }
+    function drawBuilt(host, spec, built, env) {
       if (built.empty) { return reportNote(host, built.empty, env); }
       const handle = mountReport(host, built, spec, env);
       const box = host.querySelector(':scope > .' + clsOf(env, 'chart').split(' ')[0]);
@@ -32999,12 +33056,88 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
       });
       return base;
     }
-    return { "reportNote": reportNote, "OptionChart": OptionChart, "drawOption": drawOption, "mountReport": mountReport, "drawReport": drawReport, "sparkline": sparkline, "reportMap": reportMap, "pythonOption": pythonOption, "measureBarsOption": measureBarsOption, "tableChartPalette": tableChartPalette, "tableChartOption": tableChartOption, "REPORT_CHART_KINDS": __m["src/drishti_chart-report-kinds.js"].REPORT_CHART_KINDS, "REPORT_NO_DATA": __m["src/drishti_chart-report-kinds.js"].REPORT_NO_DATA, "reportTable": __m["src/drishti_chart-report-kinds.js"].reportTable, "reportSeries": __m["src/drishti_chart-report-kinds.js"].reportSeries, "reportMarks": __m["src/drishti_chart-report-kinds.js"].reportMarks, "reportOption": __m["src/drishti_chart-report-kinds.js"].reportOption, "reportBase": __m["src/drishti_chart-report-kinds.js"].reportBase, "reportAxis": __m["src/drishti_chart-report-kinds.js"].reportAxis, "reportBrush": __m["src/drishti_chart-report-kinds.js"].reportBrush, "sparklineOption": __m["src/drishti_chart-report-kinds.js"].sparklineOption, "valueAxisFormat": __m["src/drishti_chart-report-kinds.js"].valueAxisFormat, "categoryAxisFormat": __m["src/drishti_chart-report-kinds.js"].categoryAxisFormat, "labelEvery": __m["src/drishti_chart-report-kinds.js"].labelEvery, "labelPosition": __m["src/drishti_chart-report-kinds.js"].labelPosition, "percentOf": __m["src/drishti_chart-report-kinds.js"].percentOf, "seriesColour": __m["src/drishti_chart-report-kinds.js"].seriesColour };
+    return { "reportNote": reportNote, "OptionChart": OptionChart, "drawOption": drawOption, "mountReport": mountReport, "drawReport": drawReport, "drawBuilt": drawBuilt, "sparkline": sparkline, "reportMap": reportMap, "pythonOption": pythonOption, "measureBarsOption": measureBarsOption, "tableChartPalette": tableChartPalette, "tableChartOption": tableChartOption, "REPORT_CHART_KINDS": __m["src/drishti_chart-report-kinds.js"].REPORT_CHART_KINDS, "REPORT_NO_DATA": __m["src/drishti_chart-report-kinds.js"].REPORT_NO_DATA, "reportTable": __m["src/drishti_chart-report-kinds.js"].reportTable, "reportSeries": __m["src/drishti_chart-report-kinds.js"].reportSeries, "reportMarks": __m["src/drishti_chart-report-kinds.js"].reportMarks, "reportOption": __m["src/drishti_chart-report-kinds.js"].reportOption, "reportBase": __m["src/drishti_chart-report-kinds.js"].reportBase, "reportAxis": __m["src/drishti_chart-report-kinds.js"].reportAxis, "reportBrush": __m["src/drishti_chart-report-kinds.js"].reportBrush, "sparklineOption": __m["src/drishti_chart-report-kinds.js"].sparklineOption, "valueAxisFormat": __m["src/drishti_chart-report-kinds.js"].valueAxisFormat, "categoryAxisFormat": __m["src/drishti_chart-report-kinds.js"].categoryAxisFormat, "labelEvery": __m["src/drishti_chart-report-kinds.js"].labelEvery, "labelPosition": __m["src/drishti_chart-report-kinds.js"].labelPosition, "percentOf": __m["src/drishti_chart-report-kinds.js"].percentOf, "seriesColour": __m["src/drishti_chart-report-kinds.js"].seriesColour };
+  })();
+  /* ---- src/drishti_chart-report-panel.js ---- */
+  __m["src/drishti_chart-report-panel.js"] = (function () {
+    var isMasked = __lib("drishti-values").isMasked;
+    var reportOption = __m["src/drishti_chart-report-kinds.js"].reportOption;
+    var drawBuilt = __m["src/drishti_chart-report.js"].drawBuilt;
+    const PANEL_REPORT_TYPES = Object.freeze(['bar', 'line', 'area', 'pie', 'donut', 'heatmap', 'combo', 'funnel', 'box', 'calendar', 'histogram', 'scatter']);
+    const list = (v) => (Array.isArray(v) ? v : v === undefined || v === null ? [] : [v]);
+    const field = (m) => (m && typeof m === 'object' ? m.field : m);
+    function histogramRows(rows, field, n) {
+      if (rows.length && rows[0] && 'bin' in rows[0] && 'count' in rows[0]) { return rows; }
+      const xs = rows.map((r) => r[field]).filter((v) => typeof v === 'number' && isFinite(v));
+      if (!xs.length) { return []; }
+      let lo = Math.min.apply(null, xs), hi = Math.max.apply(null, xs);
+      if (hi === lo) { lo -= 0.5; hi += 0.5; }
+      const k = n > 0 ? Math.round(n) : 20, w = (hi - lo) / k, out = [];
+      for (let i = 0; i < k; i++) { const a = lo + i * w, b = i === k - 1 ? hi : lo + (i + 1) * w; out.push({ bin: a + ' to ' + b, from: a, to: b, count: 0 }); }
+      xs.forEach((v) => { out[Math.min(k - 1, Math.floor((v - lo) / w))].count++; });
+      return out;
+    }
+    function viaReport(d) {
+      const t = d.type || 'bar';
+      return PANEL_REPORT_TYPES.indexOf(t) >= 0 && list(d.y).length > 0;
+    }
+    function reportType(d) {
+      const t = d.type || 'bar';
+      return t === 'bar' && d.horizontal !== true ? 'column' : t;
+    }
+    function panelVisual(d, rows, o) {
+      o = o || {};
+      const type = d.type || 'bar', y = list(d.y).map(field).filter(Boolean), second = list(d.secondary).map(field).filter(Boolean);
+      const values = type === 'box' ? [y[2] || y[0]] : type === 'funnel' || type === 'calendar' ? y.slice(0, 1) : y;
+      const wells = { axis: d.x ? [d.x] : [], legend: d.by && type !== 'funnel' ? [d.by] : [], values, split: d.split ? [d.split] : [], secondary: type === 'combo' ? second : [] };
+      if (type === 'scatter') { Object.assign(wells, { x: d.x ? [d.x] : [], y: y.slice(0, 1), details: [], size: y[1] ? [y[1]] : [] }); }
+      const held = [];                                                    // a histogram's figure the viewer may not see: the note says so (the rows hold no number)
+      if (type === 'histogram') { if (rows.length && rows.every((r) => isMasked(r[y[0]]))) { held.push(rows[0][y[0]]); } rows = histogramRows(rows, y[0], d.bins); }
+      const names = [];
+      const add = (n) => { if (n && names.indexOf(n) < 0) { names.push(n); } };
+      [d.x, d.by, d.split].forEach(add);
+      (type === 'box' ? y.slice(0, 5) : type === 'histogram' ? ['bin', 'count', 'from', 'to'].concat(values) : values.concat(wells.secondary)).forEach(add);
+      if (type === 'scatter') { wells.size.forEach(add); }
+      [d.highlight, d.toneBy, d.selected].forEach(add);
+      const at = (n) => names.indexOf(n);
+      const masked = new Set(), reasons = {};
+      const table = rows.map((r) => names.map((n) => {
+        const v = r[n];
+        if (isMasked(v)) { masked.add(n); if (v.reason) { reasons[n] = v.reason; } return null; }
+        return v === undefined ? null : v;
+      }));
+      if (held.length) { masked.add(y[0]); if (held[0].reason) { reasons[y[0]] = held[0].reason; } }
+      const meta = masked.size ? { masked: Array.from(masked), maskReasons: reasons } : {};
+      const res = { columns: names.map((n) => ({ name: n })), rows: table, meta };
+      if (d.highlight && at(d.highlight) >= 0 && values.length) {              // the part of the first figure that belongs to the linked selection, over the faded whole
+        const hi = at(d.highlight), mi = at(values[0]);
+        res.highlight = { columns: res.columns, rows: table.map((r) => names.map((n, i) => (i === mi ? r[hi] : wells.secondary.indexOf(n) >= 0 || values.indexOf(n) >= 0 ? null : r[i]))), meta };
+      }
+      const format = { stacked: d.stack === 'sum', percent: d.stack === 'percent', axisTitles: { x: d.xLabel || '', y: d.yLabel || '' }, sort: type === 'funnel' ? 'none' : undefined, labels: type === 'funnel' ? true : undefined };
+      const spec = { id: o.id || 'chart', type: reportType(d), title: o.title || '', wells, format, tone: d.toneBy || undefined };
+      let selected = null;
+      if (d.selected && at(d.selected) >= 0 && d.x && at(d.x) >= 0) {
+        const si = at(d.selected), xi = at(d.x);
+        const keys = table.filter((r) => r[si] === true || r[si] === 'true' || r[si] === 1).map((r) => String(r[xi]));
+        if (keys.length) { selected = { visual: spec.id, values: keys }; }
+      }
+      return { spec, res, selected };
+    }
+    function panelOption(d, rows, env, o) {
+      const v = panelVisual(d, rows, o);
+      return reportOption(v.spec, v.res, v.selected ? Object.assign({}, env, { selected: v.selected }) : env);
+    }
+    function drawPanel(host, d, rows, env, o) {
+      const v = panelVisual(d, rows, o), e = v.selected ? Object.assign({}, env, { selected: v.selected }) : env;
+      const built = reportOption(v.spec, v.res, e);
+      return built ? drawBuilt(host, v.spec, built, e) : null;
+    }
+    return { "PANEL_REPORT_TYPES": PANEL_REPORT_TYPES, "histogramRows": histogramRows, "viaReport": viaReport, "panelVisual": panelVisual, "panelOption": panelOption, "drawPanel": drawPanel };
   })();
   /* ---- src/drishti_index.js ---- */
   __m["src/drishti_index.js"] = (function () {
 
-    return Object.assign({}, __m["src/drishti_chart-report.js"], {  });
+    return Object.assign({}, __m["src/drishti_chart-report.js"], { "PANEL_REPORT_TYPES": __m["src/drishti_chart-report-panel.js"].PANEL_REPORT_TYPES, "viaReport": __m["src/drishti_chart-report-panel.js"].viaReport, "panelVisual": __m["src/drishti_chart-report-panel.js"].panelVisual, "panelOption": __m["src/drishti_chart-report-panel.js"].panelOption, "drawPanel": __m["src/drishti_chart-report-panel.js"].drawPanel });
   })();
   return Object.freeze(Object.assign({ library: "drishti-chart-report", version: "3.9.0" }, __m["src/drishti_index.js"]));
 });
@@ -39983,11 +40116,11 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
   var __m = {};
   /* ---- src/drishti_views-schema.js ---- */
   __m["src/drishti_views-schema.js"] = (function () {
-    const CONTRACT = "1.6";
-    const SCHEMA_SHA256 = "f7fecfaacf2d1e0c49f1426c9b3c876bf2653679e184f48331481e6fd8d7cfc4";
+    const CONTRACT = "1.7";
+    const SCHEMA_SHA256 = "f0f3ebf6060a21d145cfdf9f46072ac53802592cddad09686241ef2d0dee3ecc";
     const $n={"type":"null"},$i={"type":"integer"},$b={"type":"boolean"},$o={"type":"object"},$s={"type":"string"},$ns={"anyOf":[$s,$n]};
-    const $k=(k,r)=>({"if":{"properties":{"kind":{"const":k}},"required":["kind"]},"then":{"properties":{"data":{"anyOf":[r,$n]}}}}),$X={"additionalProperties":false},$T={"type":"object"},$0={"$ref":"#/$defs/EffectView"},$1={"$ref":"#/$defs/Cell"},$2={"$ref":"#/$defs/Tone"},$3={"$ref":"#/$defs/LinkView"},$4={"$ref":"#/$defs/RouteRef"},$5={"$ref":"#/$defs/PanelView"},$6={"$ref":"#/$defs/ActionView"},$7={"$ref":"#/$defs/Fields"},$8={"$ref":"#/$defs/Row"},$9={"$ref":"#/$defs/ImageView"},$10={"$ref":"#/$defs/Measure"},$11={"$ref":"#/$defs/Notice"},$12={"$ref":"#/$defs/Alert"},$13={"$ref":"#/$defs/Table"},$14={"$ref":"#/$defs/Chart"},$15={"$ref":"#/$defs/Block"},$16={"$ref":"#/$defs/Grid"},$17={"$ref":"#/$defs/Span"},$18={"type":"array","items":$0},$19={"type":"array","items":$1},$20={"type":"array","items":$5},$21={"type":"array","items":$6},$22={"type":"array","items":$10},$23={"type":"array","items":$15},$24={"type":"array","items":$17},$25={"type":"array","items":$s};
-    const SCHEMA = Object.freeze({"$ref":"#/$defs/ViewModel","$defs":{"ViewModel":{...$T,"properties":{"ref":{"allOf":[{"$ref":"#/$defs/Ref"}]},"mnemonic":$s,"title":{"allOf":[{"$ref":"#/$defs/TitleView"}]},"strip":$19,"panels":$20,"keys":{"type":"array","items":{"$ref":"#/$defs/KeyView"}},"provenance":{"allOf":[{"$ref":"#/$defs/Provenance"}]},"timings":{...$T,"additionalProperties":{"anyOf":[{"type":"number"},$n]}},"controls":{"type":"array","items":{"$ref":"#/$defs/ControlView"}},"selects":{"type":"array","items":{"$ref":"#/$defs/SelectView"}},"layout":$o,"contract":$s,"phone":$o,"datasets":{...$T,"additionalProperties":{"$ref":"#/$defs/Dataset"}},"state":{"type":"array","items":{"$ref":"#/$defs/StateView"}},"maskReasons":{...$T,"additionalProperties":$s},"asOf":{"allOf":[{"$ref":"#/$defs/AsOf"}]},"historical":$b,"args":{"type":"array","items":{"$ref":"#/$defs/ArgView"}},"page":{"$ref":"#/$defs/PageView"},"overlays":{"type":"array","items":{"$ref":"#/$defs/OverlayView"}},"pageState":$12,"submit":{"type":"array","items":{"anyOf":[$o,$n]}}},"required":["ref","title","strip","panels","keys","provenance","timings","contract"],...$X},"Frame":{...$T,"properties":{"seq":$i,"generation":$i,"patches":{"anyOf":[{"type":"array","items":{"$ref":"#/$defs/Patch"}},$n]},"latencyMs":{"anyOf":[{"type":"number"},$n]},"p99Ms":{"anyOf":[{"type":"number"},$n]}},"required":["seq","generation","patches","latencyMs","p99Ms"],...$X},"Bar":{...$T,"properties":{"label":$ns,"value":{"anyOf":[{"type":"number"},$n]},"text":$ns,"tone":{"anyOf":[$2,$n]},"ev":$s,"set":$o,"on":{...$T,"additionalProperties":$18}},"required":["label","value","text","tone"],...$X},"Bars":{...$T,"properties":{"bars":{"type":"array","items":{"$ref":"#/$defs/Bar"}},"shape":$s,"total":$s},...$X},"Bin":{...$T,"properties":{"from":{"anyOf":[{"type":"number"},$n]},"to":{"anyOf":[{"type":"number"},$n]},"count":$i,"label":$ns},"required":["from","to","count","label"],...$X},"Candle":{...$T,"properties":{"x":$s,"open":{"anyOf":[{"type":"number"},$n]},"high":{"anyOf":[{"type":"number"},$n]},"low":{"anyOf":[{"type":"number"},$n]},"close":{"anyOf":[{"type":"number"},$n]},"volume":{"anyOf":[{"type":"number"},$n]},"openText":$s,"highText":$s,"lowText":$s,"closeText":$s,"volumeText":$s,"ev":$s,"set":$o,"on":{...$T,"additionalProperties":$18}},...$X},"Candles":{...$T,"properties":{"candles":{"type":"array","items":{"$ref":"#/$defs/Candle"}},"volume":$b,"last":$s,"change":$s,"tone":{"allOf":[$2]},"fmt":$s,"unit":$s},...$X},"Cell":{...$T,"properties":{"label":$s,"text":$s,"tone":{"allOf":[$2]},"link":{"allOf":[$3]},"emphasis":$b,"path":$s,"ev":$s,"set":$o,"on":$o,"masked":{"allOf":[{"$ref":"#/$defs/Masked"}]},"sub":$s,"route":{"allOf":[$4]}},...$X},"Chart":{...$T,"properties":{"x":$25,"series":{"type":"array","items":{"$ref":"#/$defs/Series"}},"mark":$s,"markText":$s,"limit":{"anyOf":[{"type":"number"},$n]},"limitLabel":$s,"source":{"allOf":[$3]},"unit":$s,"step":$b,"ev":$25,"set":{"type":"array","items":{"anyOf":[$o,$n]}},"on":{"type":"array","items":{"anyOf":[{...$T,"additionalProperties":$18},$n]}}},...$X},"ControlView":{...$T,"properties":{"id":$s,"kind":$s,"label":$s,"placement":$s,"panel":$s,"parent":$s,"options":{"type":"array","items":{"$ref":"#/$defs/Opt"}},"value":$s,"values":$25,"required":$b,"remember":$b,"min":$s,"max":$s,"step":$s,"range":$b,"reads":$25,"truncated":$b,"on":{...$T,"additionalProperties":$18}},...$X},"Edge":{...$T,"properties":{"from":$s,"to":$s,"label":$s},...$X},"Event":{...$T,"properties":{"date":$s,"label":$s,"detail":$s,"status":$s,"tone":{"allOf":[$2]},"ev":$s,"set":$o,"on":{...$T,"additionalProperties":$18}},...$X},"Fields":{...$T,"properties":{"fields":{"anyOf":[$19,$n]},"ev":$s,"set":$o,"on":{...$T,"additionalProperties":$18}},"required":["fields"],...$X},"Gauge":{...$T,"properties":{"value":{"anyOf":[{"type":"number"},$n]},"max":{"anyOf":[{"type":"number"},$n]},"text":$ns,"label":$ns,"ev":$s,"set":$o,"on":{...$T,"additionalProperties":$18}},"required":["value","max","text","label"],...$X},"GeoLink":{...$T,"properties":{"kind":$s,"template":$s,"codes":$25,"note":$s},...$X},"GeoMap":{...$T,"properties":{"mode":{"enum":["world","region"]},"highlight":$s,"region":$s,"link":{"allOf":[{"$ref":"#/$defs/GeoLink"}]},"shade":{"allOf":[{"$ref":"#/$defs/GeoShade"}]},"unit":$s,"points":{"type":"array","items":{"$ref":"#/$defs/GeoPoint"}}},...$X},"GeoShade":{...$T,"properties":{"label":$s,"unit":$s,"items":{"type":"array","items":{"$ref":"#/$defs/ShadeItem"}},"note":$s},...$X},"Graph":{...$T,"properties":{"nodes":{"anyOf":[{"type":"array","items":{"$ref":"#/$defs/Node"}},$n]},"edges":{"anyOf":[{"type":"array","items":{"$ref":"#/$defs/Edge"}},$n]},"layout":{"anyOf":[{"enum":["tree","force"]},$n]},"more":$i},"required":["nodes","edges","layout","more"],...$X},"Histogram":{...$T,"properties":{"bins":{"type":"array","items":{"$ref":"#/$defs/Bin"}},"markers":{"type":"array","items":{"$ref":"#/$defs/Marker"}},"count":$i,"dropped":$i,"fmt":$s,"unit":$s},...$X},"KeyView":{...$T,"properties":{"key":$s,"label":$s,"action":{"enum":["panel","link","raw","impact","denied"]},"panel":$s,"link":{"allOf":[$3]}},...$X},"Level":{...$T,"properties":{"title":$ns,"columns":{"anyOf":[$25,$n]},"numeric":{"anyOf":[{"type":"array","items":$b},$n]}},"required":["title","columns","numeric"],...$X},"LinkItem":{...$T,"properties":{"label":$ns,"text":$ns,"link":{"anyOf":[$3,$n]},"badge":$ns,"status":{"anyOf":[{"enum":["resolved","pending","missing","denied","inactive"]},$n]}},"required":["label","text","link","badge","status"],...$X},"LinkView":{...$T,"properties":{"kind":$ns,"id":$ns,"mnemonic":$ns},"required":["kind","id","mnemonic"],...$X},"Links":{...$T,"properties":{"links":{"anyOf":[{"type":"array","items":{"$ref":"#/$defs/LinkItem"}},$n]}},"required":["links"],...$X},"Marker":{...$T,"properties":{"label":$ns,"value":{"anyOf":[{"type":"number"},$n]},"text":$ns,"tone":{"anyOf":[$2,$n]}},"required":["label","value","text","tone"],...$X},"Metric":{...$T,"properties":{"value":{"anyOf":[$1,$n]},"delta":{"anyOf":[$1,$n]},"unit":$ns,"caption":$ns,"ev":$s,"set":$o,"on":{...$T,"additionalProperties":$18}},"required":["value","delta","unit","caption"],...$X},"Node":{...$T,"properties":{"id":$s,"label":$s,"group":$s,"link":{"allOf":[$3]},"focus":$b},...$X},"Opt":{...$T,"properties":{"value":$ns,"label":$ns},"required":["value","label"],...$X},"PanelCompute":{...$T,"properties":{"state":{"enum":["ready","computing","stale","failed","refused"]},"requestId":$s,"connector":$s,"message":$s,"progress":$o,"hasResult":$b,"stamp":$o},...$X},"PanelData":{"anyOf":[$7,$13,{"$ref":"#/$defs/Tabs"},$14,{"$ref":"#/$defs/Bars"},{"$ref":"#/$defs/Links"},{"$ref":"#/$defs/Text"},{"$ref":"#/$defs/Surface"},{"$ref":"#/$defs/Metric"},{"$ref":"#/$defs/GeoMap"},{"$ref":"#/$defs/Gauge"},{"$ref":"#/$defs/Waterfall"},{"$ref":"#/$defs/Histogram"},{"$ref":"#/$defs/Scatter"},{"$ref":"#/$defs/Candles"},{"$ref":"#/$defs/Graph"},{"$ref":"#/$defs/Timeline"},{"$ref":"#/$defs/Pivot"},$16,{"$ref":"#/$defs/Tree"},{"$ref":"#/$defs/DataChart"},{"$ref":"#/$defs/FormPanel"},{"$ref":"#/$defs/Treemap"},{"$ref":"#/$defs/Bullet"},{"$ref":"#/$defs/SpansData"},{"$ref":"#/$defs/SequenceData"},{"$ref":"#/$defs/ThreadData"},{"$ref":"#/$defs/BoardData"},{"$ref":"#/$defs/Group"},{"$ref":"#/$defs/Prose"},{"$ref":"#/$defs/Image"},$12,{"$ref":"#/$defs/HostPanel"}]},"PanelProvenance":{...$T,"properties":{"source":$s,"kind":$s,"fetchedAt":$s,"updatedAt":$s,"staleAfter":$s,"stale":$b},...$X},"PanelView":{...$T,"properties":{"id":$s,"kind":{"enum":["kv","table","tabs","line","area","hbar","ladder","links","status","provenance","markdown","gauge","surface","waterfall","histogram","scatter","candlestick","graph","timeline","pivot","metric","map","grid","tree","chart","form","live","treemap","bullet","spans","sequence","thread","board","group","prose","image","alert","host"]},"title":$s,"code":$s,"key":$s,"area":$s,"inferred":$b,"explanation":$s,"data":{"allOf":[{"$ref":"#/$defs/PanelData"}]},"error":$s,"empty":$b,"span":$i,"height":$i,"denied":$s,"wire":{"allOf":[{"$ref":"#/$defs/Wire"}]},"refresh":{"allOf":[{"$ref":"#/$defs/RefreshView"}]},"form":$o,"provenance":{"allOf":[{"$ref":"#/$defs/PanelProvenance"}]},"compute":{"allOf":[{"$ref":"#/$defs/PanelCompute"}]},"actions":$21,"notices":{"type":"array","items":$11},"load":$s,"select":$s,"icon":$s,"landmark":$o},"required":["id","kind"],...$X,"allOf":[$k("kv",$7),$k("table",$13),$k("tabs",{"$ref":"#/$defs/Tabs"}),$k("line",$14),$k("area",$14),$k("hbar",{"$ref":"#/$defs/Bars"}),$k("ladder",$13),$k("links",{"$ref":"#/$defs/Links"}),$k("status",$7),$k("provenance",$7),$k("markdown",{"$ref":"#/$defs/Text"}),$k("gauge",{"$ref":"#/$defs/Gauge"}),$k("surface",{"$ref":"#/$defs/Surface"}),$k("waterfall",{"$ref":"#/$defs/Waterfall"}),$k("histogram",{"$ref":"#/$defs/Histogram"}),$k("scatter",{"$ref":"#/$defs/Scatter"}),$k("candlestick",{"$ref":"#/$defs/Candles"}),$k("graph",{"$ref":"#/$defs/Graph"}),$k("timeline",{"$ref":"#/$defs/Timeline"}),$k("pivot",{"$ref":"#/$defs/Pivot"}),$k("metric",{"$ref":"#/$defs/Metric"}),$k("map",{"$ref":"#/$defs/GeoMap"}),$k("grid",$16),$k("tree",{"$ref":"#/$defs/Tree"}),$k("chart",{"$ref":"#/$defs/DataChart"}),$k("form",{"$ref":"#/$defs/FormPanel"}),$k("live",$16),$k("treemap",{"$ref":"#/$defs/Treemap"}),$k("bullet",{"$ref":"#/$defs/Bullet"}),$k("spans",{"$ref":"#/$defs/SpansData"}),$k("sequence",{"$ref":"#/$defs/SequenceData"}),$k("thread",{"$ref":"#/$defs/ThreadData"}),$k("board",{"$ref":"#/$defs/BoardData"}),$k("group",{"$ref":"#/$defs/Group"}),$k("prose",{"$ref":"#/$defs/Prose"}),$k("image",{"$ref":"#/$defs/Image"}),$k("alert",$12),$k("host",{"$ref":"#/$defs/HostPanel"})]},"Patch":{...$T,"properties":{"op":{"enum":["strip","panel","provenance","deleted","restored","rows"]},"index":$i,"cell":{"allOf":[$1]},"panel":{"allOf":[$5]},"provenance":{"allOf":[{"$ref":"#/$defs/Provenance"}]},"at":{"type":"string","format":"date-time"},"dataset":$s,"reset":{"type":"array","items":{"anyOf":[$o,$n]}},"remove":$25,"update":{"type":"array","items":{"anyOf":[$o,$n]}},"add":{"type":"array","items":{"anyOf":[$o,$n]}}},"required":["op"],...$X},"Pivot":{...$T,"properties":{"by":$s,"columns":$25,"rows":{"type":"array","items":{"$ref":"#/$defs/PivotRow"}},"totals":$19,"agg":$s,"heat":$b,"min":{"anyOf":[{"type":"number"},$n]},"max":{"anyOf":[{"type":"number"},$n]},"more":$i,"levels":$25,"expand":$i,"across":$s},...$X},"PivotRow":{...$T,"properties":{"label":$s,"cells":$19,"values":{"type":"array","items":{"anyOf":[{"type":"number"},$n]}},"total":{"allOf":[$1]},"path":$25,"group":$b},...$X},"Point":{...$T,"properties":{"x":{"anyOf":[{"type":"number"},$n]},"y":{"anyOf":[{"type":"number"},$n]},"size":{"anyOf":[{"type":"number"},$n]},"xText":$s,"yText":$s,"label":$s,"group":$s,"link":{"allOf":[$3]},"ev":$s,"set":$o,"on":{...$T,"additionalProperties":$18}},...$X},"Provenance":{...$T,"properties":{"layout":$ns,"fingerprint":$ns,"source":$ns,"generation":$i,"fetchedAt":$ns,"live":$b,"businessDate":$ns,"updatedAt":$ns,"staleAfter":$ns,"stale":$b,"sutra":$ns,"masked":$i,"maskedPanels":{"anyOf":[$25,$n]},"partial":$b,"missing":$25},"required":["layout","fingerprint","source","generation","fetchedAt","live","businessDate","updatedAt","staleAfter","stale","sutra","masked","maskedPanels"],...$X},"Ref":{...$T,"properties":{"kind":$ns,"id":$ns},"required":["kind","id"],...$X},"RefreshView":{...$T,"properties":{"every":$i,"userCanPause":$b},"required":["every","userCanPause"],...$X},"Row":{...$T,"properties":{"cells":{"anyOf":[$19,$n]},"highlight":$b,"path":$ns,"children":{"type":"array","items":$8},"pick":$s,"crumb":$s,"kidsTotal":{"allOf":[$8]},"ev":$s,"set":$o,"on":{...$T,"additionalProperties":$18},"actions":$21},"required":["cells","highlight","path"],...$X},"Scatter":{...$T,"properties":{"points":{"type":"array","items":{"$ref":"#/$defs/Point"}},"groups":$25,"xLabel":$s,"yLabel":$s,"sized":$b,"more":$i},...$X},"SelectView":{...$T,"properties":{"panel":$ns,"by":$ns,"filter":{"anyOf":[$25,$n]}},"required":["panel","by","filter"],...$X},"StateView":{...$T,"properties":{"id":$ns,"value":{},"url":$b,"reads":{"anyOf":[$25,$n]}},"required":["id","value","url","reads"],...$X},"Series":{...$T,"properties":{"label":$ns,"values":{"anyOf":[{"type":"array","items":{"anyOf":[{"type":"number"},$n]}},$n]},"tone":$ns,"mark":$s,"axis":$s,"ev":$25},"required":["label","values","tone"],...$X},"ShadeItem":{...$T,"properties":{"code":$ns,"value":{"anyOf":[{"type":"number"},$n]},"text":$ns},"required":["code","value","text"],...$X},"Step":{...$T,"properties":{"label":$ns,"value":{"anyOf":[{"type":"number"},$n]},"from":{"anyOf":[{"type":"number"},$n]},"to":{"anyOf":[{"type":"number"},$n]},"text":$ns,"tone":{"anyOf":[$2,$n]},"total":$b,"ev":$s,"set":$o,"on":{...$T,"additionalProperties":$18}},"required":["label","value","from","to","text","tone","total"],...$X},"Surface":{...$T,"properties":{"x":$25,"y":$25,"z":{"type":"array","items":{"anyOf":[{"type":"array","items":{"anyOf":[{"type":"number"},$n]}},$n]}},"min":{"anyOf":[{"type":"number"},$n]},"max":{"anyOf":[{"type":"number"},$n]},"fmt":$s,"unit":$s,"view":{"enum":["heatmap","3d"]},"ev":{"type":"array","items":{"type":"array","items":$ns}},"set":{"type":"array","items":{"type":"array","items":{"anyOf":[$o,$n]}}},"on":{"type":"array","items":{"type":"array","items":{"anyOf":[$o,$n]}}}},...$X},"Tab":{...$T,"properties":{"title":$ns,"fields":{"anyOf":[$19,$n]},"panels":$20,"icon":$s},"required":["title","fields"],...$X},"Table":{...$T,"properties":{"columns":$25,"numeric":{"type":"array","items":$b},"rows":{"type":"array","items":$8},"total":{"allOf":[$8]},"more":$s,"search":$b,"pivot":$o,"expand":$i,"levels":{"type":"array","items":{"$ref":"#/$defs/Level"}},"root":$s,"emptyLabel":$s,"caption":$s,"rowActions":$b},...$X},"Tabs":{...$T,"properties":{"layout":{"anyOf":[{"enum":["tabs","columns"]},$n]},"tabs":{"anyOf":[{"type":"array","items":{"$ref":"#/$defs/Tab"}},$n]}},"required":["layout","tabs"],...$X},"Text":{...$T,"properties":{"text":$ns},"required":["text"],...$X},"Timeline":{...$T,"properties":{"events":{"anyOf":[{"type":"array","items":{"$ref":"#/$defs/Event"}},$n]},"more":$i,"moreLabel":$s},"required":["events","more"],...$X},"TitleView":{...$T,"properties":{"pill":$ns,"id":$ns,"with":{"anyOf":[$1,$n]}},"required":["pill","id","with"],...$X},"Tone":{"enum":["pos","neg","link","accent","ok","warn","bad","muted","inactive"]},"Waterfall":{...$T,"properties":{"steps":{"type":"array","items":{"$ref":"#/$defs/Step"}},"unit":$s},...$X},"Wire":{...$T,"properties":{"emits":{"type":"array","items":{"anyOf":[{...$T,"additionalProperties":$s},$n]}},"waits":$s,"children":{"type":"array","items":{"anyOf":[{...$T,"additionalProperties":$s},$n]}},"source":{...$T,"additionalProperties":$s},"parent":$s},...$X},"Dataset":{...$T,"properties":{"key":$25,"fields":{"type":"array","items":{"$ref":"#/$defs/DataField"}},"values":{"type":"array","items":{"anyOf":[{"type":"array","items":{}},$n]}},"rows":{"type":"array","items":{"anyOf":[$o,$n]}},"more":$i,"name":$s,"arrow":{"$ref":"#/$defs/ArrowRef"},"pages":{"$ref":"#/$defs/PagesRef"},"server":{"$ref":"#/$defs/ServerRef"},"live":{"$ref":"#/$defs/LiveRef"},"rdp":{"$ref":"#/$defs/RdpRef"},"feed":{"$ref":"#/$defs/FeedState"}},...$X},"DataField":{...$T,"properties":{"name":$s,"type":{"enum":["string","number","boolean","date","datetime"]},"label":$s,"fmt":$s},"required":["name"],...$X},"ArrowRef":{...$T,"properties":{"url":$s,"base64":$s},...$X},"PagesRef":{...$T,"properties":{"url":$s,"size":$i,"mode":{"enum":["offset","cursor"]},"total":$i,"sort":{"enum":["client","server"]},"filter":{"enum":["client","server"]}},...$X},"ServerRef":{...$T,"properties":{"url":$s},...$X},"Grid":{...$T,"properties":{"dataset":$s,"columns":{"type":"array","items":{"$ref":"#/$defs/GridColumn"}},"group":$25,"sort":{"type":"array","items":{"$ref":"#/$defs/SortKey"}},"pivot":{"allOf":[{"$ref":"#/$defs/GridPivot"}]},"search":$b,"emptyLabel":$s,"rowModel":{"enum":["columnar","client","auto"]}},"required":["dataset"],...$X},"GridColumn":{...$T,"properties":{"field":$s,"label":$s,"fmt":$s,"tone":$s,"width":$i,"pinned":{"enum":["left","right"]},"agg":{"enum":["sum","count","min","max","avg","first","last","distinct"]},"hidden":$b,"bar":$b},"required":["field"],...$X},"SortKey":{...$T,"properties":{"field":$s,"desc":$b},"required":["field"],...$X},"GridPivot":{...$T,"properties":{"rows":$25,"columns":$25,"values":$22},...$X},"Measure":{...$T,"properties":{"field":$s,"agg":{"enum":["sum","count","min","max","avg","first","last","distinct"]},"label":$s,"fmt":$s},"required":["field"],...$X},"Tree":{...$T,"properties":{"dataset":$s,"node":$s,"parent":$s,"path":$s,"label":$s,"measures":$22,"mode":{"enum":["grid","org","sunburst","icicle"]},"open":$i},"required":["dataset","node"],...$X},"DataChart":{...$T,"properties":{"dataset":$s,"type":{"enum":["bar","line","area","scatter","pie","donut","heatmap","histogram"]},"x":$s,"y":$22,"by":$s,"stack":{"enum":["sum","percent"]},"horizontal":$b,"xLabel":$s,"yLabel":$s,"bins":$i,"limit":$i},"required":["dataset","type"],...$X},"GeoPoint":{...$T,"properties":{"label":$s,"lat":{"anyOf":[{"type":"number"},$n]},"lon":{"anyOf":[{"type":"number"},$n]},"value":{"anyOf":[{"type":"number"},$n]},"text":$s,"tone":{"allOf":[$2]},"link":{"allOf":[$3]}},"required":["lat","lon"],...$X},"EffectView":{...$T,"properties":{"do":{"enum":["set","toggle","clear","notify","host","open","close"]},"state":$s,"value":{},"text":$s,"tone":{"enum":["ok","warn","bad","accent"]},"action":$s,"with":$o,"event":$s,"withEvent":{...$T,"additionalProperties":$s},"overlay":$s},"required":["do"],...$X},"FormPanel":{...$T,"properties":{"values":$o,"submitLabel":$s,"cancelLabel":$s,"on":{...$T,"additionalProperties":$18}},"required":["values"],...$X},"ActionView":{...$T,"properties":{"id":$s,"label":$s,"icon":$s,"menu":$21,"tone":{"enum":["ok","warn","bad","accent"]},"confirm":{"anyOf":[$b,$s]},"requires":$s,"bulk":$b,"disabled":$s,"effects":$18},"required":["id","label","effects"],...$X},"FeedState":{...$T,"properties":{"state":{"enum":["live","waiting","stale","off"]},"since":$s,"reason":$s},"required":["state"],...$X},"LiveRef":{...$T,"properties":{"table":$s,"window":$i,"top":$b,"filter":$o,"edit":$s,"everyMs":$i,"tail":$i,"flash":{"enum":["changes"]}},"required":["table"],...$X},"Treemap":{...$T,"properties":{"cells":{"type":"array","items":{"$ref":"#/$defs/TreemapCell"}},"total":$s},"required":["cells"],...$X},"TreemapCell":{...$T,"properties":{"label":$s,"group":$s,"value":{"anyOf":[{"type":"number"},$n]},"text":$s,"tone":$2,"ev":$s,"set":$o},"required":["label","value","text"],...$X},"Bullet":{...$T,"properties":{"value":{"anyOf":[{"type":"number"},$n]},"text":$s,"label":$s,"min":{"anyOf":[{"type":"number"},$n]},"max":{"anyOf":[{"type":"number"},$n]},"bands":{"type":"array","items":{"$ref":"#/$defs/Band"}},"lower":{"anyOf":[{"type":"number"},$n]},"lowerText":$s,"upper":{"anyOf":[{"type":"number"},$n]},"upperText":$s,"tone":$2,"caption":$s},"required":["text","min","max","bands","tone"],...$X},"Band":{...$T,"properties":{"from":{"anyOf":[{"type":"number"},$n]},"to":{"anyOf":[{"type":"number"},$n]},"tone":{"anyOf":[$2,$n]}},"required":["from","to","tone"],...$X},"Notice":{...$T,"properties":{"id":{"type":"string","pattern":"^[A-Za-z0-9_-]{1,64}$"},"text":$s,"tone":{"enum":["muted","ok","warn","bad","accent"]},"icon":$s,"dismiss":$b},"required":["id","text"],...$X},"Masked":{...$T,"properties":{"$masked":{"const":true},"reason":{"type":"string","pattern":"^[A-Za-z0-9_-]{1,64}$"}},"required":["$masked"],...$X},"AsOf":{...$T,"properties":{"date":$s,"instant":$s,"position":$s},...$X},"SpansData":{...$T,"properties":{"dataset":$s,"id":$s,"start":$s,"end":$s,"parent":$s,"label":$s,"status":$s,"kind":$s,"after":$s,"mode":$s,"measures":{"type":"array","items":{"$ref":"#/$defs/SpanMeasure"}},"tones":{...$T,"additionalProperties":$s}},"required":["dataset","id","start","label"],...$X},"SpanMeasure":{...$T,"properties":{"field":$s,"label":$s,"fmt":$s,"additive":$b},"required":["field"],...$X},"SequenceData":{...$T,"properties":{"dataset":$s,"id":$s,"from":$s,"to":$s,"at":$s,"label":$s,"kind":$s,"status":$s,"critical":$s,"axis":$s,"participants":{"$ref":"#/$defs/Participants"},"statuses":{...$T,"additionalProperties":{"$ref":"#/$defs/WordStyle"}}},"required":["dataset","id","from","at","label"],...$X},"Participants":{...$T,"properties":{"dataset":$s,"id":$s,"label":$s,"group":$s},"required":["dataset","id","label"],...$X},"WordStyle":{...$T,"properties":{"label":$s,"tone":$s,"line":$s,"end":$s},"required":["label"],...$X},"ThreadData":{...$T,"properties":{"dataset":$s,"id":$s,"author":$s,"at":$s,"body":$s,"thread":$s,"role":$s,"state":$s,"labels":$s,"markup":$s,"states":{...$T,"additionalProperties":{"$ref":"#/$defs/ThreadState"}}},"required":["dataset","id","author","at","body"],...$X},"ThreadState":{...$T,"properties":{"label":$s,"tone":$s},"required":["label"],...$X},"BoardData":{...$T,"properties":{"dataset":$s,"id":$s,"column":$s,"title":$s,"columns":{"type":"array","items":{"$ref":"#/$defs/BoardColumn"}},"lane":$s,"chips":$25,"measure":$s,"fmt":$s,"counts":{"$ref":"#/$defs/BoardCounts"}},"required":["dataset","id","column","title","columns"],...$X},"BoardColumn":{...$T,"properties":{"value":$s,"label":$s},"required":["value"],...$X},"BoardCounts":{...$T,"properties":{"dataset":$s,"column":$s,"count":$s,"lane":$s},"required":["dataset","column","count"],...$X},"RdpRef":{...$T,"properties":{"table":$s,"query":$o,"base":$s},...$X},"ArgView":{...$T,"properties":{"id":$ns,"value":{},"given":$b,"reads":{"anyOf":[$25,$n]}},"required":["id","value","given","reads"],...$X},"Alert":{...$T,"properties":{"is":{"enum":["not-found","denied","unavailable","needs-data","needs-args","not-yet","soon","error","info"]},"tone":$2,"heading":$s,"text":$s,"code":$s,"hint":$s,"icon":$s,"links":{"type":"array","items":{"$ref":"#/$defs/AlertLink"}}},"required":["is","tone","text"],...$X},"AlertLink":{...$T,"properties":{"label":$ns,"link":{"anyOf":[$4,$n]}},"required":["label","link"],...$X},"RouteRef":{...$T,"properties":{"route":$s,"args":{...$T,"additionalProperties":$s},"target":{"enum":["same","new"]},"anchor":$s},...$X},"Group":{...$T,"properties":{"layout":{"anyOf":[{"enum":["stack","columns","grid"]},$n]},"groups":{"anyOf":[{"type":"array","items":{"$ref":"#/$defs/GroupItem"}},$n]},"more":$i},"required":["layout","groups","more"],...$X},"GroupItem":{...$T,"properties":{"title":$s,"panels":{"anyOf":[$20,$n]}},"required":["panels"],...$X},"Prose":{...$T,"properties":{"blocks":{"anyOf":[$23,$n]},"toc":{"type":"array","items":{"$ref":"#/$defs/TocEntry"}},"more":$i},"required":["blocks","more"],...$X},"Block":{...$T,"properties":{"is":{"enum":["heading","para","list","code","quote","table","rule","image"]},"level":$i,"anchor":$s,"spans":$24,"ordered":$b,"start":$i,"items":{"type":"array","items":{"anyOf":[$23,$n]}},"lang":$s,"text":$s,"blocks":$23,"columns":{"type":"array","items":{"$ref":"#/$defs/ProseColumn"}},"rows":{"type":"array","items":{"anyOf":[{"type":"array","items":{"anyOf":[$24,$n]}},$n]}},"image":$9},"required":["is"],...$X},"Span":{...$T,"properties":{"text":$ns,"em":$b,"strong":$b,"strike":$b,"code":$b,"br":$b,"href":$s,"route":$4,"image":$9},"required":["text"],...$X},"ImageView":{...$T,"properties":{"url":$s,"width":$i,"height":$i},...$X},"ProseColumn":{...$T,"properties":{"spans":$24,"align":{"enum":["left","center","right"]}},...$X},"TocEntry":{...$T,"properties":{"level":$i,"text":$ns,"anchor":$ns},"required":["level","text","anchor"],...$X},"Image":{...$T,"properties":{"image":$9,"alt":$s,"caption":$s,"fit":{"enum":["contain","cover","none"]},"link":$4},"required":["alt","fit"],...$X},"PageView":{...$T,"properties":{"title":$s,"breadcrumb":{"type":"array","items":{"$ref":"#/$defs/Crumb"}},"section":$s,"notices":{"type":"array","items":$11},"tools":$21,"chrome":{"enum":["full","bare","embed","print"]}},"required":["chrome"],...$X},"OverlayView":{...$T,"properties":{"id":$s,"kind":{"enum":["dialog","drawer"]},"title":$s,"size":{"enum":["s","m","l"]},"side":{"enum":["right","left"]},"dismiss":$b,"panels":$20,"on":{...$T,"properties":{"open":$18,"close":$18},...$X}},"required":["id","kind","title","dismiss","panels"],...$X},"HostPanel":{...$T,"properties":{"kind":$s,"options":{"anyOf":[$o,$n]},"alt":$s,"on":{...$T,"additionalProperties":$18}},"required":["kind","options","alt"],...$X},"FormAnswer":{...$T,"properties":{"outcome":{"enum":["sent","refused","cancelled"]},"problems":{"type":"array","items":{"$ref":"#/$defs/FormProblem"}},"effects":$18,"notice":$11,"go":$4},"required":["outcome"],...$X},"Crumb":{...$T,"properties":{"label":$s,"link":$4,"icon":$s},"required":["label"],...$X},"FormProblem":{...$T,"properties":{"field":$s,"message":$s,"severity":{"enum":["error","warn"]}},"required":["message","severity"],...$X}}});
+    const $k=(k,r)=>({"if":{"properties":{"kind":{"const":k}},"required":["kind"]},"then":{"properties":{"data":{"anyOf":[r,$n]}}}}),$X={"additionalProperties":false},$T={"type":"object"},$0={"$ref":"#/$defs/EffectView"},$1={"$ref":"#/$defs/Cell"},$2={"$ref":"#/$defs/Tone"},$3={"$ref":"#/$defs/LinkView"},$4={"$ref":"#/$defs/RouteRef"},$5={"$ref":"#/$defs/PanelView"},$6={"$ref":"#/$defs/ActionView"},$7={"$ref":"#/$defs/Measure"},$8={"$ref":"#/$defs/Fields"},$9={"$ref":"#/$defs/Row"},$10={"$ref":"#/$defs/ImageView"},$11={"$ref":"#/$defs/Notice"},$12={"$ref":"#/$defs/Alert"},$13={"$ref":"#/$defs/Table"},$14={"$ref":"#/$defs/Chart"},$15={"$ref":"#/$defs/Block"},$16={"$ref":"#/$defs/Grid"},$17={"$ref":"#/$defs/Span"},$18={"type":"array","items":$0},$19={"type":"array","items":$1},$20={"type":"array","items":$5},$21={"type":"array","items":$6},$22={"type":"array","items":$7},$23={"type":"array","items":$15},$24={"type":"array","items":$17},$25={"type":"array","items":$s};
+    const SCHEMA = Object.freeze({"$ref":"#/$defs/ViewModel","$defs":{"ViewModel":{...$T,"properties":{"ref":{"allOf":[{"$ref":"#/$defs/Ref"}]},"mnemonic":$s,"title":{"allOf":[{"$ref":"#/$defs/TitleView"}]},"strip":$19,"panels":$20,"keys":{"type":"array","items":{"$ref":"#/$defs/KeyView"}},"provenance":{"allOf":[{"$ref":"#/$defs/Provenance"}]},"timings":{...$T,"additionalProperties":{"anyOf":[{"type":"number"},$n]}},"controls":{"type":"array","items":{"$ref":"#/$defs/ControlView"}},"selects":{"type":"array","items":{"$ref":"#/$defs/SelectView"}},"layout":$o,"contract":$s,"phone":$o,"datasets":{...$T,"additionalProperties":{"$ref":"#/$defs/Dataset"}},"state":{"type":"array","items":{"$ref":"#/$defs/StateView"}},"maskReasons":{...$T,"additionalProperties":$s},"asOf":{"allOf":[{"$ref":"#/$defs/AsOf"}]},"historical":$b,"args":{"type":"array","items":{"$ref":"#/$defs/ArgView"}},"page":{"$ref":"#/$defs/PageView"},"overlays":{"type":"array","items":{"$ref":"#/$defs/OverlayView"}},"pageState":$12,"submit":{"type":"array","items":{"anyOf":[$o,$n]}}},"required":["ref","title","strip","panels","keys","provenance","timings","contract"],...$X},"Frame":{...$T,"properties":{"seq":$i,"generation":$i,"patches":{"anyOf":[{"type":"array","items":{"$ref":"#/$defs/Patch"}},$n]},"latencyMs":{"anyOf":[{"type":"number"},$n]},"p99Ms":{"anyOf":[{"type":"number"},$n]}},"required":["seq","generation","patches","latencyMs","p99Ms"],...$X},"Bar":{...$T,"properties":{"label":$ns,"value":{"anyOf":[{"type":"number"},$n]},"text":$ns,"tone":{"anyOf":[$2,$n]},"ev":$s,"set":$o,"on":{...$T,"additionalProperties":$18}},"required":["label","value","text","tone"],...$X},"Bars":{...$T,"properties":{"bars":{"type":"array","items":{"$ref":"#/$defs/Bar"}},"shape":$s,"total":$s},...$X},"Bin":{...$T,"properties":{"from":{"anyOf":[{"type":"number"},$n]},"to":{"anyOf":[{"type":"number"},$n]},"count":$i,"label":$ns},"required":["from","to","count","label"],...$X},"Candle":{...$T,"properties":{"x":$s,"open":{"anyOf":[{"type":"number"},$n]},"high":{"anyOf":[{"type":"number"},$n]},"low":{"anyOf":[{"type":"number"},$n]},"close":{"anyOf":[{"type":"number"},$n]},"volume":{"anyOf":[{"type":"number"},$n]},"openText":$s,"highText":$s,"lowText":$s,"closeText":$s,"volumeText":$s,"ev":$s,"set":$o,"on":{...$T,"additionalProperties":$18}},...$X},"Candles":{...$T,"properties":{"candles":{"type":"array","items":{"$ref":"#/$defs/Candle"}},"volume":$b,"last":$s,"change":$s,"tone":{"allOf":[$2]},"fmt":$s,"unit":$s},...$X},"Cell":{...$T,"properties":{"label":$s,"text":$s,"tone":{"allOf":[$2]},"link":{"allOf":[$3]},"emphasis":$b,"path":$s,"ev":$s,"set":$o,"on":$o,"masked":{"allOf":[{"$ref":"#/$defs/Masked"}]},"sub":$s,"route":{"allOf":[$4]}},...$X},"Chart":{...$T,"properties":{"x":$25,"series":{"type":"array","items":{"$ref":"#/$defs/Series"}},"mark":$s,"markText":$s,"limit":{"anyOf":[{"type":"number"},$n]},"limitLabel":$s,"source":{"allOf":[$3]},"unit":$s,"step":$b,"ev":$25,"set":{"type":"array","items":{"anyOf":[$o,$n]}},"on":{"type":"array","items":{"anyOf":[{...$T,"additionalProperties":$18},$n]}}},...$X},"ControlView":{...$T,"properties":{"id":$s,"kind":$s,"label":$s,"placement":$s,"panel":$s,"parent":$s,"options":{"type":"array","items":{"$ref":"#/$defs/Opt"}},"value":$s,"values":$25,"required":$b,"remember":$b,"min":$s,"max":$s,"step":$s,"range":$b,"reads":$25,"truncated":$b,"on":{...$T,"additionalProperties":$18},"page":$s},...$X},"Edge":{...$T,"properties":{"from":$s,"to":$s,"label":$s},...$X},"Event":{...$T,"properties":{"date":$s,"label":$s,"detail":$s,"status":$s,"tone":{"allOf":[$2]},"ev":$s,"set":$o,"on":{...$T,"additionalProperties":$18}},...$X},"Fields":{...$T,"properties":{"fields":{"anyOf":[$19,$n]},"ev":$s,"set":$o,"on":{...$T,"additionalProperties":$18}},"required":["fields"],...$X},"Gauge":{...$T,"properties":{"value":{"anyOf":[{"type":"number"},$n]},"max":{"anyOf":[{"type":"number"},$n]},"text":$ns,"label":$ns,"ev":$s,"set":$o,"on":{...$T,"additionalProperties":$18}},"required":["value","max","text","label"],...$X},"GeoLink":{...$T,"properties":{"kind":$s,"template":$s,"codes":$25,"note":$s},...$X},"GeoMap":{...$T,"properties":{"mode":{"enum":["world","region"]},"highlight":$s,"region":$s,"link":{"allOf":[{"$ref":"#/$defs/GeoLink"}]},"shade":{"allOf":[{"$ref":"#/$defs/GeoShade"}]},"unit":$s,"points":{"type":"array","items":{"$ref":"#/$defs/GeoPoint"}}},...$X},"GeoShade":{...$T,"properties":{"label":$s,"unit":$s,"items":{"type":"array","items":{"$ref":"#/$defs/ShadeItem"}},"note":$s},...$X},"Graph":{...$T,"properties":{"nodes":{"anyOf":[{"type":"array","items":{"$ref":"#/$defs/Node"}},$n]},"edges":{"anyOf":[{"type":"array","items":{"$ref":"#/$defs/Edge"}},$n]},"layout":{"anyOf":[{"enum":["tree","force"]},$n]},"more":$i},"required":["nodes","edges","layout","more"],...$X},"Histogram":{...$T,"properties":{"bins":{"type":"array","items":{"$ref":"#/$defs/Bin"}},"markers":{"type":"array","items":{"$ref":"#/$defs/Marker"}},"count":$i,"dropped":$i,"fmt":$s,"unit":$s},...$X},"KeyView":{...$T,"properties":{"key":$s,"label":$s,"action":{"enum":["panel","link","raw","impact","denied"]},"panel":$s,"link":{"allOf":[$3]}},...$X},"Level":{...$T,"properties":{"title":$ns,"columns":{"anyOf":[$25,$n]},"numeric":{"anyOf":[{"type":"array","items":$b},$n]}},"required":["title","columns","numeric"],...$X},"LinkItem":{...$T,"properties":{"label":$ns,"text":$ns,"link":{"anyOf":[$3,$n]},"badge":$ns,"status":{"anyOf":[{"enum":["resolved","pending","missing","denied","inactive"]},$n]}},"required":["label","text","link","badge","status"],...$X},"LinkView":{...$T,"properties":{"kind":$ns,"id":$ns,"mnemonic":$ns},"required":["kind","id","mnemonic"],...$X},"Links":{...$T,"properties":{"links":{"anyOf":[{"type":"array","items":{"$ref":"#/$defs/LinkItem"}},$n]}},"required":["links"],...$X},"Marker":{...$T,"properties":{"label":$ns,"value":{"anyOf":[{"type":"number"},$n]},"text":$ns,"tone":{"anyOf":[$2,$n]}},"required":["label","value","text","tone"],...$X},"Metric":{...$T,"properties":{"value":{"anyOf":[$1,$n]},"delta":{"anyOf":[$1,$n]},"unit":$ns,"caption":$ns,"ev":$s,"set":$o,"on":{...$T,"additionalProperties":$18}},"required":["value","delta","unit","caption"],...$X},"Node":{...$T,"properties":{"id":$s,"label":$s,"group":$s,"link":{"allOf":[$3]},"focus":$b},...$X},"Opt":{...$T,"properties":{"value":$ns,"label":$ns},"required":["value","label"],...$X},"PanelCompute":{...$T,"properties":{"state":{"enum":["ready","computing","stale","failed","refused"]},"requestId":$s,"connector":$s,"message":$s,"progress":$o,"hasResult":$b,"stamp":$o},...$X},"PanelData":{"anyOf":[$8,$13,{"$ref":"#/$defs/Tabs"},$14,{"$ref":"#/$defs/Bars"},{"$ref":"#/$defs/Links"},{"$ref":"#/$defs/Text"},{"$ref":"#/$defs/Surface"},{"$ref":"#/$defs/Metric"},{"$ref":"#/$defs/GeoMap"},{"$ref":"#/$defs/Gauge"},{"$ref":"#/$defs/Waterfall"},{"$ref":"#/$defs/Histogram"},{"$ref":"#/$defs/Scatter"},{"$ref":"#/$defs/Candles"},{"$ref":"#/$defs/Graph"},{"$ref":"#/$defs/Timeline"},{"$ref":"#/$defs/Pivot"},$16,{"$ref":"#/$defs/Tree"},{"$ref":"#/$defs/DataChart"},{"$ref":"#/$defs/FormPanel"},{"$ref":"#/$defs/Treemap"},{"$ref":"#/$defs/Bullet"},{"$ref":"#/$defs/SpansData"},{"$ref":"#/$defs/SequenceData"},{"$ref":"#/$defs/ThreadData"},{"$ref":"#/$defs/BoardData"},{"$ref":"#/$defs/Group"},{"$ref":"#/$defs/Prose"},{"$ref":"#/$defs/Image"},$12,{"$ref":"#/$defs/HostPanel"}]},"PanelProvenance":{...$T,"properties":{"source":$s,"kind":$s,"fetchedAt":$s,"updatedAt":$s,"staleAfter":$s,"stale":$b},...$X},"PanelView":{...$T,"properties":{"id":$s,"kind":{"enum":["kv","table","tabs","line","area","hbar","ladder","links","status","provenance","markdown","gauge","surface","waterfall","histogram","scatter","candlestick","graph","timeline","pivot","metric","map","grid","tree","chart","form","live","treemap","bullet","spans","sequence","thread","board","group","prose","image","alert","host"]},"title":$s,"code":$s,"key":$s,"area":$s,"inferred":$b,"explanation":$s,"data":{"allOf":[{"$ref":"#/$defs/PanelData"}]},"error":$s,"empty":$b,"span":$i,"height":$i,"denied":$s,"wire":{"allOf":[{"$ref":"#/$defs/Wire"}]},"refresh":{"allOf":[{"$ref":"#/$defs/RefreshView"}]},"form":$o,"provenance":{"allOf":[{"$ref":"#/$defs/PanelProvenance"}]},"compute":{"allOf":[{"$ref":"#/$defs/PanelCompute"}]},"actions":$21,"notices":{"type":"array","items":$11},"load":$s,"select":$s,"icon":$s,"landmark":$o,"interact":$o,"asOf":$s,"entry":$s},"required":["id","kind"],...$X,"allOf":[$k("kv",$8),$k("table",$13),$k("tabs",{"$ref":"#/$defs/Tabs"}),$k("line",$14),$k("area",$14),$k("hbar",{"$ref":"#/$defs/Bars"}),$k("ladder",$13),$k("links",{"$ref":"#/$defs/Links"}),$k("status",$8),$k("provenance",$8),$k("markdown",{"$ref":"#/$defs/Text"}),$k("gauge",{"$ref":"#/$defs/Gauge"}),$k("surface",{"$ref":"#/$defs/Surface"}),$k("waterfall",{"$ref":"#/$defs/Waterfall"}),$k("histogram",{"$ref":"#/$defs/Histogram"}),$k("scatter",{"$ref":"#/$defs/Scatter"}),$k("candlestick",{"$ref":"#/$defs/Candles"}),$k("graph",{"$ref":"#/$defs/Graph"}),$k("timeline",{"$ref":"#/$defs/Timeline"}),$k("pivot",{"$ref":"#/$defs/Pivot"}),$k("metric",{"$ref":"#/$defs/Metric"}),$k("map",{"$ref":"#/$defs/GeoMap"}),$k("grid",$16),$k("tree",{"$ref":"#/$defs/Tree"}),$k("chart",{"$ref":"#/$defs/DataChart"}),$k("form",{"$ref":"#/$defs/FormPanel"}),$k("live",$16),$k("treemap",{"$ref":"#/$defs/Treemap"}),$k("bullet",{"$ref":"#/$defs/Bullet"}),$k("spans",{"$ref":"#/$defs/SpansData"}),$k("sequence",{"$ref":"#/$defs/SequenceData"}),$k("thread",{"$ref":"#/$defs/ThreadData"}),$k("board",{"$ref":"#/$defs/BoardData"}),$k("group",{"$ref":"#/$defs/Group"}),$k("prose",{"$ref":"#/$defs/Prose"}),$k("image",{"$ref":"#/$defs/Image"}),$k("alert",$12),$k("host",{"$ref":"#/$defs/HostPanel"})]},"Patch":{...$T,"properties":{"op":{"enum":["strip","panel","provenance","deleted","restored","rows"]},"index":$i,"cell":{"allOf":[$1]},"panel":{"allOf":[$5]},"provenance":{"allOf":[{"$ref":"#/$defs/Provenance"}]},"at":{"type":"string","format":"date-time"},"dataset":$s,"reset":{"type":"array","items":{"anyOf":[$o,$n]}},"remove":$25,"update":{"type":"array","items":{"anyOf":[$o,$n]}},"add":{"type":"array","items":{"anyOf":[$o,$n]}}},"required":["op"],...$X},"Pivot":{...$T,"properties":{"by":$s,"columns":$25,"rows":{"type":"array","items":{"$ref":"#/$defs/PivotRow"}},"totals":$19,"agg":$s,"heat":$b,"min":{"anyOf":[{"type":"number"},$n]},"max":{"anyOf":[{"type":"number"},$n]},"more":$i,"levels":$25,"expand":$i,"across":$s},...$X},"PivotRow":{...$T,"properties":{"label":$s,"cells":$19,"values":{"type":"array","items":{"anyOf":[{"type":"number"},$n]}},"total":{"allOf":[$1]},"path":$25,"group":$b},...$X},"Point":{...$T,"properties":{"x":{"anyOf":[{"type":"number"},$n]},"y":{"anyOf":[{"type":"number"},$n]},"size":{"anyOf":[{"type":"number"},$n]},"xText":$s,"yText":$s,"label":$s,"group":$s,"link":{"allOf":[$3]},"ev":$s,"set":$o,"on":{...$T,"additionalProperties":$18}},...$X},"Provenance":{...$T,"properties":{"layout":$ns,"fingerprint":$ns,"source":$ns,"generation":$i,"fetchedAt":$ns,"live":$b,"businessDate":$ns,"updatedAt":$ns,"staleAfter":$ns,"stale":$b,"sutra":$ns,"masked":$i,"maskedPanels":{"anyOf":[$25,$n]},"partial":$b,"missing":$25},"required":["layout","fingerprint","source","generation","fetchedAt","live","businessDate","updatedAt","staleAfter","stale","sutra","masked","maskedPanels"],...$X},"Ref":{...$T,"properties":{"kind":$ns,"id":$ns},"required":["kind","id"],...$X},"RefreshView":{...$T,"properties":{"every":$i,"userCanPause":$b},"required":["every","userCanPause"],...$X},"Row":{...$T,"properties":{"cells":{"anyOf":[$19,$n]},"highlight":$b,"path":$ns,"children":{"type":"array","items":$9},"pick":$s,"crumb":$s,"kidsTotal":{"allOf":[$9]},"ev":$s,"set":$o,"on":{...$T,"additionalProperties":$18},"actions":$21},"required":["cells","highlight","path"],...$X},"Scatter":{...$T,"properties":{"points":{"type":"array","items":{"$ref":"#/$defs/Point"}},"groups":$25,"xLabel":$s,"yLabel":$s,"sized":$b,"more":$i},...$X},"SelectView":{...$T,"properties":{"panel":$ns,"by":$ns,"filter":{"anyOf":[$25,$n]}},"required":["panel","by","filter"],...$X},"StateView":{...$T,"properties":{"id":$ns,"value":{},"url":$b,"reads":{"anyOf":[$25,$n]}},"required":["id","value","url","reads"],...$X},"Series":{...$T,"properties":{"label":$ns,"values":{"anyOf":[{"type":"array","items":{"anyOf":[{"type":"number"},$n]}},$n]},"tone":$ns,"mark":$s,"axis":$s,"ev":$25},"required":["label","values","tone"],...$X},"ShadeItem":{...$T,"properties":{"code":$ns,"value":{"anyOf":[{"type":"number"},$n]},"text":$ns},"required":["code","value","text"],...$X},"Step":{...$T,"properties":{"label":$ns,"value":{"anyOf":[{"type":"number"},$n]},"from":{"anyOf":[{"type":"number"},$n]},"to":{"anyOf":[{"type":"number"},$n]},"text":$ns,"tone":{"anyOf":[$2,$n]},"total":$b,"ev":$s,"set":$o,"on":{...$T,"additionalProperties":$18}},"required":["label","value","from","to","text","tone","total"],...$X},"Surface":{...$T,"properties":{"x":$25,"y":$25,"z":{"type":"array","items":{"anyOf":[{"type":"array","items":{"anyOf":[{"type":"number"},$n]}},$n]}},"min":{"anyOf":[{"type":"number"},$n]},"max":{"anyOf":[{"type":"number"},$n]},"fmt":$s,"unit":$s,"view":{"enum":["heatmap","3d"]},"ev":{"type":"array","items":{"type":"array","items":$ns}},"set":{"type":"array","items":{"type":"array","items":{"anyOf":[$o,$n]}}},"on":{"type":"array","items":{"type":"array","items":{"anyOf":[$o,$n]}}}},...$X},"Tab":{...$T,"properties":{"title":$ns,"fields":{"anyOf":[$19,$n]},"panels":$20,"icon":$s},"required":["title","fields"],...$X},"Table":{...$T,"properties":{"columns":$25,"numeric":{"type":"array","items":$b},"rows":{"type":"array","items":$9},"total":{"allOf":[$9]},"more":$s,"search":$b,"pivot":$o,"expand":$i,"levels":{"type":"array","items":{"$ref":"#/$defs/Level"}},"root":$s,"emptyLabel":$s,"caption":$s,"rowActions":$b},...$X},"Tabs":{...$T,"properties":{"layout":{"anyOf":[{"enum":["tabs","columns"]},$n]},"tabs":{"anyOf":[{"type":"array","items":{"$ref":"#/$defs/Tab"}},$n]}},"required":["layout","tabs"],...$X},"Text":{...$T,"properties":{"text":$ns},"required":["text"],...$X},"Timeline":{...$T,"properties":{"events":{"anyOf":[{"type":"array","items":{"$ref":"#/$defs/Event"}},$n]},"more":$i,"moreLabel":$s},"required":["events","more"],...$X},"TitleView":{...$T,"properties":{"pill":$ns,"id":$ns,"with":{"anyOf":[$1,$n]}},"required":["pill","id","with"],...$X},"Tone":{"enum":["pos","neg","link","accent","ok","warn","bad","muted","inactive"]},"Waterfall":{...$T,"properties":{"steps":{"type":"array","items":{"$ref":"#/$defs/Step"}},"unit":$s},...$X},"Wire":{...$T,"properties":{"emits":{"type":"array","items":{"anyOf":[{...$T,"additionalProperties":$s},$n]}},"waits":$s,"children":{"type":"array","items":{"anyOf":[{...$T,"additionalProperties":$s},$n]}},"source":{...$T,"additionalProperties":$s},"parent":$s},...$X},"Dataset":{...$T,"properties":{"key":$25,"fields":{"type":"array","items":{"$ref":"#/$defs/DataField"}},"values":{"type":"array","items":{"anyOf":[{"type":"array","items":{}},$n]}},"rows":{"type":"array","items":{"anyOf":[$o,$n]}},"more":$i,"name":$s,"arrow":{"$ref":"#/$defs/ArrowRef"},"pages":{"$ref":"#/$defs/PagesRef"},"server":{"$ref":"#/$defs/ServerRef"},"live":{"$ref":"#/$defs/LiveRef"},"rdp":{"$ref":"#/$defs/RdpRef"},"feed":{"$ref":"#/$defs/FeedState"}},...$X},"DataField":{...$T,"properties":{"name":$s,"type":{"enum":["string","number","boolean","date","datetime"]},"label":$s,"fmt":$s},"required":["name"],...$X},"ArrowRef":{...$T,"properties":{"url":$s,"base64":$s},...$X},"PagesRef":{...$T,"properties":{"url":$s,"size":$i,"mode":{"enum":["offset","cursor"]},"total":$i,"sort":{"enum":["client","server"]},"filter":{"enum":["client","server"]}},...$X},"ServerRef":{...$T,"properties":{"url":$s},...$X},"Grid":{...$T,"properties":{"dataset":$s,"columns":{"type":"array","items":{"$ref":"#/$defs/GridColumn"}},"group":$25,"sort":{"type":"array","items":{"$ref":"#/$defs/SortKey"}},"pivot":{"allOf":[{"$ref":"#/$defs/GridPivot"}]},"search":$b,"emptyLabel":$s,"rowModel":{"enum":["columnar","client","auto"]}},"required":["dataset"],...$X},"GridColumn":{...$T,"properties":{"field":$s,"label":$s,"fmt":$s,"tone":$s,"width":$i,"pinned":{"enum":["left","right"]},"agg":{"enum":["sum","count","min","max","avg","first","last","distinct"]},"hidden":$b,"bar":$b},"required":["field"],...$X},"SortKey":{...$T,"properties":{"field":$s,"desc":$b},"required":["field"],...$X},"GridPivot":{...$T,"properties":{"rows":$25,"columns":$25,"values":$22},...$X},"Measure":{...$T,"properties":{"field":$s,"agg":{"enum":["sum","count","min","max","avg","first","last","distinct"]},"label":$s,"fmt":$s},"required":["field"],...$X},"Tree":{...$T,"properties":{"dataset":$s,"node":$s,"parent":$s,"path":$s,"label":$s,"measures":$22,"mode":{"enum":["grid","org","sunburst","icicle"]},"open":$i},"required":["dataset","node"],...$X},"DataChart":{...$T,"properties":{"dataset":$s,"type":{"enum":["bar","line","area","scatter","pie","donut","heatmap","histogram","combo","funnel","box","calendar"]},"x":$s,"y":$22,"by":$s,"stack":{"enum":["sum","percent"]},"horizontal":$b,"xLabel":$s,"yLabel":$s,"bins":$i,"limit":$i,"secondary":$22,"split":$s,"highlight":$s,"toneBy":$s,"selected":$s},"required":["dataset","type"],...$X},"GeoPoint":{...$T,"properties":{"label":$s,"lat":{"anyOf":[{"type":"number"},$n]},"lon":{"anyOf":[{"type":"number"},$n]},"value":{"anyOf":[{"type":"number"},$n]},"text":$s,"tone":{"allOf":[$2]},"link":{"allOf":[$3]}},"required":["lat","lon"],...$X},"EffectView":{...$T,"properties":{"do":{"enum":["set","toggle","clear","notify","host","open","close"]},"state":$s,"value":{},"text":$s,"tone":{"enum":["ok","warn","bad","accent"]},"action":$s,"with":$o,"event":$s,"withEvent":{...$T,"additionalProperties":$s},"overlay":$s},"required":["do"],...$X},"FormPanel":{...$T,"properties":{"values":$o,"submitLabel":$s,"cancelLabel":$s,"on":{...$T,"additionalProperties":$18}},"required":["values"],...$X},"ActionView":{...$T,"properties":{"id":$s,"label":$s,"icon":$s,"menu":$21,"tone":{"enum":["ok","warn","bad","accent"]},"confirm":{"anyOf":[$b,$s]},"requires":$s,"bulk":$b,"disabled":$s,"effects":$18},"required":["id","label","effects"],...$X},"FeedState":{...$T,"properties":{"state":{"enum":["live","waiting","stale","off"]},"since":$s,"reason":$s},"required":["state"],...$X},"LiveRef":{...$T,"properties":{"table":$s,"window":$i,"top":$b,"filter":$o,"edit":$s,"everyMs":$i,"tail":$i,"flash":{"enum":["changes"]}},"required":["table"],...$X},"Treemap":{...$T,"properties":{"cells":{"type":"array","items":{"$ref":"#/$defs/TreemapCell"}},"total":$s},"required":["cells"],...$X},"TreemapCell":{...$T,"properties":{"label":$s,"group":$s,"value":{"anyOf":[{"type":"number"},$n]},"text":$s,"tone":$2,"ev":$s,"set":$o},"required":["label","value","text"],...$X},"Bullet":{...$T,"properties":{"value":{"anyOf":[{"type":"number"},$n]},"text":$s,"label":$s,"min":{"anyOf":[{"type":"number"},$n]},"max":{"anyOf":[{"type":"number"},$n]},"bands":{"type":"array","items":{"$ref":"#/$defs/Band"}},"lower":{"anyOf":[{"type":"number"},$n]},"lowerText":$s,"upper":{"anyOf":[{"type":"number"},$n]},"upperText":$s,"tone":$2,"caption":$s},"required":["text","min","max","bands","tone"],...$X},"Band":{...$T,"properties":{"from":{"anyOf":[{"type":"number"},$n]},"to":{"anyOf":[{"type":"number"},$n]},"tone":{"anyOf":[$2,$n]}},"required":["from","to","tone"],...$X},"Notice":{...$T,"properties":{"id":{"type":"string","pattern":"^[A-Za-z0-9_-]{1,64}$"},"text":$s,"tone":{"enum":["muted","ok","warn","bad","accent"]},"icon":$s,"dismiss":$b},"required":["id","text"],...$X},"Masked":{...$T,"properties":{"$masked":{"const":true},"reason":{"type":"string","pattern":"^[A-Za-z0-9_-]{1,64}$"}},"required":["$masked"],...$X},"AsOf":{...$T,"properties":{"date":$s,"instant":$s,"position":$s},...$X},"SpansData":{...$T,"properties":{"dataset":$s,"id":$s,"start":$s,"end":$s,"parent":$s,"label":$s,"status":$s,"kind":$s,"after":$s,"mode":$s,"measures":{"type":"array","items":{"$ref":"#/$defs/SpanMeasure"}},"tones":{...$T,"additionalProperties":$s}},"required":["dataset","id","start","label"],...$X},"SpanMeasure":{...$T,"properties":{"field":$s,"label":$s,"fmt":$s,"additive":$b},"required":["field"],...$X},"SequenceData":{...$T,"properties":{"dataset":$s,"id":$s,"from":$s,"to":$s,"at":$s,"label":$s,"kind":$s,"status":$s,"critical":$s,"axis":$s,"participants":{"$ref":"#/$defs/Participants"},"statuses":{...$T,"additionalProperties":{"$ref":"#/$defs/WordStyle"}}},"required":["dataset","id","from","at","label"],...$X},"Participants":{...$T,"properties":{"dataset":$s,"id":$s,"label":$s,"group":$s},"required":["dataset","id","label"],...$X},"WordStyle":{...$T,"properties":{"label":$s,"tone":$s,"line":$s,"end":$s},"required":["label"],...$X},"ThreadData":{...$T,"properties":{"dataset":$s,"id":$s,"author":$s,"at":$s,"body":$s,"thread":$s,"role":$s,"state":$s,"labels":$s,"markup":$s,"states":{...$T,"additionalProperties":{"$ref":"#/$defs/ThreadState"}}},"required":["dataset","id","author","at","body"],...$X},"ThreadState":{...$T,"properties":{"label":$s,"tone":$s},"required":["label"],...$X},"BoardData":{...$T,"properties":{"dataset":$s,"id":$s,"column":$s,"title":$s,"columns":{"type":"array","items":{"$ref":"#/$defs/BoardColumn"}},"lane":$s,"chips":$25,"measure":$s,"fmt":$s,"counts":{"$ref":"#/$defs/BoardCounts"}},"required":["dataset","id","column","title","columns"],...$X},"BoardColumn":{...$T,"properties":{"value":$s,"label":$s},"required":["value"],...$X},"BoardCounts":{...$T,"properties":{"dataset":$s,"column":$s,"count":$s,"lane":$s},"required":["dataset","column","count"],...$X},"RdpRef":{...$T,"properties":{"table":$s,"query":$o,"base":$s},...$X},"ArgView":{...$T,"properties":{"id":$ns,"value":{},"given":$b,"reads":{"anyOf":[$25,$n]}},"required":["id","value","given","reads"],...$X},"Alert":{...$T,"properties":{"is":{"enum":["not-found","denied","unavailable","needs-data","needs-args","not-yet","soon","error","info"]},"tone":$2,"heading":$s,"text":$s,"code":$s,"hint":$s,"icon":$s,"links":{"type":"array","items":{"$ref":"#/$defs/AlertLink"}}},"required":["is","tone","text"],...$X},"AlertLink":{...$T,"properties":{"label":$ns,"link":{"anyOf":[$4,$n]}},"required":["label","link"],...$X},"RouteRef":{...$T,"properties":{"route":$s,"args":{...$T,"additionalProperties":$s},"target":{"enum":["same","new"]},"anchor":$s},...$X},"Group":{...$T,"properties":{"layout":{"anyOf":[{"enum":["stack","columns","grid"]},$n]},"groups":{"anyOf":[{"type":"array","items":{"$ref":"#/$defs/GroupItem"}},$n]},"more":$i},"required":["layout","groups","more"],...$X},"GroupItem":{...$T,"properties":{"title":$s,"panels":{"anyOf":[$20,$n]}},"required":["panels"],...$X},"Prose":{...$T,"properties":{"blocks":{"anyOf":[$23,$n]},"toc":{"type":"array","items":{"$ref":"#/$defs/TocEntry"}},"more":$i},"required":["blocks","more"],...$X},"Block":{...$T,"properties":{"is":{"enum":["heading","para","list","code","quote","table","rule","image"]},"level":$i,"anchor":$s,"spans":$24,"ordered":$b,"start":$i,"items":{"type":"array","items":{"anyOf":[$23,$n]}},"lang":$s,"text":$s,"blocks":$23,"columns":{"type":"array","items":{"$ref":"#/$defs/ProseColumn"}},"rows":{"type":"array","items":{"anyOf":[{"type":"array","items":{"anyOf":[$24,$n]}},$n]}},"image":$10},"required":["is"],...$X},"Span":{...$T,"properties":{"text":$ns,"em":$b,"strong":$b,"strike":$b,"code":$b,"br":$b,"href":$s,"route":$4,"image":$10},"required":["text"],...$X},"ImageView":{...$T,"properties":{"url":$s,"width":$i,"height":$i},...$X},"ProseColumn":{...$T,"properties":{"spans":$24,"align":{"enum":["left","center","right"]}},...$X},"TocEntry":{...$T,"properties":{"level":$i,"text":$ns,"anchor":$ns},"required":["level","text","anchor"],...$X},"Image":{...$T,"properties":{"image":$10,"alt":$s,"caption":$s,"fit":{"enum":["contain","cover","none"]},"link":$4},"required":["alt","fit"],...$X},"PageView":{...$T,"properties":{"title":$s,"breadcrumb":{"type":"array","items":{"$ref":"#/$defs/Crumb"}},"section":$s,"notices":{"type":"array","items":$11},"tools":$21,"chrome":{"enum":["full","bare","embed","print"]}},"required":["chrome"],...$X},"OverlayView":{...$T,"properties":{"id":$s,"kind":{"enum":["dialog","drawer"]},"title":$s,"size":{"enum":["s","m","l"]},"side":{"enum":["right","left"]},"dismiss":$b,"panels":$20,"on":{...$T,"properties":{"open":$18,"close":$18},...$X}},"required":["id","kind","title","dismiss","panels"],...$X},"HostPanel":{...$T,"properties":{"kind":$s,"options":{"anyOf":[$o,$n]},"alt":$s,"on":{...$T,"additionalProperties":$18}},"required":["kind","options","alt"],...$X},"FormAnswer":{...$T,"properties":{"outcome":{"enum":["sent","refused","cancelled"]},"problems":{"type":"array","items":{"$ref":"#/$defs/FormProblem"}},"effects":$18,"notice":$11,"go":$4},"required":["outcome"],...$X},"Crumb":{...$T,"properties":{"label":$s,"link":$4,"icon":$s},"required":["label"],...$X},"FormProblem":{...$T,"properties":{"field":$s,"message":$s,"severity":{"enum":["error","warn"]}},"required":["message","severity"],...$X}}});
     return { "CONTRACT": CONTRACT, "SCHEMA_SHA256": SCHEMA_SHA256, "SCHEMA": SCHEMA };
   })();
   /* ---- src/drishti_views-validate.js ---- */
@@ -40605,6 +40738,11 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
       sortBy: 'Sort by {label}',
       expandRow: 'Open {label}',
       collapseRow: 'Close {label}',
+      expandAll: 'Open all',
+      collapseAll: 'Close all',
+      layoutStepped: 'Stepped',
+      layoutTabular: 'Tabular',
+      layoutLabel: 'Row layout',
       total: 'Total',
       tooDeep: 'Panels nest at most four deep',
       dataTable: 'Data table',
@@ -40748,6 +40886,7 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
       if (k === 'line' || k === 'area') {
         return list(d.x).map((x, i) => ({ set: list(d.set)[i] || null, on: list(d.on)[i] || null, ev: list(d.ev)[i] }));
       }
+      if (k === 'host') { return list(d.options && d.options.marks).filter(isObject); }          // a host panel's own marks (contract 1.5: options.marks, each with the server's set and on)
       if (k === 'metric' || k === 'gauge' || k === 'kv' || k === 'status') { return [d]; }
       return [];
     }
@@ -41001,8 +41140,11 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
             const m = p.data || {}, v = box.querySelector('.dv-metric-value'), dl = box.querySelector('.dv-metric-delta');
             panel = p;
             if (!v || !!m.delta !== !!dl || !!box.querySelector('.dv-metric-label') !== !!(m.value && m.value.label) || (m.value && m.value.label)) { draw(m); return; }
-            updateCell(ctx, v, m.value).classList.add('dv-metric-value');
-            if (dl) { updateCell(ctx, dl, m.delta).classList.add('dv-metric-delta'); }
+            const was = v.textContent, wasDelta = dl ? dl.textContent : '';
+            const nv = updateCell(ctx, v, m.value);
+            nv.classList.add('dv-metric-value');
+            if (ctx.flash && nv.textContent !== was) { ctx.flash(nv); }                      // a live tick: the figure that changed flashes once (reduced motion: none)
+            if (dl) { const nd = updateCell(ctx, dl, m.delta); nd.classList.add('dv-metric-delta'); if (ctx.flash && nd.textContent !== wasDelta) { ctx.flash(nd); } }
           },
           dispose() { box.remove(); }
         };
@@ -42323,9 +42465,16 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
       if (y.some((m) => m && m.agg)) {
         const groups = new Map();
         rows.forEach((r) => {
-          const k = (q.x ? String(r[q.x]) : '') + SEP + (q.by ? String(r[q.by]) : '');
+          const k = (q.x ? String(r[q.x]) : '') + SEP + (q.by ? String(r[q.by]) : '') + SEP + (q.split ? String(r[q.split]) : '');
           let g = groups.get(k);
-          if (!g) { g = { row: {}, members: [] }; if (q.x) { g.row[q.x] = r[q.x]; } if (q.by) { g.row[q.by] = r[q.by]; } groups.set(k, g); }
+          if (!g) {
+            g = { row: {}, members: [] };
+            if (q.x) { g.row[q.x] = r[q.x]; }
+            if (q.by) { g.row[q.by] = r[q.by]; }
+            if (q.split) { g.row[q.split] = r[q.split]; }
+            (q.carry || []).forEach((f) => { if (!(f in g.row)) { g.row[f] = r[f]; } });          // a field the server wrote per mark (its tone, whether it is selected): the first member's
+            groups.set(k, g);
+          }
           g.members.push(r);
         });
         out = Array.from(groups.values()).map((g) => {
@@ -46408,12 +46557,48 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
     }
     return { "chartExtras": chartExtras };
   })();
+  /* ---- src/drishti_makers-chartpanel.js ---- */
+  __m["src/drishti_makers-chartpanel.js"] = (function () {
+    var h = __lib("drishti-kernel").h, list = __lib("drishti-kernel").asList;
+    var say = __lib("drishti-views-core").say;
+    const CLASSES = { chart: 'dv-report-chart', empty: 'dv-vis-empty', live: 'dv-visually-hidden', crumb: 'dv-report-crumb', up: 'dv-report-up', here: 'dv-report-here', note: 'dv-report-note', cut: 'dv-report-cut' };
+    function chartEnv(C, ctx, ds, d, on) {
+      const th = C.chartTheme({ element: ctx.root, density: ctx.density || 'compact' });
+      const t = Object.assign({ mono: 'monospace', 'surface-2': th.tokens.surface || '#fff', 'accent-soft': 'rgba(127,127,127,0.18)' }, th.tokens);
+      const named = {};
+      list(d.y).concat(list(d.secondary)).forEach((m) => { if (m && m.field) { named[m.field] = m.fmt || (ds.field(m.field) || {}).fmt || null; } });
+      const win = ctx.doc.defaultView;
+      return { t, palette: th.palette, fmt: (v, name, masked) => (v === null || v === undefined ? (masked ? '•••' : '–') : C.formatterFor(name || undefined)(v)),
+        compact: (v) => C.formatterFor('compact')(v), numFmt: (m) => named[m] || (ds.field(m) || {}).fmt || null, label: (f) => (ds.field(f) || {}).label || String(f),
+        interactive: true, rolling: {}, classes: CLASSES, echarts: win && win.echarts, update: !!on.update, onMark: on.mark,
+        toneColour: (word) => th.tones[word] || null };
+    }
+    function paintChartPanel(R, C, box, panel, ds, ctx, rows) {
+      const d = panel.data, id = String(panel.id), doc = ctx.doc;
+      let handle = null, gone = false, first = true;
+      const draw = () => {
+        if (gone) { return; }
+        const env = chartEnv(C, ctx, ds, d, { update: !first, mark: (m) => { ctx.emit('point', { panel: id, field: m.field, value: m.value, label: m.label }); } });
+        handle = R.drawPanel(box, d, rows(), env, { id, title: panel.title || '' });
+        box.setAttribute('data-type', String(d.type || 'bar'));
+        first = false;
+      };
+      try { draw(); } catch (e) {
+        box.textContent = '';
+        box.appendChild(h(doc, 'p', { cls: 'dv-muted', attrs: { role: 'status' }, text: say(ctx.messages, 'partFailed', { reason: (e && e.message) || 'unknown' }) }));
+        ctx.emit('error', { code: 'view.chart', panel: id, error: e });
+      }
+      return { component: { resize() { if (handle && handle.resize) { handle.resize(); } } }, change: draw, destroy() { gone = true; if (handle) { handle.dispose(); } } };
+    }
+    return { "chartEnv": chartEnv, "paintChartPanel": paintChartPanel };
+  })();
   /* ---- src/drishti_makers-data.js ---- */
   __m["src/drishti_makers-data.js"] = (function () {
     var h = __lib("drishti-kernel").h;
     var formatCount = __lib("drishti-values").formatCount;
     var say = __lib("drishti-views-core").say, valueText = __lib("drishti-views-core").valueText, rowKey = __lib("drishti-views-core").rowKey, derive = __lib("drishti-views-core").derive, engineAgg = __lib("drishti-views-core").engineAgg;
     var gridColumns = __lib("drishti-views-kinds").gridColumns, gridChart = __lib("drishti-views-kinds").gridChart, chartSpec = __lib("drishti-views-kinds").chartSpec;
+    var paintChartPanel = __m["src/drishti_makers-chartpanel.js"].paintChartPanel;
     var list = __lib("drishti-kernel").asList;
     const SEP = '\u001f';
     const maker = (lib, make) => ({ lib, make });
@@ -46492,13 +46677,22 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
       return { get component() { return t; }, change: redraw, destroy() { t.destroy(); } };
     }));
     const chart = maker('drishti-chart', (C, box, panel, ds, ctx) => ds.rows().then((rows) => {
-      const d = panel.data, q = { x: d.x, by: d.by, y: list(d.y), limit: d.limit || 0 };
+      const d = panel.data, q = { x: d.x, by: d.by, split: d.split, y: list(d.y).concat(list(d.secondary)).concat(d.highlight ? [{ field: d.highlight, agg: (list(d.y)[0] || {}).agg }] : []),
+        carry: [d.toneBy, d.selected].filter(Boolean), limit: d.limit || 0 };
       const win = ctx.doc.defaultView;
       if (!win.echarts) { throw new Error('no chart engine'); }
+      const derived = () => derive(ds.held || rows, q);
+      return ctx.library('drishti-chart:report').then((R) => {
+        if (!R.viaReport(d)) { return drawnByChart(C, box, panel, ds, ctx, d, q, rows); }
+        const p = paintChartPanel(R, C, box, panel, ds, ctx, derived);
+        return Object.assign(p, { change: later(ctx, p.change) });
+      });
+    }));
+    function drawnByChart(C, box, panel, ds, ctx, d, q, rows) {
       const c = new C.Chart(box, chartSpec(d, ds, derive(ds.held || rows, q)), { density: ctx.density || 'compact', height: (panel.height || 0) > 0 ? Math.max(160, panel.height * 32) : 280 });
       const redraw = later(ctx, () => { c.setSpec(chartSpec(d, ds, derive(ds.held || rows, q))); });
       return { component: c, change: redraw, destroy() { c.destroy(); } };
-    }));
+    }
     const live = maker('drishti-grid', (G, box, panel, ds, ctx) => {
       const d = panel.data, ref = ds.def.live || {}, t = ctx.tables(ref);
       if (!t) { throw new Error(say(ctx.messages, 'noTables', { name: String(ref.table) })); }
@@ -46861,6 +47055,7 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
       constructor(body, panel, ctx) {
         this.ctx = ctx;
         this.open = new Map();
+        this.tabular = false;                                  // the reader's layout of nested rows: stepped (indented) or tabular (a column per level)
         this.box = h(ctx.doc, 'div', { cls: 'dv-table dv-pivot' });
         body.appendChild(this.box);
         this.update(panel);
@@ -46880,11 +47075,13 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
         const hi = typeof d.max === 'number' ? d.max : Math.max.apply(null, vals.length ? vals : [0]);
         const expand = Number.isInteger(d.expand) ? d.expand : Infinity;
         const thead = h(doc, 'thead');
-        const first = list(d.levels).length ? list(d.levels).join(' › ') : (d.by || '');
+        const levels = list(d.levels).map(String), nested = levels.length > 1 && rows.some((r) => r && r.group);
+        const tab = nested && this.tabular, span = tab ? levels.length : 1;
+        const first = levels.length && !tab ? levels.join(' › ') : (d.by || '');
         if (typeof d.across === 'string' && d.across) {
-          thead.appendChild(h(doc, 'tr', { cls: 'dv-across' }, [h(doc, 'td'), h(doc, 'th', { text: d.across, attrs: { scope: 'colgroup', colspan: String(cols.length) } }), withTotal ? h(doc, 'td') : null]));
+          thead.appendChild(h(doc, 'tr', { cls: 'dv-across' }, [h(doc, 'td', span > 1 ? { attrs: { colspan: String(span) } } : {}), h(doc, 'th', { text: d.across, attrs: { scope: 'colgroup', colspan: String(cols.length) } }), withTotal ? h(doc, 'td') : null]));
         }
-        thead.appendChild(h(doc, 'tr', {}, [h(doc, 'th', { text: first, attrs: { scope: 'col' } })].concat(cols.map((c) => h(doc, 'th', { cls: 'dv-num', text: c, attrs: { scope: 'col' } })),
+        thead.appendChild(h(doc, 'tr', {}, (tab ? levels.map((l) => h(doc, 'th', { text: l, attrs: { scope: 'col' } })) : [h(doc, 'th', { text: first, attrs: { scope: 'col' } })]).concat(cols.map((c) => h(doc, 'th', { cls: 'dv-num', text: c, attrs: { scope: 'col' } })),
           withTotal ? [h(doc, 'th', { cls: 'dv-num', text: say(m, 'total'), attrs: { scope: 'col' } })] : [])));
         const tbody = h(doc, 'tbody');
         const closed = [];
@@ -46901,7 +47098,12 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
               'aria-label': say(m, open ? 'collapseRow' : 'expandRow', { label: r.label || '' }) }, on: { click: () => { this.open.set(key, !open); this.draw(); } } }));
           }
           th.appendChild(h(doc, 'span', { text: typeof r.label === 'string' ? r.label : '' }));
-          tr.appendChild(th);
+          if (tab) {                                           // tabular: the row's own name sits in the column of its level, the levels before it repeat the path
+            const own = Math.min(depth, span - 1);
+            for (let k = 0; k < span; k++) {
+              if (k === own) { tr.appendChild(th); } else { tr.appendChild(h(doc, 'td', { cls: 'dv-path', text: k < own ? (path[k] || '') : '' })); }
+            }
+          } else { tr.appendChild(th); }
           const cells = list(r.cells), values = list(r.values);
           for (let c = 0; c < cols.length; c++) {
             const td = h(doc, 'td', { cls: 'dv-num' }, [drawCell(ctx, cells[c], 'span')]);
@@ -46918,12 +47120,22 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
         });
         const tfoot = h(doc, 'tfoot');
         if (list(d.totals).length) {
-          tfoot.appendChild(h(doc, 'tr', { cls: 'dv-total' }, [h(doc, 'th', { text: say(m, 'total'), attrs: { scope: 'row' } })].concat(list(d.totals).map((c) => h(doc, 'td', { cls: 'dv-num' }, [drawCell(ctx, c, 'span')])))));
+          tfoot.appendChild(h(doc, 'tr', { cls: 'dv-total' }, [h(doc, 'th', { text: say(m, 'total'), attrs: span > 1 ? { scope: 'row', colspan: String(span) } : { scope: 'row' } })].concat(list(d.totals).map((c) => h(doc, 'td', { cls: 'dv-num' }, [drawCell(ctx, c, 'span')])))));
         }
         const table = h(doc, 'table', { cls: 'dv-tbl' }, [thead, tbody, tfoot]);
         while (this.box.firstChild) { this.box.removeChild(this.box.firstChild); }
+        if (nested) { this.box.appendChild(this.tools(rows, levels)); }
         this.box.appendChild(h(doc, 'div', { cls: 'dv-tbl-scroll', attrs: { tabindex: '0', role: 'region', 'aria-label': this.panel.title || this.panel.id } }, [table]));
         if (Number.isInteger(d.more) && d.more > 0) { this.box.appendChild(h(doc, 'p', { cls: 'dv-more', text: say(m, 'moreRows', { count: formatCount(d.more) }) })); }
+      }
+      tools(rows, levels) {
+        const doc = this.ctx.doc, m = this.ctx.messages, keyOf = (r, i) => { const p = list(r.path).map(String); return p.length ? p.join('\u0001') : String(i); };
+        const all = (to) => () => { rows.forEach((r, i) => { if (r && r.group) { this.open.set(keyOf(r, i), to); } }); this.draw(); };
+        const lay = (to) => () => { this.tabular = to; this.draw(); };
+        const b = (text, on, pressed) => tbtn(doc, { cls: 'dv-pivot-tool', text, attrs: Object.assign({ type: 'button' }, pressed === undefined ? {} : { 'aria-pressed': pressed ? 'true' : 'false' }), on: { click: on } });
+        return h(doc, 'div', { cls: 'dv-pivot-tools', attrs: { role: 'group', 'aria-label': say(m, 'layoutLabel') } }, [
+          b(say(m, 'expandAll'), all(true)), b(say(m, 'collapseAll'), all(false)),
+          b(say(m, 'layoutStepped'), lay(false), !this.tabular), b(say(m, 'layoutTabular'), lay(true), this.tabular)]);
       }
       markCell(td, cell, ix) {
         const ev = cell && typeof cell.ev === 'string' ? cell.ev : null;
@@ -48347,4 +48559,168 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
     return { "Threads": Threads, "THREADS_EVENTS": THREADS_EVENTS, "THREADS_WORDS": THREADS_WORDS, "ThreadsModel": ThreadsModel, "THREAD_ROW": THREAD_ROW, "timeOf": timeOf, "THREADS_ELEMENT": THREADS_ELEMENT, "defineThreadsElement": defineThreadsElement, "THREADS_PART": THREADS_PART, "install": install };
   })();
   return Object.freeze(Object.assign({ library: "drishti-views-threads", version: "3.9.0" }, __m["src/drishti_threads.js"]));
+});
+/* ---- drishti-linked-live 3.9.0 ---- */
+/* drishti-linked-live 3.9.0: Drishti Elements. GENERATED by tools/elements/build.py from drishti-linked-live/src/ (edit the modules, then
+   run the build; a static test refuses a stale bundle). A classic script: it registers the library as
+   window.Drishti.elements.linked_live (and .libs["drishti-linked-live"]); under Node it is the CommonJS module of the same API. */
+(function (root, factory) {
+  'use strict';
+  var D = root.Drishti = root.Drishti || {}, E = D.elements = D.elements || {}, libs = E.libs = E.libs || {};
+  var cs = typeof document !== 'undefined' && document.currentScript;
+  if (!E.base && cs && cs.src) { E.base = cs.src.replace(/[^/]*\/[^/]*(\?.*)?$/, ''); }   /* .../elements/ */
+  var needs = {"drishti-kernel": "../drishti-kernel/drishti_kernel.js", "drishti-linked": "../drishti-linked/drishti_linked.js"};
+  var lib = function (name) {
+    if (libs[name]) { return libs[name]; }
+    if (typeof module === 'object' && module && typeof require === 'function' && needs[name]) { return require(needs[name]); }
+    throw new Error("drishti-linked-live" + ' needs ' + name + ': load it first (Drishti.elements.load)');
+  };
+  if (libs["drishti-linked-live"]) { if (typeof module === 'object' && module) { module.exports = libs["drishti-linked-live"]; } return; }
+  var api = factory(lib);
+  libs["drishti-linked-live"] = api; E["linked_live"] = api;
+  if (typeof module === 'object' && module && module.exports) { module.exports = api; }
+  if (api.install) { api.install(root); }
+})(typeof window !== 'undefined' ? window : globalThis, function (__lib) {
+  'use strict';
+  var __m = {};
+  /* ---- src/drishti_live-adapter.js ---- */
+  __m["src/drishti_live-adapter.js"] = (function () {
+    const DEFAULTS = { askEvery: 1000, maxQueue: 10000 };
+    const frameTimer = (fn) => (typeof requestAnimationFrame === 'function' ? requestAnimationFrame(fn) : setTimeout(fn, 16));
+    class LiveDeltaAdapter {
+      constructor(o) {
+        this.o = Object.assign({}, DEFAULTS, o);
+        this.frame = o.frame; this.co = o.coordinator; this.clock = o.clock || null; this.entry = o.entry;
+        this._sched = o.schedule || ((fn, ms) => setTimeout(fn, ms)); this._cancel = o.cancel || ((h) => clearTimeout(h)); this._paint = o.paint || frameTimer;
+        this._now = o.now || (() => Date.now());
+        this.rows = new Map(); this.names = o.names || null; this.version = null;
+        this.paused = false; this.queue = []; this.waiting = 0; this.overflow = false; this._dirty = false; this._paintOn = false; this._askTimer = null; this._lastAsk = -Infinity; this._askDue = false;
+        this._dead = false; this._fns = []; this._el = null;
+        this.stats = { batches: 0, upserts: 0, removes: 0, stale: 0, asks: 0, writes: 0, resyncs: 0, queued: 0 };
+        this._off = o.channel ? o.channel.subscribe({ hello: () => undefined, snapshot: (m) => this.load(m || {}), rows: (m) => this.onRows(m || {}), resync: () => this.resync('the server asked'),
+          stale: (m) => this.onStale(m || {}), gone: () => this.onStale({ staleSince: this._now() }), error: () => undefined }) : null;
+        this._offPause = this.clock && this.clock.onPause ? this.clock.onPause((e) => this.pause(e.paused)) : null;
+        this._offClock = this.clock && this.clock.onChange ? this.clock.onChange((e) => { if (e.historical) { this._close(); } }) : null;
+        if (this.clock && this.clock.paused) { this.paused = true; }
+      }
+      load(m) {
+        this.rows.clear();
+        (m.rows || []).forEach((r) => { const id = this._id(r); if (id !== null) { this.rows.set(id, this._entry(r)); } });
+        if (m.names) { this.names = m.names.slice(); }
+        this.version = m.version || (m.seq !== undefined ? { epoch: m.epoch === undefined ? 0 : m.epoch, seq: m.seq } : this.version);
+        this._write();
+      }
+      _id(r) { const v = r && r.id !== undefined && r.doc ? r.id : (this.o.key && r ? r[this.o.key] : (r ? r.id : undefined)); return v === undefined || v === null ? null : String(v); }
+      _entry(r) { return r && r.doc ? { version: r.version === undefined ? 0 : r.version, doc: r.doc } : { version: r && r.version !== undefined ? r.version : 0, doc: r }; }
+      onRows(ev) {
+        if (this._dead) { return; }
+        if (this.clock && this.clock.historical) { return; }
+        const n = (ev.upserts ? ev.upserts.length : 0) + (ev.removes ? ev.removes.length : 0);
+        if (ev.staleSince !== undefined) { this.onStale(ev); }
+        if (this.paused) {
+          this.waiting += Math.max(1, n);
+          if (this.queue.length >= this.o.maxQueue) { this.overflow = true; this.queue.length = 0; } else if (!this.overflow) { this.queue.push(ev); }
+          this._say();
+          return;
+        }
+        this._apply(ev);
+      }
+      _apply(ev) {
+        const v = this.version;
+        if (ev.seq !== undefined && v && ((ev.epoch !== undefined && ev.epoch !== v.epoch) || ev.seq > v.seq + 1)) { this.resync('a gap in the stream'); return; }
+        this.stats.batches++;
+        (ev.upserts || []).forEach((r) => {
+          const id = this._id(r); if (id === null) { return; }
+          const held = this.rows.get(id), e = this._entry(r);
+          if (held && e.version < held.version) { return; }
+          if (held && e.version === held.version && e.version !== 0) { return; }
+          this.rows.set(id, e); this.stats.upserts++;
+        });
+        (ev.removes || []).forEach((id) => { if (this.rows.delete(String(id))) { this.stats.removes++; } });
+        if (ev.seq !== undefined) { this.version = { epoch: ev.epoch === undefined ? (v ? v.epoch : 0) : ev.epoch, seq: ev.seq }; }
+        this._dirty = true;
+        this._wantWrite();
+        this._wantAsk();
+      }
+      _wantWrite() { if (this._paintOn) { return; } this._paintOn = true; this._paint(() => { this._paintOn = false; if (this._dirty) { this._dirty = false; this._write(); } }); }
+      _write() {
+        const slot = this.frame.slotOf(this.entry);
+        if (!slot || !slot.table || slot.mode === 'windowed') { return; }          // windowed or not held: the server's figures are all there is (asked again)
+        const names = this.names || slot.table.names, docs = Array.from(this.rows.values()).map((e) => e.doc), m = slot.marks;
+        this.stats.writes++;
+        this.frame.ingest(this.entry, slot.request, { rows: docs, names: names, version: this.version || m.version, marks: m, stale: m.stale, historical: m.historical, liveOnly: m.liveOnly });
+      }
+      _wantAsk() {
+        this._askDue = true;
+        if (this._askTimer !== null) { return; }
+        const wait = Math.max(0, this._lastAsk + this.o.askEvery - this._now());
+        this._askTimer = this._sched(() => { this._askTimer = null; this._ask(); }, wait);
+      }
+      _ask() {
+        if (!this._askDue || this.paused || this._dead) { return; }
+        this._askDue = false; this._lastAsk = this._now(); this.stats.asks++;
+        this.co.reask(this.entry);
+      }
+      async resync(why) {
+        this.stats.resyncs++; this.why = why || null;
+        if (!this.o.resnap) { this.onStale({ staleSince: this._now(), why: why || 'rows missed' }); this._wantAsk(); return; }
+        try { this.load(await this.o.resnap()); } catch (e) { this.onStale({ staleSince: this._now(), why: 'the snapshot could not be read' }); return; }
+        this.onStale({ staleSince: null });
+        this._wantAsk();
+      }
+      onStale(m) {
+        const at = m.staleSince !== undefined ? m.staleSince : (m.marks && m.marks.staleSince !== undefined ? m.marks.staleSince : undefined);
+        if (at === undefined) { return; }
+        this.stats.stale++;
+        this.frame.mark(this.entry, at === null ? { staleSince: null, stale: false } : { staleSince: at, stale: true, why: m.why || null });
+      }
+      pause(on) {
+        on = !!on;
+        if (on === this.paused) { return; }
+        this.paused = on;
+        if (on) { this._say(); return; }
+        const q = this.queue, over = this.overflow;
+        this.queue = []; this.overflow = false; this.waiting = 0;
+        if (over) { this.resync('updates missed while paused'); this._say(); return; }
+        this.stats.queued += q.length;
+        let gap = false;
+        for (const ev of q) { const before = this.stats.resyncs; this._apply(ev); if (this.stats.resyncs !== before) { gap = true; break; } }
+        if (!gap && q.length) { this._cancelAsk(); this._askDue = true; this._ask(); }
+        this._say();
+      }
+      _cancelAsk() { if (this._askTimer !== null) { this._cancel(this._askTimer); this._askTimer = null; } }
+      _close() { if (this._off) { this._off(); this._off = null; } this._cancelAsk(); this.queue = []; this.waiting = 0; this._say(); }
+      waitingText() { return this.waiting ? this.waiting + (this.waiting === 1 ? ' update' : ' updates') + ' waiting' : ''; }
+      onWaiting(fn) { this._fns.push(fn); return () => { this._fns = this._fns.filter((f) => f !== fn); }; }
+      _say() {
+        const t = this.waitingText();
+        if (this._el) { this._el.textContent = t; this._el.hidden = !t; }
+        this._fns.slice().forEach((fn) => fn(this.waiting, t));
+      }
+      mount(host) {
+        const d = host.ownerDocument, el = d.createElement('span');
+        el.className = 'dl-waiting'; el.setAttribute('role', 'status'); el.setAttribute('aria-live', 'polite');
+        el.textContent = this.waitingText(); el.hidden = !this.waiting;
+        host.appendChild(el); this._el = el;
+        return el;
+      }
+      dispose() {
+        this._dead = true;
+        if (this._off) { this._off(); this._off = null; }
+        if (this._offPause) { this._offPause(); this._offPause = null; }
+        if (this._offClock) { this._offClock(); this._offClock = null; }
+        this._cancelAsk(); this.queue = []; this.rows.clear(); this._fns = [];
+        if (this._el && this._el.parentNode) { this._el.parentNode.removeChild(this._el); }
+        this._el = null;
+      }
+    }
+    return { "LiveDeltaAdapter": LiveDeltaAdapter };
+  })();
+  /* ---- src/drishti_live-entry.js ---- */
+  __m["src/drishti_live-entry.js"] = (function () {
+    var provide = __lib("drishti-kernel").provide;
+    provide('linked.part', 'live', 'drishti-linked-live');
+    return { "LiveDeltaAdapter": __m["src/drishti_live-adapter.js"].LiveDeltaAdapter };
+  })();
+  return Object.freeze(Object.assign({ library: "drishti-linked-live", version: "3.9.0" }, __m["src/drishti_live-entry.js"]));
 });

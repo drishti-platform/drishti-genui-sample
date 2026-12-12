@@ -1,14 +1,12 @@
 {
   "sample": "1.2.2",
-  "date": "2026-12-11",
+  "date": "2026-12-12",
   "rachana": {
     "repository": "drishti-rachana",
-    "path_given": "drishti-rachana",
+    "path_given": "rachana",
     "branch": "i10/develop",
-    "commit": "c0d0dc727faf076588f88866c816c27310b4be3d",
-    "python_package_version": "1.7.0",
-    "tag": "v1.7.0",
-    "note": "the commit is the release commit of Rachana 1.7.0; the tag is created at the i10a release"
+    "commit": "0e1cca929ae703b7511ad5f4cf641be6bfeeed80",
+    "python_package_version": "1.8.0"
   },
   "elements": {
     "repository": "drishti-elements",

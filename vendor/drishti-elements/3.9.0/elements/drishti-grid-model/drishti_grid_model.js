@@ -2408,7 +2408,8 @@
       setQuickFilter(q) { this.rowModel.setQuickFilter(q); this.live.emit('filterChanged', { quickFilter: q || '' }); }
       followFilters(bus, o) {
         o = o || {};
-        return bus.on(filterTopic(o.channel), (p) => {
+        const on = o.coordinator ? (f) => o.coordinator.onFilterModel(o.channel || 'default', f) : (f) => bus.on(filterTopic(o.channel), f);
+        return on((p) => {
           if (!p || (o.source && p.source !== o.source)) { return; }
           const known = {};
           Object.keys(p.model || {}).forEach((k) => { const c = this.columns.get(k) || this.columns.all().find((x) => x.field === k); if (c) { known[c.id] = p.model[k]; } });
@@ -2517,7 +2518,7 @@
       setCellValue(r, c, value) {
         const p = this.editing.plan([{ r: r, c: c, value: value }]);
         if (p.problems.length) { return false; }
-        this.editing.apply(p.edits, 'api').catch(() => {});
+        this.editing.apply(p.edits, 'api').catch(() => {});   // silent: a refused write-back is reported by the transaction's own refused event
         return true;
       }
       applyTransaction(tx) { return this.live.apply(tx); }

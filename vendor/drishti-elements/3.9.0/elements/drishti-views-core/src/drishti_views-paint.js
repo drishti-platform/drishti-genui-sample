@@ -100,6 +100,8 @@ let counter = 0;
  *   past value marks the view historical (dv-historical, a banner line, the historical event) and, when it says actionsDisabled, refuses what writes (the
  *   blocked event); handle.past is the state (set(on, {value, actionsDisabled}) by hand). A ViewModel with historical: true starts so
  * @property {import('./drishti_views-live.js').LiveOptions} [live] the view's live stream over drishti-events (subscribed after the first paint)
+ * @property {{panel: function(Object, Object): void, gone: function(string): void}} [linked] a linked painter (drishti-linked's linkedPainter): the view calls panel(frame, panel) each
+ *   time it draws a panel and gone(id) when the panel leaves; it registers the panel with the page's coordinator and draws the panel's marks. This library never imports drishti-linked
  * @property {(string|Object<string, *>|boolean)} [controls] the view's controls (ViewModel.controls) are drawn by the painter with drishti-inputs' components
  *   (in the bar under the title line, a side bar or a panel's header); a query text ("legs=2&ctl.when=2026-01-01..") or an object gives the values the
  *   reader had set (sent with every bind and added to a view's address); false: none drawn (the host draws its own and calls change()). A pick runs the
@@ -170,6 +172,7 @@ export class ViewHandle {
       frame: (c, p) => new PanelFrame(c, p),                      // a panel's own frame in a context (a group draws its panels in frames of their own)
       routeHref: (ref) => (o.links && typeof o.links.route === 'function' ? safeHref(o.links.route(ref)) : null),      // contract 1.5: host hook: the address of a RouteRef; the painter never builds one
       route: (ref) => self.emit('route', { route: ref }),                                                                // the cancelable route event: the host navigates; false when a listener cancelled it
+      linked: o.linked && typeof o.linked.panel === 'function' ? o.linked : null,              // options.linked: a painter from drishti-linked (it registers each panel with the coordinator and draws its marks); this library never imports it
       styles: (name) => self.styles(name),
       emit: (name, detail) => self.emit(name, detail),
       selecting: (id) => !!(self.vm && Array.isArray(self.vm.selects) && self.vm.selects.some((x) => x && String(x.panel) === String(id) && x.by)),
@@ -186,7 +189,7 @@ export class ViewHandle {
       readOnly: () => !!(self.past && self.past.readOnly),
       selected: (id) => (self.picks.get(String(id)) || []).slice(),
       setSelection: (id, keys, extra) => self.setSelection(id, keys, extra),
-      fire: (id, trigger, mark, values) => self.fire(id, trigger, mark, values).catch(() => null),
+      fire: (id, trigger, mark, values) => self.fire(id, trigger, mark, values).catch(() => null), /* silent: the host's failures are emitted as the view's error events (view.post, view.check) */
       hook: (n) => (o.host && typeof o.host[n] === 'function' ? o.host[n].bind(o.host) : null),                      // a host hook by name (file, post, ...)
       menu: (id, a, b) => self.menu(id, a, b),
       root: self.root,
@@ -569,7 +572,7 @@ export class ViewHandle {
   fire(panel, trigger, mark, values, checked) {
     if (this.past.blocks(panel, trigger)) { return Promise.resolve({ effects: [], problems: [], state: this.state.values() }); }
     const job = this.firing.then(() => this.runFire(panel, trigger, mark, values, checked));
-    this.firing = job.catch(() => null);
+    this.firing = job.catch(() => null);   // silent: only the queue goes on; the caller's own promise carries the failure
     return job;
   }
 
@@ -583,7 +586,7 @@ export class ViewHandle {
    */
   change(control, value) {
     const job = this.firing.then(() => this.runFire(null, 'change', 0, undefined, false, control, value));
-    this.firing = job.catch(() => null);
+    this.firing = job.catch(() => null);   // silent: only the queue goes on; the caller's own promise carries the failure
     return job;
   }
 
@@ -1012,11 +1015,22 @@ export class ViewHandle {
         if (this.disposed) { throw new Error('disposed'); }
         this.panelCharts = new C.PanelCharts(this.host, { engine: () => this.engine(),
           tokensFrom: () => this.root, onLink: (l) => this.openLink(l), onPlaces: (el, places, note) => { if (typeof el.__dvPlaces === 'function') { el.__dvPlaces(places, note); } },
-          onPoint: (m, el) => { const pn = el.closest('[data-panel]'); this.emit('point', Object.assign({ panel: pn ? pn.getAttribute('data-panel') : null }, m)); }, geo: typeof o.geo === 'function' ? o.geo : () => this.geoHelper(), gl: o.gl, graph: () => this.library('drishti-graph') });
+          onPoint: (m, el) => { const pn = el.closest('[data-panel]'); this.emit('point', Object.assign({ panel: pn ? pn.getAttribute('data-panel') : null }, m)); }, geo: typeof o.geo === 'function' ? o.geo : () => this.geoHelper(), gl: typeof o.gl === 'function' ? o.gl : () => this.gl3d(), graph: () => this.library('drishti-graph') });
         return this.panelCharts;
       });
     }
     return this.chartsP;
+  }
+
+  /**
+   * The default 3D loader for a surface: drishti-chart's ensure3d (the vendored ECharts GL); rejects with the reason in words where WebGL is off.
+   * @private
+   * @returns {Promise<void>}
+   */
+  gl3d() {
+    return this.library('drishti-chart').then((C) => (C && C.ensure3d ? C.ensure3d() : false)).then((ok) => {
+      if (!ok) { throw new Error('this browser has no WebGL, or the 3D engine did not load'); }
+    });
   }
 
   /**

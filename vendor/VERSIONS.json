@@ -11,8 +11,8 @@
   "elements": {
     "repository": "drishti-elements",
     "version": "3.9.0",
-    "branch": "i10b/theme-simple",
-    "commit": "4b30b970efe266131d5f84edbec3ef7647f3084f"
+    "branch": "i10/develop",
+    "commit": "ea4db04b717c2d5e54b1cb6012f28221e3c24e92"
   },
   "console_look": {
     "repository": "drishti (console)",

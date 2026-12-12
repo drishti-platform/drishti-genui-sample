@@ -1253,6 +1253,7 @@
     var FrameBar = __m["src/drishti_chart-frames.js"].FrameBar, frameValues = __m["src/drishti_chart-frames.js"].frameValues, frameRows = __m["src/drishti_chart-frames.js"].frameRows, reducedMotion = __m["src/drishti_chart-frames.js"].reducedMotion;
     var Studio = __m["src/drishti_chart-studio.js"].Studio;
     var ChartIO = __m["src/drishti_chart-io.js"].ChartIO;
+    let chartLinks = 0;
     const CHART_EVENTS = Object.freeze(['rendered', 'markClicked', 'selectionChanged', 'legendToggled', 'zoomChanged', 'explainOpened', 'explainShown', 'exported',
       'tableToggled', 'dataUpdated', 'modeChanged', 'densityChanged', 'kindChanged', 'levelChanged', 'metricChanged', 'placeSelected', 'pointerMoved',
       'brushed', 'frameChanged', 'error']);
@@ -1278,7 +1279,8 @@
         this.mode = CHART_MODES.indexOf(this.o.mode) >= 0 ? this.o.mode : 'card';
         this.density = this.o.density;
         this.mount();
-        if (this.o.link) { this.offLink = this.bus.on(selectionTopic(this.o.link.channel), (p) => { if (p && p.source !== this) { this.setSelection(p.ids, { silent: true }); } }); }
+        if (this.o.link) { this.linkId = this.o.link.id || 'chart-' + (++chartLinks); }
+        if (this.o.link) { this.offLink = this.bus.on(selectionTopic(this.o.link.channel), (p) => { if (p && p.source !== this && (!this.o.link.coordinator || p.source !== this.linkId)) { this.setSelection(p.ids, { silent: true }); } }); }
         this.watch = new this.win.MutationObserver(() => this.draw());
         this.watch.observe(this.doc.documentElement, { attributes: true, attributeFilter: ['data-theme', 'class'] });
         this.ready = this.load();
@@ -1375,7 +1377,7 @@
         if (this.map) { this.map.draw(); return; }
         const t0 = Date.now(), s = this.spec, kind = kindOf(s.kind);
         if (kind && kind.prepare && !kind.prepared) {            // a kind with an engine of its own to load first (trace3d: ECharts GL)
-          kind.prepared = Promise.resolve().then(() => kind.prepare()).catch(() => null).then(() => { kind.ready = true; });
+          kind.prepared = Promise.resolve().then(() => kind.prepare()).catch(() => null) /* silent: a kind whose preparation failed is drawn without it */.then(() => { kind.ready = true; });
         }
         if (kind && kind.prepare && !kind.ready) { return kind.prepared.then(() => this.draw()); }   // ready waits for the drawing
         if (kind && kind.prepare && !this.engineGL && this.E.graphicGL) { this.mount(); }   // an engine made before ECharts GL loaded cannot draw 3D: made again
@@ -1491,7 +1493,10 @@
         this.selected = next;
         this.draw();
         this.emit('selectionChanged', { ids: Array.from(next), source: o && o.silent ? 'link' : 'chart' });
-        if (this.o.link && !(o && o.silent)) { this.bus.emit(selectionTopic(this.o.link.channel), { channel: this.o.link.channel, ids: Array.from(next), source: this }); }
+        if (this.o.link && !(o && o.silent)) {
+          const lk = this.o.link;
+          if (lk.coordinator) { lk.coordinator.selectIds(lk.channel, Array.from(next), this.linkId, lk.panel); } else { this.bus.emit(selectionTopic(lk.channel), { channel: lk.channel, ids: Array.from(next), source: this }); }
+        }
       }
       selection() { return Array.from(this.selected); }
       explain(ctx) {

@@ -1251,6 +1251,7 @@
     var FrameBar = __m["src/drishti_chart-frames.js"].FrameBar, frameValues = __m["src/drishti_chart-frames.js"].frameValues, frameRows = __m["src/drishti_chart-frames.js"].frameRows, reducedMotion = __m["src/drishti_chart-frames.js"].reducedMotion;
     var Studio = __m["src/drishti_chart-studio.js"].Studio;
     var ChartIO = __m["src/drishti_chart-io.js"].ChartIO;
+    let chartLinks = 0;
     const CHART_EVENTS = Object.freeze(['rendered', 'markClicked', 'selectionChanged', 'legendToggled', 'zoomChanged', 'explainOpened', 'explainShown', 'exported',
       'tableToggled', 'dataUpdated', 'modeChanged', 'densityChanged', 'kindChanged', 'levelChanged', 'metricChanged', 'placeSelected', 'pointerMoved',
       'brushed', 'frameChanged', 'error']);
@@ -1276,7 +1277,8 @@
         this.mode = CHART_MODES.indexOf(this.o.mode) >= 0 ? this.o.mode : 'card';
         this.density = this.o.density;
         this.mount();
-        if (this.o.link) { this.offLink = this.bus.on(selectionTopic(this.o.link.channel), (p) => { if (p && p.source !== this) { this.setSelection(p.ids, { silent: true }); } }); }
+        if (this.o.link) { this.linkId = this.o.link.id || 'chart-' + (++chartLinks); }
+        if (this.o.link) { this.offLink = this.bus.on(selectionTopic(this.o.link.channel), (p) => { if (p && p.source !== this && (!this.o.link.coordinator || p.source !== this.linkId)) { this.setSelection(p.ids, { silent: true }); } }); }
         this.watch = new this.win.MutationObserver(() => this.draw());
         this.watch.observe(this.doc.documentElement, { attributes: true, attributeFilter: ['data-theme', 'class'] });
         this.ready = this.load();
@@ -1373,7 +1375,7 @@
         if (this.map) { this.map.draw(); return; }
         const t0 = Date.now(), s = this.spec, kind = kindOf(s.kind);
         if (kind && kind.prepare && !kind.prepared) {            // a kind with an engine of its own to load first (trace3d: ECharts GL)
-          kind.prepared = Promise.resolve().then(() => kind.prepare()).catch(() => null).then(() => { kind.ready = true; });
+          kind.prepared = Promise.resolve().then(() => kind.prepare()).catch(() => null) /* silent: a kind whose preparation failed is drawn without it */.then(() => { kind.ready = true; });
         }
         if (kind && kind.prepare && !kind.ready) { return kind.prepared.then(() => this.draw()); }   // ready waits for the drawing
         if (kind && kind.prepare && !this.engineGL && this.E.graphicGL) { this.mount(); }   // an engine made before ECharts GL loaded cannot draw 3D: made again
@@ -1489,7 +1491,10 @@
         this.selected = next;
         this.draw();
         this.emit('selectionChanged', { ids: Array.from(next), source: o && o.silent ? 'link' : 'chart' });
-        if (this.o.link && !(o && o.silent)) { this.bus.emit(selectionTopic(this.o.link.channel), { channel: this.o.link.channel, ids: Array.from(next), source: this }); }
+        if (this.o.link && !(o && o.silent)) {
+          const lk = this.o.link;
+          if (lk.coordinator) { lk.coordinator.selectIds(lk.channel, Array.from(next), this.linkId, lk.panel); } else { this.bus.emit(selectionTopic(lk.channel), { channel: lk.channel, ids: Array.from(next), source: this }); }
+        }
       }
       selection() { return Array.from(this.selected); }
       explain(ctx) {
@@ -2659,12 +2664,25 @@
           this.all.push(c);
           c.on('click', (p) => { const mark = pointOf('surface', d, p); if (mark && this.o.onPoint) { this.o.onPoint(mark, el); } });   // contract 1.2
         };
-        let mode = view;
-        if (view === '3d') { try { if (!this.o.gl) { throw new Error('no GL'); } await this.o.gl(); } catch (e) { mode = 'heatmap'; } }
-        try { draw(mode); } catch (e) {
-          el.setAttribute('data-error', String((e && e.message) || e));
-          try { draw('heatmap'); } catch (e2) { this.broken(E, el); }
+        let mode = view, why = '';
+        if (view === '3d') {
+          try { if (!this.o.gl) { throw new Error('no 3D engine is set up for this view'); } await this.o.gl(); } catch (e) { mode = 'heatmap'; why = (e && e.message) || 'the 3D engine did not load'; }
         }
+        try { draw(mode); } catch (e) {
+          why = 'the 3D drawing failed (' + ((e && e.message) || 'unknown error') + ')';
+          el.setAttribute('data-error', why);
+          try { draw('heatmap'); } catch (e2) { this.broken(E, el); return; }
+        }
+        this.surfaceNote(el, view === '3d' && why ? '3D could not be drawn, so the heatmap is shown: ' + why : '');
+      }
+      surfaceNote(el, text) {
+        const old = el.nextElementSibling && el.nextElementSibling.classList.contains('dv-surface-note') ? el.nextElementSibling : null;
+        if (!text) { if (old) { old.remove(); } return; }
+        const note = old || el.ownerDocument.createElement('p');
+        note.className = 'dv-chart-foot dv-surface-note';
+        note.setAttribute('role', 'status');
+        note.textContent = text;
+        if (!old) { el.parentNode.insertBefore(note, el.nextSibling); }
       }
       async draw(scope) {
         const els = Array.from((scope || this.root).querySelectorAll(this.o.selector));

@@ -76,7 +76,7 @@ def test_ask_three_questions_and_the_panels_paint(served):
         assert "Scenario P&L" in text and "Risk-factor sensitivities" in text and "Trades booked and events" in text
 
         page.click("#tab-sutra")
-        assert page.inner_text("#sutra-src").startswith("rachana: 1.4")
+        assert page.inner_text("#sutra-src").startswith("rachana: 1.7")
         page.click("#tab-trace")
         trace = page.inner_text("#trace")
         assert "describe_data" in trace and "search_fragments" in trace and "check_sutra" in trace and "publish_ui" in trace

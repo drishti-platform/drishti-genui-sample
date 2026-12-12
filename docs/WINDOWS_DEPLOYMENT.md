@@ -5,7 +5,7 @@ One path, numbered, copy-pasteable PowerShell, from a Windows PC with Python to 
 one Python program (`py -3.13 run.py`) with five libraries; it needs **no Java, no Drishti, no build and no network** to start. It belongs to the i10a platform release (it vendors Rachana 1.7.0 and
 Elements 3.8.1); it does not depend on a framework install, and the framework walkthrough's steps are not part of it. The reference for every option is the [deployment guide](DEPLOYMENT_GUIDE.md);
 the framework's walkthrough, if you also install Drishti, is
-[WINDOWS_DEPLOYMENT_i10a.md](https://github.com/drishti-platform/drishti/blob/main/docs/WINDOWS_DEPLOYMENT_i10a.md).
+[WINDOWS_DEPLOYMENT.md](https://github.com/drishti-platform/drishti/blob/main/docs/WINDOWS_DEPLOYMENT.md).
 
 **Tags.** The release is `v1.2.2`, created with the i10a release. Steps that need it say **After the release is tagged**; before that, use the `i10/develop` branch of this repository, which is the same
 source unreleased.

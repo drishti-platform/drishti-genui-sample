@@ -458,7 +458,7 @@ events, which the browser tests turn into failures), `enforce` (the same directi
 
 ### Maintainer notes: re-vendoring from release tags
 
-The libraries are vendored from release **tags**, never branches (the 1.2.2 vendoring was made from the release commits of Rachana 1.7.0 and Elements 3.8.1, which the tags `v1.7.0` and `v3.8.1` name; `vendor/VERSIONS.json` names the commits): check out the tag of drishti-rachana and `v3.8.1` of drishti-elements (a worktree is fine), then
+The libraries are vendored from release **tags**, never branches (the 1.3.0 vendoring was made from the release commits of Rachana 1.8.0 and Elements 4.0.0, which the tags `v1.8.0` and `v4.0.0` name; `vendor/VERSIONS.json` names the commits): check out the tag of drishti-rachana and `v4.0.0` of drishti-elements (a worktree is fine), then
 `python vendor/refresh.py --rachana <rachana checkout> --elements <elements checkout>` (no `--as-version`: the tag numbers itself). `vendor/VERSIONS.json` names
 both tags and commits; update `vendor/VENDOR.md` from it, the pins in `tests/test_anatomy.py`, and run the tests, then the browser tests through `$DRISHTI_HEAVY`
 (`$DRISHTI_HEAVY pytest tests/test_browser.py tests/test_browser_stream.py -n 4`).

@@ -58,7 +58,7 @@ cd C:\genui-sample
 ```
 
 On a machine that already has git: `git clone <repository-address> C:\genui-sample; cd C:\genui-sample; git checkout v1.2.2`. The Windows step-by-step is
-[WINDOWS_DEPLOYMENT_1.2.2.md](WINDOWS_DEPLOYMENT_1.2.2.md).
+[WINDOWS_DEPLOYMENT.md](WINDOWS_DEPLOYMENT.md).
 
 The folder holds `run.py` (the one start command), `config.yaml` (every setting), `app/`, `static/`, `templates/`, `vendor/` and `tests/`. The application
 writes **no files of its own** (no log folder, no cache folder, no database): boards and sessions live in memory, so a restart empties them.

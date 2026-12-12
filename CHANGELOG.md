@@ -30,7 +30,7 @@
 Known items of i10a (all products): some Python tools tests that start a JVM are load-sensitive (they pass alone); the Rūpaka standalone host is not in i10a (Rūpaka 0.9.0 is the `rupaka` module);
 twelve framework mechanisms are covered only through Banking's tests; the Analytics engine is off by default until measured; the cluster Net tests are parked for Drill B (the final i10).
 
-Upgrade: unpack or clone the tag `v1.2.2` and follow the [deployment guide](docs/DEPLOYMENT_GUIDE.md); on Windows [WINDOWS_DEPLOYMENT_1.2.2.md](docs/WINDOWS_DEPLOYMENT_1.2.2.md) (the framework's own walkthrough is `WINDOWS_DEPLOYMENT_i10a.md` in its `docs` folder).
+Upgrade: unpack or clone the tag `v1.2.2` and follow the [deployment guide](docs/DEPLOYMENT_GUIDE.md); on Windows [WINDOWS_DEPLOYMENT_1.2.2.md](docs/WINDOWS_DEPLOYMENT.md) (the framework's own walkthrough is `WINDOWS_DEPLOYMENT_i10a.md` in its `docs` folder).
 
 ## 1.2.1 (2026-12-08)
 

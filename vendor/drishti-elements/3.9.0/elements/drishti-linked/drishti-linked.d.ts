@@ -58,7 +58,7 @@ export declare class FilterRefused {
 /** The names of the server's marks: the only place this library spells them (a renamed mark is one line). */
 export declare const MARK_NAMES: any;
 /** The marks of an answer, normalised and frozen. */
-export declare function marksOf(a: Record<string, any> | null): Readonly<{ version: { epoch: number; seq: number } | null; partial: boolean; cap: number | null; rowsSeen: number | null; cut: string | null; reason: string | null; why: string | null; order: string | null; thinned: boolean; thinnedIn: number | null; thinnedOut: number | null; method: string | null; rule: string | null; historical: boolean; stale: boolean; liveOnly: boolean; staleSince: number | null; asOf: string | null; notices: string[] }>;
+export declare function marksOf(a: Record<string, any> | null): Readonly<{ version: { epoch: number; seq: number } | null; partial: boolean; cap: number | null; rowsSeen: number | null; cut: string | null; reason: string | null; why: string | null; order: string | null; thinned: boolean; thinnedIn: number | null; thinnedOut: number | null; method: string | null; rule: string | null; asOf: string | null; staleSince: number | null; count: number | null; highlighted: string[]; historical: boolean; stale: boolean; liveOnly: boolean; notices: string[] }>;
 /** The marks with some fields changed (a stale mark set by the coordinator, a partial mark set by the frame when it windows an entry). */
 export declare function withMarks(marks: Record<string, any>, change: Record<string, any>): Record<string, any>;
 /** Whether two answers are of one snapshot (the same epoch and seq): what makes the figures of one brush agree. */
@@ -192,6 +192,8 @@ export declare class LinkCoordinator {
   modeOf(pubId: string): string;
   /** A registered panel's mapping and title (what a chip says about the publisher). */
   panelInfo(id: string): { id: string; title: string; kind: string; by: string[]; brush: string | null; group: string; entry: string | null } | null;
+  /** A live change on an entry: every figure of the panels on it is asked of the server again (debounced like a brush). The browser adds nothing up; windowed views read the entry again with their filter. Held rows are the live adapter's: it applies the row-level changes itself. */
+  reask(entry: string): number;
   /** Runs what is due now instead of waiting for the timer, and resolves when everything asked has been answered or dropped. */
   flush(): Promise<void>;
   /** Stops listening to the clock and drops every panel and brush. */

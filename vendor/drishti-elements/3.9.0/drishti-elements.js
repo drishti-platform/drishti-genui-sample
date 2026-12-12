@@ -13,7 +13,7 @@
  *
  * See the LICENSE file in the root of this repository.
  */
-/* Drishti Elements 3.9.0, packed by tools/elements/cli.py pack: drishti-core 3.9.0, drishti-modules 3.9.0, drishti-inputs 3.9.0, drishti-inputs-approval 3.9.0, drishti-chart 3.9.0, drishti-grid 3.9.0, drishti-data 3.9.0, drishti-grid-columnar 3.9.0, drishti-grid-server 3.9.0, drishti-tree 3.9.0, drishti-tree-sequence 3.9.0, drishti-designer 3.9.0, drishti-linked 3.9.0, drishti-chart-report 3.9.0, drishti-graph 3.9.0, drishti-events 3.9.0, drishti-events-inspector 3.9.0, drishti-events-mock 3.9.0, drishti-icons 3.9.0, drishti-views 3.9.0, drishti-views-shell 3.9.0, drishti-linked-brush 3.9.0, drishti-linked-chips 3.9.0, drishti-views-board 3.9.0, drishti-views-dense 3.9.0, drishti-views-makers 3.9.0, drishti-views-overlays 3.9.0, drishti-views-pages 3.9.0, drishti-views-tabletools 3.9.0, drishti-views-threads 3.9.0, drishti-linked-live 3.9.0.
+/* Drishti Elements 3.9.0, packed by tools/elements/cli.py pack: drishti-core 3.9.0, drishti-modules 3.9.0, drishti-inputs 3.9.0, drishti-inputs-approval 3.9.0, drishti-chart 3.9.0, drishti-grid 3.9.0, drishti-data 3.9.0, drishti-grid-columnar 3.9.0, drishti-grid-server 3.9.0, drishti-tree 3.9.0, drishti-tree-sequence 3.9.0, drishti-designer 3.9.0, drishti-grid-groups 3.9.0, drishti-linked 3.9.0, drishti-chart-report 3.9.0, drishti-graph 3.9.0, drishti-events 3.9.0, drishti-events-inspector 3.9.0, drishti-events-mock 3.9.0, drishti-icons 3.9.0, drishti-views 3.9.0, drishti-views-shell 3.9.0, drishti-linked-brush 3.9.0, drishti-linked-chips 3.9.0, drishti-views-board 3.9.0, drishti-views-dense 3.9.0, drishti-views-makers 3.9.0, drishti-views-overlays 3.9.0, drishti-views-pages 3.9.0, drishti-views-tabletools 3.9.0, drishti-views-threads 3.9.0, drishti-linked-live 3.9.0.
    Engines inside: vendor/echarts/echarts.min.js. */
 (function (root) {
   'use strict';
@@ -411,7 +411,7 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
         "drishti-grid-ag": {"requires": ["drishti-kernel", "drishti-grid-model", "drishti-grid-view"]},
         "drishti-grid-live": {"requires": ["drishti-kernel", "drishti-values", "drishti-inputs-core", "drishti-inputs-forms", "drishti-grid-model", "drishti-grid-view", "drishti-grid-window"], "css": ["elements/drishti-grid-live/drishti_grid-live.css"]},
         "drishti-grid-model": {"requires": ["drishti-kernel", "drishti-keys", "drishti-values"], "provides": {"grid.rowModel": ["client", "server"]}},
-        "drishti-grid-view": {"requires": ["drishti-kernel", "drishti-values", "drishti-visual", "drishti-inputs-core", "drishti-inputs-forms", "drishti-grid-model", "drishti-inputs-dates", "drishti-inputs-code"], "css": ["elements/drishti-grid-view/drishti_grid-view.css", "elements/drishti-grid-view/drishti_grid-cells.css", "elements/drishti-visual/drishti_bullet.css", "elements/drishti-visual/drishti_bullet-forced.css"]},
+        "drishti-grid-view": {"requires": ["drishti-kernel", "drishti-values", "drishti-visual", "drishti-inputs-core", "drishti-inputs-forms", "drishti-grid-model", "drishti-inputs-dates", "drishti-inputs-code"], "css": ["elements/drishti-grid-view/drishti_grid-view.css", "elements/drishti-grid-view/drishti_grid-cells.css", "elements/drishti-visual/drishti_bullet.css", "elements/drishti-visual/drishti_bullet-forced.css"], "needs": ["grid.band"]},
         "drishti-tables": {"requires": ["drishti-kernel", "drishti-values", "drishti-inputs-core"]},
         "drishti-grid-columnar": {"requires": ["drishti-kernel", "drishti-values", "drishti-grid-model", "drishti-data-core"], "provides": {"grid.rowModel": ["columnar"]}},
         "drishti-grid-server": {"requires": ["drishti-kernel", "drishti-values", "drishti-grid-model", "drishti-data-core"], "provides": {"grid.rowModel": ["server-blocks"]}},
@@ -423,6 +423,7 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
         "drishti-tree-sequence": {"entry": "drishti-tree-sequence/src/drishti_sequence.js", "requires": ["drishti-kernel", "drishti-values", "drishti-visual", "drishti-tree-core", "drishti-tree-spans"], "css": ["elements/drishti-tree-sequence/drishti_tree-sequence.css"], "provides": {"tree.part": ["sequence"]}},
         "drishti-tree-spans": {"requires": ["drishti-kernel", "drishti-values", "drishti-visual", "drishti-tree-core"], "css": ["elements/drishti-tree-spans/drishti_tree-spans.css"]},
         "drishti-designer": {"requires": ["drishti-kernel", "drishti-values", "drishti-keys", "drishti-inputs-core", "drishti-inputs-forms", "drishti-inputs-code", "drishti-tree-core"], "css": ["elements/drishti-designer/drishti_designer.css"]},
+        "drishti-grid-groups": {"requires": ["drishti-kernel"], "provides": {"grid.band": ["groups"]}},
         "drishti-linked": {"requires": ["drishti-kernel", "drishti-values", "drishti-data-core"], "css": ["elements/drishti-linked/drishti_linked.css"]},
         "drishti-data": {"requires": ["drishti-core", "drishti-data-core", "drishti-data-rdp", "drishti-kernel", "drishti-values"], "legacy": ["drishti-data-core", "drishti-data-rdp"]},
         "drishti-data-core": {"requires": ["drishti-kernel", "drishti-values"]},
@@ -19337,7 +19338,7 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
   })();
   /* ---- src/drishti_grid-body.js ---- */
   __m["src/drishti_grid-body.js"] = (function () {
-    var h = __lib("drishti-kernel").h;
+    var h = __lib("drishti-kernel").h, need = __lib("drishti-kernel").need, provided = __lib("drishti-kernel").provided;
     var stateBlock = __lib("drishti-values").stateBlock, showState = __lib("drishti-values").showState, chipList = __lib("drishti-values").chipList, isListValue = __lib("drishti-values").isListValue, isMasked = __lib("drishti-values").isMasked, maskChip = __lib("drishti-values").maskChip;
     var GridPointer = __m["src/drishti_grid-pointer.js"].GridPointer;
     var DENSITIES = __lib("drishti-grid-model").DENSITIES;
@@ -19365,7 +19366,9 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
         this.empty = stateBlock(doc, 'empty', { overlay: true });
         this.empty.hidden = true;
         this.area.appendChild(this.rows);
-        this.canvas.append(this.head, this.area);
+        this.sticky = h(doc, 'div', { cls: 'dg-sticky', attrs: { 'aria-hidden': 'true' } });      // the group rows above the first row in view (stickyGroups), drawn over the body
+        this.foot = h(doc, 'div', { cls: 'dg-foot', attrs: { role: 'rowgroup' } });               // the rows pinned under the body (pinnedBottomRows)
+        this.canvas.append(this.head, this.area);                      // the sticky and bottom layers join the canvas only when an option asks (a grid without them is as it was)
         this.scroller.append(this.canvas, this.empty);
         this.cfCache = new Map();
         this.openDetails = new Set();    // row indexes whose detail panel is open (closed with the lists when the rows change)
@@ -19492,11 +19495,15 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
         const rh = vp.rowHeight, hrh = touch ? Math.max(44, rh + 4) : rh + 4;   // a heading is a target a finger can hit on a touch screen (44 px)
         const sp = this.paneSpans(disp);
         const pinned = v.o.pinnedTopRows || [];
+        const bottom = v.o.pinnedBottomRows || [];
         const headH = sp.levels * hrh + pinned.length * rh;
+        const footH = bottom.length * rh;
+        if (bottom.length && !this.foot.parentNode) { this.canvas.appendChild(this.foot); } else if (!bottom.length && this.foot.parentNode) { this.foot.remove(); }
+        if (v.o.stickyGroups && !this.sticky.parentNode) { this.canvas.insertBefore(this.sticky, this.area); } else if (!v.o.stickyGroups && this.sticky.parentNode) { this.sticky.remove(); }
         const W = disp.leftW + disp.centerW + disp.rightW;
         const fitN = v.o.fitRows || (v.o.autoHeight ? (typeof v.o.autoHeight === 'number' ? v.o.autoHeight : 40) : 0);
         if (fitN) { this.fit(headH, rh, W, fitN); }
-        vp.resize(Math.max(1, this.scroller.clientWidth), Math.max(rh, this.scroller.clientHeight - headH));
+        vp.resize(Math.max(1, this.scroller.clientWidth), Math.max(rh, this.scroller.clientHeight - headH - footH));
         vp.setRowCount(m.rowCount());
         vp.scrollTo(this.scroller.scrollTop, this.scroller.scrollLeft);
         this.canvas.style.width = W + 'px';
@@ -19508,7 +19515,7 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
         const centerShown = disp.center.slice(Math.max(0, cr.first), cr.last + 1);
         const lead = disp.center.length && cr.first > 0 ? disp.offs[cr.first] : 0;
         const trail = disp.center.length ? disp.centerW - disp.offs[Math.min(disp.center.length, cr.last + 1)] : 0;
-        const pkey = [W, lead, trail, cr.first, cr.last, headH, rh, sp.levels, pinned.length, this.version].join('|');
+        const pkey = [W, lead, trail, cr.first, cr.last, headH, rh, sp.levels, pinned.length, bottom.length, this.version].join('|');
         const keep = scrollOnly === true && pkey === this.paintKey && !!this.rowEls;
         this.paintKey = pkey;
         if (!keep) { this.head.textContent = ''; }
@@ -19524,6 +19531,12 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
           this.head.appendChild(row);
         }
         if (!keep) { pinned.forEach((data, k) => this.head.appendChild(this.pinnedRowEl(data, k, disp, centerShown, lead, trail, rh))); }
+        if (!keep) {
+          this.foot.textContent = '';
+          this.foot.style.height = footH + 'px';
+          bottom.forEach((data, k) => this.foot.appendChild(this.pinnedRowEl(data, k, disp, centerShown, lead, trail, rh, 'bottom')));
+        }
+        this.stickyRows(rows, headH, disp, centerShown, lead, trail, rh, keep);
         this.rows.style.top = rows.offset + 'px';
         this.rows.style.width = W + 'px';
         const focus = m.navigator.focus;
@@ -19557,6 +19570,51 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
         this.empty.hidden = !why;
         if (why) { showState(this.empty, 'empty', { text: why, overlay: true }); }
         if (v.editor) { v.editor.place(); }
+      }
+      stickyRows(rows, headH, disp, centerShown, lead, trail, rh, keep) {
+        const v = this.view, m = this.model, vp = m.viewport, el = this.sticky;
+        const part = v.o.stickyGroups ? provided('grid.band', 'groups') : null;
+        if (v.o.stickyGroups && !part && !this.bandAsked) {
+          this.bandAsked = true;
+          need('grid.band', 'groups').then(() => this.schedule(), () => {});     // the part loads on first use; a page without it keeps the grid as it was
+        }
+        const top = part && !m.pivotMode ? vp.indexAt(vp.scrollTop) : -1;
+        const chain = part && top > 0 ? part.stickyChain(m, top) : [];
+        const key = chain.join(',') + '|' + this.paintKey + '|' + this.version;
+        if (key === this.stickyKey && keep) { return; }
+        this.stickyKey = key;
+        el.textContent = '';
+        el.style.top = headH + 'px';
+        chain.forEach((i, k) => {
+          const row = this.rowOfIndexEl(i, k, disp, centerShown, lead, trail, rh);
+          el.appendChild(row);
+        });
+        el.style.height = chain.length * rh + 'px';
+      }
+      rowOfIndexEl(i, k, disp, centerShown, lead, trail, rh) {
+        const doc = this.doc, m = this.model;
+        const row = h(doc, 'div', { cls: 'dg-row dg-k-group dg-sticky-row', data: { sticky: String(i) }, style: { height: rh + 'px', top: (k * rh) + 'px' } });
+        const cellOf = (d) => {
+          const num = d.col.type === 'number' && !d.col.rowHeader;
+          const style = { width: d.width + 'px' };
+          if (d.pane === 'left') { style.left = disp.leftOffset[d.i] + 'px'; }
+          if (d.pane === 'right') { style.right = disp.rightOffset[d.i] + 'px'; }
+          return h(doc, 'div', { cls: 'dg-cell dg-' + d.pane + (num ? ' dg-num dg-total' : ''), data: { c: String(d.i) }, style: style },
+            [h(doc, 'span', { cls: 'dg-text', text: m.cellText(i, d.i) })]);
+        };
+        disp.left.forEach((d) => row.appendChild(cellOf(d)));
+        if (lead) { row.appendChild(h(doc, 'div', { cls: 'dg-gap', style: { width: lead + 'px' } })); }
+        centerShown.forEach((d) => row.appendChild(cellOf(d)));
+        if (trail > 0) { row.appendChild(h(doc, 'div', { cls: 'dg-gap', style: { width: trail + 'px' } })); }
+        disp.right.forEach((d) => row.appendChild(cellOf(d)));
+        ['mousedown', 'mouseover', 'dblclick', 'contextmenu'].forEach((t) => row.addEventListener(t, (e) => e.stopPropagation()));    // the grid's pointer work is for its own cells
+        row.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const vp = this.model.viewport;
+          this.scroller.scrollTop = Math.min(vp.rowTop(i), this.scroller.scrollHeight);     // the group's own row comes to the top
+          this.schedule(true);
+        });
+        return row;
       }
       recycle(el) {
         if (this.pool.length < POOL_MAX && el.classList && !el.classList.contains('dg-has-detail')) { this.pool.push(el); }
@@ -19623,9 +19681,9 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
         box.indeterminate = n > 0 && n < all;
         cell.appendChild(box);
       }
-      pinnedRowEl(data, k, disp, centerShown, lead, trail, rh) {
+      pinnedRowEl(data, k, disp, centerShown, lead, trail, rh, where) {
         const doc = this.doc;
-        const row = h(doc, 'div', { cls: 'dg-row dg-pinned-top', attrs: { role: 'row' }, data: { pinned: String(k) }, style: { height: rh + 'px' } });
+        const row = h(doc, 'div', { cls: 'dg-row dg-pinned-' + (where || 'top'), attrs: { role: 'row' }, data: { pinned: String(k) }, style: { height: rh + 'px' } });
         const cellOf = (d) => {
           const col = d.col, value = getValue(data, col), text = formatValue(value, col, data);
           const style = { width: d.width + 'px' };
@@ -19645,7 +19703,7 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
         disp.right.forEach((d) => row.appendChild(cellOf(d)));
         row.addEventListener('pointerdown', (e) => {
           const c = e.target.closest('.dg-cell');
-          if (c) { this.model.live.emit('pinnedCellClicked', { pinned: k, col: +c.dataset.c, columnId: this.model.shownColumns()[+c.dataset.c].id, data: data }); }
+          if (c) { this.model.live.emit('pinnedCellClicked', { pinned: k, where: where || 'top', col: +c.dataset.c, columnId: this.model.shownColumns()[+c.dataset.c].id, data: data }); }
         });
         return row;
       }
@@ -19847,7 +19905,8 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
         const top = this.scroller.scrollTop, room = vp.height;
         const real = vp.rowTop(f.row), tall = vp.heightOf(f.row);
         if (vp.contentHeight() <= vp.maxScrollHeight) {
-          if (real < top) { this.scroller.scrollTop = real; } else if (real + tall > top + room) { this.scroller.scrollTop = real + tall - room; }
+          const x = this.view.o.stickyGroups && !m.pivotMode ? m.rowAt(f.row) : null, cover = x && typeof x.depth === 'number' ? x.depth * rh : 0;
+          if (real - cover < top) { this.scroller.scrollTop = Math.max(0, real - cover); } else if (real + tall > top + room) { this.scroller.scrollTop = real + tall - room; }
         } else if (vp.scrollToRow(f.row) !== null) { this.scroller.scrollTop = vp.scrollTop; }
         const disp = this.view.displayColumns(), d = disp.byIndex[f.col];
         if (d && d.pane === 'center') {
@@ -30186,7 +30245,7 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
   })();
   /* ---- src/drishti_shell.js ---- */
   __m["src/drishti_shell.js"] = (function () {
-    var EventBus = __lib("drishti-kernel").EventBus, announce = __lib("drishti-kernel").announce, h = __lib("drishti-kernel").h, openDialog = __lib("drishti-kernel").openDialog, closeDialog = __lib("drishti-kernel").closeDialog, drishtiUrl = __lib("drishti-kernel").url;
+    var EventBus = __lib("drishti-kernel").EventBus, announce = __lib("drishti-kernel").announce, h = __lib("drishti-kernel").h, buttonEl = __lib("drishti-kernel").buttonEl, openDialog = __lib("drishti-kernel").openDialog, closeDialog = __lib("drishti-kernel").closeDialog, drishtiUrl = __lib("drishti-kernel").url;
     var actionElement = __m["src/drishti_shell-parts.js"].actionElement, drawObjectGroups = __m["src/drishti_shell-parts.js"].drawObjectGroups, layoutPick = __m["src/drishti_shell-parts.js"].layoutPick, DocTabs = __m["src/drishti_shell-parts.js"].DocTabs, Dock = __m["src/drishti_shell-parts.js"].Dock;
     const SHELL_ACTIONS = Object.freeze([
       { id: 'validate', label: 'Validate', title: 'Check the definition now (Ctrl+Enter)' },
@@ -30455,6 +30514,17 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
         this.dlgBody.textContent = '';
         this.dlgBody.appendChild(body);
         return openDialog(this.dlg, { within: this.dlgBody });
+      }
+      confirm(title, text, o) {
+        const w = Object.assign({ yes: 'OK', no: 'Cancel' }, o), doc = this.doc;
+        return new Promise((resolve) => {
+          let answer = false;
+          const yes = buttonEl(doc, { cls: 'dd-btn dd-primary', text: w.yes, attrs: { 'data-confirm-yes': '' }, on: { click: () => { answer = true; this.closeDialog(); } } });
+          const no = buttonEl(doc, { cls: 'dd-btn', text: w.no, attrs: { 'data-confirm-no': '' }, on: { click: () => { answer = false; this.closeDialog(); } } });
+          this.dlg.addEventListener('close', () => resolve(answer), { once: true });
+          this.dialog(title, h(doc, 'div', { cls: 'dd-form', attrs: { 'data-confirm': '' } }, [h(doc, 'p', { text }), h(doc, 'p', {}, [no, yes])]));
+          no.focus();
+        });
       }
       closeDialog() { closeDialog(this.dlg); }
       propose(name, submit) {
@@ -31077,6 +31147,40 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
     }
     return { "RACHANA_FUNCTION_ARGS": RACHANA_FUNCTION_ARGS, "RACHANA_FUNCTION_HELP": RACHANA_FUNCTION_HELP, "YamlSchema": YamlSchema, "yamlPlace": yamlPlace, "yamlCompletions": yamlCompletions, "yamlCheck": yamlCheck, "yamlHelp": yamlHelp };
   })();
+  /* ---- src/drishti_pane-layout.js ---- */
+  __m["src/drishti_pane-layout.js"] = (function () {
+    const PANE_IDS = Object.freeze(['fields', 'passage', 'page', 'properties', 'advanced', 'status']);
+    const PANE_ARRANGEMENTS = Object.freeze({
+      A: Object.freeze({ id: 'A', label: 'Tabs', shell: 'studio', panes: Object.freeze({ fields: { place: 'column', fr: 1 }, passage: { place: 'tab', fr: 4 }, page: { place: 'tab', fr: 4 }, properties: { place: 'column', fr: 1.2 }, advanced: { place: 'dock', fr: 0 }, status: { place: 'bar', fr: 0 } }) }),
+      B: Object.freeze({ id: 'B', label: 'Passage beside', shell: 'side-by-side', panes: Object.freeze({ fields: { place: 'column', fr: 1 }, passage: { place: 'column', fr: 1.8 }, page: { place: 'column', fr: 3 }, properties: { place: 'column', fr: 1.2 }, advanced: { place: 'dock', fr: 0 }, status: { place: 'bar', fr: 0 } }) }),
+      C: Object.freeze({ id: 'C', label: 'Command line', shell: 'terminal', panes: Object.freeze({ fields: { place: 'column', fr: 1 }, passage: { place: 'dock', fr: 0 }, page: { place: 'column', fr: 5 }, properties: { place: 'column', fr: 1.2 }, advanced: { place: 'dock', fr: 0 }, status: { place: 'bar', fr: 0 } }) })
+    });
+    const PANE_DEFAULT = 'B';
+    const PANE_BREAKPOINTS = Object.freeze({ phone: 700, tablet: 1100 });
+    const PANE_PHONE_ORDER = Object.freeze(['passage', 'page', 'fields', 'properties', 'advanced', 'status']);
+    function paneSize(width) { return width < PANE_BREAKPOINTS.phone ? 'phone' : width < PANE_BREAKPOINTS.tablet ? 'tablet' : 'wide'; }
+    function layoutFor(arrangement, width, open) {
+      const row = PANE_ARRANGEMENTS[arrangement] || PANE_ARRANGEMENTS[PANE_DEFAULT], o = open || {}, size = paneSize(width), tab = o.tab === 'passage' ? 'passage' : 'page';
+      const ids = size === 'phone' ? PANE_PHONE_ORDER : PANE_IDS;
+      const panes = ids.map((id) => {
+        const p = row.panes[id];
+        let place = p.place;
+        if (size === 'phone' && id !== 'status') { place = 'stack'; } else if (size === 'tablet' && (id === 'fields' || id === 'properties')) { place = 'drawer'; }
+        let visible = true;
+        if (id === 'advanced') { visible = !!o.advanced; } else if (place === 'tab') { visible = id === tab; } else if (place === 'dock') { visible = !!o.passage; } else if (place === 'drawer') { visible = (o.drawers || []).slice(-1)[0] === id; }
+        return { id, place, visible, fr: place === 'column' || place === 'tab' ? p.fr : 0 };
+      });
+      const cols = panes.filter((p) => p.place === 'column' || (p.place === 'tab' && p.visible));
+      return { arrangement: row.id, size, panes, shell: row.shell, columns: size === 'wide' ? cols.map((p) => p.id + ' ' + p.fr + 'fr') : size === 'tablet' ? cols.filter((p) => p.place !== 'drawer').map((p) => p.id + ' ' + p.fr + 'fr') : [] };
+    }
+    function nextPane(layout, current, dir) {
+      const ring = layout.panes.filter((p) => p.id !== 'status' && (p.visible || p.place === 'drawer')).map((p) => p.id);
+      if (!ring.length) { return null; }
+      const i = ring.indexOf(current), d = dir < 0 ? -1 : 1;
+      return ring[i < 0 ? (d > 0 ? 0 : ring.length - 1) : (i + d + ring.length) % ring.length];
+    }
+    return { "PANE_IDS": PANE_IDS, "PANE_ARRANGEMENTS": PANE_ARRANGEMENTS, "PANE_DEFAULT": PANE_DEFAULT, "PANE_BREAKPOINTS": PANE_BREAKPOINTS, "PANE_PHONE_ORDER": PANE_PHONE_ORDER, "paneSize": paneSize, "layoutFor": layoutFor, "nextPane": nextPane };
+  })();
   /* ---- src/drishti_index.js ---- */
   __m["src/drishti_index.js"] = (function () {
     var defineDesignerElements = __m["src/drishti_designer-element.js"].defineDesignerElements;
@@ -31087,9 +31191,58 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
       D.yaml = { parse: parseYamlTree, context: yamlContext, chain: yamlChain, get: yamlGet, plain: yamlPlain, unquote: yamlUnquote };
       if (root.document && root.customElements) { defineDesignerElements(root.customElements, root); }
     }
-    return { "install": install, "CommandStack": __m["src/drishti_commands.js"].CommandStack, "SnapshotHistory": __m["src/drishti_commands.js"].SnapshotHistory, "Selection": __m["src/drishti_selection.js"].Selection, "GRID": __m["src/drishti_layout-rules.js"].GRID, "MAX_H": __m["src/drishti_layout-rules.js"].MAX_H, "DEFAULT_MIN_SPAN": __m["src/drishti_layout-rules.js"].DEFAULT_MIN_SPAN, "clampSpan": __m["src/drishti_layout-rules.js"].clampSpan, "clampHeight": __m["src/drishti_layout-rules.js"].clampHeight, "hideRefused": __m["src/drishti_layout-rules.js"].hideRefused, "sizeText": __m["src/drishti_layout-rules.js"].sizeText, "rowsFromPixels": __m["src/drishti_layout-rules.js"].rowsFromPixels, "snap": __m["src/drishti_layout-rules.js"].snap, "clampRect": __m["src/drishti_layout-rules.js"].clampRect, "overlaps": __m["src/drishti_layout-rules.js"].overlaps, "settle": __m["src/drishti_layout-rules.js"].settle, "bounds": __m["src/drishti_layout-rules.js"].bounds, "ALIGN_EDGES": __m["src/drishti_layout-rules.js"].ALIGN_EDGES, "alignRects": __m["src/drishti_layout-rules.js"].alignRects, "distributeRects": __m["src/drishti_layout-rules.js"].distributeRects, "LayoutModel": __m["src/drishti_layout-model.js"].LayoutModel, "KEY_SCHEMES": __m["src/drishti_keymap.js"].KEY_SCHEMES, "designerBindings": __m["src/drishti_keymap.js"].designerBindings, "designerKeys": __m["src/drishti_keymap.js"].designerKeys, "keyHelp": __m["src/drishti_keymap.js"].keyHelp, "DragHub": __m["src/drishti_pointer.js"].DragHub, "sortableList": __m["src/drishti_pointer.js"].sortableList, "flowHit": __m["src/drishti_layout-flow.js"].flowHit, "showFlowDrop": __m["src/drishti_layout-flow.js"].showFlowDrop, "clearFlowDrop": __m["src/drishti_layout-flow.js"].clearFlowDrop, "LayoutCanvas": __m["src/drishti_layout-canvas.js"].LayoutCanvas, "clamp": __lib("drishti-kernel").clamp, "searchPalette": __m["src/drishti_palette.js"].searchPalette, "paletteGroups": __m["src/drishti_palette.js"].paletteGroups, "entryAttrs": __m["src/drishti_palette.js"].entryAttrs, "Palette": __m["src/drishti_palette.js"].Palette, "commonValues": __m["src/drishti_inspector.js"].commonValues, "sharedSchema": __m["src/drishti_inspector.js"].sharedSchema, "Inspector": __m["src/drishti_inspector.js"].Inspector, "flattenTree": __lib("drishti-tree-core").flattenTree, "findNode": __lib("drishti-tree-core").findNode, "isWithin": __lib("drishti-tree-core").isWithin, "moveNode": __lib("drishti-tree-core").moveNode, "Outline": __lib("drishti-tree-core").TreeOutline, "yamlUnquote": __m["src/drishti_yaml-read.js"].yamlUnquote, "parseYamlTree": __m["src/drishti_yaml-read.js"].parseYamlTree, "yamlGet": __m["src/drishti_yaml-read.js"].yamlGet, "yamlPlain": __m["src/drishti_yaml-read.js"].yamlPlain, "yamlChain": __m["src/drishti_yaml-read.js"].yamlChain, "yamlContext": __m["src/drishti_yaml-read.js"].yamlContext, "yamlScalar": __m["src/drishti_yaml-write.js"].yamlScalar, "dumpYaml": __m["src/drishti_yaml-write.js"].dumpYaml, "yamlRanges": __m["src/drishti_yaml-write.js"].yamlRanges, "pathAtLine": __m["src/drishti_yaml-write.js"].pathAtLine, "RACHANA_FUNCTION_ARGS": __m["src/drishti_yaml-assist.js"].RACHANA_FUNCTION_ARGS, "RACHANA_FUNCTION_HELP": __m["src/drishti_yaml-assist.js"].RACHANA_FUNCTION_HELP, "YamlSchema": __m["src/drishti_yaml-assist.js"].YamlSchema, "yamlPlace": __m["src/drishti_yaml-assist.js"].yamlPlace, "yamlCompletions": __m["src/drishti_yaml-assist.js"].yamlCompletions, "yamlCheck": __m["src/drishti_yaml-assist.js"].yamlCheck, "yamlHelp": __m["src/drishti_yaml-assist.js"].yamlHelp, "readYaml": __m["src/drishti_yaml-pane.js"].readYaml, "YamlPane": __m["src/drishti_yaml-pane.js"].YamlPane, "SHELL_ACTIONS": __m["src/drishti_shell.js"].SHELL_ACTIONS, "SHELL_MODES": __m["src/drishti_shell.js"].SHELL_MODES, "SHELL_LAYOUTS": __m["src/drishti_shell.js"].SHELL_LAYOUTS, "SHELL_FKEYS": __m["src/drishti_shell.js"].SHELL_FKEYS, "statusWords": __m["src/drishti_shell.js"].statusWords, "DesignerShell": __m["src/drishti_shell.js"].DesignerShell, "DESIGNER_ELEMENTS": __m["src/drishti_designer-element.js"].DESIGNER_ELEMENTS, "defineDesignerElements": __m["src/drishti_designer-element.js"].defineDesignerElements };
+    return { "install": install, "CommandStack": __m["src/drishti_commands.js"].CommandStack, "SnapshotHistory": __m["src/drishti_commands.js"].SnapshotHistory, "Selection": __m["src/drishti_selection.js"].Selection, "GRID": __m["src/drishti_layout-rules.js"].GRID, "MAX_H": __m["src/drishti_layout-rules.js"].MAX_H, "DEFAULT_MIN_SPAN": __m["src/drishti_layout-rules.js"].DEFAULT_MIN_SPAN, "clampSpan": __m["src/drishti_layout-rules.js"].clampSpan, "clampHeight": __m["src/drishti_layout-rules.js"].clampHeight, "hideRefused": __m["src/drishti_layout-rules.js"].hideRefused, "sizeText": __m["src/drishti_layout-rules.js"].sizeText, "rowsFromPixels": __m["src/drishti_layout-rules.js"].rowsFromPixels, "snap": __m["src/drishti_layout-rules.js"].snap, "clampRect": __m["src/drishti_layout-rules.js"].clampRect, "overlaps": __m["src/drishti_layout-rules.js"].overlaps, "settle": __m["src/drishti_layout-rules.js"].settle, "bounds": __m["src/drishti_layout-rules.js"].bounds, "ALIGN_EDGES": __m["src/drishti_layout-rules.js"].ALIGN_EDGES, "alignRects": __m["src/drishti_layout-rules.js"].alignRects, "distributeRects": __m["src/drishti_layout-rules.js"].distributeRects, "LayoutModel": __m["src/drishti_layout-model.js"].LayoutModel, "KEY_SCHEMES": __m["src/drishti_keymap.js"].KEY_SCHEMES, "designerBindings": __m["src/drishti_keymap.js"].designerBindings, "designerKeys": __m["src/drishti_keymap.js"].designerKeys, "keyHelp": __m["src/drishti_keymap.js"].keyHelp, "DragHub": __m["src/drishti_pointer.js"].DragHub, "sortableList": __m["src/drishti_pointer.js"].sortableList, "flowHit": __m["src/drishti_layout-flow.js"].flowHit, "showFlowDrop": __m["src/drishti_layout-flow.js"].showFlowDrop, "clearFlowDrop": __m["src/drishti_layout-flow.js"].clearFlowDrop, "LayoutCanvas": __m["src/drishti_layout-canvas.js"].LayoutCanvas, "clamp": __lib("drishti-kernel").clamp, "searchPalette": __m["src/drishti_palette.js"].searchPalette, "paletteGroups": __m["src/drishti_palette.js"].paletteGroups, "entryAttrs": __m["src/drishti_palette.js"].entryAttrs, "Palette": __m["src/drishti_palette.js"].Palette, "commonValues": __m["src/drishti_inspector.js"].commonValues, "sharedSchema": __m["src/drishti_inspector.js"].sharedSchema, "Inspector": __m["src/drishti_inspector.js"].Inspector, "flattenTree": __lib("drishti-tree-core").flattenTree, "findNode": __lib("drishti-tree-core").findNode, "isWithin": __lib("drishti-tree-core").isWithin, "moveNode": __lib("drishti-tree-core").moveNode, "Outline": __lib("drishti-tree-core").TreeOutline, "yamlUnquote": __m["src/drishti_yaml-read.js"].yamlUnquote, "parseYamlTree": __m["src/drishti_yaml-read.js"].parseYamlTree, "yamlGet": __m["src/drishti_yaml-read.js"].yamlGet, "yamlPlain": __m["src/drishti_yaml-read.js"].yamlPlain, "yamlChain": __m["src/drishti_yaml-read.js"].yamlChain, "yamlContext": __m["src/drishti_yaml-read.js"].yamlContext, "yamlScalar": __m["src/drishti_yaml-write.js"].yamlScalar, "dumpYaml": __m["src/drishti_yaml-write.js"].dumpYaml, "yamlRanges": __m["src/drishti_yaml-write.js"].yamlRanges, "pathAtLine": __m["src/drishti_yaml-write.js"].pathAtLine, "RACHANA_FUNCTION_ARGS": __m["src/drishti_yaml-assist.js"].RACHANA_FUNCTION_ARGS, "RACHANA_FUNCTION_HELP": __m["src/drishti_yaml-assist.js"].RACHANA_FUNCTION_HELP, "YamlSchema": __m["src/drishti_yaml-assist.js"].YamlSchema, "yamlPlace": __m["src/drishti_yaml-assist.js"].yamlPlace, "yamlCompletions": __m["src/drishti_yaml-assist.js"].yamlCompletions, "yamlCheck": __m["src/drishti_yaml-assist.js"].yamlCheck, "yamlHelp": __m["src/drishti_yaml-assist.js"].yamlHelp, "readYaml": __m["src/drishti_yaml-pane.js"].readYaml, "YamlPane": __m["src/drishti_yaml-pane.js"].YamlPane, "SHELL_ACTIONS": __m["src/drishti_shell.js"].SHELL_ACTIONS, "SHELL_MODES": __m["src/drishti_shell.js"].SHELL_MODES, "SHELL_LAYOUTS": __m["src/drishti_shell.js"].SHELL_LAYOUTS, "SHELL_FKEYS": __m["src/drishti_shell.js"].SHELL_FKEYS, "statusWords": __m["src/drishti_shell.js"].statusWords, "DesignerShell": __m["src/drishti_shell.js"].DesignerShell, "PANE_IDS": __m["src/drishti_pane-layout.js"].PANE_IDS, "PANE_ARRANGEMENTS": __m["src/drishti_pane-layout.js"].PANE_ARRANGEMENTS, "PANE_DEFAULT": __m["src/drishti_pane-layout.js"].PANE_DEFAULT, "PANE_BREAKPOINTS": __m["src/drishti_pane-layout.js"].PANE_BREAKPOINTS, "PANE_PHONE_ORDER": __m["src/drishti_pane-layout.js"].PANE_PHONE_ORDER, "paneSize": __m["src/drishti_pane-layout.js"].paneSize, "layoutFor": __m["src/drishti_pane-layout.js"].layoutFor, "nextPane": __m["src/drishti_pane-layout.js"].nextPane, "DESIGNER_ELEMENTS": __m["src/drishti_designer-element.js"].DESIGNER_ELEMENTS, "defineDesignerElements": __m["src/drishti_designer-element.js"].defineDesignerElements };
   })();
   return Object.freeze(Object.assign({ library: "drishti-designer", version: "3.9.0" }, __m["src/drishti_index.js"]));
+});
+/* ---- drishti-grid-groups 3.9.0 ---- */
+/* drishti-grid-groups 3.9.0: Drishti Elements. GENERATED by tools/elements/build.py from drishti-grid-groups/src/ (edit the modules, then
+   run the build; a static test refuses a stale bundle). A classic script: it registers the library as
+   window.Drishti.elements.grid_groups (and .libs["drishti-grid-groups"]); under Node it is the CommonJS module of the same API. */
+(function (root, factory) {
+  'use strict';
+  var D = root.Drishti = root.Drishti || {}, E = D.elements = D.elements || {}, libs = E.libs = E.libs || {};
+  var cs = typeof document !== 'undefined' && document.currentScript;
+  if (!E.base && cs && cs.src) { E.base = cs.src.replace(/[^/]*\/[^/]*(\?.*)?$/, ''); }   /* .../elements/ */
+  var needs = {"drishti-kernel": "../drishti-kernel/drishti_kernel.js"};
+  var lib = function (name) {
+    if (libs[name]) { return libs[name]; }
+    if (typeof module === 'object' && module && typeof require === 'function' && needs[name]) { return require(needs[name]); }
+    throw new Error("drishti-grid-groups" + ' needs ' + name + ': load it first (Drishti.elements.load)');
+  };
+  if (libs["drishti-grid-groups"]) { if (typeof module === 'object' && module) { module.exports = libs["drishti-grid-groups"]; } return; }
+  var api = factory(lib);
+  libs["drishti-grid-groups"] = api; E["grid_groups"] = api;
+  if (typeof module === 'object' && module && module.exports) { module.exports = api; }
+  if (api.install) { api.install(root); }
+})(typeof window !== 'undefined' ? window : globalThis, function (__lib) {
+  'use strict';
+  var __m = {};
+  /* ---- src/drishti_sticky.js ---- */
+  __m["src/drishti_sticky.js"] = (function () {
+    const LOOK_BACK = 20000;
+    function stickyChain(model, first, limit) {
+      const x = first >= 0 ? model.rowAt(first) : null;
+      if (!x || typeof x.depth !== 'number' || x.depth <= 0 || x.kind === 'loading') { return []; }
+      const out = [];
+      let want = x.depth - 1;
+      const stop = Math.max(0, first - (limit || LOOK_BACK));
+      for (let i = first - 1; i >= stop && want >= 0; i--) {
+        const y = model.rowAt(i);
+        if (y && y.kind === 'group' && y.depth === want) { out.push(i); want--; }
+      }
+      return out.reverse();
+    }
+    return { "LOOK_BACK": LOOK_BACK, "stickyChain": stickyChain };
+  })();
+  /* ---- src/drishti_index.js ---- */
+  __m["src/drishti_index.js"] = (function () {
+    var provide = __lib("drishti-kernel").provide;
+    var stickyChain = __m["src/drishti_sticky.js"].stickyChain;
+    provide('grid.band', 'groups', Object.freeze({ stickyChain: stickyChain }));
+    return { "stickyChain": __m["src/drishti_sticky.js"].stickyChain, "LOOK_BACK": __m["src/drishti_sticky.js"].LOOK_BACK };
+  })();
+  return Object.freeze(Object.assign({ library: "drishti-grid-groups", version: "3.9.0" }, __m["src/drishti_index.js"]));
 });
 /* ---- drishti-linked 3.9.0 ---- */
 /* drishti-linked 3.9.0: Drishti Elements. GENERATED by tools/elements/build.py from drishti-linked/src/ (edit the modules, then
@@ -43675,11 +43828,21 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
       const w = o.window || (typeof window !== 'undefined' ? window : null), tag = o.tag || VIEW_ELEMENT;
       if (!w || !w.customElements || !w.HTMLElement || w.customElements.get(tag)) { return false; }
       class ElementsView extends w.HTMLElement {
-        static get observedAttributes() { return VIEW_ATTRIBUTES.slice(); }
+        static get observedAttributes() { return VIEW_ATTRIBUTES.concat(['selected']); }
         constructor() { super(); this._vm = null; this._options = {}; this.handle = null; this._queued = false; }
         connectedCallback() { this.repaint(); }
         disconnectedCallback() { if (this.handle) { this.handle.dispose(); this.handle = null; } }
-        attributeChangedCallback(name, old, value) { if (old !== value && this.isConnected) { this.repaint(); } }
+        attributeChangedCallback(name, old, value) {
+          if (name === 'selected') { this.markSelected(); } else if (old !== value && this.isConnected) { this.repaint(); }
+        }
+        markSelected() {
+          const ids = (this.getAttribute('selected') || '').split(',').map((s) => s.trim()).filter(Boolean), roots = [this.shadowRoot, this].filter(Boolean);
+          roots.forEach((r) => r.querySelectorAll('[data-panel]').forEach((n) => {
+            const on = ids.indexOf(n.getAttribute('data-panel')) >= 0;
+            n.toggleAttribute('data-selected', on);
+            if (on) { n.setAttribute('aria-current', 'true'); } else { n.removeAttribute('aria-current'); }
+          }));
+        }
         set viewModel(vm) { this._vm = vm || null; if (this.isConnected) { this.repaint(); } }
         get viewModel() { return this.handle && this.handle.viewModel ? this.handle.viewModel : this._vm; }
         set options(o) { this._options = o || {}; if (this.isConnected) { this.repaint(); } }
@@ -43701,7 +43864,7 @@ var yo={},mo={};var xo,_o=function(){function t(t,e,n){var i=this;this._sleepAft
           if (this.hasAttribute('panels')) { o.panels = this.getAttribute('panels').split(',').map((s) => s.trim()).filter(Boolean); }
           if (this.getAttribute('live')) { o.live = Object.assign({}, o.live || {}, { url: this.getAttribute('live') }); }
           this.handle = paint(this, source, o);
-          this.handle.ready.then(() => this.dispatchEvent(new w.CustomEvent('elements-view:painted', { detail: { handle: this.handle }, bubbles: true, composed: true })));
+          this.handle.ready.then(() => this.markSelected()).then(() => this.dispatchEvent(new w.CustomEvent('elements-view:painted', { detail: { handle: this.handle }, bubbles: true, composed: true })));
         }
         inline() {
           const s = this.querySelector('script[type="application/json"]');

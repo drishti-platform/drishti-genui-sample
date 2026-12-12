@@ -26,7 +26,7 @@ function toast(text, tone) {
   $('toasts').appendChild(t); setTimeout(() => t.remove(), 4500);
 }
 
-// ---- settings (the theme is the chrome's: static/chrome.js) -----------------------------------------------------------------------------------------------------------
+// ---- settings (the theme is Drishti Elements': Drishti.theme) -----------------------------------------------------------------------------------------------------------
 
 async function loadConfig() {
   const c = await (await fetch('/api/config')).json();

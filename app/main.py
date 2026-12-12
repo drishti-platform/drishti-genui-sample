@@ -463,6 +463,15 @@ async def library(name: str) -> Response:
     return JSONResponse(cat.library_files([name]))
 
 
-app.mount("/static/vendor", StaticFiles(directory=VENDOR / "drishti-console-look"), name="console-look")   # before /static: the console sheets name their fonts here
-app.mount("/static", StaticFiles(directory=STATIC), name="static")
-app.mount("/vendor", StaticFiles(directory=VENDOR), name="vendor")
+class RevalidatingStaticFiles(StaticFiles):
+    """StaticFiles that makes the browser revalidate (etag, 304) on every load: a re-vendored bundle is never served stale from a heuristic cache."""
+
+    def file_response(self, *args, **kwargs):
+        resp = super().file_response(*args, **kwargs)
+        resp.headers["Cache-Control"] = "no-cache"
+        return resp
+
+
+app.mount("/static/vendor", RevalidatingStaticFiles(directory=VENDOR / "drishti-console-look"), name="console-look")   # before /static: the console sheets name their fonts here
+app.mount("/static", RevalidatingStaticFiles(directory=STATIC), name="static")
+app.mount("/vendor", RevalidatingStaticFiles(directory=VENDOR), name="vendor")

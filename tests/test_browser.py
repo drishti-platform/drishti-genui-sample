@@ -85,7 +85,11 @@ def test_ask_three_questions_and_the_panels_paint(served):
     assert not errors, errors
 
 
-THEMES = ["terminal", "light", "blue", "wallstreet", "green", "crimson", "crimson-dark", "terminal-green", "terminal-crimson", "terminal-blue"]
+from app.web import THEMES as _LIST  # noqa: E402  (the one list of themes, from the vendored Elements)
+THEMES = [i for i, _ in _LIST]
+from app.config import THEME_LIST as _THEME_FILE  # noqa: E402
+import json as _json  # noqa: E402
+SCHEME = {t["id"]: t["scheme"] for t in _json.loads(_THEME_FILE.read_text(encoding="utf-8"))["themes"]}   # light or dark, from the one list
 PAINTED_BG = """(() => { const v = document.getElementById('view'); const out = []; const walk = (root) => { for (const n of root.querySelectorAll('*')) {
   const c = getComputedStyle(n).backgroundColor; if (c && c !== 'rgba(0, 0, 0, 0)' && c !== 'transparent') out.push(c); if (n.shadowRoot) walk(n.shadowRoot); } };
   if (v.shadowRoot) walk(v.shadowRoot); walk(v); return out.slice(0, 40).join(';'); })()"""
@@ -133,12 +137,12 @@ def test_drishti_chrome_and_every_theme(served):
             assert page.evaluate("localStorage.getItem('drishti.theme')") == t
             seen_body[t], seen_card[t] = _bg(page, "body"), _bg(page, ".card-btn")
             assert page.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--d-surface').trim()") != ""
-            assert page.evaluate("document.documentElement.getAttribute('data-bs-theme')") == ("light" if t in ("light", "crimson") else "dark")
+            assert page.evaluate("document.documentElement.getAttribute('data-bs-theme')") == SCHEME[t]
         assert seen_card["light"] != seen_card["terminal"] and seen_card["blue"] != seen_card["terminal"] and len(set(seen_card.values())) >= 6, seen_card
         # remembered per browser: a reload keeps the last choice, before first paint
         page.reload()
         page.wait_for_selector("#ladder .card")
-        assert page.get_attribute("html", "data-theme") == "terminal-blue"
+        assert page.get_attribute("html", "data-theme") == THEMES[-1]
         # two dashboards: the painted panels (Elements) follow the theme as well
         for question in ("Give me a VaR dashboard I can filter by entity, desk, book, asset class and date", "Explore counterparty exposure by rating, sector and country"):
             page.fill("#q", question)

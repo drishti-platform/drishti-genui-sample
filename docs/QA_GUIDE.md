@@ -108,7 +108,7 @@ Install ([DEPLOYMENT_GUIDE.md](DEPLOYMENT_GUIDE.md)), start it, then tick one co
 | 18 | configured with a **good** `read` token | no banner; `/api/drishti/status` answers `ok: true`; trades and counterparties are Drishti's; a trade id opens Drishti's page at the address Drishti publishes | ☐ | ☐ | ☐ |
 | 19 | `links.kinds: {trade: "https://trading.example.com/deal/{id}"}` | a trade id opens that address; a bad entry stops the start naming it | ☐ | ☐ | ☐ |
 | 20 | the user menu: sign out; sign in as `viewer` | the viewer reads every screen, the action buttons are disabled | ☐ | ☐ | ☐ |
-| 21 | the theme menu: each of the ten themes | the chrome and the painted panels and charts switch together | ☐ | ☐ | ☐ |
+| 21 | the theme menu: each of the twelve themes | the chrome and the painted panels and charts switch together | ☐ | ☐ | ☐ |
 | 22 | **Live agent** (`agent: live`, a model, its key in the environment) | the trace shows real model steps and a published board; with the key unset the start or the first question says which variable is missing | ☐ | ☐ | ☐ |
 | 23 | **Remote MCP** (`mcp.mode: remote`) | `allowed_tools` limits what the trace shows; a refused tool names its code | ☐ | ☐ | ☐ |
 | 24 | Ctrl-C (or stop the service) | the process ends within about five seconds, even with a board open | ☐ | ☐ | ☐ |

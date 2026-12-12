@@ -1,7 +1,7 @@
 {# Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved. #}
-{# The page frame, after the Drishti console's base: the theme before first paint, the console look sheets, the top bar, the footer. Every name comes from the config. #}
+{# The page frame, after the Drishti console's base: the theme (Drishti Elements puts it in force: the boot script before first paint, the core for the menu; this page never sets data-theme), the console look sheets, the top bar, the footer. Every name comes from the config. #}
 <!doctype html>
-<html lang="en" data-theme="{{ default_theme }}" data-default-theme="{{ default_theme }}"{% if user %} data-signed-in{% endif %}>
+<html lang="en" data-bs-theme="dark" data-default-theme="{{ default_theme }}"{% if user %} data-signed-in{% endif %}>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -15,7 +15,9 @@
   <link rel="icon" href="{{ brand_path }}/drishti_favicon-32.png" type="image/png" sizes="32x32">
   <link rel="icon" href="{{ brand_path }}/drishti_favicon-16.png" type="image/png" sizes="16x16">
   <link rel="apple-touch-icon" href="{{ brand_path }}/drishti_favicon-180.png">
+  <script src="/vendor/drishti-elements/{{ elements }}/themes/drishti-theme-boot.js"></script>
   <script src="/static/vendor/js/drishti_theme-init.js"></script>
+  <script src="/vendor/drishti-elements/{{ elements }}/elements/drishti-core/drishti_core.js"></script>
   <link rel="stylesheet" href="/vendor/drishti-elements/{{ elements }}/css/drishti_tokens.css">
   <link rel="stylesheet" href="/static/vendor/bootstrap/css/bootstrap.min.css">
   <link rel="stylesheet" href="/static/vendor/bootstrap-icons/bootstrap-icons.css">
@@ -30,7 +32,6 @@
   <main id="main">{% block content %}{% endblock %}</main>
   {% include "_footer.html" %}
   <script src="/static/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="/static/chrome.js"></script>
   {% block scripts %}{% endblock %}
 </body>
 </html>

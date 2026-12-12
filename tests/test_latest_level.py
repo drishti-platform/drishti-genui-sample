@@ -54,3 +54,21 @@ def test_latest_is_the_level_the_vendored_runtime_reads_by_default():
     from app.compiler import BUNDLE_DIR
     levels = Rachana(bundle_dir=BUNDLE_DIR).levels()
     assert levels["default"] == LATEST and levels["levels"][-1] == LATEST
+
+
+def test_the_vendored_bundles_newest_level_is_the_language_tables():
+    """Node only (no mini-racer): both vendored bundles, as served to the browser, read the same newest level as rachana.lang.json
+    (a stale bundle once made the page answer level 1.5 while the table said 1.6)."""
+    import json
+    import shutil
+    import subprocess
+    import pytest
+    node = shutil.which("node")
+    if not node:
+        pytest.skip("node is not installed")
+    js = "import(process.argv[1]).then((m) => { m.init('core', '[]'); process.stdout.write(m.levels()); });"
+    for name in ("rachana.tools.js",):
+        bundle = ROOT / "vendor" / "rachana" / "js" / "bundle" / name
+        out = subprocess.run([node, "-e", js, bundle.resolve().as_uri()], check=True, capture_output=True, text=True).stdout
+        levels = json.loads(out)
+        assert levels["levels"][-1] == LATEST and levels["default"] == LATEST, f"{name}: {levels} but rachana.lang.json says {LATEST}"

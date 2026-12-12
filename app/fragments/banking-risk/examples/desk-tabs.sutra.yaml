@@ -1,7 +1,7 @@
 # Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved.
 # banking-risk: this application's own fragment library (Rachana library format).
 # Synthetic demo content.
-rachana: 1.6
+rachana: 1.7
 sutra: desk-tabs-example
 version: 1
 libraries: [banking-risk@1]

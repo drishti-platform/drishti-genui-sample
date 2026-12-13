@@ -1,7 +1,7 @@
 <!-- Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved. -->
 # Performance measurement
 
-Measurement only. Nothing in the app was changed to be faster; optimisation waits until the sample is fully implemented.
+Measurement only: the benchmark changes nothing in the app.
 
 ## What is measured
 
@@ -25,16 +25,16 @@ Browser side (`static/perf-marks.js`, collected by Playwright from `window.__per
 - resource loads grouped (Elements, runtime, tools bundle, libraries, fonts, data, api), cold (fresh browser) and cached (a second page in the same browser);
 - the page's own compile time per request and the tools bundle download size.
 
-Search cost: every `search_fragments` request the 17 example questions make (the 10 ladder questions and the 7 bonus ones), replayed 20 times
+Search cost: every `search_fragments` request the example questions make (the ladder questions and the bonus ones), replayed 20 times
 each over `POST /mcp` against the whole catalogue (all vendored libraries and banking-risk), p50/p95/max of the tool time and of the HTTP time.
 
 Targets (printed beside the results, never enforced): first panel without AI under 300 ms; filter re-bind under 100 ms; a fresh AI-composed
-screen under 3 s with streaming (future, real LLM); a repeated question near instant.
+screen under 3 s with streaming (with a real model); a repeated question near instant.
 
 ## How to run
 
     $DRISHTI_HEAVY $DRISHTI_PYTHON perf/bench.py            # the full run (several minutes), writes perf/results/<date>.json and .md
-    $DRISHTI_PYTHON perf/bench.py --quick --out /some/dir                   # three questions, one warm run, two search runs
+    $DRISHTI_PYTHON perf/bench.py --quick --out /some/dir                   # two questions, one warm run, two search runs
     $DRISHTI_PYTHON -m pytest tests/test_perf_smoke.py                      # the smoke test: numbers are produced, no thresholds
 
 Options: `--warm N` (warm repeats per question, default 3), `--search-runs N` (default 20), `--compiler v8|browser|auto` (default `browser`), `--no-browser`.

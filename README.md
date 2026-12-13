@@ -103,13 +103,14 @@ tokens) and the host actions you triggered (Acknowledge and Raise record a line;
 
 ## Compatibility
 
-| Vendored | Version |
+| Vendored | Where |
 |---|---|
-| Rachana (bundle, kit, libraries) | 1.8.0 (language level 1.7) |
-| Drishti Elements | 4.0.1 (the one pack, folder under `vendor/drishti-elements/`) |
+| Rachana (bundle, kit, libraries) | `vendor/VERSIONS.json` |
+| Drishti Elements | the one pack, folder under `vendor/drishti-elements/` |
 | Drishti console look | the commit named in `vendor/VERSIONS.json` |
 
-`vendor/VERSIONS.json` and [vendor/VENDOR.md](vendor/VENDOR.md) name each item with its source and commit; `vendor/refresh.py` re-vendors them. The sample's own version is `__version__` in `app/__init__.py` (1.3.0). History: [CHANGELOG.md](CHANGELOG.md).
+The versions that go together are in the index repository's [COMPATIBILITY.md](https://github.com/drishti-platform/drishti-platform/blob/main/COMPATIBILITY.md).
+`vendor/VERSIONS.json` and [vendor/VENDOR.md](vendor/VENDOR.md) name each item with its source and commit; `vendor/refresh.py` re-vendors them. The sample's own version is `__version__` in `app/__init__.py`. History: [CHANGELOG.md](CHANGELOG.md).
 
 ## Tests
 

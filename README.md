@@ -106,7 +106,7 @@ tokens) and the host actions you triggered (Acknowledge and Raise record a line;
 | Vendored | Version |
 |---|---|
 | Rachana (bundle, kit, libraries) | 1.8.0 (language level 1.7) |
-| Drishti Elements | 4.0.0 (the one pack, folder under `vendor/drishti-elements/`) |
+| Drishti Elements | 4.0.1 (the one pack, folder under `vendor/drishti-elements/`) |
 | Drishti console look | the commit named in `vendor/VERSIONS.json` |
 
 `vendor/VERSIONS.json` and [vendor/VENDOR.md](vendor/VENDOR.md) name each item with its source and commit; `vendor/refresh.py` re-vendors them. The sample's own version is `__version__` in `app/__init__.py` (1.3.0). History: [CHANGELOG.md](CHANGELOG.md).

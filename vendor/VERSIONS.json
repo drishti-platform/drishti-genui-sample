@@ -5,14 +5,14 @@
     "repository": "drishti-rachana",
     "path_given": "drishti-rachana",
     "branch": "i10/develop",
-    "commit": "7413d9ddab30893b5ce24308260f1dbe9ffcf47e",
+    "commit": "117e65a09b9011b1627177a67f0f13044e7cc030",
     "python_package_version": "1.8.0"
   },
   "elements": {
     "repository": "drishti-elements",
-    "version": "4.0.0",
+    "version": "4.0.1",
     "branch": "i10/develop",
-    "commit": "208da8f85e62cb5a55b16ad0fac9f79c01c178c3"
+    "commit": "70dfdced37391bbba1e6928b399758c805e8ab22"
   },
   "console_look": {
     "repository": "drishti (console)",

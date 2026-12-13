@@ -1,3 +1,4 @@
+<!-- Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved. -->
 # Performance measurement
 
 Measurement only. Nothing in the app was changed to be faster; optimisation waits until the sample is fully implemented.

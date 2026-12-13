@@ -1,14 +1,12 @@
 <!-- Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved. -->
-# Drishti GenUI Sample 1.3.0: Windows deployment walkthrough
+# Drishti GenUI Sample: Windows deployment walkthrough
 
 One path, numbered, copy-pasteable PowerShell, from a Windows PC with Python to the sample running in your browser, with the checks. **No `.exe` is placed on the machine**: the sample is
-one Python program (`py -3.13 run.py`) with five libraries; it needs **no Java, no Drishti, no build and no network** to start. It belongs to the i10b platform release (it vendors Rachana 1.7.0 and
-Elements 3.8.1); it does not depend on a framework install, and the framework walkthrough's steps are not part of it. The reference for every option is the [deployment guide](DEPLOYMENT_GUIDE.md);
+one Python program (`py -3.13 run.py`) with five libraries; it needs **no Java, no Drishti, no build and no network** to start. It carries its own copies of Rachana and Elements (under `vendor/`); it does not depend on a framework install, and the framework walkthrough's steps are not part of it. The reference for every option is the [deployment guide](DEPLOYMENT_GUIDE.md);
 the framework's walkthrough, if you also install Drishti, is
 [WINDOWS_DEPLOYMENT.md](https://github.com/drishti-platform/drishti/blob/main/docs/WINDOWS_DEPLOYMENT.md).
 
-**Tags.** The release is `v1.3.0`, created with the i10b release. Steps that need it say **After the release is tagged**; before that, use the `i10/develop` branch of this repository, which is the same
-source unreleased.
+**Releases.** A release is a tag of this repository. Steps that need it say **From a release**; **from unreleased source**, use a branch of this repository.
 
 **Conventions.** `C:\genui-sample` is the install folder. One PowerShell window for the whole walkthrough.
 
@@ -22,12 +20,12 @@ If `py` is not found, ask for the python.org installer once (it adds the `py` la
 
 ## 2. Get the release
 
-**After the release is tagged**: download the source archive of the tag `v1.3.0` from the repository's release page (`drishti-genui-sample-1.3.0.zip`; its folder inside is `drishti-genui-sample-1.3.0`).
-Before the tag: the archive of the branch `i10/develop` (`drishti-genui-sample-i10-develop.zip`, folder `drishti-genui-sample-i10-develop`), from the repository page's *Code, Download ZIP*.
+**From a release**: download the source archive of the tag from the repository's release page (`drishti-genui-sample-<version>.zip`; its folder inside is `drishti-genui-sample-<version>`).
+**From unreleased source**: the archive of a branch (`drishti-genui-sample-<branch>.zip`, folder `drishti-genui-sample-<branch>`), from the repository page's *Code, Download ZIP*.
 
 ```powershell
-Expand-Archive "$env:USERPROFILE\Downloads\drishti-genui-sample-1.3.0.zip" -DestinationPath C:\
-Rename-Item C:\drishti-genui-sample-1.3.0 C:\genui-sample
+Expand-Archive "$env:USERPROFILE\Downloads\drishti-genui-sample-<version>.zip" -DestinationPath C:\
+Rename-Item C:\drishti-genui-sample-<version> C:\genui-sample
 cd C:\genui-sample
 dir
 ```
@@ -48,7 +46,7 @@ If an import error names a missing library, install them yourself from the wheel
 py -3.13 -m pip install --no-index --find-links "C:\drishti-wheels" fastapi uvicorn pyyaml jsonschema jinja2
 ```
 
-(`C:\drishti-wheels` is where the framework walkthrough unpacks `drishti-platform-i10b-wheels-windows-x64-py313.zip`.) With the company's package index and no pack: `py -3.13 -m pip install -r requirements.txt`.
+(`C:\drishti-wheels` is where the framework walkthrough unpacks `drishti-platform-<release>-wheels-windows-x64-py313.zip`.) With the company's package index and no pack: `py -3.13 -m pip install -r requirements.txt`.
 Optional, for compiling Sutras on the server instead of in the page: `py -3.13 -m pip install mini-racer`; without it the line `mini-racer not installed ... falling back to the browser check` is normal.
 
 ## 4. Run

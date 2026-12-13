@@ -347,7 +347,7 @@ the rows of the view as it opens (the kit's `framed.set_row_source`); the settle
 
 **When streaming is not possible** (the compiler is the browser check, or the vendored bundle is older than Rachana 1.6.0) the agent is not given the three
 tools and publishes the whole screen with `publish_ui` after the same check: the answer appears at once, at once. A remote MCP server's stream
-would not reach this page, so the three tools are not offered in `mcp.mode: remote` either. (the tests use `tests/stream_engine.py`, a stand-in of the bundle's stream call that draws real panels from a real
+would not reach this page, so the three tools are not offered in `mcp.mode: remote` either. (the tests use the `stream_engine` fixture of `tests/conftest.py`, a stand-in of the bundle's stream call that draws real panels from a real
 compile.)
 
 **Links intact, embedded in place.** A streamed panel is the painter's own frame: the stage takes the host hooks and the link resolver of the settled screen,
@@ -373,6 +373,6 @@ Elements worker that an enforcing policy refuses; the data and graph workers fal
 
 ## Vendored libraries (`vendor/`)
 
-Everything the page loads comes from this folder (no CDN): see [vendor/VENDOR.md](vendor/VENDOR.md) (each item, source, commit, licence).
+Everything the page loads comes from this folder (no CDN): see [vendor/VENDOR.md](../vendor/VENDOR.md) (each item, source, commit, licence).
 `vendor/refresh.py --rachana <checkout> --elements <checkout> --console-look <checkout> [--as-version X.Y.Z]` re-vendors them mechanically (every library of the Rachana checkout is taken; `--as-version` names the Elements folder for a build the train has not numbered yet).
 

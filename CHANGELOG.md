@@ -2,7 +2,7 @@
 
 ## 1.3.0 (2026-12-12)
 
-- **Version 1.3.0 (i10b): Elements 4.0.0 and Rachana 1.8.0 re-vendored together** (lockstep): the one release pack of Elements 4.0.0 (63 libraries, no `-dev` label; `vendor/VERSIONS.json` names the commits) and Rachana 1.8.0 (language level 1.7), with the console look of the i10b framework. A minor step because the vendored Elements moves a major version; the sample's own interface is unchanged.
+- **Version 1.3.0 (i10b): Elements 4.0.1 and Rachana 1.8.0 re-vendored together** (lockstep): the one release pack of Elements 4.0.1 (63 libraries, no `-dev` label; `vendor/VERSIONS.json` names the commits) and Rachana 1.8.0 (language level 1.7), with the console look of the i10b framework. A minor step because the vendored Elements moves a major version; the sample's own interface is unchanged.
 
 - **Elements 3.9.0 and the console look re-vendored again (Simple theme shape).** Buttons and text inputs draw the one token `--d-radius-control` (a pill, 6px in Simple and Simple dark); the other ten themes are unchanged.
 - **Elements 4.0.0 re-vendored** (4.0.0-dev.2662259: the nine old library names are gone, 63 libraries). The application's page loads the kernel (`drishti-kernel`) and the one-file pack; the Rachana 1.8.0 bundle (Sutra contract 1.7) is re-vendored with it.

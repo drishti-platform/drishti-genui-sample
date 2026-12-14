@@ -2,7 +2,8 @@
 """Every chart panel of the example prompts that draw charts paints within 5 s of the board being published: a chart host is laid out (it has a height), its
 drawing has the size of its box, and its series hold data. A chart drawn into a box that measured 0 high (the painter's style sheet had not arrived yet)
 stayed empty for ever (the line chart of "Show VaR history for the last 250 days"); the page now fits its charts when their boxes change size
-(static/chart-fit.js)."""
+(static/chart-fit.js). Only prompts whose board holds an engine chart are here: "How did each desk do today?" draws its desks as plain ranked bars (the
+hbar kind is HTML), so it has no chart to wait for."""
 import time
 
 import pytest
@@ -13,7 +14,7 @@ playwright = pytest.importorskip("playwright.sync_api", reason="playwright is no
 
 PROMPTS = [
     "Show VaR history for the last 250 days",
-    "How did each desk do today? P&L and top movers",
+    "How is the VaR model performing? Show backtesting and stress",
     "Give me a VaR dashboard I can filter by entity, desk, book, asset class and date",
     "Explore counterparty exposure by rating, sector and country",
     "Why did the Rates desk VaR jump yesterday?",

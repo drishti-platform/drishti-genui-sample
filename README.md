@@ -109,7 +109,7 @@ tokens) and the host actions you triggered (Acknowledge and Raise record a line;
 | Drishti Elements | the one pack, folder under `vendor/drishti-elements/` |
 | Drishti console look | the commit named in `vendor/VERSIONS.json` |
 
-The versions that go together are in the index repository's [COMPATIBILITY.md](https://github.com/drishti-platform/drishti-platform/blob/main/COMPATIBILITY.md).
+The versions that go together are in COMPATIBILITY.md of the platform's index repository (the first repository on the organisation's GitHub page).
 `vendor/VERSIONS.json` and [vendor/VENDOR.md](vendor/VENDOR.md) name each item with its source and commit; `vendor/refresh.py` re-vendors them. The sample's own version is `__version__` in `app/__init__.py`. History: [CHANGELOG.md](CHANGELOG.md).
 
 ## Tests

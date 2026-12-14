@@ -8,6 +8,7 @@ import '/static/perf-marks.js';     // measurement only: marks and spans in wind
 import '/vendor/rachana/js/src/rachana_view.js';
 
 import { installHost, linksReady } from '/static/host.js';
+import { fitCharts } from '/static/chart-fit.js';
 
 const libraries = new Map();
 
@@ -49,6 +50,7 @@ export function mountBoard(view, id, hooks = {}) {
         .then((r) => r.json()).then((d) => say('action', d)).catch((e) => say('error', String(e)));
     },
   };
+  fitCharts(view);
   installHost(view, { board: id, notify: (text, tone) => say('notify', { text, tone }) });
   let version = 0;
   async function draw(board) {

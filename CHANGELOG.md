@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- **The line chart of a board is no longer empty.** A chart the painter drew before its panel's style sheet reached the painter's shadow root was measured at 0 high and stayed invisible ("Show VaR history for the last 250 days": the line chart empty beside a full KPI panel; the same for the other report-part charts of the ladder). `static/chart-fit.js` watches each chart's box and fits the drawing when it changes size; it goes when this sample vendors the Elements release that has the same fix in the library (drishti-chart-report `OptionChart`). `tests/test_browser_charts.py`: every chart panel of five example prompts paints within 5 s of the board being published.
+
 ## 1.3.0 (2026-12-12)
 
 - **Version 1.3.0 (i10b): Elements 4.0.1 and Rachana 1.8.0 re-vendored together** (lockstep): the one release pack of Elements 4.0.1 (63 libraries, no `-dev` label; `vendor/VERSIONS.json` names the commits) and Rachana 1.8.0 (language level 1.7), with the console look of the i10b framework. A minor step because the vendored Elements moves a major version; the sample's own interface is unchanged.

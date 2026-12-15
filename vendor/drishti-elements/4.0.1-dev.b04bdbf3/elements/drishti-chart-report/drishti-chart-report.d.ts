@@ -59,8 +59,8 @@ export declare function labelEvery(f: Record<string, any>, count: number): numbe
 export declare function labelPosition(f: Record<string, any>, horizontal: boolean): string;
 /** 100% stacking: each category's series as shares of the category's total. */
 export declare function percentOf(series: { values: number[] }[], count: number): Record<string, any>[];
-/** A series' colour from the format (seriesColours by series name or measure), else null. */
-export declare function seriesColour(f: Record<string, any>, name: string, measure: string): string | null;
+/** A series' colour from the format (seriesColours by series name or measure: a hex of an old report; else tones: the tone word of the name or the measure, as the theme draws it), else null. */
+export declare function seriesColour(f: Record<string, any>, name: string, measure: string, env?: ReportEnv): string | null;
 /** A visual's note in its body (nothing to draw, a mask, the engine missing). */
 export declare function reportNote(host: HTMLElement, text: string, env?: Record<string, any>): { dispose: (() => void); resize: (() => void) };
 /** One engine instance on an element (the engine is the vendored ECharts): what a host that draws its own options keeps. */

@@ -10,11 +10,11 @@
   },
   "elements": {
     "repository": "drishti-elements",
-    "version": "4.0.1-dev.8cb66918",
+    "version": "4.0.1-dev.b04bdbf3",
     "branch": "i11/develop",
-    "commit": "8cb66918688c61afd0e3925f5e01ded608ad9cf7",
+    "commit": "b04bdbf3658c8cefa40885f64db39fa6f2dd9ba9",
     "built_says": "4.0.1",
-    "pending_tag": "v4.0.1-dev.8cb66918"
+    "pending_tag": "v4.0.1-dev.b04bdbf3"
   },
   "console_look": {
     "repository": "drishti (console)",

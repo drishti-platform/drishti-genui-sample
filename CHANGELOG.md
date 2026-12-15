@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **Elements 4.0.1-dev.b04bdbf3 re-vendored (A4b: the looks of a chart).** A chart panel may carry labelDensity, labelPosition, labelStyle, valueAxis, categoryAxis, legend, tones and multiples (ViewModel contract 1.8); the report part draws them. `vendor/refresh.py --elements ... --as-version`; the pin test and `vendor/VENDOR.md` follow.
 - **Elements 4.0.1-dev.8cb66918 re-vendored (A3b-E: a table by the keyboard, a view drawn in place).** The feed chip stays; the dev pack now carries the keyboard table and the in-place view. `vendor/refresh.py --elements ... --as-version`; the pin test and `vendor/VENDOR.md` follow.
 - **Elements 4.0.1-dev.a193f7d6 re-vendored (the feed chip).** A grid, chart or live panel over a table whose feed is waiting, stale or off shows one chip (Feed waiting, Feed stale, Feed off) in its head; a live feed shows none. `vendor/refresh.py --elements ... --as-version`; the test of the pin and a test that the vendored painter carries the chip follow. The same host that follows the feed (a Drishti host) names the remote mode in `docs/REFERENCE.md`.
 - **Chart paint test: the desk P&L prompt is replaced by the backtesting prompt.** "How did each desk do today?" draws its desks as plain ranked bars (Elements' hbar kind is HTML) and holds no engine chart, so `test_every_chart_panel_paints_within_5_seconds` found none and failed for that prompt; the five prompts are now ones whose board holds an engine chart. The 5 s budget is unchanged.

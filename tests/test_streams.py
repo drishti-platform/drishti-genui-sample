@@ -8,7 +8,7 @@ import time
 import pytest
 
 from app import mcp, mcpclient, planner, streams, streamtools, views
-from app.config import CONFIG
+from app.config import CONFIG, ELEMENTS_VERSION, VENDOR
 from test_live import fakes  # noqa: F401  (the fixture: tiny fake HTTP servers)
 from drishti_rachana.live import from_rpc
 
@@ -191,3 +191,10 @@ def test_remote_allow_list_lets_the_follower_reach_the_feed_but_not_the_model(on
     from app import agent
     defs = agent._tool_defs(mcpclient.Builtin())
     assert not ({d["name"] for d in defs} & streams.hidden_from_model())
+
+
+def test_the_vendored_painter_draws_the_feed_state_of_a_table():
+    """Dataset.feed (waiting, stale, off) is one chip in the head of a grid, chart or live panel: the vendored views-core carries its words and its decision."""
+    core = (VENDOR / "drishti-elements" / ELEMENTS_VERSION / "elements" / "drishti-views-core" / "drishti_views_core.js").read_text(encoding="utf-8")
+    for word in ("feedWaiting", "feedStale", "feedOff", "feedChipOf"):
+        assert word in core, word

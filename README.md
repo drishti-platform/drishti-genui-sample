@@ -97,6 +97,10 @@ The start page lists the examples as numbered cards, from one number to a full p
 Refinements keep working on the same screen: *now only EMEA*, *only the Rates desk*, *show 2026-12-02*, *reset all filters*; the board
 repaints in place (a new version over SSE). Questions the agent does not match get a "what I can do" screen.
 
+**Live feeds.** With `mcp.streams` on, a table source `{stream, arguments?}` becomes a live table that follows an MCP streaming tool (three offline mock tools in the builtin mode, a SAJHA server in the remote mode); a feed that is waiting, stale or off shows one chip in the head of its panel. [docs/REFERENCE.md](docs/REFERENCE.md#live-feeds-from-mcp-streaming-tools) has the settings and the agent's order of offers.
+
+**What the painter does.** Chart looks (labels, axes, legend, tones, small multiples), a map that zooms into a clicked country, a table read by the keyboard and a board redrawn in place when the same view is asked again come from the vendored Elements and Rachana ([vendor/VENDOR.md](vendor/VENDOR.md) names the exact pack).
+
 The **Agent trace** tab shows every tool call with its JSON-RPC request and result, and what the agent said between calls. The **Sutra** tab
 shows the source (copy it). **Settings** shows and switches where `check_sutra` compiles, the theme (light, dark, others from the Elements
 tokens) and the host actions you triggered (Acknowledge and Raise record a line; nothing else happens).

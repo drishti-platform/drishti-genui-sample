@@ -126,6 +126,8 @@ holds its last rows; the app still starts.
 `notifications/progress` on a streamed answer; the app asks for it with a progress token and shows each step in the activity sidebar and keeps it in the tool's trace
 entry (`progress`). A number and words, never a row.
 
+A table whose feed is `waiting`, `stale` or `off` (the view's `Dataset.feed`) is drawn with one chip in the head of its grid, chart or live panel (the painter's words **Feed waiting**, **Feed stale**, **Feed off**, the reason as the chip's title); a live feed shows none. Where Drishti is the host, the same feed is declared in the MCP server file of the Drishti site (`streams:`; Drishti's ADMIN_GUIDE, the MCP section) and this app reads it as an ordinary live table by name: that is the remote mode.
+
 ## Agent activity sidebar
 
 A column on the right of the ask page (a drawer at the bottom on a phone) shows what the agent does **while it does it**, for the mock agent and the live

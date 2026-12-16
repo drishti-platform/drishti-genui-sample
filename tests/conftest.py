@@ -38,7 +38,7 @@ def _mini_racer() -> bool:
         return False
 
 
-needs_v8 = pytest.mark.skipif(not _mini_racer(), reason="mini-racer is not installed (pip install mini-racer): the v8 compiler mode cannot run")
+needs_v8 = pytest.mark.skipif(not _mini_racer(), reason="NEED mini-racer: mini-racer not installed: owner decides the test interpreter (the v8 compiler mode cannot run)")
 
 
 @pytest.fixture(scope="session")
@@ -138,7 +138,7 @@ def stream_engine():
     """The compiler on V8 with the vendored bundle's `rachana.stream` (Rachana 1.6.0: Core's StreamAssembler): the real engine, no stand-in."""
     from app import compiler
     if not compiler.v8_available():
-        pytest.skip("mini-racer is not installed")
+        pytest.skip("NEED mini-racer: mini-racer not installed: owner decides the test interpreter")
     from drishti_rachana.engine import Rachana
     e = compiler.SharedV8(Rachana(bundle_dir=compiler.BUNDLE_DIR))
     if not hasattr(e._r, "stream"):

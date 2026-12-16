@@ -157,7 +157,7 @@ def test_the_mock_planner_answers_each_ticking_example(ex_id, client):
 def v8():
     from conftest import _mini_racer
     if not _mini_racer():
-        pytest.skip("mini-racer is not installed")
+        pytest.skip("NEED mini-racer: mini-racer not installed: owner decides the test interpreter")
     old = compiler.status()["requested"]
     compiler.configure("v8", quiet=True)
     compiler._v8.clear()

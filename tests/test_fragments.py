@@ -100,7 +100,7 @@ def _jars() -> Path | None:
     return None
 
 
-@pytest.mark.skipif(_jars() is None, reason="the Rachana jars (RACHANA_JARS) or Java are not available: the library gate is Rachana's own command")
+@pytest.mark.skipif(_jars() is None, reason="NEED RACHANA_JARS: a folder with the domain-libraries Rachana jars (rachana-cli*.jar) and Java; the library gate is Rachana's own command (they must be of the Rachana level the fragments are written for, 1.8: the 1.7.0 jars fail LG3; TODO i12: the kit builds them)")
 def test_banking_risk_passes_the_rachana_library_gate(tmp_path):
     work = tmp_path / "banking-risk"
     shutil.copytree(BANKING, work)

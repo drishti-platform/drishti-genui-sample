@@ -1,0 +1,10 @@
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>. All rights reserved.
+# Drishti platform. Proprietary: see LICENSE.
+# Known skips of this repository (same format as drishti/tools/skips-known.txt): test file (path suffix) | a part of the skip reason | owner and why it may stay.
+# `python3 <index>/quick.py skips <pytest -rs log> --repo .` exits 1 for a skip not listed here. An entry is removed when its test runs.
+tests/test_compiler.py	NEED mini-racer	owner decides the test interpreter: mini-racer is never pip-installed by the kit
+tests/test_ticks.py	NEED mini-racer	owner decides the test interpreter: mini-racer is never pip-installed by the kit
+tests/test_latest_level.py	NEED mini-racer	owner decides the test interpreter: mini-racer is never pip-installed by the kit
+tests/test_stream.py	NEED mini-racer	owner decides the test interpreter: mini-racer is never pip-installed by the kit
+tests/test_browser_stream.py	NEED mini-racer	owner decides the test interpreter: mini-racer is never pip-installed by the kit
+tests/test_fragments.py	NEED RACHANA_JARS	TODO i12: the kit builds Rachana jars of level 1.8 (the clone's 1.7.0 jars fail LG3)

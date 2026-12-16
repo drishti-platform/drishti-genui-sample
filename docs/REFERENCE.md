@@ -227,7 +227,7 @@ Rachana build, the Elements version and the content of the fragment libraries it
 ## The fragment library
 
 The agent composes every screen from **fragments**, never from a recipe that names them. The catalogue it searches is **239 fragments in eleven libraries**: the vendored
-Rachana libraries `core` 1.5.0 (46), `finance` (57), `ops` (7), `ai` (5), the domain libraries `market-risk` (9), `credit-risk` (10), `liquidity` (7), `regulatory` (8),
+Rachana libraries `core` (46), `finance` (57), `ops` (7), `ai` (5), the domain libraries `market-risk` (9), `credit-risk` (10), `liquidity` (7), `regulatory` (8),
 `treasury` (8) and `genomics` (35), and this app's own **`banking-risk`** (47, `app/fragments/banking-risk/`):
 VaR/ES strip, limit gauge, VaR trend with its limit, VaR by desk, P&L bars and waterfall, top movers, backtest chart and traffic light, stress table, exposure by
 rating/sector/country and heat map, PFE profile, collateral summary, counterparty card and table, limit breach list with row actions, limit hierarchy, desk tabs
@@ -252,7 +252,7 @@ panels share an id (both have a `note`) get an `as:` name. The live monitor's vi
 
 ## Level 1.4 and the painter
 
-The vendored Drishti Elements (4.0.1) paints all of Sutra contract 1.5: `group`, `prose`, `alert`, images and page states, **row actions**, a cell's
+The vendored Drishti Elements paints all of the Sutra contract: `group`, `prose`, `alert`, images and page states, **row actions**, a cell's
 **`sub`**, icons, route links, overlays, the new form fields and the form answer. There is **no stopgap painter** any more. Example 7 uses real row actions
 (Acknowledge on every limit, Raise to risk manager on the breached ones, both `requires: limits.act`), a `sub` line under each limit and a form that posts to the mock backend.
 
@@ -324,7 +324,7 @@ library's research-use note: a **cohort overview**, an **association study** (Ma
 
 ## Streaming the answer (framed streaming)
 
-**Needs Elements 4.0.1 and the Rachana 1.8.0 bundle on V8** (`compiler.server: v8`, `pip install mini-racer`). The screen is drawn **panel by
+**Needs the vendored Elements and Rachana bundle on V8** (`compiler.server: v8`, `pip install mini-racer`). The screen is drawn **panel by
 panel while the agent writes it**: the reader sees the head, the places of the panels that are coming, then each panel the moment it is whole. The agent
 writes the screen with three MCP tools of the Rachana tool pack (the same ones a real MCP server offers), which Rachana's `StreamAssembler` serves:
 
@@ -347,16 +347,16 @@ the rows of the view as it opens (the kit's `framed.set_row_source`); the settle
 **Limits** are Rachana's, inside the painter's: 60 panels (`config.yaml` `stream.max_panels`), a head of 32 KB, a panel of 16 KB, 64 KB in all, 30 s quiet,
 5 minutes in all, three sends of one panel. Error words are cut to 500 characters. `stream.enabled: false` removes the three tools and paints the answer at once.
 
-**When streaming is not possible** (the compiler is the browser check, or the vendored bundle is older than Rachana 1.6.0) the agent is not given the three
+**When streaming is not possible** (the compiler is the browser check, or the vendored bundle does not carry framed streaming) the agent is not given the three
 tools and publishes the whole screen with `publish_ui` after the same check: the answer appears at once, at once. A remote MCP server's stream
 would not reach this page, so the three tools are not offered in `mcp.mode: remote` either. (the tests use the `stream_engine` fixture of `tests/conftest.py`, a stand-in of the bundle's stream call that draws real panels from a real
 compile.)
 
 **Links intact, embedded in place.** A streamed panel is the painter's own frame: the stage takes the host hooks and the link resolver of the settled screen,
 so a link in a streamed panel goes where the settled screen's goes. The stage is part of the answer pane; no window opens. The settled `<rachana-view>` is laid
-out (not shown) while the stage draws, then replaces it. **Grids and live tables** set no row model: Elements 4.0.1's default (columnar) applies.
+out (not shown) while the stage draws, then replaces it. **Grids and live tables** set no row model: the Elements default (columnar) applies.
 
-**Trusted Types.** Elements 4.0.1 has one policy, `drishti-elements`, for every HTML sink. `config.yaml` `security.trusted_types` is `report` (default: the
+**Trusted Types.** Elements has one policy, `drishti-elements`, for every HTML sink. `config.yaml` `security.trusted_types` is `report` (default: the
 header `Content-Security-Policy-Report-Only: require-trusted-types-for 'script'; trusted-types drishti-elements`, violations are `securitypolicyviolation`
 events, which the browser tests turn into failures), `enforce` (the same directive added to the page's policy) or `off`.
 
@@ -370,7 +370,7 @@ both tags and commits; update `vendor/VENDOR.md` from it, the pins in `tests/tes
 **A host that streams** paints the whole view again when the stream's end says `matched: false` (the panels sent do not match the screen the agent ends with). This app
 always does: when the answer arrives the settled `<rachana-view>` replaces the stream's stage, so the screen is the one the agent published, whatever was streamed.
 
-**Trusted Types and `share`.** The page uses `drishti-elements`, the one policy name of Elements 4.0.1, and no `share: true` (the shared events worker is the one
+**Trusted Types and `share`.** The page uses `drishti-elements`, the one policy name of Elements, and no `share: true` (the shared events worker is the one
 Elements worker that an enforcing policy refuses; the data and graph workers fall back to the page's thread).
 
 ## Vendored libraries (`vendor/`)

@@ -134,13 +134,14 @@ Security of the page: strict Content-Security-Policy (`script-src 'self'`, no in
 
 ```
 run.py  config.yaml  requirements.txt  pytest.ini  LICENSE  README.md  drishti-genui-sample.code-workspace
-run-configs/ the IDE launchers (PyCharm and IntelliJ)   docs/ the deployment, QA and IDE guides (and PDFs) and REFERENCE.md
+run-configs/ the IDE launchers (PyCharm and IntelliJ; docs/IDE_GUIDE.md)   docs/ the deployment, QA and IDE guides (and PDFs) and REFERENCE.md
 app/        main.py (routes) auth.py (sign-in) web.py (pages, themes, menus) fragments_api.py fragments/banking-risk/ (own library) mcp.py (JSON-RPC) planner.py (mock agent) agent.py (agent choice, live loop) llm.py (model providers) mcpclient.py (builtin / remote MCP) redact.py (secrets) recipes.py (examples) sutra.py (Sutra builder) views.py (computed tables, Data Protocol host)
             streams.py (live feeds from MCP streaming tools) streamtools.py (the offline mock streaming tools)
-            ticks.py (the ticking generator and ticker) entities.py (ref kinds, link registry, detail records, Drishti's map) mockdata.py (synthetic, seeded) genomics.py (synthetic genomics) expand.py (fragments written out) compiler.py (v8 / browser / auto) config.py
-templates/  base, topbar, footer, theme menu, login, index, board, fragments (Jinja)
-static/     activity.js (the activity sidebar) app.js app.css fragments.js board.js board-page.js compile-agent.js host.js raw.js
-tools/      build_banking_risk.py br_spec_a.py br_spec_b.py (write and gate the banking-risk library)
+            ticks.py (the ticking generator and ticker) entities.py (ref kinds, link registry, detail records, Drishti's map) dpclient.py (the Drishti Data Protocol client) data.py mockdata.py (synthetic, seeded) genomics.py (synthetic genomics) expand.py (fragments written out) stream.py (the screen stream) activity.py level.py (the Rachana level, read from the vendored bundle) compiler.py (v8 / browser / auto) config.py
+templates/  base, topbar, footer, theme menu, login, index, board, entity, admin, fragments (Jinja)
+static/     activity.js (the activity sidebar) app.js app.css fragments.js board.js board-page.js chart-fit.js compile-agent.js host.js raw.js stream.js admin.js perf-marks.js
+tools/      build_banking_risk.py br_spec_a.py ... br_spec_d.py (write and gate the banking-risk library)
+perf/       bench.py hooks.py (the benchmark; README.md there)  medium/ the architecture diagrams of the write-ups
 vendor/     drishti-console-look/  drishti-elements/<version>/  rachana/{js,python,kit,libraries,spec}  VENDOR.md  VERSIONS.json  refresh.py
 tests/      pytest suite (test_live.py: the live agent against a fake model server and a fake MCP server)
 ```

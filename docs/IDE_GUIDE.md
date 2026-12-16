@@ -83,7 +83,7 @@ under *Unknown* and do not run: use PyCharm. With it:
   page's policy forbids inline script and `eval`, so a console snippet that does either is refused.
 - **A test:** debug one test (gutter or the Testing view). The browser tests run Chromium headless; to watch one, set `headless=False` on its launch
   line while you debug and take it out before you commit.
-- **A new example:** the README's *Add an example* lists the three steps (a view in `app/views.py`, a recipe in `app/recipes.py`, then the tests).
+- **A new example:** [REFERENCE.md](REFERENCE.md) (*Add an example*) lists the three steps (a view in `app/views.py`, a recipe in `app/recipes.py`, then the tests).
 
 ## 7. A first hour
 

@@ -46,8 +46,11 @@ All under `tests/`, run by one `pytest` from the repository root (`pytest.ini` n
 | `test_activity.py` | the activity stream's events and their scrubbing |
 | `test_shutdown.py` | a stop ends the open streams and the process within seconds |
 | `test_guard.py` | the app is standalone: no reference to Drishti server code or addresses outside `vendor/`, nothing loaded from outside, no inline script or `eval`, the copyright header on every file, the 2500-line file cap, only the allowed libraries |
+| `test_stream.py`, `test_streams.py` | the screen stream: the limits equal the vendored library's, every op passes its `streamProblems`, one skeleton per question; the live feeds of MCP streaming tools (offline mock tools, source order, progress) |
+| `test_latest_level.py`, `test_theme_list.py`, `test_no_machine_paths.py` | every Sutra writer uses the latest Rachana language level and holds no level literal; one theme list (the vendored Elements'); no launcher, script, default or document names a machine folder |
 | `test_perf_smoke.py` | the benchmark runs once and its numbers are produced (no threshold) |
 | `test_browser.py`, `test_browser_raw.py` | Playwright: sign in, the top bar and footer, every theme, questions asked, panels painted, the raw views; no console error or CSP violation |
+| `test_browser_charts.py`, `test_browser_stream.py` | every chart panel of the example prompts is laid out and holds data within seconds of publishing; the stream's skeleton, panels and done state in a browser, no layout jump, no Trusted Types violation |
 | `test_browser_ticks.py` | ticks arrive, cells flash, rows update in place, a frozen tab costs nothing, heap and DOM stop growing (`GENUI_SOAK_SECONDS=600` makes it a ten-minute soak) |
 | `test_browser_activity.py` | the sidebar: steps as they happen, spinner then tick or cross, repair lines, *Jump to latest* |
 | `test_links_browser.py` | a trade id on a page is a link and follows the setting |

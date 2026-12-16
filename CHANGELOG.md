@@ -1,7 +1,8 @@
 # Changelog
 
-## Unreleased
+## 1.4.0 (2026-12-15)
 
+- **Elements 4.1.0 and Rachana 1.9.0 re-vendored (the release packs; language level 1.8).** The development packs named below are replaced by the released Elements tree and its one-file pack.
 - **Elements 4.0.1-dev.6167e331 re-vendored (A3b follow-up: a map picks a place and shades a zoomed country's regions).** A map panel with `interact: { as: filter, by: [..] }` gives the place a click picks (the painter's `point` event); a map with `drill` shades the ISO 3166-2 items of its shade when zoomed to their country; the new lazy part `drishti-chart-map-zoom` carries the crumb, the shading and the pick (64 libraries). Nothing changes for a map without them. Rachana stays at 117e65a (the sample's library moves to language 1.8 with the Rachana re-vendor, not here).
 - **Elements 4.0.1-dev.b04bdbf3 re-vendored (A4b: the looks of a chart).** A chart panel may carry labelDensity, labelPosition, labelStyle, valueAxis, categoryAxis, legend, tones and multiples (ViewModel contract 1.8); the report part draws them. `vendor/refresh.py --elements ... --as-version`; the pin test and `vendor/VENDOR.md` follow.
 - **Elements 4.0.1-dev.8cb66918 re-vendored (A3b-E: a table by the keyboard, a view drawn in place).** The feed chip stays; the dev pack now carries the keyboard table and the in-place view. `vendor/refresh.py --elements ... --as-version`; the pin test and `vendor/VENDOR.md` follow.

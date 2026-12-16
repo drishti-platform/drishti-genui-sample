@@ -13,7 +13,7 @@
   }, {
     "code" : "RCH-2008",
     "profile" : "core",
-    "raisedBy" : [ "parse.SutraBlocks", "parse.SutraBuilder", "profile.Grammar" ],
+    "raisedBy" : [ "parse.DataReader", "parse.SutraBlocks", "parse.SutraBuilder", "profile.Grammar" ],
     "since" : "1.1"
   }, {
     "code" : "RCH-2009",
@@ -53,7 +53,7 @@
   }, {
     "code" : "RCH-2023",
     "profile" : "core",
-    "raisedBy" : [ "parse.SutraBuilder" ],
+    "raisedBy" : [ "parse.DataReader", "parse.StepsReader", "parse.SutraBuilder", "table.TableSteps" ],
     "since" : "1.0"
   }, {
     "code" : "RCH-2024",
@@ -83,7 +83,7 @@
   }, {
     "code" : "RCH-2029",
     "profile" : "core",
-    "raisedBy" : [ "parse.SutraBuilder" ],
+    "raisedBy" : [ "parse.StepsReader", "parse.SutraBuilder", "table.TableSteps" ],
     "since" : "1.0"
   }, {
     "code" : "RCH-2030",
@@ -213,12 +213,12 @@
   }, {
     "code" : "RCH-2070",
     "profile" : "core",
-    "raisedBy" : [ "data.TableClient", "table.DataPlan" ],
+    "raisedBy" : [ "data.TableClient", "table.DataPlan", "table.TableSteps" ],
     "since" : "1.1"
   }, {
     "code" : "RCH-2071",
     "profile" : "core",
-    "raisedBy" : [ "table.DataPlan", "table.LiveTableSpec" ],
+    "raisedBy" : [ "table.DataPlan", "table.LiveTableSpec", "table.TableSteps" ],
     "since" : "1.1"
   }, {
     "code" : "RCH-2072",
@@ -233,7 +233,7 @@
   }, {
     "code" : "RCH-2074",
     "profile" : "core",
-    "raisedBy" : [ "live.LiveTable" ],
+    "raisedBy" : [ "live.LiveTable", "table.TableSteps" ],
     "since" : "1.1"
   }, {
     "code" : "RCH-2080",
@@ -3821,7 +3821,7 @@
       "since" : "1.0"
     } ]
   },
-  "language" : "1.7",
+  "language" : "1.8",
   "limits" : {
     "controls" : 12,
     "expressionDepth" : 200,
@@ -3863,7 +3863,7 @@
     "since" : "1.0"
   }, {
     "name" : "chart",
-    "optional" : [ "agg", "bins", "by", "dataset", "fmt", "highlight", "horizontal", "labels", "last", "limit", "rowKey", "secondary", "selected", "smooth", "split", "stack", "toneBy", "top", "type", "xLabel", "yLabel" ],
+    "optional" : [ "agg", "bins", "bucket", "by", "categoryAxis", "count", "dataset", "fmt", "highlight", "horizontal", "labelDensity", "labelPosition", "labelStyle", "labels", "last", "legend", "limit", "outliers", "rowKey", "secondary", "selected", "smooth", "split", "stack", "toneBy", "tones", "top", "type", "valueAxis", "xLabel", "yLabel" ],
     "profile" : "core",
     "required" : [ "rows", "x", "y" ],
     "since" : "1.1"
@@ -3947,7 +3947,7 @@
     "since" : "1.2"
   }, {
     "name" : "map",
-    "optional" : [ "fmt", "highlight", "link", "region", "shade", "unit" ],
+    "optional" : [ "drill", "fmt", "highlight", "link", "region", "shade", "unit" ],
     "profile" : "core",
     "required" : [ ],
     "since" : "1.0"
@@ -4100,6 +4100,11 @@
     "profile" : "core",
     "since" : "1.0"
   }, {
+    "kinds" : [ "chart" ],
+    "name" : "bucket",
+    "profile" : "core",
+    "since" : "1.0"
+  }, {
     "kinds" : [ "chart", "line", "pivot" ],
     "name" : "by",
     "profile" : "core",
@@ -4122,6 +4127,11 @@
   }, {
     "kinds" : [ "sequence", "spans" ],
     "name" : "category",
+    "profile" : "core",
+    "since" : "1.0"
+  }, {
+    "kinds" : [ "chart" ],
+    "name" : "categoryAxis",
     "profile" : "core",
     "since" : "1.0"
   }, {
@@ -4170,7 +4180,7 @@
     "profile" : "core",
     "since" : "1.0"
   }, {
-    "kinds" : [ "histogram" ],
+    "kinds" : [ "chart", "histogram" ],
     "name" : "count",
     "profile" : "core",
     "since" : "1.7"
@@ -4229,6 +4239,11 @@
     "name" : "dir",
     "profile" : "core",
     "since" : "1.7"
+  }, {
+    "kinds" : [ "map" ],
+    "name" : "drill",
+    "profile" : "core",
+    "since" : "1.0"
   }, {
     "kinds" : [ "group", "tabs" ],
     "name" : "each",
@@ -4360,6 +4375,21 @@
     "profile" : "core",
     "since" : "1.0"
   }, {
+    "kinds" : [ "chart" ],
+    "name" : "labelDensity",
+    "profile" : "core",
+    "since" : "1.0"
+  }, {
+    "kinds" : [ "chart" ],
+    "name" : "labelPosition",
+    "profile" : "core",
+    "since" : "1.0"
+  }, {
+    "kinds" : [ "chart" ],
+    "name" : "labelStyle",
+    "profile" : "core",
+    "since" : "1.0"
+  }, {
     "kinds" : [ "chart", "line", "thread" ],
     "name" : "labels",
     "profile" : "core",
@@ -4382,6 +4412,11 @@
   }, {
     "kinds" : [ "graph", "group", "tabs" ],
     "name" : "layout",
+    "profile" : "core",
+    "since" : "1.0"
+  }, {
+    "kinds" : [ "chart" ],
+    "name" : "legend",
     "profile" : "core",
     "since" : "1.0"
   }, {
@@ -4492,6 +4527,11 @@
   }, {
     "kinds" : [ "candlestick", "tree" ],
     "name" : "open",
+    "profile" : "core",
+    "since" : "1.0"
+  }, {
+    "kinds" : [ "chart" ],
+    "name" : "outliers",
     "profile" : "core",
     "since" : "1.0"
   }, {
@@ -4750,7 +4790,7 @@
     "profile" : "core",
     "since" : "1.0"
   }, {
-    "kinds" : [ "spans" ],
+    "kinds" : [ "chart", "spans" ],
     "name" : "tones",
     "profile" : "core",
     "since" : "1.0"
@@ -4802,6 +4842,11 @@
   }, {
     "kinds" : [ "bullet", "gauge", "hbar", "histogram", "metric", "pivot", "treemap", "waterfall" ],
     "name" : "value",
+    "profile" : "core",
+    "since" : "1.0"
+  }, {
+    "kinds" : [ "chart" ],
+    "name" : "valueAxis",
     "profile" : "core",
     "since" : "1.0"
   }, {
@@ -4876,7 +4921,7 @@
     "since" : "1.0"
   } ],
   "rachana" : "1",
-  "reference" : "Drishti Rachana language 1.7",
+  "reference" : "Drishti Rachana language 1.8",
   "tones" : [ {
     "name" : "sign",
     "profile" : "core",

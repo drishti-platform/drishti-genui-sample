@@ -1,4 +1,5 @@
 <!-- Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved. -->
+> **DRAFT.** The owner publishes this text; nothing here has been posted.
 # Let the Agent Describe the Screen, Not Write It
 
 ### An experiment in generative UI for risk analytics: the model writes a description of the dashboard, never the code

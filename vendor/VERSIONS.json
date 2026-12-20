@@ -4,9 +4,9 @@
   "rachana": {
     "repository": "drishti-rachana",
     "path_given": "g-ra",
-    "branch": "develop",
-    "commit": "559c0193c1fa5ca21b89d78401c927d7942f66c8",
-    "python_package_version": "1.9.0"
+    "branch": "HEAD",
+    "commit": "18db71cef19ede7fcc69b661224ebda9dc53b0ed",
+    "python_package_version": "1.10.0"
   },
   "elements": {
     "repository": "drishti-elements",

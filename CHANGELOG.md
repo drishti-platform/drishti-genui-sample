@@ -2,9 +2,9 @@
 
 ## Unreleased (i12)
 
-- **Elements 4.2.0 re-vendored (the released tag `v4.2.0`), and the console look with it.** Charts are drawn by one path (the report part), repeated updates of one panel are drawn once with the
-  newest, and a map names the places it cannot show. The console look brings Bootstrap 5.3.9 and Bootstrap Icons 1.13.2 from the i12 framework; its own style sheets are unchanged.
-- **Rachana re-vendored from its i12 develop**, together with Elements 4.2.0: the compiler bundles built on Java 25, and the view and the Python assets that name Elements 4.2.0.
+- **Drishti Elements 4.2.0** (from 4.1.0). Every chart is drawn by one path. Several updates of one panel in a row draw it once, with the newest. A map names the places it cannot show.
+- **Drishti Rachana 1.10.0** (from 1.9.0). The language level stays 1.8: a board written for 1.4.0 compiles to the same result. The application is Python and JavaScript and does not need Java.
+- **The console look** brings Bootstrap 5.3.9 and Bootstrap Icons 1.13.2. The application's own style sheets are unchanged.
 
 ## 1.4.0 (2026-12-15)
 

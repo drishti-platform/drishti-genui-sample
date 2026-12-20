@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased (i12)
+## 1.5.0 (2026-12-19)
 
 - **Drishti Elements 4.2.0** (from 4.1.0). Every chart is drawn by one path. Several updates of one panel in a row draw it once, with the newest. A map names the places it cannot show.
 - **Drishti Rachana 1.10.0** (from 1.9.0). The language level stays 1.8: a board written for 1.4.0 compiles to the same result. The application is Python and JavaScript and does not need Java.

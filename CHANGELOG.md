@@ -3,8 +3,8 @@
 ## Unreleased (i12)
 
 - **Elements 4.2.0 re-vendored (the released tag `v4.2.0`), and the console look with it.** Charts are drawn by one path (the report part), repeated updates of one panel are drawn once with the
-  newest, and a map names the places it cannot show. The console look brings Bootstrap 5.3.9 and Bootstrap Icons 1.13.2 from the i12 framework; its own style sheets are unchanged. Rachana stays at
-  its latest release, 1.9.0.
+  newest, and a map names the places it cannot show. The console look brings Bootstrap 5.3.9 and Bootstrap Icons 1.13.2 from the i12 framework; its own style sheets are unchanged.
+- **Rachana re-vendored from its i12 develop**, together with Elements 4.2.0: the compiler bundles built on Java 25, and the view and the Python assets that name Elements 4.2.0.
 
 ## 1.4.0 (2026-12-15)
 

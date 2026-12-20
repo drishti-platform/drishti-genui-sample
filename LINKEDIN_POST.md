@@ -1,4 +1,5 @@
 <!-- Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved. -->
+> **DRAFT.** The owner publishes this text; nothing here has been posted.
 # From GenAI to GenUI: let the model describe the screen, not write it
 
 A model can write a dashboard in seconds. Whether anyone can trust it, over permissioned risk data, is another matter.

@@ -238,8 +238,8 @@ def test_bad_provider_and_missing_key_are_clear_messages(monkeypatch):
     CONFIG["model"] = {"provider": "anthropic", "api_key_env": "NO_SUCH_VARIABLE_XYZ"}
     out = agent.ask("x", "s9")
     assert not out["ok"] and "NO_SUCH_VARIABLE_XYZ is not set" in out["error"]
-    CONFIG["model"] = {"provider": "anthropic", "api_key_env": "sk-ant-" + "not-a-key-" * 3}
-    assert "never the key itself" in agent.ask("x", "s9")["error"] or "is not set" in agent.ask("x", "s9")["error"]
+    CONFIG["model"] = {"provider": "anthropic", "api_key_env": "sk-ant-not-a-key"}
+    assert "never the key itself" in agent.ask("x", "s9")["error"]
 
 
 # ---- the remote MCP client -------------------------------------------------------------------------------------------------------------------

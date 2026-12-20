@@ -1,4 +1,5 @@
 <!-- Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved. -->
+> **DRAFT.** The owner publishes this text; nothing here has been posted.
 # Let the Agent Describe the Screen, Not Write It
 
 ### An experiment in generative UI for risk analytics: the model writes a description of the dashboard, never the code
@@ -11,7 +12,7 @@ Somebody has to build that screen. Today that is a developer with a backlog, a d
 
 This post is about a fourth option I have been building and testing in my spare time: the model does not write the screen. It writes a **description** of the screen, a checker validates it, and the platform draws it. I will show a real example, the architecture, what is built and what is not, and how it sits beside other approaches I have read about.
 
-Everything here comes from the code and documentation of a public sample, [drishti-genui-sample](https://github.com/drishti-platform/drishti-genui-sample), at release 1.2.1. **All of its data is synthetic**, a fictional bank with invented desks and trades, and its default agent is a deterministic mock, not a model. Where something is not built, I say so.
+Everything here comes from the code and documentation of a public sample, [drishti-genui-sample](https://github.com/drishti-platform/drishti-genui-sample), as it stands today. **All of its data is synthetic**, a fictional bank with invented desks and trades, and its default agent is a deterministic mock, not a model. Where something is not built, I say so.
 
 ---
 
@@ -124,7 +125,7 @@ There is no arrow from the data to the agent. The Sutra holds table *names*, and
 - **No generated code runs.** The grammar has no place for script, HTML, CSS or handlers. The app also sends a Content-Security-Policy with `script-src 'self'`.
 - **The agent is an untrusted author.** The kit checks what it writes and the page checks it again. The page does not trust the kit either.
 - **Links are made from data, not written.** A Sutra containing `link(...)`, a link kind or an address built from a column is refused (`RGK-135`). The data host declares which columns hold ids of which kind, and the compiler turns those cells into links.
-- **Trusted Types.** Elements 3.8.0 has one policy, `drishti-elements`, for every HTML sink. `security.trusted_types` is `report` by default, or `enforce`, or `off`, and the browser tests fail on a violation.
+- **Trusted Types.** Drishti Elements has one policy, `drishti-elements`, for every HTML sink. `security.trusted_types` is `report` by default, or `enforce`, or `off`, and the browser tests fail on a violation.
 - **Roles are the host's.** A Sutra's row actions say `requires: limits.act`; the page asks the host. In the sample the demo `viewer` reads every screen but cannot act.
 
 What the sample does *not* show is a full rights model, with masks and row rules applied to every query. That belongs to the Drishti server, and the sample only passes a token to it.

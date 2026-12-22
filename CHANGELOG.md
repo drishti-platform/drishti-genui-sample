@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Drishti Elements 4.2.1 vendored (`vendor/drishti-elements/4.2.1/`, the release tree and the one-file pack): a chart category the reader may not see is drawn as the mask, a bar thinner than a pixel can be clicked, and a slow live answer is no longer cancelled by the next tick.
+
 ## 1.5.0 (2026-12-19)
 
 - **Drishti Elements 4.2.0** (from 4.1.0). Every chart is drawn by one path. Several updates of one panel in a row draw it once, with the newest. A map names the places it cannot show.

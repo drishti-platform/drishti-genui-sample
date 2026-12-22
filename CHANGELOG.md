@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.5.1 (2026-12-22)
 
 - Drishti Elements 4.2.1 vendored (`vendor/drishti-elements/4.2.1/`, the release tree and the one-file pack): a chart category the reader may not see is drawn as the mask, a bar thinner than a pixel can be clicked, and a slow live answer is no longer cancelled by the next tick.
 

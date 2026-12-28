@@ -204,7 +204,7 @@ This is a young field and I do not claim a survey. These are the neighbours I kn
 
 **Server-driven UI.** Mobile teams have long sent screen descriptions from the server so layouts change without an app release. The mechanism is close. The difference is the author: here it is a model, so the checker and the bounded repair loop carry far more weight.
 
-**BI builders.** Power BI, Tableau and Apache Superset are mature and well governed. An agent does not replace them. It addresses the long tail of one-off questions nobody will queue a dashboard for.
+**BI builders.** The established BI tools are mature and well governed. An agent does not replace them. It addresses the long tail of one-off questions nobody will queue a dashboard for.
 
 **Natural language to visualisation research.** DataTone (Gao et al., UIST 2015) asks the user to resolve ambiguity. Data Formulator (Wang, Thompson, Lee, 2023) mixes AI with direct manipulation. Chat2VIS (Maddigan and Susnjak, 2023) and LIDA (Dibia, ACL 2023 demos) generate plotting code from a prompt. Most of this work targets the single chart, and many systems execute generated code in a sandbox.
 

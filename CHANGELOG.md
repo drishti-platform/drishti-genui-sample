@@ -4,6 +4,7 @@
 
 - The Anthropic provider defaults to the current Sonnet model (`claude-sonnet-5-6`); the config and guides list the current model names.
 - The banking-risk library's summary names the language level it is written at, taken from the vendored Rachana like every other writer.
+- Documentation checked against the code: language level of the gallery Sutras, the fragment count of the vendored libraries and small wording.
 - The article draft names no other BI product.
 - Drishti Elements 4.2.1 vendored (`vendor/drishti-elements/4.2.1/`, the release tree and the one-file pack): a chart category the reader may not see is drawn as the mask, a bar thinner than a pixel can be clicked, and a slow live answer is no longer cancelled by the next tick.
 - Rachana 1.10.1 vendored (`vendor/rachana/`): the same language level 1.8, its runtime and Python package name Elements 4.2.1.

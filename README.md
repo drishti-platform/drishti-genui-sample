@@ -53,7 +53,7 @@ Everything but `/healthz` and the static assets needs a session (the pages, `/ap
 | `viewer` | `viewer123` (reads every screen; its action buttons are disabled) |
 
 **This is a demo credential** that ships so the sample runs at once; it says so on the sign-in page. Change it in `config.yaml` (`auth.users`) before anyone else can
-reach the app. The password is kept **in clear text** in `config.yaml` (an owner decision for this sample) and compared with `hmac.compare_digest`; it is never
+reach the app. The password is kept **in clear text** in `config.yaml` (a choice made for this sample) and compared with `hmac.compare_digest`; it is never
 logged or put in a page. The session is a signed (HMAC-SHA256) cookie `genui_session`: `HttpOnly`, `SameSite=Lax`, with an expiry (`auth.session_minutes`, default
 480) and `Secure` when `auth.secure_cookie` is true (behind HTTPS). `auth.secret` signs it; empty means a random secret per start, so a restart signs everyone out.
 Sign out from the user menu. CSRF: every `POST` must be same-origin (`Origin` or `Sec-Fetch-Site`), the sign-in form also carries a signed, time-limited token.
@@ -71,28 +71,29 @@ name, tagline and copyright come from `config.yaml` (`ui.default_theme` picks th
 
 ## What it shows: the ladder
 
-The start page lists the examples as numbered cards, from one number to a full page. Click one, or type the question in your own words.
+The start page lists the examples as numbered cards, from one number to a full page. Click one, or type the question in your own words. Every Sutra is
+written at the newest Rachana language level of the vendored bundle.
 
-| # | Level | Question | What you get | Rachana |
-|---|---|---|---|---|
-| 1 | One number | What's the firm's 1-day 99% VaR today? | one KPI with its change on the day (`core/key-figure`) | 1.3 |
-| 2 | A table | Show me the trades and positions with search and sort | searchable, sortable trade table (`core/data-table`) | 1.3 |
-| 3 | A chart | Show VaR history for the last 250 days | one line chart (`core/series-line`) | 1.3 |
-| 4 | KPIs, chart, table | How did each desk do today? P&L and top movers | P&L metrics, a bar per desk, a movers table | 1.3 |
-| 5 | Drop-down filters | Give me a VaR dashboard I can filter by entity, desk, book, asset class and date | five dropdowns re-answer metrics, trend, ES/VaR by desk, limit use | 1.3 |
-| 6 | Cross-filtering | Explore counterparty exposure by rating, sector and country | click a bar to filter the others, heat map, counterparty table | 1.3 |
-| 7 | Tabs, drill, actions | Which limits are breached? Let me drill down and act on them | a tab per desk, firm-desk-book drill, acknowledge / raise actions, alert | 1.4 |
-| 8 | A card per desk | Give me a card per desk with a status and a commentary | `group` with `each`, `prose`, `alert` | 1.4 |
-| 9 | Live monitor | Monitor intraday P&L and limits live | desk monitor ticking over SSE, status chips, filters | 1.3 |
-| 9+ | Ticking data (five cards) | live blotter, FX and rates prices, P&L by desk, limit alerts, order book | see "Live data" | 1.4 |
-| 10 | A full explain page | Why did the Rates desk VaR jump yesterday? | KPIs, written explanation, bridge, contributors, scenario histogram, risk-factor heat map, trade timeline | 1.4 |
-| bonus | Counterparty 360 | Counterparty 360 for ACME Bank | card, PFE profile, collateral, limits, ratings, news (many fragments) | 1.3 |
-| bonus | Backtesting | How is the VaR model performing? Show backtesting and stress | exceptions, traffic-light zone, stress table | 1.3 |
-| bonus | Liquidity | Do we meet the liquidity coverage ratio? | LCR against its floor, HQLA, outflows, surplus | 1.4 |
-| bonus | Credit quality | How is the credit quality of the loan book? Show stages, PD, LGD and EAD | IFRS 9 stage mix, PD/LGD/EAD with expected loss | 1.4 |
-| bonus | Genomics: cohort | Give me an overview of cohort ONC-1: samples, variants, the genes altered most and the pathways | cohort tiles, genes by altered samples, pathways, research-use note | 1.4 |
-| bonus | Genomics: association | Which variants are associated with response? Show the Manhattan plot and the top hits | Manhattan plot, top hits, research-use note | 1.4 |
-| bonus | Genomics: sequencing quality | How good is the sequencing quality of this call set? Show coverage and read depth | QC tiles, coverage per gene, read depth, research-use note | 1.4 |
+| # | Level | Question | What you get |
+|---|---|---|---|
+| 1 | One number | What's the firm's 1-day 99% VaR today? | one KPI with its change on the day (`core/key-figure`) |
+| 2 | A table | Show me the trades and positions with search and sort | searchable, sortable trade table (`core/data-table`) |
+| 3 | A chart | Show VaR history for the last 250 days | one line chart (`core/series-line`) |
+| 4 | KPIs, chart, table | How did each desk do today? P&L and top movers | P&L metrics, a bar per desk, a movers table |
+| 5 | Drop-down filters | Give me a VaR dashboard I can filter by entity, desk, book, asset class and date | five dropdowns re-answer metrics, trend, ES/VaR by desk, limit use |
+| 6 | Cross-filtering | Explore counterparty exposure by rating, sector and country | click a bar to filter the others, heat map, counterparty table |
+| 7 | Tabs, drill, actions | Which limits are breached? Let me drill down and act on them | a tab per desk, firm-desk-book drill, acknowledge / raise actions, alert |
+| 8 | A card per desk | Give me a card per desk with a status and a commentary | `group` with `each`, `prose`, `alert` |
+| 9 | Live monitor | Monitor intraday P&L and limits live | desk monitor ticking over SSE, status chips, filters |
+| 9+ | Ticking data (five cards) | live blotter, FX and rates prices, P&L by desk, limit alerts, order book | see "Live data" |
+| 10 | A full explain page | Why did the Rates desk VaR jump yesterday? | KPIs, written explanation, bridge, contributors, scenario histogram, risk-factor heat map, trade timeline |
+| bonus | Counterparty 360 | Counterparty 360 for ACME Bank | card, PFE profile, collateral, limits, ratings, news (many fragments) |
+| bonus | Backtesting | How is the VaR model performing? Show backtesting and stress | exceptions, traffic-light zone, stress table |
+| bonus | Liquidity | Do we meet the liquidity coverage ratio? | LCR against its floor, HQLA, outflows, surplus |
+| bonus | Credit quality | How is the credit quality of the loan book? Show stages, PD, LGD and EAD | IFRS 9 stage mix, PD/LGD/EAD with expected loss |
+| bonus | Genomics: cohort | Give me an overview of cohort ONC-1: samples, variants, the genes altered most and the pathways | cohort tiles, genes by altered samples, pathways, research-use note |
+| bonus | Genomics: association | Which variants are associated with response? Show the Manhattan plot and the top hits | Manhattan plot, top hits, research-use note |
+| bonus | Genomics: sequencing quality | How good is the sequencing quality of this call set? Show coverage and read depth | QC tiles, coverage per gene, read depth, research-use note |
 
 Refinements keep working on the same screen: *now only EMEA*, *only the Rates desk*, *show 2026-12-02*, *reset all filters*; the board
 repaints in place (a new version over SSE). Questions the agent does not match get a "what I can do" screen.

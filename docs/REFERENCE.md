@@ -233,15 +233,15 @@ VaR/ES strip, limit gauge, VaR trend with its limit, VaR by desk, P&L bars and w
 rating/sector/country and heat map, PFE profile, collateral summary, counterparty card and table, limit breach list with row actions, limit hierarchy, desk tabs
 and desk cards, risk-factor heat map and ladder, LCR, credit stage mix, PD/LGD/EAD, live desk monitor, explain note, and more. Each has a full `doc:` block (what it
 shows, when to use it and not, the data contract, parameters, events, `aggregates`, what it combines with, an example question), an example Sutra and a golden ViewModel,
-and passes Rachana's library gate (`tools/build_banking_risk.py` writes the library from `tools/br_spec_a.py` and `br_spec_b.py` and runs the gate when the Rachana jars
+and passes Rachana's library gate (`tools/build_banking_risk.py` writes the library from `tools/br_spec_*.py` and runs the gate when the Rachana jars
 are at hand). The **Fragment library** page (menu Examples) lists every fragment by library with its doc and a rendered example. The count is recorded in
 `tests/test_fragments.py`.
 
 How a screen is composed: a recipe in `app/recipes.py` is only a **layout hint** (dropdown controls, data entries and filters, and parts written as a need in words with
 a width). For each part the agent calls `search_fragments` over all libraries with the words and the shape of the entry's columns, takes the best-ranked fragment that
 is written at the Sutra's language level or below (levels add) and whose parameters the columns cover (a value the layout gives counts), reads it with `get_fragment`, and writes the `use:` from the mapping the search returned.
-The trace shows each search (its ranked results) and the fragment chosen. The Sutras are written at the **newest Rachana level** (read from the vendored Rachana) and use fragments of any level up to 1.4 (the 1.3
-fragments of finance, ops, core and genomics too). **banking-risk is the incubator**: where a domain library (`market-risk`, `credit-risk`, `liquidity`, `regulatory`,
+The trace shows each search (its ranked results) and the fragment chosen. The Sutras are written at the **newest Rachana level** (read from the vendored Rachana) and use fragments written at
+that level or below. **banking-risk is the incubator**: where a domain library (`market-risk`, `credit-risk`, `liquidity`, `regulatory`,
 `treasury`) has a fragment that fits as well (its score within 88% of the best fit), the planner takes the domain library's; otherwise banking-risk's stands. A fragment
 that lacks the event a screen wires (the exposure bars' `group`) is passed over, visibly.
 
@@ -250,7 +250,7 @@ The ranker's newer features are used: every banking-risk fragment carries `quest
 suggestions, and the `combines-with` partners of every fragment already picked, win a near tie when a second fragment is chosen (the trace says so). Two fragments whose
 panels share an id (both have a `note`) get an `as:` name. The live monitor's views carry the `live` attribute, so a board follows `/rdp/data/changes` for its live tables.
 
-## Level 1.4 and the painter
+## Row actions, forms and the painter
 
 The vendored Drishti Elements paints all of the Sutra contract: `group`, `prose`, `alert`, images and page states, **row actions**, a cell's
 **`sub`**, icons, route links, overlays, the new form fields and the form answer. There is **no stopgap painter** any more. Example 7 uses real row actions
@@ -275,7 +275,7 @@ A trade id, a counterparty, a desk, a book, a legal entity, a limit, a gene or a
 
 1. **Kinds come only from the data host.** `app/entities.py` declares, once, which columns hold ids of which kind (`ref: {kind}` or `ref: {kind, id: <id column>}` for a label column).
    The table schemas of `/rdp/data` carry them and `describe_data` repeats them, so the agent sees which columns are linkable. The agent never writes a kind or an address:
-   the kit's `check_sutra` refuses a `link(...)`, a mapping with `kind`/`id`, or an address built from a column (RGK-135). A Sutra at level 1.4 (the planner writes 1.4) makes a link of every `ref` cell.
+   the kit's `check_sutra` refuses a `link(...)`, a mapping with `kind`/`id`, or an address built from a column (RGK-135). A Sutra at level 1.4 or later (the planner writes the newest) makes a link of every `ref` cell.
    A label column's `id` sibling must be read by the fragment (the data client only asks for the columns a Sutra uses), so a limit's name is its id (`Desk` or `Desk/Book`).
 2. **The link map** `GET /rdp/data/links` (named in the base document) says where a kind opens: the kit's `register_link` with the pattern of `config.yaml` `links.entity`
    (default `{base}/e/{kind}/{id}`), `ETag` (the version hash), `Cache-Control: private, max-age=300`, `304` on `If-None-Match`; `{base}` is the origin the reader used.

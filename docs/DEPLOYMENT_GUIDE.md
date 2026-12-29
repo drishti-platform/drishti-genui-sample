@@ -95,7 +95,7 @@ auth:
 ```
 
 The two users shipped are **demo credentials**: change both passwords (or delete the users) **before anyone else can reach the app**. Passwords are kept
-in clear text in this file by design (an owner decision for this sample), so give the file to its service account only (`chmod 600 config.yaml`; on
+in clear text in this file by design (a choice made for this sample), so give the file to its service account only (`chmod 600 config.yaml`; on
 Windows, remove access for other users). Set `auth.secret` to a long random string if you run more than one process or want sessions to survive a
 restart; otherwise every restart signs everyone out. A `viewer` reads every screen; its action buttons are disabled. Add a role by listing the
 permissions a Sutra's `requires:` names (`*` is every one, a trailing `.*` a family).

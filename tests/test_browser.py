@@ -6,6 +6,8 @@ import time
 
 import pytest
 
+from app.level import LATEST
+
 playwright = pytest.importorskip("playwright.sync_api", reason="playwright is not installed")
 
 DEEP_TEXT = """(() => { const out = []; const walk = (root) => { for (const n of root.childNodes) {
@@ -76,7 +78,7 @@ def test_ask_three_questions_and_the_panels_paint(served):
         assert "Scenario P&L" in text and "Risk-factor sensitivities" in text and "Trades booked and events" in text
 
         page.click("#tab-sutra")
-        assert page.inner_text("#sutra-src").startswith("rachana: 1.8")
+        assert page.inner_text("#sutra-src").startswith("rachana: " + LATEST)                 # the newest level of the vendored Rachana (app/level.py)
         page.click("#tab-trace")
         trace = page.inner_text("#trace")
         assert "describe_data" in trace and "search_fragments" in trace and "check_sutra" in trace and "publish_ui" in trace

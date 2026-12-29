@@ -215,7 +215,7 @@ def settings_from(cfg: dict) -> ModelSettings:
     prov = str(c.get("provider") or "mock")
     if prov not in PROVIDERS:
         raise ValueError(f"model.provider: '{prov}' is not one of {', '.join(PROVIDERS)}")
-    default = {"anthropic": "claude-sonnet-5-5", "openai": "gpt-5", "openai_compatible": "llama3.1", "mock": "mock"}[prov]
+    default = {"anthropic": "claude-sonnet-5-6", "openai": "gpt-5", "openai_compatible": "llama3.1", "mock": "mock"}[prov]
     return ModelSettings(provider=prov, model=str(c.get("model") or default), base_url=str(c.get("base_url") or ""), api_key_env=str(c.get("api_key_env") or ""),
                          max_tokens=int(c.get("max_tokens") or 4096), temperature=float(c.get("temperature", 0.2)), timeout=float(c.get("timeout") or 60))
 

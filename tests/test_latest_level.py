@@ -13,7 +13,7 @@ from conftest import needs_v8
 ROOT = Path(__file__).resolve().parents[1]
 WRITERS = sorted([*ROOT.glob("app/*.py"), *ROOT.glob("tools/*.py"), ROOT / "run.py"])
 # a string that is exactly a language level ("1.4"), a `rachana: 1.4` line, or a `LEVEL = "1.4"`: what a Sutra writer must take from app/level.py
-LITERAL = re.compile(r"""["']1\.[2-9]\d?["']|rachana:\s*1\.[2-9]|rachana["']\s*:\s*1\.[2-9]""")      # 1.0 and 1.1 are retired levels; "1.0" is also the contract
+LITERAL = re.compile(r"""["']1\.[2-9]\d?["']|rachana:\s*1\.[2-9]|rachana["']\s*:\s*1\.[2-9]|language level 1\.[2-9]""")      # 1.0 and 1.1 are retired levels; "1.0" is also the contract
 LEVEL_FILES = ROOT / "app" / "fragments" / "banking-risk"
 
 
@@ -29,6 +29,7 @@ def test_no_sutra_writer_holds_a_level_literal():
 def test_the_application_library_is_written_at_the_latest_level():
     manifest = yaml.safe_load((LEVEL_FILES / "banking-risk.rachana-lib.yaml").read_text(encoding="utf-8"))
     assert str(manifest["needs"]["language"]) == LATEST
+    assert f"(language level {LATEST})" in manifest["summary"], manifest["summary"]   # the summary names the same level (an f-string in the writer)
     wrong = []
     for p in sorted(LEVEL_FILES.rglob("*.yaml")):
         if p.name.endswith(".rachana-lib.yaml"):

@@ -84,7 +84,7 @@ def example_text(f: dict) -> str:
 
 def manifest_text() -> str:
     top = {"rachana": 1, "library": "banking-risk", "version": "1.0.0", "title": "Banking risk",
-           "summary": "Market-risk, limit, P&L, counterparty, credit and liquidity fragments for a bank's risk screens, written for this application (language level 1.4).",
+           "summary": f"Market-risk, limit, P&L, counterparty, credit and liquidity fragments for a bank's risk screens, written for this application (language level {LEVEL}).",
            "publisher": {"name": "Ashutosh Sinha"}, "licence": "LicenseRef-Rachana-Library-Proprietary", "scope": "public", "profiles": [], "depends": [],
            "needs": {"language": LEVEL, "contract": "1.0"}, "categories": [{"id": i, "title": t} for i, t in CATEGORIES], "exports": {"fragments": []}}
     return HEADER + dump(top)

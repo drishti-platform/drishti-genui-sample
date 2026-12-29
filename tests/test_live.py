@@ -110,7 +110,7 @@ def model_that(script):
 
 def use_model(fakes, script, **extra):
     f = fakes(model_that(script))
-    CONFIG["model"] = {"provider": "anthropic", "model": "claude-sonnet-5-5", "base_url": f.url, "api_key_env": "TEST_MODEL_KEY", **extra}
+    CONFIG["model"] = {"provider": "anthropic", "model": "claude-sonnet-5-6", "base_url": f.url, "api_key_env": "TEST_MODEL_KEY", **extra}
     CONFIG["agent"] = "live"
     return f
 
@@ -137,7 +137,7 @@ def test_live_loop_with_builtin_tools_publishes_a_board(fakes):
     assert out["board"]["url"].startswith("/b/") and out["title"] == "Firm VaR" and out["agent"] == "live" and out["tables"] == ["firm_kpi"]
     assert out["budget"]["model_calls"] == 3
     first = f.seen[0]
-    assert first["headers"]["x-api-key"] == KEY and first["body"]["model"] == "claude-sonnet-5-5"
+    assert first["headers"]["x-api-key"] == KEY and first["body"]["model"] == "claude-sonnet-5-6"
     assert {t["name"] for t in first["body"]["tools"]} == set(agent.FIVE) and "tools" in first["body"]
     assert KEY not in json.dumps(out)
 
@@ -229,7 +229,7 @@ def test_openai_sends_a_bearer_key_from_the_named_variable(fakes):
 
 
 def test_anthropic_defaults_to_the_latest_model():
-    assert llm.settings_from({"provider": "anthropic"}).model == "claude-sonnet-5-5"
+    assert llm.settings_from({"provider": "anthropic"}).model == "claude-sonnet-5-6"
 
 
 def test_bad_provider_and_missing_key_are_clear_messages(monkeypatch):

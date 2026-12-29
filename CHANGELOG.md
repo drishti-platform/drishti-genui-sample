@@ -2,6 +2,8 @@
 
 ## 1.6.0 (unreleased)
 
+- Drishti Elements 5.0.0 vendored (`vendor/drishti-elements/5.0.0/`, replacing 4.2.1: the release tree of commit `00b27953`, prepared, not tagged
+  yet, and the one-file pack; the tree carries `THIRD-PARTY-NOTICES.txt`). Nothing on a page changes.
 - The Anthropic provider defaults to the current Sonnet model (`claude-sonnet-5-6`); the config and guides list the current model names.
 - The banking-risk library's summary names the language level it is written at, taken from the vendored Rachana like every other writer.
 - Documentation checked against the code: language level of the gallery Sutras, the fragment count of the vendored libraries and small wording.

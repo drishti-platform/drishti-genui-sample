@@ -108,7 +108,8 @@ def test_no_address_pattern_in_app_code():
 
 
 def test_no_file_names_a_dev_vendor_path_and_every_named_version_is_vendored():
-    """A reference to /vendor/drishti-elements/<version>/ must name a released folder that exists: no `-dev` paths, in any text file (JSON results included)."""
+    """A reference to /vendor/drishti-elements/<version>/ must name a released folder that exists: no `-dev` paths, in any text file (JSON results included).
+    A recorded perf run and the changelog are history: they may name an earlier folder, never a `-dev` one."""
     pat = re.compile(r"drishti-elements/(\d+\.\d+\.\d+[A-Za-z0-9.\-]*)")
     bad = []
     for p in ROOT.rglob("*"):
@@ -118,7 +119,8 @@ def test_no_file_names_a_dev_vendor_path_and_every_named_version_is_vendored():
         if p.suffix not in (".py", ".js", ".mjs", ".html", ".css", ".yaml", ".md", ".txt", ".json"):
             continue
         for m in pat.finditer(p.read_text(encoding="utf-8", errors="replace")):
-            history = "perf" in parts and "results" in parts       # a recorded run names the folder it was served from then
+            history = ("perf" in parts and "results" in parts      # a recorded run names the folder it was served from then,
+                       or p.name == "CHANGELOG.md")                # and a released entry the folder it vendored then
             if "-dev" in m.group(1) or (not history and not (ROOT / "vendor" / "drishti-elements" / m.group(1)).is_dir()):
                 bad.append(f"{p.relative_to(ROOT)}: {m.group(0)}")
     assert not bad, sorted(set(bad))[:20]

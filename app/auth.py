@@ -7,6 +7,7 @@ from __future__ import annotations
 import base64
 import hashlib
 import hmac
+import ipaddress
 import json
 import secrets
 import time
@@ -43,6 +44,50 @@ def minutes() -> int:
 
 def secure_cookie() -> bool:
     return bool(_cfg().get("secure_cookie"))
+
+
+def _address(text: str):
+    a = ipaddress.ip_address(text)
+    return getattr(a, "ipv4_mapped", None) or a
+
+
+def _proxy_cfg() -> dict:
+    return _cfg().get("trusted_proxy") or {}
+
+
+def trusted_proxies() -> set:
+    """auth.trusted_proxy.addresses: the addresses whose identity header is believed. Empty (as shipped): the feature is off. A value
+    that is not an IP address raises ValueError."""
+    return {_address(str(a).strip()) for a in (_proxy_cfg().get("addresses") or [])}
+
+
+trusted_proxies()                                   # a bad address stops the start
+
+
+def from_trusted_proxy(client) -> bool:
+    """True when the connection itself comes from a configured proxy. A port of 0 is an address the server took from a forwarding header
+    rather than from the connection, so it is never believed."""
+    allowed = trusted_proxies()
+    if not allowed or client is None or not client[1]:
+        return False
+    try:
+        return _address(client[0]) in allowed
+    except ValueError:
+        return False
+
+
+def proxy_session(client, headers) -> dict | None:
+    """The session of a person the sign-in proxy signed in, or None: the peer is not a trusted proxy, or it did not send exactly one
+    usable identity header. The role is auth.trusted_proxy.roles[name], else auth.trusted_proxy.default_role."""
+    if not from_trusted_proxy(client):
+        return None
+    cfg = _proxy_cfg()
+    values = headers.getlist(str(cfg.get("user_header") or "X-Forwarded-Email"))
+    name = values[0].strip() if len(values) == 1 else ""
+    if not name or len(name) > 254 or not name.isprintable():
+        return None
+    role = str((cfg.get("roles") or {}).get(name) or cfg.get("default_role") or "viewer")
+    return {"u": name, "d": name, "r": role}
 
 
 def check_password(user: str, password: str) -> dict | None:

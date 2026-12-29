@@ -23,6 +23,7 @@ def main() -> int:
         os.environ["GENUI_APP_HOST"] = a.host
     if a.compiler:
         os.environ["GENUI_APP_COMPILER_SERVER"] = a.compiler
+    from app import auth
     from app.config import CONFIG, public_url
     import uvicorn
     print(f"{CONFIG['product']}: {public_url()}/  (Ctrl-C to stop)", flush=True)
@@ -33,7 +34,7 @@ def main() -> int:
             SHUTDOWN.set()
             super().handle_exit(sig, frame)
 
-    Server(uvicorn.Config(app, host=str(CONFIG["host"]), port=int(CONFIG["port"]), log_level="warning",
+    Server(uvicorn.Config(app, host=str(CONFIG["host"]), port=int(CONFIG["port"]), log_level="warning", proxy_headers=not auth.trusted_proxies(),
                           timeout_graceful_shutdown=int(CONFIG.get("shutdown_timeout", 5)))).run()
     return 0
 

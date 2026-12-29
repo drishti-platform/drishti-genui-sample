@@ -42,6 +42,11 @@ auth:
   roles:                    # role -> the permissions a Sutra's `requires:` names (the painter asks the host; * is every permission, a trailing .* a family)
     admin: ['*']
     viewer: [limits.read]
+  trusted_proxy:            # single sign-on behind a sign-in proxy (README: "Corporate sign-in"). Off while addresses is empty.
+    addresses: []           # IP addresses of the proxy, e.g. ["127.0.0.1"]: only a connection from one of them may name the person
+    user_header: X-Forwarded-Email   # the header the proxy puts the signed-in name in
+    default_role: viewer    # the role of a person not listed under roles
+    roles: {}               # name -> role, e.g. {"alice@example.com": admin}
   session_minutes: 480      # a session ends this long after sign-in
   secret: ""                # signs the session cookie; empty = a random one per start (sessions end when the app restarts)
   secure_cookie: false      # true behind HTTPS: adds the Secure flag

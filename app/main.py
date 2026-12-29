@@ -140,7 +140,9 @@ async def gate(request: Request, call_next):
         return JSONResponse({"error": "cross-site request refused"}, status_code=403)
     if auth.is_open(path):
         return await call_next(request)
-    session = auth.read_session(request.cookies.get(auth.COOKIE))
+    session = auth.proxy_session(request.client, request.headers) or auth.read_session(request.cookies.get(auth.COOKIE))
+    if auth.from_trusted_proxy(request.client) and request.headers.get("x-forwarded-proto") in ("http", "https"):
+        request.scope["scheme"] = request.headers["x-forwarded-proto"]      # the proxy ends TLS: this app's own addresses say https
     if session is None:
         if request.method == "GET" and "text/html" in request.headers.get("accept", ""):
             return RedirectResponse("/login?next=" + quote(path), status_code=303)
@@ -170,7 +172,7 @@ def render(request: Request, name: str, **extra) -> HTMLResponse:
 
 @app.get("/login")
 async def login_page(request: Request, next: str = "/") -> Response:
-    if auth.read_session(request.cookies.get(auth.COOKIE)):
+    if auth.proxy_session(request.client, request.headers) or auth.read_session(request.cookies.get(auth.COOKIE)):
         return RedirectResponse(auth.safe_next(next), status_code=303)
     return render(request, "login.html", next=auth.safe_next(next), token=auth.login_token())
 

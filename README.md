@@ -61,8 +61,8 @@ A browser or script that calls `/mcp` needs the cookie (sign in, then reuse it).
 
 ## Corporate sign-in (OpenID Connect)
 
-The app has no identity-provider client of its own. To admit only people your organisation's identity provider signs in, run it behind a
-sign-in proxy. [examples/oidc/oauth2-proxy.cfg](examples/oidc/oauth2-proxy.cfg) is an example for oauth2-proxy, which your platform team
+The app has no identity-provider client of its own. For single sign-on with your organisation's identity provider, run it behind a sign-in
+proxy that names the signed-in person. [examples/oidc/oauth2-proxy.cfg](examples/oidc/oauth2-proxy.cfg) is an example for oauth2-proxy, which your platform team
 installs; this repository does not ship it.
 
 ```
@@ -73,13 +73,27 @@ browser --https--> sign-in proxy (OpenID Connect) --http, same machine--> the ap
 2. Copy the example file and replace the issuer, client id, redirect address, allowed domain and certificate paths.
 3. Set the two secrets in the proxy's environment, never in a file of this repository: `OAUTH2_PROXY_CLIENT_SECRET` (from the
    registration) and `OAUTH2_PROXY_COOKIE_SECRET` (32 random bytes).
-4. In `config.yaml` keep `host: 127.0.0.1`, so the app is reachable only through the proxy; set `public_url` to the proxy's address and
-   `auth.secure_cookie: true`.
-5. Start the app (`python run.py`), then the proxy (`oauth2-proxy --config oauth2-proxy.cfg`).
+4. In `config.yaml` keep `host: 127.0.0.1`, so the app is reachable only through the proxy; set `public_url` to the proxy's address,
+   `auth.secure_cookie: true`, and name the proxy:
 
-The proxy decides **who may reach the app**. The app's own sign-in stays behind it and decides **what a person may do** (`auth.users`,
-`auth.roles`): a person signs in twice, the second time with an app account. Replace the demo passwords before using this. The app does not
-read the identity the proxy passes on. Anyone with a shell on the machine can reach `127.0.0.1:8765` without the proxy.
+   ```yaml
+   auth:
+     trusted_proxy:
+       addresses: ["127.0.0.1"]          # the address the proxy connects from; empty (as shipped): no header is believed
+       user_header: X-Forwarded-Email
+       default_role: viewer
+       roles: {"alice@example.com": admin}
+   ```
+
+5. Remove the demo users (`auth.users: []`), then start the app (`python run.py`) and the proxy (`oauth2-proxy --config oauth2-proxy.cfg`).
+
+A person signs in once, at the identity provider. The app takes the name from the header only on a connection from a listed address; the
+same header from any other address is ignored. The role comes from `trusted_proxy.roles`, else `default_role`, and `auth.roles` says what
+a role may do. Signing out is the proxy's (`/oauth2/sign_out`).
+
+Every process that can connect from a listed address can name any person. With `127.0.0.1` that is every process on the machine: use a
+machine that runs only the proxy and the app. Start the app with `run.py`; if you start it with another server command, turn that
+server's forwarded-header handling off (`uvicorn --no-proxy-headers`).
 
 ## The look: Drishti's
 

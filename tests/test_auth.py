@@ -1,5 +1,6 @@
 # Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved.
 """Sign-in: good and bad, every route behind it, sign-out, the cookie's flags, the same-origin (CSRF) guard, the password in the config."""
+import asyncio
 import re
 
 import httpx
@@ -113,3 +114,48 @@ def test_the_password_is_never_logged(served, caplog):
         with httpx.Client(base_url=served) as c:
             sign_in(c, "admin", "wrong-secret-xyz")
     assert "wrong-secret-xyz" not in caplog.text and "admin123" not in caplog.text
+
+
+# ---- single sign-on behind a sign-in proxy (auth.trusted_proxy) ----------------------------------------------------------------------
+PROXY = ("192.0.2.10", 40000)
+WHO = {"X-Forwarded-Email": "alice@example.com"}
+
+
+def _get(peer, path="/api/config", headers=WHO):
+    """One request to the app as a connection from `peer` would make it."""
+    from app.main import app
+
+    async def call():
+        async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app, client=peer), base_url="http://app.example.com") as c:
+            return await c.get(path, headers=headers)
+
+    return asyncio.run(call())
+
+
+def _proxied(monkeypatch, **extra):
+    from app.config import CONFIG
+    monkeypatch.setitem(CONFIG["auth"], "trusted_proxy", {"addresses": [PROXY[0]], "default_role": "viewer", **extra})
+
+
+def test_single_sign_on_is_off_as_shipped():
+    cfg = yaml.safe_load((ROOT / "config.yaml").read_text(encoding="utf-8"))
+    assert cfg["auth"]["trusted_proxy"]["addresses"] == []
+    for peer in (PROXY, ("127.0.0.1", 40000)):
+        assert _get(peer).status_code == 401
+
+
+def test_a_trusted_proxy_signs_the_person_in(monkeypatch):
+    _proxied(monkeypatch)
+    r = _get(PROXY)
+    assert r.status_code == 200 and r.json()["user"] == "alice@example.com" and r.json()["role"] == "viewer"
+    assert _get(PROXY, "/login").status_code == 303
+    _proxied(monkeypatch, roles={"alice@example.com": "admin"})
+    assert _get(PROXY).json()["role"] == "admin"
+
+
+def test_the_same_headers_from_anyone_else_are_ignored(monkeypatch):
+    _proxied(monkeypatch)
+    for peer in (("192.0.2.11", 40000), ("127.0.0.1", 40000), (PROXY[0], 0)):       # port 0: an address taken from a forwarding header
+        assert _get(peer).status_code == 401, peer
+    assert _get(("192.0.2.11", 40000), headers={**WHO, "X-Forwarded-For": PROXY[0]}).status_code == 401
+    assert _get(PROXY, headers={}).status_code == 401                               # the proxy without a name: the ordinary sign-in

@@ -59,6 +59,28 @@ logged or put in a page. The session is a signed (HMAC-SHA256) cookie `genui_ses
 Sign out from the user menu. CSRF: every `POST` must be same-origin (`Origin` or `Sec-Fetch-Site`), the sign-in form also carries a signed, time-limited token.
 A browser or script that calls `/mcp` needs the cookie (sign in, then reuse it).
 
+## Corporate sign-in (OpenID Connect)
+
+The app has no identity-provider client of its own. To admit only people your organisation's identity provider signs in, run it behind a
+sign-in proxy. [examples/oidc/oauth2-proxy.cfg](examples/oidc/oauth2-proxy.cfg) is an example for oauth2-proxy, which your platform team
+installs; this repository does not ship it.
+
+```
+browser --https--> sign-in proxy (OpenID Connect) --http, same machine--> the app on 127.0.0.1:8765
+```
+
+1. Register a confidential client with your identity provider, with the redirect address `https://<your host>/oauth2/callback`.
+2. Copy the example file and replace the issuer, client id, redirect address, allowed domain and certificate paths.
+3. Set the two secrets in the proxy's environment, never in a file of this repository: `OAUTH2_PROXY_CLIENT_SECRET` (from the
+   registration) and `OAUTH2_PROXY_COOKIE_SECRET` (32 random bytes).
+4. In `config.yaml` keep `host: 127.0.0.1`, so the app is reachable only through the proxy; set `public_url` to the proxy's address and
+   `auth.secure_cookie: true`.
+5. Start the app (`python run.py`), then the proxy (`oauth2-proxy --config oauth2-proxy.cfg`).
+
+The proxy decides **who may reach the app**. The app's own sign-in stays behind it and decides **what a person may do** (`auth.users`,
+`auth.roles`): a person signs in twice, the second time with an app account. Replace the demo passwords before using this. The app does not
+read the identity the proxy passes on. Anyone with a shell on the machine can reach `127.0.0.1:8765` without the proxy.
+
 ## The look: Drishti's
 
 The chrome is the Drishti console's: the top bar (brand mark, product name, the question box where the command line is, the business-date chip, menus as

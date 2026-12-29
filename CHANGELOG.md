@@ -2,6 +2,8 @@
 
 ## 1.6.0 (unreleased)
 
+- Corporate sign-in example: an OpenID Connect sign-in proxy in front of the app (`examples/oidc/`, README "Corporate sign-in"); placeholders only,
+  the app itself is unchanged.
 - Drishti Elements 5.0.0 vendored (`vendor/drishti-elements/5.0.0/`, replacing 4.2.1: the release tree of commit `00b27953`, prepared, not tagged
   yet, and the one-file pack; the tree carries `THIRD-PARTY-NOTICES.txt`). Nothing on a page changes.
 - The Anthropic provider defaults to the current Sonnet model (`claude-sonnet-5-6`); the config and guides list the current model names.

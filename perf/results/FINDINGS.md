@@ -1,6 +1,6 @@
 # Findings from the first run (2026-12-04, `2026-12-04.json` / `.md`)
 
-Measurement only: no fix was made. Machine shared with other lanes: two full runs differed by up to 30% (re-bind p50 472 vs 580 ms), so read
+Measurement only: no fix was made. Machine shared with other work: two full runs differed by up to 30% (re-bind p50 472 vs 580 ms), so read
 the figures as orders of magnitude. The mock planner has zero model latency; the browser compiles (no mini-racer here). Not measurable yet: the live
 repaint (no `/data/changes` stream is opened by the live panels in this build: 0 chunks).
 

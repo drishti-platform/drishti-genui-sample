@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- The Anthropic provider defaults to the current Sonnet model (`claude-sonnet-5-6`); the config and guides list the current model names.
+- The banking-risk library's summary names the language level it is written at, taken from the vendored Rachana like every other writer.
 - The article draft names no other BI product.
 - Drishti Elements 4.2.1 vendored (`vendor/drishti-elements/4.2.1/`, the release tree and the one-file pack): a chart category the reader may not see is drawn as the mask, a bar thinner than a pixel can be clicked, and a slow live answer is no longer cancelled by the next tick.
 

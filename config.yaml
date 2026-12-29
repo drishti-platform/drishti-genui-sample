@@ -80,7 +80,7 @@ links:
 agent: mock
 # model: the provider behind the live agent (one abstraction after sajhamcpserver's LLMProvider / LLMModel). Used only when agent: live.
 #   provider      anthropic | openai | openai_compatible | mock   (openai_compatible: Ollama, LM Studio, OpenRouter, Groq, vLLM ...)
-#   model         anthropic: claude-sonnet-5-5 (default), claude-opus-5-5, claude-haiku-5-5; openai_compatible: the name your server lists
+#   model         anthropic: claude-sonnet-5-6 (default), claude-opus-5-6, claude-haiku-5-5; openai_compatible: the name your server lists
 #   base_url      empty = the provider's own address; Ollama: http://localhost:11434/v1; LM Studio: http://localhost:1234/v1
 #   api_key_env   the NAME of the environment variable that holds the key (never the key itself; empty for a local server)
 model:

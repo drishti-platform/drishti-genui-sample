@@ -154,7 +154,7 @@ Three independent choices in `config.yaml`: the **agent**, the **model** behind 
 |---|---|---|
 | `agent` | `mock` (default), `live` | `mock`: the built-in planner (`app/planner.py`). `live`: a tool-using model loop (`app/agent.py`): the model gets the question and the MCP tools, calls them, writes a Sutra, checks it with `check_sutra`, repairs it from the problems named, and publishes it with `publish_ui`. The trace shows every real step. |
 | `model.provider` | `anthropic`, `openai`, `openai_compatible`, `mock` | One provider abstraction (`app/llm.py`, after sajhamcpserver's `LLMProvider` / `LLMModel`). `openai_compatible` covers Ollama, LM Studio, OpenRouter, Groq and vLLM. |
-| `model.model`, `base_url`, `max_tokens`, `temperature`, `timeout` | | Anthropic defaults to `claude-sonnet-5-5` (`claude-opus-5-5`, `claude-haiku-5-5` also work). |
+| `model.model`, `base_url`, `max_tokens`, `temperature`, `timeout` | | Anthropic defaults to `claude-sonnet-5-6` (`claude-opus-5-6`, `claude-haiku-5-5` also work). |
 | `model.api_key_env` | an environment variable NAME | The key is read from that variable. A key written in the file is refused; keys and header values are scrubbed from every trace, error and the admin page. |
 | `live.max_steps`, `max_tokens`, `max_repairs` | 14, 60000, 3 | The budget of one question; the agent stops with a clear message when one is spent. |
 | `mcp.mode` | `builtin` (default), `remote` | `builtin`: this app's five mock tools in process. `remote`: an external MCP server over streamable HTTP (JSON or event-stream answers, session id kept). |
@@ -170,7 +170,7 @@ MCP with a health ping that spends no tokens and shows no secret.
 
 ```yaml
 agent: live
-model: {provider: anthropic, model: claude-sonnet-5-5, api_key_env: ANTHROPIC_API_KEY}
+model: {provider: anthropic, model: claude-sonnet-5-6, api_key_env: ANTHROPIC_API_KEY}
 ```
 ```bash
 export ANTHROPIC_API_KEY=...        # set it in your shell, never in the file
@@ -188,7 +188,7 @@ model: {provider: openai_compatible, model: llama3.1, base_url: "http://localhos
 
 ```yaml
 agent: live
-model: {provider: anthropic, model: claude-sonnet-5-5, api_key_env: ANTHROPIC_API_KEY}
+model: {provider: anthropic, model: claude-sonnet-5-6, api_key_env: ANTHROPIC_API_KEY}
 mcp:
   mode: remote
   url: "http://localhost:3002/mcp"

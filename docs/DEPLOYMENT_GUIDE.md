@@ -114,7 +114,7 @@ the question and the MCP tools to a model, which writes a Sutra, checks it with 
 ```yaml
 model:
   provider: anthropic          # anthropic | openai | openai_compatible | mock
-  model: claude-sonnet-5-5     # the provider's model name (empty: the provider's default)
+  model: claude-sonnet-5-6     # the provider's model name (empty: the provider's default)
   base_url: ""                 # empty: the provider's own address (see providers:)
   api_key_env: ANTHROPIC_API_KEY   # the NAME of the environment variable that holds the key
   max_tokens: 4096
@@ -125,7 +125,7 @@ live: {max_steps: 14, max_tokens: 60000, max_repairs: 3}      # the budget of on
 
 | Provider | `model.provider` | Set |
 |---|---|---|
-| Anthropic | `anthropic` | `api_key_env: ANTHROPIC_API_KEY`; models `claude-sonnet-5-5`, `claude-opus-5-5`, `claude-haiku-5-5` |
+| Anthropic | `anthropic` | `api_key_env: ANTHROPIC_API_KEY`; models `claude-sonnet-5-6`, `claude-opus-5-6`, `claude-haiku-5-5` |
 | OpenAI | `openai` | `api_key_env: OPENAI_API_KEY`, a model name |
 | Ollama | `openai_compatible` | `base_url: "http://localhost:11434/v1"`, `model:` as `ollama list` shows it, no key |
 | LM Studio | `openai_compatible` | `base_url: "http://localhost:1234/v1"` |

@@ -4,7 +4,7 @@ rachana: 1
 library: banking-risk
 version: 1.0.0
 title: Banking risk
-summary: Market-risk, limit, P&L, counterparty, credit and liquidity fragments for a bank's risk screens, written for this application (language level 1.4).
+summary: Market-risk, limit, P&L, counterparty, credit and liquidity fragments for a bank's risk screens, written for this application (language level 1.8).
 publisher: {name: Ashutosh Sinha}
 licence: LicenseRef-Rachana-Library-Proprietary
 scope: public

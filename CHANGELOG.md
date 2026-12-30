@@ -4,7 +4,6 @@
 
 - Single sign-on behind a sign-in proxy (`auth.trusted_proxy`, off as shipped): the identity header is believed only on a connection from a
   listed proxy address. An OpenID Connect example with placeholders: `examples/oidc/`, README "Corporate sign-in".
-- Drishti Elements 5.0.0 vendored (`vendor/drishti-elements/5.0.0/`, replacing 4.2.1: the release tree of commit `00b27953`, prepared, not tagged
 
 ## 1.6.0 (2026-12-30)
 

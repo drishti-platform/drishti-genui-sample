@@ -2,6 +2,7 @@
 
 ## 1.6.0 (2026-12-30)
 
+- Vendors Rachana 1.11.0 (with Elements 5.0.0): language level 1.9; the banking-risk library is rebuilt at 1.9.
 - Drishti Elements 5.0.0 vendored (`vendor/drishti-elements/5.0.0/`, replacing 4.2.1: the release tree of commit `d541b6e2`, prepared, not tagged
   yet, and the one-file pack; the tree carries `THIRD-PARTY-NOTICES.txt`). Nothing on a page changes.
 - The Anthropic provider defaults to the current Sonnet model (`claude-sonnet-5-6`); the config and guides list the current model names.

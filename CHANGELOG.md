@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.6.0 (2026-12-29)
+## 1.6.0 (2026-12-30)
 
 - Drishti Elements 5.0.0 vendored (`vendor/drishti-elements/5.0.0/`, replacing 4.2.1: the release tree of commit `d541b6e2`, prepared, not tagged
   yet, and the one-file pack; the tree carries `THIRD-PARTY-NOTICES.txt`). Nothing on a page changes.

@@ -1,10 +1,15 @@
 # Changelog
 
-## 1.6.0 (unreleased)
+## 1.7.0 (unreleased)
 
 - Single sign-on behind a sign-in proxy (`auth.trusted_proxy`, off as shipped): the identity header is believed only on a connection from a
   listed proxy address. An OpenID Connect example with placeholders: `examples/oidc/`, README "Corporate sign-in".
 - Drishti Elements 5.0.0 vendored (`vendor/drishti-elements/5.0.0/`, replacing 4.2.1: the release tree of commit `00b27953`, prepared, not tagged
+
+## 1.6.0 (2026-12-30)
+
+- Vendors Rachana 1.11.0 (with Elements 5.0.0): language level 1.9; the banking-risk library is rebuilt at 1.9.
+- Drishti Elements 5.0.0 vendored (`vendor/drishti-elements/5.0.0/`, replacing 4.2.1: the release tree of commit `d541b6e2`, prepared, not tagged
   yet, and the one-file pack; the tree carries `THIRD-PARTY-NOTICES.txt`). Nothing on a page changes.
 - The Anthropic provider defaults to the current Sonnet model (`claude-sonnet-5-6`); the config and guides list the current model names.
 - The banking-risk library's summary names the language level it is written at, taken from the vendored Rachana like every other writer.

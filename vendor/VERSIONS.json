@@ -4,21 +4,18 @@
   "rachana": {
     "repository": "drishti-rachana",
     "path_given": "drishti-rachana",
-    "branch": "s15/rachana-int",
-    "commit": "873430e5fe81953d661413125854fcae844332fd",
+    "commit": "df86c15cf931c1ae35bc2e0a10fc3c46eabaff2c",
     "language_level": "1.9",
-    "python_package_version": "1.11.0"
+    "python_package_version": "1.12.0"
   },
   "elements": {
     "repository": "drishti-elements",
     "version": "5.1.0",
-    "branch": "s15/el51-rc",
     "commit": "2e25b4a509a798b19ac852ddf59c0f5ef0274f7f"
   },
   "console_look": {
     "repository": "drishti (console)",
     "path_given": "drishti-console",
-    "branch": "HEAD",
-    "commit": "e6f1b91fd48bde141dc49ce9f3cd2185f3713cdf"
+    "commit": "f27997f78915d3bf1d1cf12c2f8ce8e5ed36e692"
   }
 }

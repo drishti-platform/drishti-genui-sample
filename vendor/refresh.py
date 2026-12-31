@@ -17,7 +17,7 @@ and only through the paths you give it):
                     Icons and fonts that draw the console's chrome and themes are copied unchanged under vendor/drishti-console-look/. Read-only
                     on the checkout; no console code is imported (see vendor/VENDOR.md)
 
-It records what it copied (repository, branch, commit, date) in vendor/VERSIONS.json; update vendor/VENDOR.md's table from it. Nothing is
+It records what it copied (repository, commit, date) in vendor/VERSIONS.json; update vendor/VENDOR.md's table from it. Nothing is
 installed and nothing is fetched from a network: both inputs are folders you already have."""
 from __future__ import annotations
 
@@ -79,7 +79,7 @@ def vendor_rachana(r: Path) -> dict:
     for f in ("rachana.lang.json", "sutra.schema.json"):
         shutil.copy2(r / "spec/1" / f, out / "spec" / f)
     shutil.copy2(r / "LICENSE", out / "LICENSE")
-    return {"repository": "drishti-rachana", "path_given": r.name, "branch": git(r, "rev-parse", "--abbrev-ref", "HEAD"), "commit": git(r, "rev-parse", "HEAD"),
+    return {"repository": "drishti-rachana", "path_given": r.name, "commit": git(r, "rev-parse", "HEAD"),
             "language_level": released[0],
             "python_package_version": next((ln.split('"')[1] for ln in (r / "python/pyproject.toml").read_text().splitlines() if ln.startswith("version")), "")}
 
@@ -108,7 +108,7 @@ def vendor_elements(e: Path | None, dist: Path | None, as_version: str = "") -> 
         for f in ("drishti-elements.js", "drishti-elements.css", "drishti-elements-pack.json"):    # the one-file pack the page loads, beside the whole tree
             if (pack / f).is_file():
                 shutil.copy2(pack / f, target / version / f)
-        return {"repository": "drishti-elements", "version": version, "branch": git(e, "rev-parse", "--abbrev-ref", "HEAD") if e else "",
+        return {"repository": "drishti-elements", "version": version,
                 "commit": git(e, "rev-parse", "HEAD") if e else "",
                 **({"built_says": built_says, "pending_tag": "v" + version} if as_version and as_version != built_says else {})}
     finally:
@@ -140,7 +140,7 @@ def vendor_console_look(c: Path) -> dict:
         shutil.copy2(c / src, out / dst)
     for src, dst in LOOK_TREES:
         shutil.copytree(c / src, out / dst)
-    return {"repository": "drishti (console)", "path_given": c.name, "branch": git(c, "rev-parse", "--abbrev-ref", "HEAD"), "commit": git(c, "rev-parse", "HEAD")}
+    return {"repository": "drishti (console)", "path_given": c.name, "commit": git(c, "rev-parse", "HEAD")}
 
 
 def main() -> int:

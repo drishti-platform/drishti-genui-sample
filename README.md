@@ -76,7 +76,7 @@ name, tagline and copyright come from `config.yaml` (`ui.default_theme` picks th
 ## What it shows: the ladder
 
 The start page lists the examples as numbered cards, from one number to a full page. Click one, or type the question in your own words. Every Sutra is
-written at the newest released Rachana language level of the vendored bundle.
+written at Rachana language level 1.9, the newest released level when this sample was cut.
 
 | # | Level | Question | What you get |
 |---|---|---|---|

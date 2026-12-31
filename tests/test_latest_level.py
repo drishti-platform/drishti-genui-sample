@@ -49,12 +49,22 @@ def test_the_vendored_libraries_are_written_at_the_latest_level():
     assert not wrong, wrong
 
 
+def _order(level: str) -> tuple:
+    return tuple(int(x) for x in level.split("."))
+
+
+def _table() -> str:
+    """The newest level of the vendored language table (it may be a draft, above LATEST, the newest released one)."""
+    import json
+    return str(json.loads((ROOT / "vendor" / "rachana" / "spec" / "rachana.lang.json").read_text(encoding="utf-8"))["language"])
+
+
 @needs_v8
-def test_latest_is_the_level_the_vendored_runtime_reads_by_default():
+def test_the_vendored_runtime_reads_the_released_level():
     from drishti_rachana.engine import Rachana
     from app.compiler import BUNDLE_DIR
     levels = Rachana(bundle_dir=BUNDLE_DIR).levels()
-    assert levels["default"] == LATEST and levels["levels"][-1] == LATEST
+    assert LATEST in levels["levels"] and levels["levels"][-1] == _table() and _order(LATEST) <= _order(_table())
 
 
 def test_the_vendored_bundles_newest_level_is_the_language_tables():
@@ -72,4 +82,4 @@ def test_the_vendored_bundles_newest_level_is_the_language_tables():
         bundle = ROOT / "vendor" / "rachana" / "js" / "bundle" / name
         out = subprocess.run([node, "-e", js, bundle.resolve().as_uri()], check=True, capture_output=True, text=True).stdout
         levels = json.loads(out)
-        assert levels["levels"][-1] == LATEST and levels["default"] == LATEST, f"{name}: {levels} but rachana.lang.json says {LATEST}"
+        assert LATEST in levels["levels"] and levels["levels"][-1] == _table() and levels["default"] == _table(), f"{name}: {levels} but rachana.lang.json says {_table()}"

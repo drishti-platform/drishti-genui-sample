@@ -23,6 +23,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -59,6 +60,10 @@ def vendor_rachana(r: Path) -> dict:
     missing = [str(p) for p in need if not p.exists()]
     if missing:
         sys.exit("not a Rachana checkout, missing: " + ", ".join(missing))
+    # the newest RELEASED language level, as the release headings of Rachana's CHANGELOG name it (the language table may carry a draft level)
+    released = re.findall(r"^## \d+\.\d+\.\d+ \([0-9-]+\): language level (1\.\d+)$", (r / "CHANGELOG.md").read_text(encoding="utf-8"), re.M)
+    if not released:
+        sys.exit("no release heading in the Rachana CHANGELOG.md names a language level")
     replace(r / "js/packages/rachana/src", out / "js/src")
     (out / "js/bundle").mkdir(parents=True, exist_ok=True)
     for f in ("rachana.runtime.js", "rachana.tools.js", "SHA256SUMS"):
@@ -75,6 +80,7 @@ def vendor_rachana(r: Path) -> dict:
         shutil.copy2(r / "spec/1" / f, out / "spec" / f)
     shutil.copy2(r / "LICENSE", out / "LICENSE")
     return {"repository": "drishti-rachana", "path_given": r.name, "branch": git(r, "rev-parse", "--abbrev-ref", "HEAD"), "commit": git(r, "rev-parse", "HEAD"),
+            "language_level": released[0],
             "python_package_version": next((ln.split('"')[1] for ln in (r / "python/pyproject.toml").read_text().splitlines() if ln.startswith("version")), "")}
 
 

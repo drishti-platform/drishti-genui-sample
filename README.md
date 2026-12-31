@@ -21,6 +21,10 @@ The page computes nothing: a drop-down is a Sutra **control**; its value is sent
 again. A click on a bar sets a control the same way (cross-filtering). Rows never pass through the agent: `publish_ui` is given table
 **sources**, and the page reads the rows itself.
 
+## Version 1.7.0
+
+The sample of Drishti s15: it vendors Drishti Elements 5.1.0 and Rachana (`vendor/VERSIONS.json` names each), and writes its Sutras at language level 1.9.
+
 ## Run
 
 You need Python 3.10 or later with the packages of `requirements.txt` (fastapi, uvicorn, pyyaml, jsonschema, jinja2) in the Python you run it with; the app never

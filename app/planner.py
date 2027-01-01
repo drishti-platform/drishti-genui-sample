@@ -19,7 +19,7 @@ from typing import Any, Optional
 import yaml
 
 from .config import CONFIG
-from .level import LATEST
+from .level import LATEST, order
 from . import activity, compiler, mcp, mcpclient, mockdata as md, recipes, stream, streams, ticks
 from .recipes import BY_ID, EXAMPLES, Params
 from .sutra import Draft
@@ -139,7 +139,7 @@ class Tools:
         results = prefer_domain(results, d.level, bool(entry), over or {}, record)
         results = prefer_partner(results, self.partners, d.level, bool(entry), over or {}, record)
         for i, r in enumerate(results, 1):
-            if float(r["level"] or 0) > float(d.level):          # levels add: a Sutra uses fragments of its own level and below (Rachana 2.11.17)
+            if order(r["level"]) > order(d.level):          # levels add: a Sutra uses fragments of its own level and below (Rachana 2.11.17)
                 skipped.append(f"{r['id']} (written for Rachana {r['level']}; this Sutra is {d.level})")
                 continue
             if entry and not covered(r, over or {}, record):
@@ -207,7 +207,7 @@ def prefer_domain(results: list[dict], level: str, with_table: bool, over: dict,
     (written at the Sutra's level or below, every parameter covered), a domain library's fragment whose score is within CLOSE of the best fit's is
     taken before banking-risk's. A fragment of banking-risk wins when no domain fragment is that close: it covers the need alone."""
     def fits(r: dict) -> bool:
-        return float(r["level"] or 0) <= float(level) and (not with_table or covered(r, over, record))
+        return order(r["level"]) <= order(level) and (not with_table or covered(r, over, record))
     ok = [r for r in results if fits(r)]
     if not ok:
         return results
@@ -224,7 +224,7 @@ def prefer_partner(results: list[dict], partners: dict[str, str], level: str, wi
     score is within CLOSE of the best fit's: the catalogue's own pairing decides between near equals."""
     if not partners:
         return results
-    ok = [r for r in results if float(r["level"] or 0) <= float(level) and (not with_table or covered(r, over, record))]
+    ok = [r for r in results if order(r["level"]) <= order(level) and (not with_table or covered(r, over, record))]
     if not ok or ok[0]["id"].split("@")[0] in partners:
         return results
     near = [r for r in ok if r["id"].split("@")[0] in partners and r["score"] >= CLOSE * ok[0]["score"]]

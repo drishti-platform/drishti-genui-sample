@@ -83,3 +83,8 @@ def test_the_vendored_bundles_newest_level_is_the_language_tables():
         out = subprocess.run([node, "-e", js, bundle.resolve().as_uri()], check=True, capture_output=True, text=True).stdout
         levels = json.loads(out)
         assert LATEST in levels["levels"] and levels["levels"][-1] == _table() and levels["default"] == _table(), f"{name}: {levels} but rachana.lang.json says {_table()}"
+
+
+def test_levels_compare_as_versions_not_as_decimals():
+    from app.level import order
+    assert order("1.9") < order("1.10") < order("1.12") and order("1") < order("1.9") and order(None) < order("1")

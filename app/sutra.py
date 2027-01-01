@@ -87,7 +87,7 @@ class Draft:
 
     # ---- text ----------------------------------------------------------------------------------------------
     def to_dict(self) -> dict:
-        d: dict[str, Any] = {"rachana": float(self.level) if self.level.count(".") == 1 else self.level, "sutra": self.name, "version": 1,
+        d: dict[str, Any] = {"rachana": float(self.level) if self.level.count(".") == 1 and str(float(self.level)) == self.level else self.level, "sutra": self.name, "version": 1,
                              "doc": self.doc}
         if self.libraries:
             d["libraries"] = list(self.libraries)

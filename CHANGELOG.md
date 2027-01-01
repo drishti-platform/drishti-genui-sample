@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- **Drishti Elements 5.3 and the current Rachana vendored** (`vendor/VERSIONS.json` names the commits): the new release tree, one-file pack,
+  Rachana bundles, libraries and GenUI kit.
+
 ## 1.7.0 (2027-01-01)
 
 - **Drishti Elements 5.1.0 and the current Rachana vendored.** `vendor/` carries the new release tree, one-file pack, Rachana bundles, libraries and GenUI kit.

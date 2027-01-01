@@ -13,7 +13,7 @@
  *
  * See the LICENSE file in the root of this repository.
  */
-/* drishti-grid-tools 5.1.0: TypeScript declarations, generated from the typed JSDoc by tools/elements/dts.py. */
+/* drishti-grid-tools 5.3.0: TypeScript declarations, generated from the typed JSDoc by tools/elements/dts.py. */
 /** Puts the find bar on a grid. */
 export declare function attachFind(v: Record<string, any>): { open: (() => void); close: (() => void); bar: Element };
 /** Puts the batch bar on a grid (it shows only while there is something unsaved). */

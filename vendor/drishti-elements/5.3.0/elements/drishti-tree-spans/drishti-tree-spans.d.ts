@@ -13,7 +13,7 @@
  *
  * See the LICENSE file in the root of this repository.
  */
-/* drishti-tree-spans 5.1.0: TypeScript declarations, generated from the typed JSDoc by tools/elements/dts.py. */
+/* drishti-tree-spans 5.3.0: TypeScript declarations, generated from the typed JSDoc by tools/elements/dts.py. */
 /** One span. */
 export interface Span {
   id: string;

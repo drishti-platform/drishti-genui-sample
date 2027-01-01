@@ -13,7 +13,7 @@
  *
  * See the LICENSE file in the root of this repository.
  */
-/* drishti-designer 5.1.0: TypeScript declarations, generated from the typed JSDoc by tools/elements/dts.py. */
+/* drishti-designer 5.3.0: TypeScript declarations, generated from the typed JSDoc by tools/elements/dts.py. */
 /** A step of a designer. */
 export interface Command {
   label: string;

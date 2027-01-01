@@ -13,7 +13,7 @@
  *
  * See the LICENSE file in the root of this repository.
  */
-/* drishti-grid-export 5.1.0: TypeScript declarations, generated from the typed JSDoc by tools/elements/dts.py. */
+/* drishti-grid-export 5.3.0: TypeScript declarations, generated from the typed JSDoc by tools/elements/dts.py. */
 /** The workbook as bytes, every part stored. */
 export declare function toWorkbook(sheets: Record<string, any>[], o?: Record<string, any>): Uint8Array;
 /** The workbook as bytes, every part deflated (a context without CompressionStream stores). */

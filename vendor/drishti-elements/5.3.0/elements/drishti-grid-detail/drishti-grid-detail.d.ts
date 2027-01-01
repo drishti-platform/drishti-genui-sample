@@ -13,7 +13,7 @@
  *
  * See the LICENSE file in the root of this repository.
  */
-/* drishti-grid-detail 5.1.0: TypeScript declarations, generated from the typed JSDoc by tools/elements/dts.py. */
+/* drishti-grid-detail 5.3.0: TypeScript declarations, generated from the typed JSDoc by tools/elements/dts.py. */
 /** The panel of an open row: the kept one, or a new one. */
 export declare function detailPanel(body: Record<string, any>, r: number, x: Record<string, any>, dt: Record<string, any>): HTMLElement;
 /** Takes a row's panel down (a nested grid is destroyed). */

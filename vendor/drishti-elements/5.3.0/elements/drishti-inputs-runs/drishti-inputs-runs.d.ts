@@ -13,7 +13,7 @@
  *
  * See the LICENSE file in the root of this repository.
  */
-/* drishti-inputs-runs 5.1.0: TypeScript declarations, generated from the typed JSDoc by tools/elements/dts.py. */
+/* drishti-inputs-runs 5.3.0: TypeScript declarations, generated from the typed JSDoc by tools/elements/dts.py. */
 /** The settings of a bulk bar (docs/element-contracts/drishti-bulk-bar.md). */
 export interface BulkBarOptions {
   max?: number;

@@ -13,7 +13,7 @@
  *
  * See the LICENSE file in the root of this repository.
  */
-/* drishti-grid-charts 5.1.0: TypeScript declarations, generated from the typed JSDoc by tools/elements/dts.py. */
+/* drishti-grid-charts 5.3.0: TypeScript declarations, generated from the typed JSDoc by tools/elements/dts.py. */
 /** The charts of one grid. attach(grid, options) makes it (grid.charts); open('range' | 'pivot') docks a chart, close() takes it away. */
 export declare class GridCharts {
   constructor(grid: Record<string, any>, o?: { dock: ('right' | 'bottom'); mode: ('range' | 'pivot'); kind: string; crossFilter: boolean; chart: Record<string, any>; height: number; download: (...args: any[]) => any });

@@ -13,7 +13,7 @@
  *
  * See the LICENSE file in the root of this repository.
  */
-/* drishti-linked-chips 5.1.0: TypeScript declarations, generated from the typed JSDoc by tools/elements/dts.py. */
+/* drishti-linked-chips 5.3.0: TypeScript declarations, generated from the typed JSDoc by tools/elements/dts.py. */
 /** The chip strip of a page. */
 export declare class ChipStrip {
   constructor(doc: Document, co: Record<string, any>, o?: { host: Element | null; group: string | null; labels: ((a0: string) => string) | null; announce: ((a0: string) => void) | null });

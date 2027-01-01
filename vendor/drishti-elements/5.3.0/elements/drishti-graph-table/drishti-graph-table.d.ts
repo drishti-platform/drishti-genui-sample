@@ -13,7 +13,7 @@
  *
  * See the LICENSE file in the root of this repository.
  */
-/* drishti-graph-table 5.1.0: TypeScript declarations, generated from the typed JSDoc by tools/elements/dts.py. */
+/* drishti-graph-table 5.3.0: TypeScript declarations, generated from the typed JSDoc by tools/elements/dts.py. */
 /** The graph's tables in its shell. */
 export declare class GraphTables {
   constructor(G: Record<string, any>, P: Record<string, HTMLElement>);

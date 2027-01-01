@@ -13,7 +13,7 @@
  *
  * See the LICENSE file in the root of this repository.
  */
-/* drishti-locale-hi 5.1.0: TypeScript declarations, generated from the typed JSDoc by tools/elements/dts.py. */
+/* drishti-locale-hi 5.3.0: TypeScript declarations, generated from the typed JSDoc by tools/elements/dts.py. */
 /** Hindi for the libraries' fixed labels: "ui:" + English text to Hindi. */
 export declare const HI_UI: any;
 /** Hindi for the grid's fixed labels: "grid:" + English text to Hindi. */

@@ -13,7 +13,7 @@
  *
  * See the LICENSE file in the root of this repository.
  */
-/* drishti-math-finance 5.1.0: TypeScript declarations, generated from the typed JSDoc by tools/elements/dts.py. */
+/* drishti-math-finance 5.3.0: TypeScript declarations, generated from the typed JSDoc by tools/elements/dts.py. */
 /** The rank rules of historicalVar, the server's names: the k-th worst value, or the interpolation between the order statistics around n (1 - alpha). */
 export declare const RANK_RULES: readonly string[];
 /** The tail rank k = max(1, min(n, ceil(n (1 - alpha) - 1e-9))): the 6th worst of 509 scenarios at 99 %, the 3rd of 250. The 1e-9 keeps n (1 - alpha) that is an integer in exact arithmetic from rounding up. At least 1, also for n = 0, as on the server. */

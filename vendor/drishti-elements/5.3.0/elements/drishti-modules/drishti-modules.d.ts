@@ -13,7 +13,7 @@
  *
  * See the LICENSE file in the root of this repository.
  */
-/* drishti-modules 5.1.0: TypeScript declarations, generated from the typed JSDoc by tools/elements/dts.py. */
+/* drishti-modules 5.3.0: TypeScript declarations, generated from the typed JSDoc by tools/elements/dts.py. */
 export interface SetupStep {
   id: string;
   title: string;

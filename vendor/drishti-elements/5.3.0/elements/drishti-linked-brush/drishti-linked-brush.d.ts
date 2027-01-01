@@ -13,7 +13,7 @@
  *
  * See the LICENSE file in the root of this repository.
  */
-/* drishti-linked-brush 5.1.0: TypeScript declarations, generated from the typed JSDoc by tools/elements/dts.py. */
+/* drishti-linked-brush 5.3.0: TypeScript declarations, generated from the typed JSDoc by tools/elements/dts.py. */
 /** What a panel can pick, from its ViewModel data as given. */
 export declare function specOf(panel: Record<string, any>, im: { brush: string | null; by: string[] }): { shape: string; canvas: boolean; kind: string; fields: string[]; items: ({ label: string; value: any; x: number | null; y: number | null })[]; order: number[] } | null;
 /** The brush of one panel: the cursor, the selection, the keys. */

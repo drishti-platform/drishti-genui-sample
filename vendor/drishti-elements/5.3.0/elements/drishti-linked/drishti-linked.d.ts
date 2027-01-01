@@ -13,7 +13,7 @@
  *
  * See the LICENSE file in the root of this repository.
  */
-/* drishti-linked 5.1.0: TypeScript declarations, generated from the typed JSDoc by tools/elements/dts.py. */
+/* drishti-linked 5.3.0: TypeScript declarations, generated from the typed JSDoc by tools/elements/dts.py. */
 /** The ViewModel's names for linking and the clock: the only place this library spells them. */
 export declare const NAMES: any;
 /** The group a panel joins when its mapping names none: the page's one group. */

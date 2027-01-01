@@ -13,7 +13,7 @@
  *
  * See the LICENSE file in the root of this repository.
  */
-/* drishti-grid-headings 5.1.0: TypeScript declarations, generated from the typed JSDoc by tools/elements/dts.py. */
+/* drishti-grid-headings 5.3.0: TypeScript declarations, generated from the typed JSDoc by tools/elements/dts.py. */
 /** The plan of a move: the new order of every column, and the pin the column gets. */
 export declare function planMove(cols: Record<string, any>[], id: string, target: { id: string; after: boolean } | null, zone: (string | null | undefined)): { ok: boolean; why: string | null; order: string[] | null; pin: (string | null | undefined); changed: boolean };
 /** Does a plan: the pin, then the place, as the column model's own calls (each says it changed). */

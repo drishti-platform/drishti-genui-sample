@@ -13,7 +13,7 @@
  *
  * See the LICENSE file in the root of this repository.
  */
-/* drishti-sandbox 5.1.0: TypeScript declarations, generated from the typed JSDoc by tools/elements/dts.py. */
+/* drishti-sandbox 5.3.0: TypeScript declarations, generated from the typed JSDoc by tools/elements/dts.py. */
 /** The host API of contract 1.0 (frozen). */
 export declare const DrishtiSandbox: any;
 /** The size of a message as the contract measures it (section 5, H rule 2), stopping as soon as it passes the limit. */

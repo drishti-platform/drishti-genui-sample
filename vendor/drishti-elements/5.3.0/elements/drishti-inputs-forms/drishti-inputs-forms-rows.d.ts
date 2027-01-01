@@ -13,7 +13,7 @@
  *
  * See the LICENSE file in the root of this repository.
  */
-/* drishti-inputs-forms 5.1.0, its part 'rows' (drishti_inputs-forms-rows.js): TypeScript declarations, generated from the typed JSDoc by tools/elements/dts.py. */
+/* drishti-inputs-forms 5.3.0, its part 'rows' (drishti_inputs-forms-rows.js): TypeScript declarations, generated from the typed JSDoc by tools/elements/dts.py. */
 export interface LocalColumn {
   name: string;
   type?: string;

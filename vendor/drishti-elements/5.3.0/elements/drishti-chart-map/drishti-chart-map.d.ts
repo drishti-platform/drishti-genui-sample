@@ -13,6 +13,6 @@
  *
  * See the LICENSE file in the root of this repository.
  */
-/* drishti-chart-map 5.1.0: TypeScript declarations, generated from the typed JSDoc by tools/elements/dts.py. */
+/* drishti-chart-map 5.3.0: TypeScript declarations, generated from the typed JSDoc by tools/elements/dts.py. */
 /** Draws a map panel with a map helper; resolves with its clickable places and its note. */
 export declare function drawMap(E: Record<string, any>, G: Record<string, any>, el: HTMLElement, d: Record<string, any>, t: Record<string, string>, onLink: ((a0: Record<string, any>) => void), chartsOut: Record<string, any>[], pick?: { ia: Record<string, any> | null; emit: ((a0: Record<string, any>) => void) } | null): Promise<{ places: { name: string; link: Record<string, any>; text: string }[]; note: string } | null>;

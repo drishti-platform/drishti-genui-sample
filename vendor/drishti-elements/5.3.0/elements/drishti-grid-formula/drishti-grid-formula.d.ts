@@ -13,7 +13,7 @@
  *
  * See the LICENSE file in the root of this repository.
  */
-/* drishti-grid-formula 5.1.0: TypeScript declarations, generated from the typed JSDoc by tools/elements/dts.py. */
+/* drishti-grid-formula 5.3.0: TypeScript declarations, generated from the typed JSDoc by tools/elements/dts.py. */
 /** Parses a formula to a tree (a plain object). */
 export declare function parse(text: string): Record<string, any>;
 /** Evaluates a parsed formula. */

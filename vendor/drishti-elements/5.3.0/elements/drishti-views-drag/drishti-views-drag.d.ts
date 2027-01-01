@@ -13,7 +13,7 @@
  *
  * See the LICENSE file in the root of this repository.
  */
-/* drishti-views-drag 5.1.0: TypeScript declarations, generated from the typed JSDoc by tools/elements/dts.py. */
+/* drishti-views-drag 5.3.0: TypeScript declarations, generated from the typed JSDoc by tools/elements/dts.py. */
 /** How the layer finds the items of a panel and the places in it. */
 export interface DragAdapter {
   items?: string;

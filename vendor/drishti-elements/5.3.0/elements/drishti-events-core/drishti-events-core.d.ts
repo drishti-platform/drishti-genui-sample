@@ -13,7 +13,7 @@
  *
  * See the LICENSE file in the root of this repository.
  */
-/* drishti-events-core 5.1.0: TypeScript declarations, generated from the typed JSDoc by tools/elements/dts.py. */
+/* drishti-events-core 5.3.0: TypeScript declarations, generated from the typed JSDoc by tools/elements/dts.py. */
 /** A message. */
 export interface Message<T = any> {
   id: string;

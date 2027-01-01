@@ -13,7 +13,7 @@
  *
  * See the LICENSE file in the root of this repository.
  */
-/* drishti-grid-fill 5.1.0: TypeScript declarations, generated from the typed JSDoc by tools/elements/dts.py. */
+/* drishti-grid-fill 5.3.0: TypeScript declarations, generated from the typed JSDoc by tools/elements/dts.py. */
 /** The values that continue a line of cells. */
 export declare function series(values: any[], count: number): { kind: ('number' | 'date' | 'copy'); values: any[] };
 /** Fills a range further: its cells continue as a series (numbers by their step, dates by days) or repeat, over count more lines. */

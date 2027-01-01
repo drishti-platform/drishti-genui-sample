@@ -13,7 +13,7 @@
  *
  * See the LICENSE file in the root of this repository.
  */
-/* drishti-grid-clipboard 5.1.0: TypeScript declarations, generated from the typed JSDoc by tools/elements/dts.py. */
+/* drishti-grid-clipboard 5.3.0: TypeScript declarations, generated from the typed JSDoc by tools/elements/dts.py. */
 /** Cells as an HTML table (the clipboard's text/html form): one row per line, one cell per td; text only, no style. */
 export declare function toHtmlTable(grid: any[][]): string;
 /** The first table of an HTML text as rows of cell text (th and td; a colspan or rowspan repeats the value over the cells it covers); null when there is no table. */

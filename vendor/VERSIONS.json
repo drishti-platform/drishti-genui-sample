@@ -11,9 +11,7 @@
   "elements": {
     "repository": "drishti-elements",
     "version": "5.3.0",
-    "commit": "1b6d2c83fb481b7b0fb2f5e5d42a83f30d5f8979",
-    "built_says": "5.1.0",
-    "pending_tag": "v5.3.0"
+    "commit": "f0a532171ce09cb4ac12772e4ce4603abcf274c7"
   },
   "console_look": {
     "repository": "drishti (console)",

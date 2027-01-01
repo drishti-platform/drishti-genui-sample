@@ -13,7 +13,7 @@
  *
  * See the LICENSE file in the root of this repository.
  */
-/* drishti-tree-sequence 5.1.0: TypeScript declarations, generated from the typed JSDoc by tools/elements/dts.py. */
+/* drishti-tree-sequence 5.3.0: TypeScript declarations, generated from the typed JSDoc by tools/elements/dts.py. */
 /** One lifeline as laid out. */
 export interface SequenceLifeline {
   id: string;

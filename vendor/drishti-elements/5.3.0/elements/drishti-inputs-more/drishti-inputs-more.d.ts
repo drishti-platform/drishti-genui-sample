@@ -13,7 +13,7 @@
  *
  * See the LICENSE file in the root of this repository.
  */
-/* drishti-inputs-more 5.1.0: TypeScript declarations, generated from the typed JSDoc by tools/elements/dts.py. */
+/* drishti-inputs-more 5.3.0: TypeScript declarations, generated from the typed JSDoc by tools/elements/dts.py. */
 export interface AccordionSection {
   id: string;
   label: string;

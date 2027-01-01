@@ -13,7 +13,7 @@
  *
  * See the LICENSE file in the root of this repository.
  */
-/* drishti-kits 5.1.0: TypeScript declarations, generated from the typed JSDoc by tools/elements/dts.py. */
+/* drishti-kits 5.3.0: TypeScript declarations, generated from the typed JSDoc by tools/elements/dts.py. */
 /** One custom element's contract as the kits read it (a row of the generated table). */
 export interface KitElement {
   tag: string;

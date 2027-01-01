@@ -13,7 +13,7 @@
  *
  * See the LICENSE file in the root of this repository.
  */
-/* drishti-icons 5.1.0: TypeScript declarations, generated from the typed JSDoc by tools/elements/dts.py. */
+/* drishti-icons 5.3.0: TypeScript declarations, generated from the typed JSDoc by tools/elements/dts.py. */
 /** The part's name. */
 export declare const ICONS_PART: string;
 /** Rachana's icon names (the closed set of language level 1.4 and its additions), sorted. */

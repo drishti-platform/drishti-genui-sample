@@ -13,7 +13,7 @@
  *
  * See the LICENSE file in the root of this repository.
  */
-/* drishti-inputs-code 5.1.0: TypeScript declarations, generated from the typed JSDoc by tools/elements/dts.py. */
+/* drishti-inputs-code 5.3.0: TypeScript declarations, generated from the typed JSDoc by tools/elements/dts.py. */
 /** A lint problem. */
 export interface LintProblem {
   line: number;

@@ -13,7 +13,7 @@
  *
  * See the LICENSE file in the root of this repository.
  */
-/* drishti-chart-map-zoom 5.1.0: TypeScript declarations, generated from the typed JSDoc by tools/elements/dts.py. */
+/* drishti-chart-map-zoom 5.3.0: TypeScript declarations, generated from the typed JSDoc by tools/elements/dts.py. */
 /** The crumb of a map that drills (Rachana 1.8, SPEC 2.16.2): "World > Australia" with the world a button, only while the map is zoomed to a country. */
 export declare function mapCrumb(el: HTMLElement, zoom: { name: string; back: (() => void) } | null): void;
 /** The shade of a map zoomed to a country: the items whose ISO 3166-2 code is a region of it (SPEC 2.16.2), or null when there is none (zoomed means unshaded, as before). */

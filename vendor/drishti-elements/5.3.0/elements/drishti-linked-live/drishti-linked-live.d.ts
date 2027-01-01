@@ -13,7 +13,7 @@
  *
  * See the LICENSE file in the root of this repository.
  */
-/* drishti-linked-live 5.1.0: TypeScript declarations, generated from the typed JSDoc by tools/elements/dts.py. */
+/* drishti-linked-live 5.3.0: TypeScript declarations, generated from the typed JSDoc by tools/elements/dts.py. */
 /** The live-delta adapter of one entry. */
 export declare class LiveDeltaAdapter {
   constructor(o: { frame: Record<string, any>; coordinator: Record<string, any>; clock: Record<string, any> | null; entry: string; channel: { subscribe: ((a0: Record<string, any>) => (() => void)) }; key: string | null; names: string[] | null; resnap: (() => Promise<Record<string, any>>) | null; askEvery: number | null; maxQueue: number | null; schedule: ((a0: (() => void), a1: number) => any) | null; cancel: ((a0: any) => void) | null; paint: ((a0: (() => void)) => any) | null; now: (() => number) | null });

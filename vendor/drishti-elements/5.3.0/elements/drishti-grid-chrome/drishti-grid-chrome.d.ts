@@ -13,7 +13,7 @@
  *
  * See the LICENSE file in the root of this repository.
  */
-/* drishti-grid-chrome 5.1.0: TypeScript declarations, generated from the typed JSDoc by tools/elements/dts.py. */
+/* drishti-grid-chrome 5.3.0: TypeScript declarations, generated from the typed JSDoc by tools/elements/dts.py. */
 /** The widths of columns that fill `available` px, each in proportion to its own width within its minWidth and maxWidth (a column that hits a limit gives its surplus or shortfall to the others). */
 export declare function fitWidths(cols: ({ id: string; width: number; minWidth: number | null; maxWidth: number | null })[], available: number): Record<string, number>;
 /** Sizes the shown columns to fill the grid's width (the columns that are not data, as the row numbers, keep theirs). */

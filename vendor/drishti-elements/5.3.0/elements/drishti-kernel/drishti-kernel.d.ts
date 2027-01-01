@@ -13,7 +13,7 @@
  *
  * See the LICENSE file in the root of this repository.
  */
-/* drishti-kernel 5.1.0: TypeScript declarations, generated from the typed JSDoc by tools/elements/dts.py. */
+/* drishti-kernel 5.3.0: TypeScript declarations, generated from the typed JSDoc by tools/elements/dts.py. */
 /** A listener: the event's payload and its name. */
 export type Listener = (payload: any, type: string) => void;
 export interface ToastOptions {

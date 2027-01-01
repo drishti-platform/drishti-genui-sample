@@ -13,7 +13,7 @@
  *
  * See the LICENSE file in the root of this repository.
  */
-/* drishti-designer-graph 5.1.0: TypeScript declarations, generated from the typed JSDoc by tools/elements/dts.py. */
+/* drishti-designer-graph 5.3.0: TypeScript declarations, generated from the typed JSDoc by tools/elements/dts.py. */
 /** A kind of node. */
 export interface NodeKind {
   label: string;

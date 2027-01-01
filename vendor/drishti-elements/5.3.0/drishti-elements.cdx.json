@@ -1,7 +1,7 @@
 {
   "bomFormat": "CycloneDX",
   "specVersion": "1.5",
-  "serialNumber": "urn:uuid:703f2b2f-ed9c-5d95-b81a-f8e8760d67d0",
+  "serialNumber": "urn:uuid:15e3b34f-b04d-5c93-99eb-13e5932ac5dc",
   "version": 1,
   "metadata": {
     "tools": {
@@ -9,7 +9,7 @@
         {
           "type": "application",
           "name": "tools/elements/sbom.py",
-          "version": "5.1.0"
+          "version": "5.3.0"
         }
       ]
     },
@@ -17,7 +17,7 @@
       "type": "library",
       "bom-ref": "drishti-elements",
       "name": "drishti-elements",
-      "version": "5.1.0",
+      "version": "5.3.0",
       "licenses": [
         {
           "license": {
@@ -45,7 +45,7 @@
       },
       {
         "name": "drishti:kindsSha256",
-        "value": "9cf235f8d2327cbc25d773e69b864e024afdc053c3a8fd76c334d91de6e8bca6"
+        "value": "7f53219ca95ca9052d16d281a289cc9b69396719ff85c432cee0117af2c37a46"
       }
     ]
   },
@@ -54,7 +54,7 @@
       "type": "library",
       "bom-ref": "elements:drishti-app",
       "name": "drishti-app",
-      "version": "5.1.0",
+      "version": "5.3.0",
       "description": "The application shell, command line and palette, dock, as-of control, API client, route state, selection chip, tour",
       "licenses": [
         {
@@ -66,11 +66,11 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "d19e75c1075bf22ab3c5c06d276333c380a91ddf0d44cd6bee763554894d76ba"
+          "content": "31d0b8760ebabba49eb01b2a7cbc8f3e32c277dff58fb5cf78f2e021ec7d15b8"
         },
         {
           "alg": "SHA-384",
-          "content": "f043efb22822432294196822793ada4e25ff1461a0eaa86427c0029b95e5c5cfbc0614b26645a849143d125f498e713f"
+          "content": "86f69d9806aae6fa84c986d10ab20c9a2ef30bbfa12ba7c2ec2938f7170408e27711945c34dad16c2c2b621c49901451"
         }
       ],
       "properties": [
@@ -88,7 +88,7 @@
       "type": "library",
       "bom-ref": "elements:drishti-chart-core",
       "name": "drishti-chart-core",
-      "version": "5.1.0",
+      "version": "5.3.0",
       "description": "The chart spec over ECharts: the axis kinds and the map, Explain, the studio, export, <drishti-chart>",
       "licenses": [
         {
@@ -100,11 +100,11 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "b5e80e9cf6c1343c314fa38d9e2a210c5be639191be7cf78a662737ed686e798"
+          "content": "466350fa51392ec2bdac31f501ec5a9878bf9bc4e6dd89eadb31dc20aacae5f4"
         },
         {
           "alg": "SHA-384",
-          "content": "28d194637f0e9770b193b09dd6cd7695e6c1b2741d1f6c35b1702bb65a815999557d21517d09b722058b7a039125713f"
+          "content": "d81f6b63f4a040aeb4eee1d91e2b0ea718d5439d724180b37a0cb6eb41d65c7b31cfbd6d2738c4bc3fd0fad78a719b48"
         }
       ],
       "properties": [
@@ -130,7 +130,7 @@
       "type": "library",
       "bom-ref": "elements:drishti-chart-kinds",
       "name": "drishti-chart-kinds",
-      "version": "5.1.0",
+      "version": "5.3.0",
       "description": "Pie, donut, gauge, treemap, sankey, radar, violin, ridgeline, curve, density, lollipop, 3D trace, segmented, matrix, calendar",
       "licenses": [
         {
@@ -142,11 +142,11 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "26b24fc3d4a9d0f8c3888c32e4d4e6e7bd5be94d7f5c8c3f80172e141162d189"
+          "content": "51d433441df7fe30b7962d1e33fa74c8642294a07e4f492ab13913a3bb7ed43a"
         },
         {
           "alg": "SHA-384",
-          "content": "3c2f0ccb4ea3844c08c160baf834225ee1f20524287133372801ad8525b7dfff90a75cf7046c389f947b95e50813e1a7"
+          "content": "3741c9c9b7258bb5cfb00561e59e4b0354265d34a4b99e864a6d1242d3df01e16e12d3f1594fc6e0eef7f98de6bf9280"
         }
       ],
       "properties": [
@@ -164,7 +164,7 @@
       "type": "library",
       "bom-ref": "elements:drishti-chart-map",
       "name": "drishti-chart-map",
-      "version": "5.1.0",
+      "version": "5.3.0",
       "description": "The map panel of the painter's charts (a lazy part)",
       "licenses": [
         {
@@ -176,11 +176,11 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "188ff51d20cad0975244ee7ff8a8d66ac30bb2b1643f965c3bb316e185b7ca38"
+          "content": "affa0d267f0a200bea409a5334825b4988f6e4952295066c6cb6a768b005d924"
         },
         {
           "alg": "SHA-384",
-          "content": "27439a061a0e0297f27d54266bf018417f2a14f268fa769ed33d0c6ae717797fe7ab3f75da5a9ada4f9951170d14650f"
+          "content": "ef3a2a278ae890ebe1c6a0df17289195ef2033519766aa6c09d5d56d6f6fade15382247d17566f7cd5314315aa2de8f5"
         }
       ],
       "properties": [
@@ -198,7 +198,7 @@
       "type": "library",
       "bom-ref": "elements:drishti-chart-map-zoom",
       "name": "drishti-chart-map-zoom",
-      "version": "5.1.0",
+      "version": "5.3.0",
       "description": "The drill crumb, region shading and place pick of a map (a lazy part)",
       "licenses": [
         {
@@ -210,11 +210,11 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "abc182fc8231b26fac4473b354bfe97282fdfe0b026ede3ebfabd149ddf1ad69"
+          "content": "62183765532fadacabdd5100209396e81f31c816aea6a6c9adf3b4640cb2a54d"
         },
         {
           "alg": "SHA-384",
-          "content": "4e76d22b52462025367ec25d889a5f42bb10f1e813c4444d21f77821ad00538e08bb5c55d74c97dd37bf089056f4d9d3"
+          "content": "028458749d6736c2b287c41d0bdf17b43b667aefb7cf4b9e9fd4c33bf6bc55da84d10a394b4df8253691cae9ee28d87c"
         }
       ],
       "properties": [
@@ -232,7 +232,7 @@
       "type": "library",
       "bom-ref": "elements:drishti-chart-maps",
       "name": "drishti-chart-maps",
-      "version": "5.1.0",
+      "version": "5.3.0",
       "description": "The chart's map kind and MapView (ranking and table modes)",
       "licenses": [
         {
@@ -244,11 +244,11 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "676b14fd2adfd4e2456ecaf1290cb2d2061a2520c779592aafd83580a5cb601f"
+          "content": "902fbed9526d66daa8c03a94fc99f2c3765b8d36429c28ab2da5101ced823e04"
         },
         {
           "alg": "SHA-384",
-          "content": "9bc095eb63f3549ccd7982c2aa4a9444695a283e4230d959c2ddc440e525edeefe7f0f59f50410c7b4330c622113d8e6"
+          "content": "9e04b4aa7679aa35ebe16e5db7f57adef082061d148f4055e7989c9c055a07820c83d9a85fe195b00c93f12bbb16ee37"
         }
       ],
       "properties": [
@@ -266,7 +266,7 @@
       "type": "library",
       "bom-ref": "elements:drishti-chart-panels",
       "name": "drishti-chart-panels",
-      "version": "5.1.0",
+      "version": "5.3.0",
       "description": "The painter's charts: panelOption and PanelCharts",
       "licenses": [
         {
@@ -278,11 +278,11 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "cd6a948a1d9caf901097e1361b8ba7433d828d0e33240acbc9366170e6dbefef"
+          "content": "77592acdcd5406a717c0c695c2574616c6b9d7ec459b0075801be004385881b0"
         },
         {
           "alg": "SHA-384",
-          "content": "0a90f1ebadabca09632ab4ae0410a0e82526d6c801a7c7914119c1333034ff226d1e3821dc0d25a7cdbdd910c9c73fbb"
+          "content": "c8a8f6d82d34b304040f52622353b33de714e87a9b2394f5fe1b9b6a282dafdfc080dfa26f8e50dc2481fea496a4cce4"
         }
       ],
       "properties": [
@@ -300,7 +300,7 @@
       "type": "library",
       "bom-ref": "elements:drishti-chart-report",
       "name": "drishti-chart-report",
-      "version": "5.1.0",
+      "version": "5.3.0",
       "description": "A report page's charts, drawn from the server's answers (loaded on demand)",
       "licenses": [
         {
@@ -312,11 +312,11 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "47b312ccd17e815bb7a4c3862b5bbf883a85d8c73109ec037b866328ae9c93ad"
+          "content": "e8d16ac10c932ade3d70c075389e98a2579d49a95ac67ec9b24b78913cfe71d7"
         },
         {
           "alg": "SHA-384",
-          "content": "4feaf597c4cb7878655febe2d595fdc42edf442dc1c2f38b45e982f2f9d191de7fe89cd65fb903130a3d8ae4ddbfe0a0"
+          "content": "8cedfa61db9d0063a8a4fb631014533bd7c526e08996e544307cc1ee15cabc083ad04f64cea27ddec330beedce1b16e9"
         }
       ],
       "properties": [
@@ -334,7 +334,7 @@
       "type": "library",
       "bom-ref": "elements:drishti-chart-vega",
       "name": "drishti-chart-vega",
-      "version": "5.1.0",
+      "version": "5.3.0",
       "description": "Vega-Lite translated into the chart spec",
       "licenses": [
         {
@@ -346,11 +346,11 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "25523bd452c877245258158c649967999dd85cde9e1caab89acf927062fae324"
+          "content": "a6b8ebc06bedd3a1504977273c3a99bd354b8fdfc569500455bbfbdc97e34d92"
         },
         {
           "alg": "SHA-384",
-          "content": "caab3816b921ec5d20e4f299c9565f547cbd19073b3dc7b816f86dcc70e55a0af3593bbb40a5d61fa2d1905a9fb85978"
+          "content": "f179656da3bed33e0fba3b64cd0ddc53da46155c915ee8e8470df7923021445c0a4e5ddd8d54e29c7f486f628c13659b"
         }
       ],
       "properties": [
@@ -368,7 +368,7 @@
       "type": "library",
       "bom-ref": "elements:drishti-data-core",
       "name": "drishti-data-core",
-      "version": "5.1.0",
+      "version": "5.3.0",
       "description": "One data-source contract (memory, REST, server-side rows, Arrow, live), the Arrow client and the data worker",
       "licenses": [
         {
@@ -380,11 +380,11 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "0131f0e174024d3274a5da5276150dd0dad66cd35ddc71c55100b388cb5b8ab4"
+          "content": "9b9f69cfb805f9918ae7e5a191d8b5b3e84b3ce108f91eb402d888cf9742b3f5"
         },
         {
           "alg": "SHA-384",
-          "content": "e2c38f37960495bd56d4324a480c54c6f7b3b6c95894dc4e9b2f69ad6ce7a68bc3c74bc0945f99a4e1b069788dfefe6e"
+          "content": "44fb3efc8bc6669b29ed4b725e447e90dea6a492ec403a2276b522f7cc97a2490d34d3af0ad0c8441df65c933c183f2b"
         }
       ],
       "properties": [
@@ -402,7 +402,7 @@
       "type": "library",
       "bom-ref": "elements:drishti-data-rdp",
       "name": "drishti-data-rdp",
-      "version": "5.1.0",
+      "version": "5.3.0",
       "description": "The Data Protocol client: rdpSource and its wire",
       "licenses": [
         {
@@ -414,11 +414,11 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "8536cf6a51b6cac1177dca846f3b47afc7f91fda8bdfa5c7453610ea0efcb15f"
+          "content": "532ae932b9574c4ef169bc7c77bc3c390d522ec4440236c15972c26b1ff08a95"
         },
         {
           "alg": "SHA-384",
-          "content": "afb0b8d5f4fb07216ea2e2077914af587635dbcc3fcce2a69192057c8c557d9a6d32e076b2251c00f0e4208fa1f7dcab"
+          "content": "ddc2945edea4517ca5cfe7f049a803d1224644afe733583f35b9eea0c8b2f9fb647e66c56c4ee72bcecbc2f0f9b0d599"
         }
       ],
       "properties": [
@@ -436,7 +436,7 @@
       "type": "library",
       "bom-ref": "elements:drishti-designer",
       "name": "drishti-designer",
-      "version": "5.1.0",
+      "version": "5.3.0",
       "description": "The designer kit: layout canvas, palette, inspector, outline, YAML pane, undo and redo, the designer shell",
       "licenses": [
         {
@@ -448,11 +448,11 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "bc5bf871cdcdc659da591b49f11b659341101508ac9bfb5605b42a0ffb6c7c2b"
+          "content": "efaca2ecda3d392d032d37486e1d230a1da7702f60545de01c84428b008f1db0"
         },
         {
           "alg": "SHA-384",
-          "content": "47c92b18d9c914a30ae60b0311968acb930f59c9e38c01b95567744cbf56f9c5dd4d8eeae6fc22b5aae76bfe71274f56"
+          "content": "b2ec2bd8e82f3d5875ba3c2adc716c64410e9f3196aa65a52d4fd7fef340eb028e36e213b60c5980c6873353dc0ee22d"
         }
       ],
       "properties": [
@@ -470,7 +470,7 @@
       "type": "library",
       "bom-ref": "elements:drishti-designer-graph",
       "name": "drishti-designer-graph",
-      "version": "5.1.0",
+      "version": "5.3.0",
       "description": "Designer graph canvas: nodes, typed ports, edges, keyboard connect, markers, minimap (a lazy part of drishti-designer)",
       "licenses": [
         {
@@ -482,11 +482,11 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "67055260771af7c6dbd2c08c5ed2a54a0e77b82ceb7fcb4b9421bc24fb58d543"
+          "content": "9324409896c3c3712a7aa8edff431aa1d402d4c4de452b12749ae6610c29d524"
         },
         {
           "alg": "SHA-384",
-          "content": "2729ba4b1c470d8f0898bc023b378636fb3c4aec7ebcac66f9d4316fa82669736c92b4d5f1ad21e8431375cb1eac0315"
+          "content": "768a5d41044e421a09a5ace89cfefd1f28245b06d916733bb040549fbf365e9e3ecd6561dc0c8807912d5c041f1f60e8"
         }
       ],
       "properties": [
@@ -504,7 +504,7 @@
       "type": "library",
       "bom-ref": "elements:drishti-designer-rules",
       "name": "drishti-designer-rules",
-      "version": "5.1.0",
+      "version": "5.3.0",
       "description": "The Format pane's rules and conditional-format editor: rule cards, colour scales, icons, colour per value (a lazy part of drishti-designer)",
       "licenses": [
         {
@@ -516,11 +516,11 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "37edc384cc40902d7570ecd18d9ce6383507be71b20ea886db6cc7bb587274d0"
+          "content": "586c75b36d6089f83bca3c2eb144b925322c0e295f2938a8da7afc7f4bc53dba"
         },
         {
           "alg": "SHA-384",
-          "content": "359203ccdedde8a101057ff5faa053566aa298c36a36457bccc71fc98bb1b221d4e1bf500b03abac72ddcb478002bf03"
+          "content": "c7809723fe3981ba17228712f0ebd6dcc7c144f86163cb4b7aba30683b87dadabf1065228afa67faadf56ba50c60abdf"
         }
       ],
       "properties": [
@@ -538,7 +538,7 @@
       "type": "library",
       "bom-ref": "elements:drishti-events-agui",
       "name": "drishti-events-agui",
-      "version": "5.1.0",
+      "version": "5.3.0",
       "description": "AG-UI codec, turn reducer and turn view (a lazy part)",
       "licenses": [
         {
@@ -550,11 +550,11 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "6f8d4a22696332f9f64270b4fcfee17dc3269766463c5e11dc3e649de0cdf834"
+          "content": "e1196bb2e03ec1b6b67bd399796002663c8774a175fb6387d5caf76278b64beb"
         },
         {
           "alg": "SHA-384",
-          "content": "5633c64833043eac25f7bb9e4406554ef833a02f50b38d1b1b25326837c8968f406d6bfbebe2141b4e63ee662b936779"
+          "content": "469651f6a6f9c948a53c50f79deeedf893471bdfe1738b02ac425e9da6d8f9a3a72cab3ba0b50ac3b828d857af7c3ca7"
         }
       ],
       "properties": [
@@ -572,7 +572,7 @@
       "type": "library",
       "bom-ref": "elements:drishti-events-core",
       "name": "drishti-events-core",
-      "version": "5.1.0",
+      "version": "5.3.0",
       "description": "Events in the page and across tabs: topics, publish and subscribe, request and reply, streams",
       "licenses": [
         {
@@ -584,11 +584,11 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "3613310e733b7edd752825c00354cac44091a2611ad78c1e8c20ce3565daf52c"
+          "content": "7dcc892dafbb3cf404e244dae4ecd12229d997c447c7f159ce472dcb75a9c815"
         },
         {
           "alg": "SHA-384",
-          "content": "fce306435ac9c48d0a60c05bba953691ba262d93ed0c443286425983906235b97a25a1d05a7e9d1b7f62355b41b7254d"
+          "content": "53c28d88fd0af698f9c2e273015e798dd7f24c14c270c21b6d13ba46808e9e1fc6852eec5df795444f30e4ac59933efd"
         }
       ],
       "properties": [
@@ -606,7 +606,7 @@
       "type": "library",
       "bom-ref": "elements:drishti-events-inspector",
       "name": "drishti-events-inspector",
-      "version": "5.1.0",
+      "version": "5.3.0",
       "description": "The events inspector on drishti-grid (loaded on demand)",
       "licenses": [
         {
@@ -618,11 +618,11 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "0bf39d7313d65e1f192c587f614bbadd32b781674198c1c5ce9c2517a925d536"
+          "content": "1e84251b7845ddf8e21bee608df13dd6372f726df1355d9a2d0766f340708991"
         },
         {
           "alg": "SHA-384",
-          "content": "cd5abdbb9a948ddb4e2d6a54933ddf524dd2e4e3c975fd15873e6ce4de6b6607aa6433bc09d03731617eee67990feca0"
+          "content": "486a07793d159617144e49cf6f3caa3c2fa664c01815b5f88854de0179c7497675bc24a0c1d368e7e70ddec74f6fc236"
         }
       ],
       "properties": [
@@ -640,7 +640,7 @@
       "type": "library",
       "bom-ref": "elements:drishti-events-link",
       "name": "drishti-events-link",
-      "version": "5.1.0",
+      "version": "5.3.0",
       "description": "Events with a server: connection, outbox, sequence, transports, status, the shared hub",
       "licenses": [
         {
@@ -652,11 +652,11 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "98e1f897933444579caaca12d818c455a62c939e7cd1e607c03e0d18726d477a"
+          "content": "85381210be30cc0b39d0330a7736ea259813f622f751b32ff0e42cff0513f3bd"
         },
         {
           "alg": "SHA-384",
-          "content": "a83a979f0a90d619084ca351c07af01cdb6a87dcb027a337a437a6ab60a1082255f2e9dff40651cdc925a6d4d59485ba"
+          "content": "9cc93c20dab338406851d67b3bf0c8f7f46a86ea2d8fa810ec8962445437ffa791656e197ec4b9572abadea4828c4fb8"
         }
       ],
       "properties": [
@@ -674,7 +674,7 @@
       "type": "library",
       "bom-ref": "elements:drishti-events-mock",
       "name": "drishti-events-mock",
-      "version": "5.1.0",
+      "version": "5.3.0",
       "description": "The events mock server and MockTabs (loaded on demand)",
       "licenses": [
         {
@@ -686,11 +686,11 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "55b569ec01aeb62180d42e8739df715ad26f90b8c925113bd24456ef269ba4fa"
+          "content": "8f96fce915da9e6b88fc04089bc6bf70af75a0dd101c555909f101302e771101"
         },
         {
           "alg": "SHA-384",
-          "content": "56ee430f60a4ab4d099e644ec7120c5378695ec4c4294bd41b8112bf26ddb15b560a9d10d4e372297a0cf15bdb83ef4f"
+          "content": "15c5b043a51d22f75bc8efcfb072eca45a8b42f9dd21db7abf3da6c1b2eb183946ed9edb2f767e0c0daecf8313aca593"
         }
       ],
       "properties": [
@@ -708,7 +708,7 @@
       "type": "library",
       "bom-ref": "elements:drishti-graph-core",
       "name": "drishti-graph-core",
-      "version": "5.1.0",
+      "version": "5.3.0",
       "description": "Networks on a canvas for thousands of nodes: layouts, paths, groups, selection, an adjacency table, graph diff",
       "licenses": [
         {
@@ -720,11 +720,11 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "e15ae59d4d60ae93a681557c4a0a93a65318d7d74d14f4659c0636e3f1f29549"
+          "content": "74d96a216162b7f3fd15d30436c5ca5647f9223f8cfe026774cae05153a8b0a4"
         },
         {
           "alg": "SHA-384",
-          "content": "968a180e553098d57ce1e65c17ac4a63f64c4dec642f5554ac46212bccd843b52d251cc6bbce21ffeb6962e60f555d91"
+          "content": "935e8662f993b1d62c5cea4037894e0d727d5245986ab72384ab4f9aaf7efa45f257d99c194642d4334818ff53b01a10"
         }
       ],
       "properties": [
@@ -750,7 +750,7 @@
       "type": "library",
       "bom-ref": "elements:drishti-graph-table",
       "name": "drishti-graph-table",
-      "version": "5.1.0",
+      "version": "5.3.0",
       "description": "The graph's tables on drishti-grid, added to the graph through graph.panel",
       "licenses": [
         {
@@ -762,11 +762,11 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "12d9ae76f4ebb6582a1b326213b9ae3e061089ee33440084012fda6e9a90c49e"
+          "content": "a51ed998c34e27b6eebc43e24028aff9d9b9ffe47d45953089240bcb8756cc0b"
         },
         {
           "alg": "SHA-384",
-          "content": "6bf6e4144870a3b0028bb9e19b38ca46eb43f93f0ec6b2a827a749bef8b68c99436dc9d35035fa20db908fa61582919a"
+          "content": "885ab9c9de60efe6627ccff39d8abfd09c84bf8260f89453f353d9941f1194b42586c357a5b7f248f028fc3ea98a215d"
         }
       ],
       "properties": [
@@ -784,7 +784,7 @@
       "type": "library",
       "bom-ref": "elements:drishti-grid-charts",
       "name": "drishti-grid-charts",
-      "version": "5.1.0",
+      "version": "5.3.0",
       "description": "Range charts and pivot charts of a grid (a lazy part)",
       "licenses": [
         {
@@ -796,11 +796,11 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "e9008938facee45a107417c59656c2f0d6510da68349aa8ee5371d7e34b92841"
+          "content": "06d2be11d0bc66eb469f7afb927b7d3d38aa1a1121cf0f7addfefea32365111a"
         },
         {
           "alg": "SHA-384",
-          "content": "db01d558d8915cb5c62f30131b0337cb9ef348827684848233e4b3af5a8226853db5416be8e3d2b1844506c0966244b5"
+          "content": "8b0a64662032dce6ba00a03a30721b26c4ac1df5ae4cce5d592607a07773b371a561271bf934a7e2e3b4560b9646e79d"
         }
       ],
       "properties": [
@@ -818,7 +818,7 @@
       "type": "library",
       "bom-ref": "elements:drishti-grid-chrome",
       "name": "drishti-grid-chrome",
-      "version": "5.1.0",
+      "version": "5.3.0",
       "description": "Side panel, status items, menu items, overlays, tooltips and cell notes of a grid (a lazy part)",
       "licenses": [
         {
@@ -830,11 +830,11 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "a89f6cd625df6f0c527c8ddd1938a6bc19d3d3352d2a0a28ec8f5abb5faaa948"
+          "content": "a1ca5a21a01d9ed0c8981e516efc53f213852c93299bd9b03fcedb9cb53c20bd"
         },
         {
           "alg": "SHA-384",
-          "content": "5480114f99d7aa61f35bc4c4606bd08d51f4d81b0a1a4640afeb4006432be0ca5faf1841d871b542462b1e58eee70932"
+          "content": "dddef422f0cc9be6d200bc119fdd9d1d1c0ea577011a7bd72734926d7e168cd018cf3aecd873bfd981f962264b26f255"
         }
       ],
       "properties": [
@@ -852,7 +852,7 @@
       "type": "library",
       "bom-ref": "elements:drishti-grid-clipboard",
       "name": "drishti-grid-clipboard",
-      "version": "5.1.0",
+      "version": "5.3.0",
       "description": "HTML table copy and paste of a grid (a lazy part)",
       "licenses": [
         {
@@ -864,11 +864,11 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "f72bd72b21e22d3b03abdd18205aeea485ef4e07dbb759b5eb5e89fefdfa79c8"
+          "content": "dc297854679d7d9eb0027524407c86b2c047d51c260f150b5b380de46bb7f31d"
         },
         {
           "alg": "SHA-384",
-          "content": "939329ba960912ae5af2fe7bb3298671f76d61cc97f5a707d5820a1f88fa052c229064801d5d86f8de034775b9e283a8"
+          "content": "d5e5f3727859522f21324b46ffcea7d08745198d16170f83c2642abe2a40b822206757d4968ddfd887b79a499ccf8aea"
         }
       ],
       "properties": [
@@ -886,7 +886,7 @@
       "type": "library",
       "bom-ref": "elements:drishti-grid-columnar",
       "name": "drishti-grid-columnar",
-      "version": "5.1.0",
+      "version": "5.3.0",
       "description": "A grid row model with no object per row: typed-array columns, dictionary-encoded text",
       "licenses": [
         {
@@ -898,11 +898,11 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "79a817ead86b849224bf3a0fd393013c07538814a3d249249151373a35e358c0"
+          "content": "19e617d40b1985fe9a86d511eaa04f93e5b83ce69c2547dbbb33cd3011a95f7b"
         },
         {
           "alg": "SHA-384",
-          "content": "89edcebdcf608f9823aaa96d2c4b8af8ce296130e2f98c966146f89508f4b2e7ed281d1ad4529cdac0fcb3d65c48b90f"
+          "content": "121d0fb7eca36fd06a7a1b01daabad5ae99ebf0da8bfea00efca43d17203ef6603e3ec9bdc07690240ea7adb541b70cc"
         }
       ],
       "properties": [
@@ -920,7 +920,7 @@
       "type": "library",
       "bom-ref": "elements:drishti-grid-detail",
       "name": "drishti-grid-detail",
-      "version": "5.1.0",
+      "version": "5.3.0",
       "description": "Master-detail panels of a grid (a lazy part)",
       "licenses": [
         {
@@ -932,11 +932,11 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "2903e575c99768d518542ccc0c2859ddffc47ba1d0ffb3644e31e3a2f41d741c"
+          "content": "a1b0a77599e4c9150bccc5c8e15d5e24864ca454be0a5cd77dcccc26bec4ab81"
         },
         {
           "alg": "SHA-384",
-          "content": "ded52777b2fabbff723ff00365dd3cf1756807eef4ba53297a9c6f7f232a5eabcecec77aafd350f520fd8876493419e1"
+          "content": "f288dd6ecce8167519a0690ea210c63402edb8160c9441390b7cebc51ffe40a887d3c752ebe8b566c2b2fcda552be034"
         }
       ],
       "properties": [
@@ -954,7 +954,7 @@
       "type": "library",
       "bom-ref": "elements:drishti-grid-export",
       "name": "drishti-grid-export",
-      "version": "5.1.0",
+      "version": "5.3.0",
       "description": "Workbook and CSV export II: styles, merged headings, formulas, several sheets, deflate (a lazy part)",
       "licenses": [
         {
@@ -966,11 +966,11 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "1880c01d1faff934d49afda6410e726d4fdd04566fe7e43b471f1cd730fb8c0e"
+          "content": "3901426fdb51d31aca1f160aada79ed6032f2fc5d037bd9c0b4045bf7236cfff"
         },
         {
           "alg": "SHA-384",
-          "content": "80659d19dc37c7890f43a0de834be6114179bbcb94922bb9629c1b26bc3345e6a1e465033e109349823ef0c5e507e294"
+          "content": "d6ec447262b7688d67ca5d7879167823642f022bb14355070cebe3ca1b85de226b0e1154bcb1aceb298a90dbd1fe5649"
         }
       ],
       "properties": [
@@ -988,7 +988,7 @@
       "type": "library",
       "bom-ref": "elements:drishti-grid-fill",
       "name": "drishti-grid-fill",
-      "version": "5.1.0",
+      "version": "5.3.0",
       "description": "Fill handle of a grid (a lazy part)",
       "licenses": [
         {
@@ -1000,11 +1000,11 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "65cc3831f0a51df6e79a35ce17b126f7e1cf4670ec2a240877c707276ac370a2"
+          "content": "8f86a1a856f33aa32dbef4a3e90487a98d2c7a15dcdee56c21017170f2e060bb"
         },
         {
           "alg": "SHA-384",
-          "content": "1bd1e3f9e3ff95540cf30e55c33bf7d42c612063beb5104beff3a55ff59dfb777c47abf26bffb9e4f8e7059629a45b47"
+          "content": "0ad4e7a1f4af95b96553c557b5b0ec4145b372f4474129d2209260c7a3cde1c8a8415380759beda512ddd82624f50f71"
         }
       ],
       "properties": [
@@ -1022,7 +1022,7 @@
       "type": "library",
       "bom-ref": "elements:drishti-grid-formula",
       "name": "drishti-grid-formula",
-      "version": "5.1.0",
+      "version": "5.3.0",
       "description": "Calculated columns and cell formulas of a grid (a lazy part)",
       "licenses": [
         {
@@ -1034,11 +1034,11 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "070c07daa5c2d97133fc188ee26fb71d4785c830f8b82ab5510d7c9d53996a5c"
+          "content": "68ddb67d9a487d01485b60c2cfa60113ee7dcd2eb488556e788779e0d66376c2"
         },
         {
           "alg": "SHA-384",
-          "content": "65517e1d71ca3a534880e831e0ff700a080c9051bec69f0b1e0cc100222b84de054722aa34c8ae3f2c7c458bb201d33d"
+          "content": "d23651bf752726cb02ef30bddda13514c2bc6b8969363fbccc0485a6a13ab7d7b5fb89fa5adaa63c63044fe8029789ad"
         }
       ],
       "properties": [
@@ -1056,7 +1056,7 @@
       "type": "library",
       "bom-ref": "elements:drishti-grid-groups",
       "name": "drishti-grid-groups",
-      "version": "5.1.0",
+      "version": "5.3.0",
       "description": "Sticky group rows of a grouped grid (a lazy part)",
       "licenses": [
         {
@@ -1068,11 +1068,11 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "0c6a93ac2181f072499c7da37def17928ae6a800e383009347379c069ed14580"
+          "content": "3a7bf9f2cce1d88b0b128556d011c91efc63b3d06839fd62fe5d287d0ad45553"
         },
         {
           "alg": "SHA-384",
-          "content": "6b54100838463c8f68cea3efb16b8d85462032630640e3dc6265eb3b63a6c6f43d395547832de775be302ee83e165380"
+          "content": "1e7c9c12eb63c29c247321e55c1d92179b338d77bf72cb7e8f1d4cb4604077622b9d8b966149b7cc3d5301f04015f67b"
         }
       ],
       "properties": [
@@ -1090,7 +1090,7 @@
       "type": "library",
       "bom-ref": "elements:drishti-grid-headings",
       "name": "drishti-grid-headings",
-      "version": "5.1.0",
+      "version": "5.3.0",
       "description": "Heading drag, pin zones, group well, locks and keys of a grid (a lazy part)",
       "licenses": [
         {
@@ -1102,11 +1102,11 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "cebc7309ee5f50ef264357397aa3ded38ec623181729965efd600af5301a5391"
+          "content": "03362006f338011df23ace8bd3b082cf359d1e6bee8d754ce6644012634af7ac"
         },
         {
           "alg": "SHA-384",
-          "content": "6ab0e18531117dee3cf5b477fc2f9bdcb4e034a5b501a4f412a60dc946a42889a63b9ea7a349abe0eb0a51c7280587f2"
+          "content": "e72c3622fba0bd498f6724c75fba6df5babd55d3469892dcec279f8c848993281b370a83f8e967efe9d09507e1bc0f30"
         }
       ],
       "properties": [
@@ -1124,7 +1124,7 @@
       "type": "library",
       "bom-ref": "elements:drishti-grid-live",
       "name": "drishti-grid-live",
-      "version": "5.1.0",
+      "version": "5.3.0",
       "description": "A live table: live rows, the record panel and live editing",
       "licenses": [
         {
@@ -1136,11 +1136,11 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "ad35e8c4c076e670ef9b8b5b62d60df3949b4c0968d54883899fb4a5457272f4"
+          "content": "ebf65638996f64ab562adc658fc29e8d8e423118420d34648a45f5b46c54063a"
         },
         {
           "alg": "SHA-384",
-          "content": "828f238b1e81a289996b47c839040d6fc617849508ad246206f27732cf9ed1a20b50864f7c51a76bcce8f0f8f9dce1cd"
+          "content": "a80e5374a669e4ae7f995e8e0f588e41da96cdf6daf2e39d85cd9a1c1f391783562ac6a73b9fd5b52724faaeee30ddb1"
         }
       ],
       "properties": [
@@ -1158,7 +1158,7 @@
       "type": "library",
       "bom-ref": "elements:drishti-grid-model",
       "name": "drishti-grid-model",
-      "version": "5.1.0",
+      "version": "5.3.0",
       "description": "The grid's engine with no look: columns, row models, pivot, wells, selection, viewport, export",
       "licenses": [
         {
@@ -1170,11 +1170,11 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "e34b7e7a34cba53b50a5b20591996faa38d9b8e3f963660cadafee2a8a948a16"
+          "content": "9230e55f2ca6634e20756b432d4b8fb86810f0aed1fc4cfcd22ad003911049ac"
         },
         {
           "alg": "SHA-384",
-          "content": "c5f13639573bdf5a20e03a089083fce6affe3dc734477ed71cff9e2138f5452ba092d003646be3c2c2ef538734834ed3"
+          "content": "8f712a4ebd933a901edf0c3c24d4e92ec07a2be0da30aef5162fa90f65dc631a3e66d35f9ec107dba0c66d9e11595579"
         }
       ],
       "properties": [
@@ -1192,7 +1192,7 @@
       "type": "library",
       "bom-ref": "elements:drishti-grid-server",
       "name": "drishti-grid-server",
-      "version": "5.1.0",
+      "version": "5.3.0",
       "description": "Server-side rows as frame slices with full or partial levels, select-all as all-except, transactions",
       "licenses": [
         {
@@ -1204,11 +1204,11 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "69aaf1c20dbad3d24634105c60570e430243f1eb5e46cb1e5fc278c644e68477"
+          "content": "2b41a4c02187f478366afe2b319fdea90fa31715c4075053f44319c8595f12d6"
         },
         {
           "alg": "SHA-384",
-          "content": "6ac8560690eff3c822fb8b3beb0c0fe155ea6bc113f9757df742d23e5f6e0c0f3051e1fd99141f4b3166fa5147ba0c8e"
+          "content": "8ed7cb14bcdfe4dd27d018bec15114c6146add43ed9e9cdeb33aae64d6c17f0714cc2a44f719a90f6e7bad7aae4b0d1a"
         }
       ],
       "properties": [
@@ -1226,7 +1226,7 @@
       "type": "library",
       "bom-ref": "elements:drishti-grid-tools",
       "name": "drishti-grid-tools",
-      "version": "5.1.0",
+      "version": "5.3.0",
       "description": "Find, batch bar, set filter and advanced filter of a grid (a lazy part)",
       "licenses": [
         {
@@ -1238,11 +1238,11 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "54b861da19847abcea3e38193df1a440deeba0c8973b21386a01d0b064d14d74"
+          "content": "c5c77a704ebae275aa18fee8e06312ab28d7f27c7ad7872a6d338dc4c1ac7d70"
         },
         {
           "alg": "SHA-384",
-          "content": "a576d67a282b886716de9749ab079bc8e2b448a2827b47ea46c3c7068f4dc25167dd79ff7f94c882da359fed9ae55666"
+          "content": "6477af0813d6b10aecc9f28d48f53c54001a429e9b0207ccee8e78487c11b328d84ada6ad5c5c1e03461898adabb090a"
         }
       ],
       "properties": [
@@ -1260,7 +1260,7 @@
       "type": "library",
       "bom-ref": "elements:drishti-grid-view",
       "name": "drishti-grid-view",
-      "version": "5.1.0",
+      "version": "5.3.0",
       "description": "Grid and <drishti-grid>: layouts, densities, menus, wells UI, editors, cell drawings",
       "licenses": [
         {
@@ -1272,11 +1272,11 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "5e00f66a2618e164be23cd719891925a941a81b1195959bfc70427adaff6c747"
+          "content": "fc68b368c13c7bc363bf13fc7a7114718b27d4c37f40f562f72c4aa2fc483fda"
         },
         {
           "alg": "SHA-384",
-          "content": "131fa62e8eea352dc4ad893a4452ad84871d4202ed81be1e3f02920d902c30c900b1af3ddbf2c5b6ce5ad99f5927952f"
+          "content": "722fcf2f940edc4c13c054d5be33b4a4827ae3f1a2994572f4a2dff9b3b4a8f3426850f3611c113bb34eb5a08bc3012f"
         }
       ],
       "properties": [
@@ -1302,7 +1302,7 @@
       "type": "library",
       "bom-ref": "elements:drishti-grid-window",
       "name": "drishti-grid-window",
-      "version": "5.1.0",
+      "version": "5.3.0",
       "description": "The window row model for live sets and the pager over any row model",
       "licenses": [
         {
@@ -1314,11 +1314,11 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "4bfd88ef5a5626cf5f1c54b452b56dbdf5bd9e8df5e36adf7b9c54d4c7817a21"
+          "content": "0d8f2eaa569da393121b0be95fc1133d354ee79f40c8f76acccf36e7a0b3308a"
         },
         {
           "alg": "SHA-384",
-          "content": "9adfaac4c59528b5159d672b736f19b270847db35154a2de81a87104df3bc5a480c28128ade6410c03da78437ddb951f"
+          "content": "4c8588e368d36e091ec0b58063247b951a4e0b88e7197d2c996aabaff9d4834016c78424d241a094506d9b7d621e05f9"
         }
       ],
       "properties": [
@@ -1336,7 +1336,7 @@
       "type": "library",
       "bom-ref": "elements:drishti-grid-words",
       "name": "drishti-grid-words",
-      "version": "5.1.0",
+      "version": "5.3.0",
       "description": "The grid's word table, pseudo-locale and sample locales (a lazy part)",
       "licenses": [
         {
@@ -1348,11 +1348,11 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "c677170fdd04a312591a3d83781f4c34a57ccc82d599933e25c843dd594aa260"
+          "content": "dfed2b96021acbe976d5f1bd8ddf153625a380c2d5300dc5ede15a5b0a526d69"
         },
         {
           "alg": "SHA-384",
-          "content": "a4863ad96264d65cec24aebc79acef65013f4f61e09fbf8223b5e9f514d8e10ae2e8018c6af47df87f0795f1392de885"
+          "content": "997ac3d63549ceafb7f20ec531e1dfb06688ac40a932f5e1e5f675aaca8c9ab6d3a79af626322891e1a6c4abf92fc3cf"
         }
       ],
       "properties": [
@@ -1370,7 +1370,7 @@
       "type": "library",
       "bom-ref": "elements:drishti-grid-xlsx",
       "name": "drishti-grid-xlsx",
-      "version": "5.1.0",
+      "version": "5.3.0",
       "description": "Plain Excel export, the zip writer and Excel formats (a lazy part)",
       "licenses": [
         {
@@ -1382,11 +1382,11 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "08b9cc9a45d76e810474bd4c316ff1f9bfd4c70af8ef347b1f5a0b567c9c85d8"
+          "content": "11b98b57afb23a5477bce623f086257c036bbe225fc94a6db259ce91b9d95927"
         },
         {
           "alg": "SHA-384",
-          "content": "1846e7efa16991d0d7b2d8f2d28dc585309f5a5641ec25a7444ca2328390fa6517fb6468023b06367e41b39e74a7dc4d"
+          "content": "53e4099bbf56351fb5f1fec9fb9f882e2f096d471a5bdec54330951b1b5f260937732662aa7bc94db79c484b270251fe"
         }
       ],
       "properties": [
@@ -1404,7 +1404,7 @@
       "type": "library",
       "bom-ref": "elements:drishti-icons",
       "name": "drishti-icons",
-      "version": "5.1.0",
+      "version": "5.3.0",
       "description": "The icon library",
       "licenses": [
         {
@@ -1416,11 +1416,11 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "db15b3330ef5a5990c98ee2abe9c5471bf4e4d5ddb0a7ee5d765d612190d662d"
+          "content": "0d471cc2d843482a2603ae2b8e6465c4ed5bb1885dca4711d6d1e3bbbf1439a3"
         },
         {
           "alg": "SHA-384",
-          "content": "c4b95735a89d2677d440388cda0f7d55d3cb898c68d6bd197b28ed301c0717ab6d89a00faeacebc89789a106ee2c0f43"
+          "content": "6787125ec4f47eeb62cffe911231cd978f08f79a56210daa1ed191f54246bdf6cb201ee598e71e2f7221b0bfdbbed88b"
         }
       ],
       "properties": [
@@ -1438,7 +1438,7 @@
       "type": "library",
       "bom-ref": "elements:drishti-inputs-approval",
       "name": "drishti-inputs-approval",
-      "version": "5.1.0",
+      "version": "5.3.0",
       "description": "The approval panel",
       "licenses": [
         {
@@ -1450,11 +1450,11 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "0dd31c75370bf64c54ef12e6edc4b30c72007fc344e61572a6b4923bbb2826c7"
+          "content": "0f4a5a884c21a7308017ea64ababeffb1f44c5a2c5f39c062036a414e1d586be"
         },
         {
           "alg": "SHA-384",
-          "content": "0905d5e6855930dab732c36d7db810f35342c6104d65d4d7795836de82fd6d0b6bb0677eea5516e323e48ea410916e89"
+          "content": "161c230d866cddccd268589c63377e8243f1bf4145d32b141b3f7050d51ef18fcb84929e05004ac988da19b0254f43ff"
         }
       ],
       "properties": [
@@ -1472,7 +1472,7 @@
       "type": "library",
       "bom-ref": "elements:drishti-inputs-code",
       "name": "drishti-inputs-code",
-      "version": "5.1.0",
+      "version": "5.3.0",
       "description": "The code editor and diff over CodeMirror",
       "licenses": [
         {
@@ -1484,11 +1484,11 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "3359f9fff86ac84197de8b8add34d8d04973c935623aa80c866e9fd14c451d1c"
+          "content": "566022c338834041654a1bcf0f865c8b88ee505a406c8b5cfbda2330093c7050"
         },
         {
           "alg": "SHA-384",
-          "content": "780315b17a05d9d1c6111e0f44ae185bb9a2a8abf6670ccf08194eea21defd75af3b4a7e820f9b09c7117c674131496f"
+          "content": "8071a96d0a6504b3824ef443e50a56c00d787381326d9322d18b8eb980bb99a7d755f6f9e368a50bbfd6b5562d43252a"
         }
       ],
       "properties": [
@@ -1514,7 +1514,7 @@
       "type": "library",
       "bom-ref": "elements:drishti-inputs-core",
       "name": "drishti-inputs-core",
-      "version": "5.1.0",
+      "version": "5.3.0",
       "description": "Buttons, switch, select, multi-select, combobox, tree picker, tabs, split pane, lists: the everyday controls",
       "licenses": [
         {
@@ -1526,11 +1526,11 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "f665d50d8c7af06a176c3ae693a1a4b9bed2f2e4b09a5510b5c5f1984ea5c5e5"
+          "content": "5fd1019159336cecbe4c75834fb4c17b19944451023f439690ce53253d42f725"
         },
         {
           "alg": "SHA-384",
-          "content": "b22f004e06ed553760dc4a95afb15e564cfa5b0b89bae974b23060fe3218721a66a5d91b717657cb0afbf22891ba7edc"
+          "content": "e1dd2dfb5e84a034abc16db46c5a775d784f63f8a4483d492c69ce6cefa35e99d9498d432e2a7b67410f6b51f1812d9f"
         }
       ],
       "properties": [
@@ -1556,7 +1556,7 @@
       "type": "library",
       "bom-ref": "elements:drishti-inputs-dates",
       "name": "drishti-inputs-dates",
-      "version": "5.1.0",
+      "version": "5.3.0",
       "description": "Date, date-range, time and date-time pickers with holiday calendars",
       "licenses": [
         {
@@ -1568,11 +1568,11 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "12b488effe412791c149b56bb07e047217ecf1d5828475c2d8aa652728f37bce"
+          "content": "0f60457b928b925a97f9954ce15dcca4a0cdb09f1a9b92c33690301788f430dd"
         },
         {
           "alg": "SHA-384",
-          "content": "5782565ceb4d6c54a91c77b21ae831461aa8c5385d924ac09e2c3b73bdbb3aaf880638105f8c3367c8cbf0826f7685ad"
+          "content": "dc054ed165b555e2e0bee5150a312689e8055f6b2dadb6f048fe86e605ef85d289b6d2105ab3e11d7cd876829946b435"
         }
       ],
       "properties": [
@@ -1598,7 +1598,7 @@
       "type": "library",
       "bom-ref": "elements:drishti-inputs-filters",
       "name": "drishti-inputs-filters",
-      "version": "5.1.0",
+      "version": "5.3.0",
       "description": "The filter bar, the query builder and the what-if controls",
       "licenses": [
         {
@@ -1610,11 +1610,11 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "ee49ca6954aeb39122e81d71f487664755e7a73e8b8132c85474c77e8847c60f"
+          "content": "a348f92d82082794751dcfc5f13cc9f51d3abf0bc1b05c7def11b08860d8b5c7"
         },
         {
           "alg": "SHA-384",
-          "content": "e12a33a36a5ffde96557253c056abf4c5325856ec8fa05f9bef8f10ec82f4624ae146df7fe0e668ab68bd158dd3353eb"
+          "content": "9d4e85881086a84f7027f50a3d37a52e634e47ab74db244e37fae70cbe96db5fc5d6e235e238875eb973b753bc1e5549"
         }
       ],
       "properties": [
@@ -1640,7 +1640,7 @@
       "type": "library",
       "bom-ref": "elements:drishti-inputs-forms",
       "name": "drishti-inputs-forms",
-      "version": "5.1.0",
+      "version": "5.3.0",
       "description": "Forms from a schema, the guarded action, column mapping, a page's own fields upgraded",
       "licenses": [
         {
@@ -1652,11 +1652,11 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "5a4c0ad64c7ab47fa9a529f701941e0f0206779771813ccda1c1983e73faedbf"
+          "content": "4f7f27f6b33d7bff432bbb0a7eae06529fd5e6ab4afaf5a77dc49f071e1d0497"
         },
         {
           "alg": "SHA-384",
-          "content": "dc560f9c7b19f43f13b51717f42436703537226076dd670ff7cc41795de7812af79ac14c997d54a7c8c588809b70a591"
+          "content": "c8ff1be2e2f4026fe5a4c085957530651fa531d4f8258dd918ae51443643c8e5eb972b88e583279a2cbf4e869e14a2ff"
         }
       ],
       "properties": [
@@ -1682,7 +1682,7 @@
       "type": "library",
       "bom-ref": "elements:drishti-inputs-more",
       "name": "drishti-inputs-more",
-      "version": "5.1.0",
+      "version": "5.3.0",
       "description": "Number input, slider, masked text, tags input, accordion and wizard",
       "licenses": [
         {
@@ -1694,11 +1694,11 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "f35fb11666061004e888ce367fd8b94320bf7539770f28e3c7bef14f7584ca09"
+          "content": "f96f107d305f005cb91a8b1f1514deaaa504dc0414f6c070cbd4dcef4151bb2c"
         },
         {
           "alg": "SHA-384",
-          "content": "90f24a9be09799072340a0944df438747dbbb6abd123a9bd809647b70d331a3702944d124f001693d77a314c04c8c33b"
+          "content": "9957915cb71af7aa67842f4c11e6647e9ee72e57281f031be74c64471c4fe70d11078c3cbc866a7a3b155ba58aa3fe32"
         }
       ],
       "properties": [
@@ -1724,7 +1724,7 @@
       "type": "library",
       "bom-ref": "elements:drishti-inputs-runs",
       "name": "drishti-inputs-runs",
-      "version": "5.1.0",
+      "version": "5.3.0",
       "description": "Job progress, bulk Save bar, upload file list",
       "licenses": [
         {
@@ -1736,11 +1736,11 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "f99cd027ad1aa8779abc362d7f2f85c91f8ec86d9e6f7f82cd6b1cca761f2e4e"
+          "content": "4d7a968c4e07f2c71042fb66f5e431059eecfd64d733c724ea7b120bdea0434b"
         },
         {
           "alg": "SHA-384",
-          "content": "f09ed7e6da320c1ecc9cd277a101145ecd76b9919d2a5ac8e5bf7ac3a7349ddf1e90d3de117d8326544aaab29793270e"
+          "content": "5d602ae2a55d7178982c408513c7e3cd559a25ecf770d71196afb0afb312b8203f757d6366f2e61a99ca32282301d248"
         }
       ],
       "properties": [
@@ -1758,7 +1758,7 @@
       "type": "library",
       "bom-ref": "elements:drishti-kernel",
       "name": "drishti-kernel",
-      "version": "5.1.0",
+      "version": "5.3.0",
       "description": "The kernel: base path, DOM maker, events, theme tokens, dialogs and toasts, the loader and the registry; imports no library",
       "licenses": [
         {
@@ -1770,11 +1770,11 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "fffb8cdae3a528e7f195b58a486fe3d6beb839dac0325be86f82409f4dfa148e"
+          "content": "cdf82dc5df527378fed6e76a653a89fe7c048ed1e544f7aaf5d8c17a7d61d617"
         },
         {
           "alg": "SHA-384",
-          "content": "a90524f0b19ebd557504e8750d8b6aee5939d8e8c18cd00e8c06f0078ea444c90af6a4b97ae25773a207ce785ae8dad3"
+          "content": "2fb9cb3ca060aeb6b641007c75119ffd7e664762c51259090e1eb39532cb45da545b982ce4f1ebf42b980a6aab21305a"
         }
       ],
       "properties": [
@@ -1792,7 +1792,7 @@
       "type": "library",
       "bom-ref": "elements:drishti-keys",
       "name": "drishti-keys",
-      "version": "5.1.0",
+      "version": "5.3.0",
       "description": "The key registry and key maps (Drishti.GridKeys)",
       "licenses": [
         {
@@ -1804,11 +1804,11 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "288ee2d0a60757a81e398ff7ee885e8820dcced1e719fb94f866b7e3fbdfea3c"
+          "content": "e8adf89eefd8baeac942bb85761ccfe306f8fd3fc63e3e15c0c8d028b1ff5694"
         },
         {
           "alg": "SHA-384",
-          "content": "0e8940069abf9f9a0014e3a2b77cc87bcbc0d17f011a8b7cd216ac809700595beda8547f54f569db69aeb96814279cae"
+          "content": "19186ba983717eba055d72f1fd81443923d9681785876bb1bc3aa0c727cbc83c5274293a00cfe0ef91b208be1b908ba1"
         }
       ],
       "properties": [
@@ -1826,7 +1826,7 @@
       "type": "library",
       "bom-ref": "elements:drishti-kits",
       "name": "drishti-kits",
-      "version": "5.1.0",
+      "version": "5.3.0",
       "description": "Typed React, Vue, Angular and Svelte kits for every custom element (one binding)",
       "licenses": [
         {
@@ -1838,11 +1838,11 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "8e8d753efbe28a0b4d6e9addd2b79ee89c74618b7f7a7ae8a15c9c5e63e4e1a5"
+          "content": "e6635b64db73b08a7332f73bb4e523ad5cbe9b9b9d0b85b9d7a1a71f9abed56f"
         },
         {
           "alg": "SHA-384",
-          "content": "f33c81954791fac1e69fb21b4ab416437da66f276b4aef42cae4d67f5983c37e647ae7798f9955bab8fcdecd4428e6e8"
+          "content": "3042174eb552b20e4e03d0f338017eb1401afc1b91c1b9b8697bf105aff77ceaaf937d7fd2708d6c4a77e8c2d0ce2b7b"
         }
       ],
       "properties": [
@@ -1860,7 +1860,7 @@
       "type": "library",
       "bom-ref": "elements:drishti-linked",
       "name": "drishti-linked",
-      "version": "5.1.0",
+      "version": "5.3.0",
       "description": "The page frame, selection contexts, the re-ask coordinator, the page clock, the answer marks and their pills (a linked painter for views)",
       "licenses": [
         {
@@ -1872,11 +1872,11 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "6c0bb2816c9962d6d8bec325b5376a9979a66335abdd2e021eb93dbfaa698c3a"
+          "content": "097a49b4e03b19c841074769c82e4dcf31d08bb7d60e276e29b018a66fd41d99"
         },
         {
           "alg": "SHA-384",
-          "content": "21a6945a52df85092f856c3435771c440460646a3e36f1edd214667febaf8f249bff94ecdd99873a472987a9d5969aad"
+          "content": "f775597e41b609e95ab451a96064b195a33413ec06e13e2206dee3b43e90edcc978b1b39575b694172190ee04a55fa63"
         }
       ],
       "properties": [
@@ -1894,7 +1894,7 @@
       "type": "library",
       "bom-ref": "elements:drishti-linked-brush",
       "name": "drishti-linked-brush",
-      "version": "5.1.0",
+      "version": "5.3.0",
       "description": "Brushing of linked panels (a lazy part of drishti-linked)",
       "licenses": [
         {
@@ -1906,11 +1906,11 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "904dd6fdda473d78cde2118435e7d9fab88fefe52b2ae6b40003d20c5d0c54b8"
+          "content": "b572d730bfaae34af4aa1939785a70d55f9e576cf8eb1ddb7a90c47491d752af"
         },
         {
           "alg": "SHA-384",
-          "content": "be2ceb926fdc226f0a3d48cc41444452f7b6b8fe9c3cc5443e6f664f201509441723a72b671a4bc684f784dffab0960f"
+          "content": "ca223c5c104af7bf6425046bae9903a0bb66ae7208b71c40415e9c29afef09e9da4a9ccd482e1c3fff5e03305f246f28"
         }
       ],
       "properties": [
@@ -1928,7 +1928,7 @@
       "type": "library",
       "bom-ref": "elements:drishti-linked-chips",
       "name": "drishti-linked-chips",
-      "version": "5.1.0",
+      "version": "5.3.0",
       "description": "Chip strip and panel badges of linked pages (a lazy part of drishti-linked)",
       "licenses": [
         {
@@ -1940,11 +1940,11 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "4d62708bfcaadf5bb25af6ce4d04debcf3cb5e76e5d6a8f387a822052cac0e98"
+          "content": "7a9abbc292a2d50867c99ce93c84e5779270af4470657406833e3ab7d6b87e58"
         },
         {
           "alg": "SHA-384",
-          "content": "9e6dd076ddea606a325ea516c0c17dd008664e98b687e8c4ae1eb2abebc4018ef0d6e0fc5ee7e1bc509118a311174824"
+          "content": "27fa10e2c091a8d45315df4ef298981bc0be0210a2dd203943c769a157fc674a047b17786f51ece8cc65582f0eaa90e0"
         }
       ],
       "properties": [
@@ -1962,7 +1962,7 @@
       "type": "library",
       "bom-ref": "elements:drishti-linked-live",
       "name": "drishti-linked-live",
-      "version": "5.1.0",
+      "version": "5.3.0",
       "description": "Live-delta adapter, incremental live chart, frame consumers and link state of linked pages (a lazy part of drishti-linked)",
       "licenses": [
         {
@@ -1974,11 +1974,11 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "b2510a8c10000c9914714905580adce3ff5ec1c1ce247ef30f73656154da305e"
+          "content": "0dcc49faf2550aad58d293c3f9e6eed4c85666b231840b8ea45ab3dadd20362d"
         },
         {
           "alg": "SHA-384",
-          "content": "e04d4f50b885dc6591a2ee14a5a5f914f0ef628a06221db9e9b9a6f8d248b3a538da488937d46000017f88ad86fa0db8"
+          "content": "216f2a94d66d547e6e7298a30e1291163f2640822b0bb0cab52ca7112ad5ef4e2467f9d01395594eeebcda08e46f67c4"
         }
       ],
       "properties": [
@@ -1996,7 +1996,7 @@
       "type": "library",
       "bom-ref": "elements:drishti-locale-hi",
       "name": "drishti-locale-hi",
-      "version": "5.1.0",
+      "version": "5.3.0",
       "description": "Hindi words for the libraries and the grid (a lazy library)",
       "licenses": [
         {
@@ -2008,11 +2008,11 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "c3290bc401cd00b4a1de58a7d983c3a6de781d02c270a4b3d185d998d06623e3"
+          "content": "e752a146ef30959e48a129f7a3a1e8a97dae99b0b3c29f9242e7ce51afe13e07"
         },
         {
           "alg": "SHA-384",
-          "content": "d73d4bffa45b5b127a0b3689193ff881f7a1b0e85da81b55469ef5b0c15893f2a48ce301cc0e5e4fce4666c021a5fb64"
+          "content": "c470aab90b1bec35205acb9af6c64dbfe1e58975570943884e7bdfe90de338ec8e2194cc92e4355f1415b029acaa8213"
         }
       ],
       "properties": [
@@ -2030,7 +2030,7 @@
       "type": "library",
       "bom-ref": "elements:drishti-maps",
       "name": "drishti-maps",
-      "version": "5.1.0",
+      "version": "5.3.0",
       "description": "Map projections, the world's regions, the shape loader and the map helper",
       "licenses": [
         {
@@ -2042,11 +2042,11 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "59219ff27a7f0980517681abe0280d49a12f640b5d9dd165b3740b1b24dac445"
+          "content": "651114d0863f710eff430403c0616d19e9de3a1720686614df365a73f504f1bf"
         },
         {
           "alg": "SHA-384",
-          "content": "5b2a966f7c8390875503413be1f0bfa02a6c636b010d27b303293162c9bc72d6fa552ef17854c15ddd4847d7af97c892"
+          "content": "eb4be8341d4cae5ff72b85db86cde7612ec5d993d6b0770a8685b964650510cb804031df3c49b3300a27b49c3b6d33c9"
         }
       ],
       "properties": [
@@ -2064,7 +2064,7 @@
       "type": "library",
       "bom-ref": "elements:drishti-math",
       "name": "drishti-math",
-      "version": "5.1.0",
+      "version": "5.3.0",
       "description": "Browser maths that mirrors the server's: statistics, distributions, time series, a worker runner and the preview marker",
       "licenses": [
         {
@@ -2076,11 +2076,11 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "e4e873694e617a3a94797d03357db8fd2525181b5c3c843dcfd2cb616156a8b9"
+          "content": "88bc3ede2900c4f4452a7e419a5d70655816ca1b5e8cdd9e51445aff790a8684"
         },
         {
           "alg": "SHA-384",
-          "content": "e95b711c3487cde7ae573f006c6a2736f37a32e64968320bf5262764e337080d37eb1390e23e7d922eb7e2af4611ac0a"
+          "content": "518de41873261c642f3b520102ec545d30274130da8d8347170b4a6c9dcdd4574ab21daf02dd13d649c5dc3bea82d017"
         }
       ],
       "properties": [
@@ -2098,7 +2098,7 @@
       "type": "library",
       "bom-ref": "elements:drishti-math-finance",
       "name": "drishti-math-finance",
-      "version": "5.1.0",
+      "version": "5.3.0",
       "description": "Preview VaR and expected shortfall, parametric forms and the year fraction, as the server defines them",
       "licenses": [
         {
@@ -2110,11 +2110,11 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "0be024e1347cc46075560215ef084201b9d0c9c160e7160699c7bcd1f24efbfd"
+          "content": "e04acbad38aa3b8c8e6d4555acf1a6297e6fa446f02d0965913c5619907fcfe5"
         },
         {
           "alg": "SHA-384",
-          "content": "fee533a73ee2ccb2303a079c126df728b574a9140e433a7ae90ed3c34e99f1609e1b847567536a7b00b1b10e65060051"
+          "content": "15ce15fab751967cb8af568593351fafb0e0a3617b1b6c4366f2fc96c7de0151189f36c1c4bade2c2dbee1cb57c90879"
         }
       ],
       "properties": [
@@ -2132,7 +2132,7 @@
       "type": "library",
       "bom-ref": "elements:drishti-modules",
       "name": "drishti-modules",
-      "version": "5.1.0",
+      "version": "5.3.0",
       "description": "Module switcher, My modules cards, admin tabs, drawer and node strip, first-run setup, the unavailable state",
       "licenses": [
         {
@@ -2144,11 +2144,11 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "cf65b2a66ad703c437cc1c61a72d2a9f8ab936e28e883895efe6f215f10474e5"
+          "content": "b399d8b8dc855cbd88bae8796497701da121a267a4b1e367778a42fc88dc3f22"
         },
         {
           "alg": "SHA-384",
-          "content": "f321ba1fd0443d43e35a398db69675d5802ed83a82c2bd3b35022d590ce9e5109a15b2e9be620b7cbb0f2eed442357fd"
+          "content": "499bb815494778efc389958e3213c757f7168c14bc120a0e136318e2fb68967689b1e28152385dd9cbeba8615513ba36"
         }
       ],
       "properties": [
@@ -2166,7 +2166,7 @@
       "type": "library",
       "bom-ref": "elements:drishti-resize",
       "name": "drishti-resize",
-      "version": "5.1.0",
+      "version": "5.3.0",
       "description": "Resize handles for panels and tables",
       "licenses": [
         {
@@ -2178,11 +2178,11 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "ace78d13991938e02ed87b8fb7e7651007eab91da45918e93cebcd0fbbd0120a"
+          "content": "aa974d530b8c5319b558057028759f01c326a27d3f3f63f28fdc2920626e6809"
         },
         {
           "alg": "SHA-384",
-          "content": "0a87c71ba785a7337c666a7d0aabfb9ea2ee2de752474804b30b85ddbf5870dbb3aa972f8dc766142b901ba6ee1850e5"
+          "content": "fa32942fb09b1d4fce38b9cc2407f1156bd1225428497026df4add08d769a77fa7dd81ddbdb31a7542a727e942f1f673"
         }
       ],
       "properties": [
@@ -2200,7 +2200,7 @@
       "type": "library",
       "bom-ref": "elements:drishti-sandbox",
       "name": "drishti-sandbox",
-      "version": "5.1.0",
+      "version": "5.3.0",
       "description": "Sandboxed generated panels: the host (DrishtiSandbox), the shared node builder (DrishtiNodes), the frame runtime and contract files",
       "licenses": [
         {
@@ -2212,11 +2212,11 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "b1bacd22770b783b80ac77f30338929466e8936ac64b0c1e6b977fc08d240bb2"
+          "content": "7f9020ceb4df9f79694cb58301f9fe93557414fce116d4358397307d806201e4"
         },
         {
           "alg": "SHA-384",
-          "content": "d3922a5de7853564edf8530019a5974cad5faf702256a54adbb005abfed28622e21d80a90b9526f30c0be9ffab1094b8"
+          "content": "6b898a82430716e13111f5f244363640c136032484e76a447bd87f21fdb9ac9ee512722d5a3dc6bc460c744d928b634f"
         }
       ],
       "properties": [
@@ -2234,7 +2234,7 @@
       "type": "library",
       "bom-ref": "elements:drishti-tables",
       "name": "drishti-tables",
-      "version": "5.1.0",
+      "version": "5.3.0",
       "description": "A page's own tables, sorted, filtered and selected, and the plain renderer",
       "licenses": [
         {
@@ -2246,11 +2246,11 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "915660745bee7084f32c245dd253c2de98d9d406037265d4a8fb2771ab445158"
+          "content": "5440770e37e14a13842a1d4c93320e55156d88fd261f8f074661bd32ab98ab86"
         },
         {
           "alg": "SHA-384",
-          "content": "eed3d7c83bb6ddc30c6f530c82201a08443d067abc6d2ac977219639ec83e924c119158ab2fae014ff4919711599fc75"
+          "content": "3fead3b4106defc775b586136bf852e1f61e0042d774b4e18385f0d3115a82d101df0092bbee070ab590ea2d8a0bfe8e"
         }
       ],
       "properties": [
@@ -2268,7 +2268,7 @@
       "type": "library",
       "bom-ref": "elements:drishti-tree-compare",
       "name": "drishti-tree-compare",
-      "version": "5.1.0",
+      "version": "5.3.0",
       "description": "Run compare: two aligned span waterfalls with change tones and deltas (a lazy part)",
       "licenses": [
         {
@@ -2280,11 +2280,11 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "8541b20838224aa6a07db93d505c66322466a14bfe61227de26dc4f2777c0c91"
+          "content": "aee487c6e9adc029a4920a0425b4c00c3a35c7d2a366603926a826bba22f8826"
         },
         {
           "alg": "SHA-384",
-          "content": "ffed5a79e9cc4d00fae2c7715cfefa4c6566566915f3fcb0579c5c4b85d087eeb794c1c8ccd891d1505982b79d642087"
+          "content": "e252fd4a15e4e659e19290c0617edb2f8e0b8dcba1d1aa3e42f2c50ddab7832c785f1cf4625c1d274154e9ec9dbfc85e"
         }
       ],
       "properties": [
@@ -2302,7 +2302,7 @@
       "type": "library",
       "bom-ref": "elements:drishti-tree-core",
       "name": "drishti-tree-core",
-      "version": "5.1.0",
+      "version": "5.3.0",
       "description": "Hierarchies as an org chart, a sunburst or an icicle, with measures, an edit mode and the outline of an authoring screen",
       "licenses": [
         {
@@ -2314,11 +2314,11 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "52e242a276fec91dafdba2be98747524463fa36e72a6a32c0bc14d2e122a3ac8"
+          "content": "822df6a8c274940c7a9d931b59b31e0bdebf12034f8ac600a2a83a24b070b016"
         },
         {
           "alg": "SHA-384",
-          "content": "33c5a3645be129e413b152ba4e30b2a186b0d3c0550b19a512f35187f39ab8d73febe4c24828d9293cd602963fe33f5e"
+          "content": "40a2892f8423d8548991d339b742b28baf5c73f1b6681cdf553d3a8528d26aef6ee6f2192f2718ea7a3d9750022324f5"
         }
       ],
       "properties": [
@@ -2344,7 +2344,7 @@
       "type": "library",
       "bom-ref": "elements:drishti-tree-decomposition",
       "name": "drishti-tree-decomposition",
-      "version": "5.1.0",
+      "version": "5.3.0",
       "description": "The decomposition tree",
       "licenses": [
         {
@@ -2356,11 +2356,11 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "354160d6a9dda3a13c9624b07f6d21c3082dafa0ce33180069fd48317614c561"
+          "content": "b2b2ec1f79f6bdbc410deacf307d7af515a17a15a982275c870ff0f10e0216cd"
         },
         {
           "alg": "SHA-384",
-          "content": "f3897fba3349cc4304ea22b40eed91df61fa48822e2a115887abbfbd1c2f49c26b127945a6b68de494a904bfb1cdb264"
+          "content": "bc98e0d4a8e5685432779ec1cb3e986c2681616ec39cabad1990d8fcaa6f61b1f31d08fd23275eb191fe533536dfd75d"
         }
       ],
       "properties": [
@@ -2378,7 +2378,7 @@
       "type": "library",
       "bom-ref": "elements:drishti-tree-grid",
       "name": "drishti-tree-grid",
-      "version": "5.1.0",
+      "version": "5.3.0",
       "description": "The indented tree with measures, on the grid's tree data, and the table tree",
       "licenses": [
         {
@@ -2390,11 +2390,11 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "14bd3092500e736bd45289b6261eeb737f4794d89e9503d2edfe3262b82e0da9"
+          "content": "6bcdf63cb83ac5f6ff5aab764ba98894bb2f9d90722fa5fafeb598a8a21a5016"
         },
         {
           "alg": "SHA-384",
-          "content": "b9333d28aa9811f4e122d94a21d13ccc41c73bf46dd40e381274211ec3f71960a3559f62d23213139fe0526b24ce9c26"
+          "content": "fee4386a4c20b35721cc64065c9b68937f867d35eccc045884a4f63e75e70bf68be3155757026efc9be6e21afa14b3d3"
         }
       ],
       "properties": [
@@ -2412,7 +2412,7 @@
       "type": "library",
       "bom-ref": "elements:drishti-tree-sequence",
       "name": "drishti-tree-sequence",
-      "version": "5.1.0",
+      "version": "5.3.0",
       "description": "Sequence diagrams",
       "licenses": [
         {
@@ -2424,11 +2424,11 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "0e8380788dfeb50f9f5ba44e9563000bcb194fb8ffc02dc37a57eec71f9a4089"
+          "content": "d2cf0cfe20183d276e33b8039d67904401636b6fa56c53af0fc261a0a467b83f"
         },
         {
           "alg": "SHA-384",
-          "content": "5dd79b8446686d394bb14ea54e51a7652bf1b31495b82eb89f04b62031a4f300d190ab7ee2b2907d72476036f161de69"
+          "content": "a50dec472a9df6043f923586dd7e8d466de2d471a7127bf256e331ac5b69cb851b18491d5c0878d08bedc9aaf9ba88b8"
         }
       ],
       "properties": [
@@ -2454,7 +2454,7 @@
       "type": "library",
       "bom-ref": "elements:drishti-tree-spans",
       "name": "drishti-tree-spans",
-      "version": "5.1.0",
+      "version": "5.3.0",
       "description": "Spans: a trace, a Gantt chart and a timeline of one shared time axis",
       "licenses": [
         {
@@ -2466,11 +2466,11 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "e1e70d927e2d4600df942dbea814e006b390ded93f046bbf750f1208454882a0"
+          "content": "989540a03cbdd754277378fdb1424eab75b71dd44b17473ec52976b04a992c16"
         },
         {
           "alg": "SHA-384",
-          "content": "7737d080ab93ff4cab29c72086f5cc26f7e678e32167f54e41c8288015ccfde94b9ff352668f34d841a4cd51b76e2c41"
+          "content": "6515fea1f177e43fd984fb4bab215ed028bfc9712b4a61f595c1002604fa7f34f69b41b2f2f81df644eaf5c49acd099b"
         }
       ],
       "properties": [
@@ -2496,7 +2496,7 @@
       "type": "library",
       "bom-ref": "elements:drishti-values",
       "name": "drishti-values",
-      "version": "5.1.0",
+      "version": "5.3.0",
       "description": "Number and date formats, parsing, CSV, the filter model, chips, aggregation, restricted values, states, the as-of value",
       "licenses": [
         {
@@ -2508,11 +2508,11 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "2c22b73cc5bca9514a6c38623f5f7f4004a8492f0e54b1d81bbecc0e594b6dcb"
+          "content": "d88c135f48042bd996d3b8805624d9a801defaa90a5ce6238df64ec3bca05ac0"
         },
         {
           "alg": "SHA-384",
-          "content": "385a480424ac49cc39d18d77edd7a8ac1c2f795ad4f36fa0fd6473777e2312ed2b0c661cb15e1d26e8a17ec054d84dba"
+          "content": "6961be1b6729ae384e7fa07d77b5499fc0a81c8aac8fc32e57596b1d49be7418dedaffbf229caabf4582b286efe43a30"
         }
       ],
       "properties": [
@@ -2530,7 +2530,7 @@
       "type": "library",
       "bom-ref": "elements:drishti-views-board",
       "name": "drishti-views-board",
-      "version": "5.1.0",
+      "version": "5.3.0",
       "description": "Board: cards in columns and lanes",
       "licenses": [
         {
@@ -2542,11 +2542,11 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "dc8c9f28a751dc016f32da8109f527788ebe3e4099f09004031ff76c19a219f6"
+          "content": "aae4cc2ed48b12e07287144811032ddcfaa24a4bedf78a0a945f8e3fc0651c88"
         },
         {
           "alg": "SHA-384",
-          "content": "f2a3a71a2e1010c194744812194ba4359cb1604500629f16666b15632df2519045f6caecaa27f2ff744ecf6b7fa8f4dc"
+          "content": "19971a853dc3c3239f8826c7118b5ffb0de189d0ff21624f409d0829588da6dc990ec170b107e74e1091c68c3f46f05e"
         }
       ],
       "properties": [
@@ -2572,7 +2572,7 @@
       "type": "library",
       "bom-ref": "elements:drishti-views-core",
       "name": "drishti-views-core",
-      "version": "5.1.0",
+      "version": "5.3.0",
       "description": "The painter: paint, frames and states of panels, layout, cells, state, patches, controls, forms, datasets, live, <elements-view>, the registry of kinds",
       "licenses": [
         {
@@ -2584,11 +2584,11 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "4fb3ec04b8e43a8d2b7d044551d989dcbb3881d6b2a1c0b67d31f4246493c871"
+          "content": "b3381b0989ebbf63bd9e85e1b7afaeb77deac143c880380ec8d102f23c56fe9a"
         },
         {
           "alg": "SHA-384",
-          "content": "9aaacaf7fcacdbfaaae0ff99043a649d038df060e0d7ae11309e70a5ff8141d93caf03a477c69b8f82ce20628d0a6d20"
+          "content": "24edc415dc6bfa16ebd716dccb42cc01b618779d0149f30c6d0a07f56b073ee29fbd5c544978a51f57a1d4aa963e86b3"
         }
       ],
       "properties": [
@@ -2614,7 +2614,7 @@
       "type": "library",
       "bom-ref": "elements:drishti-views-dense",
       "name": "drishti-views-dense",
-      "version": "5.1.0",
+      "version": "5.3.0",
       "description": "Dense screens: tiles, a line or chips",
       "licenses": [
         {
@@ -2626,11 +2626,11 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "a97c14ef3c9c4a52b863fa3d3acc3020b4599b7e61eff9a0a5a3ed814e60dd61"
+          "content": "ae8c853994275e980c452f336d2db67d9e915c565bfd66c0726b85fbede465bb"
         },
         {
           "alg": "SHA-384",
-          "content": "f470d44e909bc5eb5ef192f5ed91ab076b863464d2d1e003e7c0da55952480a698a0a67b119fd316254b5c4d9447b97f"
+          "content": "df12a69e0b4838bec8ab8dcf318efdbb78da6522e9a0f9dc30e88153d554ffafa8f92a2034c88d9c513a85a0de408544"
         }
       ],
       "properties": [
@@ -2648,7 +2648,7 @@
       "type": "library",
       "bom-ref": "elements:drishti-views-drag",
       "name": "drishti-views-drag",
-      "version": "5.1.0",
+      "version": "5.3.0",
       "description": "Drag layer of the painted view (move, reorder, drop, Move to…)",
       "licenses": [
         {
@@ -2660,11 +2660,11 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "eb32419d854af1d8d9d011cfe9b9da9ee18f4c1fe31368d3427bc791c4e1411e"
+          "content": "f7aac9f6d77e00f32dc1f64fc755a64a2356c8ec50aa764672a8f231e28b3f26"
         },
         {
           "alg": "SHA-384",
-          "content": "3cd4c3d782c2b56a8ffd04ca64ffcc4c97365e3aaa036f8721c6d9245feed5bec29c15fd87d98a9895401675a5f0616c"
+          "content": "4d6135360ed827a235ba401654e23bae8e4052b140903801d5b720669fc8c4ed59e53d1806dfd720df5b918592395f3a"
         }
       ],
       "properties": [
@@ -2682,7 +2682,7 @@
       "type": "library",
       "bom-ref": "elements:drishti-views-kinds",
       "name": "drishti-views-kinds",
-      "version": "5.1.0",
+      "version": "5.3.0",
       "description": "The standard kinds: tables, charts, tabs, data kinds, page kinds",
       "licenses": [
         {
@@ -2694,11 +2694,11 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "4c2f1c527a5488267cde4cdb21bcf4e47186e5bb96b6f96f53191a06c07411a7"
+          "content": "79864da6e77a008c4162046c287dbc4226e9fa452dfe755bc65993fbaa5b45ce"
         },
         {
           "alg": "SHA-384",
-          "content": "a949b326d82b2fa46a4cfe6f56e90fda8583b99de53edf9b1cbb45a6dc9a13ea2f2eb1f1b9722c172407f70051b743c6"
+          "content": "85867e30e2ecd88ace93cfa5a93c185222175099f68f527828c6c908b24d478a9fcc83891f919856f67044f8360fa9fe"
         }
       ],
       "properties": [
@@ -2716,7 +2716,7 @@
       "type": "library",
       "bom-ref": "elements:drishti-views-makers",
       "name": "drishti-views-makers",
-      "version": "5.1.0",
+      "version": "5.3.0",
       "description": "Makers: drill and the painters of the dataset and flow kinds",
       "licenses": [
         {
@@ -2728,11 +2728,11 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "3a7314587e599ecc0a544869f5b199ca44c2ffd1e0f6c55d8a08eed524493dfd"
+          "content": "3cd7ff9bb91048c5cde9a5f4982949d516960a46fab524de993f3e38bd938598"
         },
         {
           "alg": "SHA-384",
-          "content": "e37b702814e7bfef95ab43f5199fa4ad8d7a5c0341a389f14e14a400c7de42ed7eaf08235ebeeca02dd7e7c213b797db"
+          "content": "2e19891888ad4e260d2d5b5c60a10ea8422ba79d722212e33994ae1cc17d0874ea903796a03f411822a14edbcc1d1f75"
         }
       ],
       "properties": [
@@ -2750,7 +2750,7 @@
       "type": "library",
       "bom-ref": "elements:drishti-views-overlays",
       "name": "drishti-views-overlays",
-      "version": "5.1.0",
+      "version": "5.3.0",
       "description": "Overlays: dialogs, drawers, the form answer, menus",
       "licenses": [
         {
@@ -2762,11 +2762,11 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "7a2fc1f4fa0c21ddd6cf42800bf90d5d2b13d7ea52fcd1fe122a95eea3a1ef5f"
+          "content": "04d3275ba4dca145a98a0ccb7c0939191d4c151e2e10c3a190f2d9c45dca70e8"
         },
         {
           "alg": "SHA-384",
-          "content": "8decb24f4df787d82c4ede7631340354705c9e70affe42bde840971133249b684c12df43931866991591e67acbb56075"
+          "content": "d928585a18f157eeb643a8be4a50dfa7a56c927e7a08195cc7bc442bf340935a23bd805bfa49349976686a82cb7b5535"
         }
       ],
       "properties": [
@@ -2784,7 +2784,7 @@
       "type": "library",
       "bom-ref": "elements:drishti-views-pages",
       "name": "drishti-views-pages",
-      "version": "5.1.0",
+      "version": "5.3.0",
       "description": "Page kinds: group, prose, image, alert, row actions and the submit bar",
       "licenses": [
         {
@@ -2796,11 +2796,11 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "042ddc06655c565dc545fde9f93f4a574585f7231b4ffb0c0eca24696b1dc9df"
+          "content": "b10843522b2e5cfce8deea282c2519395aff0fbf81b524539744408707d7d41b"
         },
         {
           "alg": "SHA-384",
-          "content": "0a8fdc447e9fc3e57645c497d7230f5fcba9e0360dcb07c7ee1383e95b1ef9625196d194d5034c95daf4ffc82a512b2f"
+          "content": "58328abf6fd307dd39897677d9a2862fc98e2cce73ead4bed5a808408de856168f552138d6d411cc8ceecfcbea8bcb9d"
         }
       ],
       "properties": [
@@ -2818,7 +2818,7 @@
       "type": "library",
       "bom-ref": "elements:drishti-views-shell",
       "name": "drishti-views-shell",
-      "version": "5.1.0",
+      "version": "5.3.0",
       "description": "The page chrome: the Shell and <elements-shell>",
       "licenses": [
         {
@@ -2830,11 +2830,11 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "8d3b145ce53060920aed54015c14a6114892d0f719c988ec81ff9057923caa47"
+          "content": "801a34a452f50a0034e7293d363fa24c039301f97f6e3e90067d2326506b78ee"
         },
         {
           "alg": "SHA-384",
-          "content": "88ec28e1a773baf233aeaae2fe69e20c9dba940270b40ea890635cccbf34a611e777f10a7ecfde90bb65bfedbe4fdae8"
+          "content": "e1e0a0d05906f3b061c4be420d6193cc7f2e11894b72db5761534d5f03b28ac6a15e71d97136a88a679ae9f9a90582cb"
         }
       ],
       "properties": [
@@ -2860,7 +2860,7 @@
       "type": "library",
       "bom-ref": "elements:drishti-views-spec",
       "name": "drishti-views-spec",
-      "version": "5.1.0",
+      "version": "5.3.0",
       "description": "The contract of views: schema, validator and builders (no DOM)",
       "licenses": [
         {
@@ -2872,11 +2872,11 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "b15064b27bef2deb98371695f6bdacf2f98bcba150f0c8d2e7e5637f7811cfaa"
+          "content": "aaef317d22ac0dffed8ebf60694cc971773738b3454ac6abba286c145ee66050"
         },
         {
           "alg": "SHA-384",
-          "content": "49ab2eb7855d181e96eb8330898a05676db9629e0a9ab3091a2fd519358bd88c62c0f19bc6b5d9e05d5404acde564bd8"
+          "content": "bb6eada904c88af8daf44bc8c279782c2defac7dc4e3263d3b3e97e1bc73c859aaf4846c5db4a599536e06e0823796d0"
         }
       ],
       "properties": [
@@ -2894,7 +2894,7 @@
       "type": "library",
       "bom-ref": "elements:drishti-views-tabletools",
       "name": "drishti-views-tabletools",
-      "version": "5.1.0",
+      "version": "5.3.0",
       "description": "Table tools: the table as a tree, the column menu, the pivot",
       "licenses": [
         {
@@ -2906,11 +2906,11 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "6692fe9576fdfa0cfbdd26dcff3121a1c85701ff6d44dec142cacb1b41e8edb6"
+          "content": "7c04bd7c4b8e60b307a4dc885c6dc28ad58f5ab01522c7b0aaf589c7de311449"
         },
         {
           "alg": "SHA-384",
-          "content": "43852810a71841135b7065f50dbc23e0d476f4fdb9f8c73d0b0a3063fd5789db55c2c09d443f2d554ec06d87f102aff0"
+          "content": "15e01d10f8a8c7ee95b930f48ccf495286a1c115116585610525fd2642d3db576048fb9af287253e3bf89002a2547cfd"
         }
       ],
       "properties": [
@@ -2928,7 +2928,7 @@
       "type": "library",
       "bom-ref": "elements:drishti-views-threads",
       "name": "drishti-views-threads",
-      "version": "5.1.0",
+      "version": "5.3.0",
       "description": "Threads: a discussion over a dataset",
       "licenses": [
         {
@@ -2940,11 +2940,11 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "506a5e1fc570fed9dcc2e86d3897cdaabb43edcc9489edd4ca1a9231450a3c3a"
+          "content": "d3ebeebc8dfbf983956b1a01b6167f59397a3b54f9a357591803db90efe11d22"
         },
         {
           "alg": "SHA-384",
-          "content": "28c66f3c3bb09b7668b10dc0eb3af120290db931da71dbd677f95853f10ae5b409fdbd7b6397df6bdecdf94b113b5b63"
+          "content": "800b1b8e24b3d656c93446da9762b48458fe2d0ba63cee8e18a93fd8ccb03ee7c64c5d994f6eff068182fe2b67341b3c"
         }
       ],
       "properties": [
@@ -2970,7 +2970,7 @@
       "type": "library",
       "bom-ref": "elements:drishti-visual",
       "name": "drishti-visual",
-      "version": "5.1.0",
+      "version": "5.3.0",
       "description": "Tone and ramp colours, sparkline, Explain's drawing, the figure tile",
       "licenses": [
         {
@@ -2982,11 +2982,11 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "2fd30e584c21bb4932654fefa261779fb077c6304c2d756b41b0e5d16ab4567c"
+          "content": "b45b0aa53550e36393acb67558c368c0c57f0f5469ceb1b8d5c32bf9130df5c8"
         },
         {
           "alg": "SHA-384",
-          "content": "6d8c2803d9bd807595bb9a90575d16c74cadeca1fde07c155b8f28a19498aee22153fbbf48a64a85ed63d10bfec033e7"
+          "content": "6908fb32cbe62d01101fdb052f8682b46155142b5df1894845c59e4a1406fedcce358f974b7a59a12d35e63ffdec522e"
         }
       ],
       "properties": [

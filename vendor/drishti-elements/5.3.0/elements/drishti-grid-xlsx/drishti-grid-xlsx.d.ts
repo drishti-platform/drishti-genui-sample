@@ -13,7 +13,7 @@
  *
  * See the LICENSE file in the root of this repository.
  */
-/* drishti-grid-xlsx 5.1.0: TypeScript declarations, generated from the typed JSDoc by tools/elements/dts.py. */
+/* drishti-grid-xlsx 5.3.0: TypeScript declarations, generated from the typed JSDoc by tools/elements/dts.py. */
 export type ExportTable = import('../drishti-values/drishti-values').ExportTable;
 /** CRC-32 of bytes (the zip's checksum). */
 export declare function crc32(b: Uint8Array): number;

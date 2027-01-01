@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.7.0 (unreleased)
+## 1.7.0 (2027-01-01)
 
 - **Drishti Elements 5.1.0 and the current Rachana vendored.** `vendor/` carries the new release tree, one-file pack, Rachana bundles, libraries and GenUI kit.
 - **Sutras are written at language level 1.9**, the newest released level when this sample was cut. The bundled Rachana also reads the levels up to 1.12.

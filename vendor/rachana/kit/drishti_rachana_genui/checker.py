@@ -171,7 +171,7 @@ def _strings(v: Any, path: str):
 # dotted kind (bi.report) to a module: a generated Sutra uses none of them (RGK-134).
 CORE_KINDS = frozenset((
     "alert area board bullet candlestick chart flow form gauge graph grid group hbar histogram image kv ladder line live map markdown "
-    "metric pivot prose scatter sequence spans status surface table tabs thread timeline tree treemap waterfall").split())
+    "metric pivot progress prose scatter sequence spans status surface table tabs thread timeline tree treemap waterfall").split())
 
 
 def _effect_lists(node: Any, path: str):
@@ -252,7 +252,7 @@ def link_check(doc: Any, probs: "_Problems", app_routes: bool = False) -> None:
                 walk(v, here)
         elif isinstance(node, list):
             for i, x in enumerate(node):
-                walk(x, f"{path}/{i}", path.endswith("/panels"))
+                walk(x, f"{path}/{i}", path.endswith("/panels") or path == "/controls")   # a panel or a page control has its own kind and id
         elif isinstance(node, str):
             if _LINK_CALL.search(node):
                 probs.add("RGK-135", f"link(...) writes a link and its kind by hand; {fix}", path)

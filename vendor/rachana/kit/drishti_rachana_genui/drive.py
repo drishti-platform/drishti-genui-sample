@@ -94,6 +94,7 @@ class Session:
         self.event: Dict[str, Any] = {}
         self.writes = 0
         self.unknown: set = set()                          # states ("app.state.<n>") and controls set from an expression the runner cannot read
+        self.unread_click = False                          # the last click was on rows of an expression the runner cannot read
 
     # ---- the page and its panels -------------------------------------------------------------------------------------
     def root(self) -> dict:
@@ -149,13 +150,41 @@ class Session:
             return float(e) if "." in e else int(e)
         if e in ("true", "false"):
             return e == "true"
+        if e == "[]":                                    # the empty list, a literal: no other list expression is read
+            return []
         return Unread(e)
 
     # ---- effects -----------------------------------------------------------------------------------------------------
+    def truth(self, expr: Any) -> Any:
+        """An effect's ``when:`` as far as the runner reads it: a comparison ``a == b`` or ``a != b`` of two values it reads (``null`` is
+        empty), or one value it reads; anything else is :class:`Unread`."""
+        if isinstance(expr, bool):
+            return expr
+        e = str(expr).strip()
+        m = re.fullmatch(r"(.+?)\s*(==|!=)\s*(.+)", e)
+        if m:
+            a, b = (None if x.strip() == "null" else self.value(x.strip()) for x in (m.group(1), m.group(3)))
+            if isinstance(a, Unread) or isinstance(b, Unread):
+                return Unread(e)
+            same = (a in (None, "")) and (b in (None, "")) or a == b
+            return same if m.group(2) == "==" else not same
+        v = self.value(e)
+        return v if isinstance(v, Unread) else bool(v)
+
     def effects(self, lst: Any, notes: List[str]) -> None:
         for e in lst if isinstance(lst, list) else []:
             if not isinstance(e, dict):
                 continue
+            if "when" in e:
+                t = self.truth(e["when"])
+                if isinstance(t, Unread):                        # never a guess: what the effect would do is not judged
+                    notes.append(f"not judged: an effect's when the runner cannot read ({str(t)[:60]})")
+                    if "host" in e:
+                        self.outcome = UNREAD
+                        return
+                    continue
+                if not t:
+                    continue
             if "go" in e:
                 self.go(str(e["go"]), {k: self.value(v) for k, v in (e.get("args") or {}).items()}, notes)
             elif "set" in e:
@@ -270,6 +299,12 @@ class Session:
             return False
         rows = self.rows_of(p)
         n = int(v.get("row", 1))
+        self.unread_click = False
+        ref = p.get("rows") or p.get("data")
+        if not rows and isinstance(ref, str) and not re.fullmatch(r"\$\.[A-Za-z_][A-Za-z0-9_]*", ref.strip()):
+            self.unread_click, self.row = True, None       # never a guess: what the click does is not judged
+            notes.append(f"not judged: the rows of panel {p.get('id')} are an expression the runner cannot read ({ref[:60]})")
+            return True
         if n > len(rows):
             notes.append(f"row {n}: the panel has {len(rows)} synthetic rows")
             return False
@@ -346,7 +381,8 @@ class Session:
                             self.row = rows[0] if rows else {}
                         self.effects(a.get("do") or [], notes)
                         return True
-        for a in self.root().get("actions") or []:
+        page = self.root().get("page")
+        for a in [*(self.root().get("actions") or []), *((page.get("tools") or []) if isinstance(page, dict) else [])]:
             if isinstance(a, dict) and str(a.get("label")) == label:
                 self.effects(a.get("do") or [], notes)
                 return True
@@ -362,6 +398,8 @@ class Session:
         return out
 
     def _judge(self, k: str, want: Any):
+        if k in ("overlay", "state") and self.unread_click:
+            return "not-judged", "the click was on rows the runner cannot read"
         if k == "page":
             return ("pass" if self.page == want else "fail"), ("" if self.page == want else f"the page is {self.page}")
         if k == "panel":
@@ -370,6 +408,8 @@ class Session:
             return "not-judged", "the write's inputs hold an expression the runner cannot read"
         if k == "outcome":
             return ("pass" if self.outcome == want else "fail"), ("" if self.outcome == want else f"the outcome is {self.outcome}")
+        if k == "dryRun" and self.outcome == UNREAD:
+            return "not-judged", "nothing was sent"
         if k == "dryRun":
             return "pass", "every write of a driven session is a dry run"
         if k == "state":

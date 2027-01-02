@@ -16,4 +16,9 @@ def latest() -> str:
     return str(json.loads(VERSIONS.read_text(encoding="utf-8"))["rachana"]["language_level"])
 
 
+def order(level) -> tuple[int, ...]:
+    """A level as its numbers, so that levels compare as versions: 1.9 is older than 1.12."""
+    return tuple(int(n) for n in str(level or 0).split("."))
+
+
 LATEST = latest()

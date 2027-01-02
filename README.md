@@ -23,7 +23,7 @@ again. A click on a bar sets a control the same way (cross-filtering). Rows neve
 
 ## Version 1.7.0
 
-The sample of Drishti s15: it vendors Drishti Elements 5.1.0 and Rachana (`vendor/VERSIONS.json` names each), and writes its Sutras at language level 1.9.
+The sample of Drishti s15: it vendors Drishti Elements 5.3.0 and Rachana (`vendor/VERSIONS.json` names each), and writes its Sutras at language level 1.9.
 
 ## Run
 

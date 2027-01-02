@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.8.0 (unreleased)
+## 1.8.0 (2027-01-02)
 
 - **Drishti Elements 5.3 and Rachana 1.13.0 vendored** (`vendor/VERSIONS.json` names the commits): the new release tree, one-file pack,
   Rachana bundles, libraries and GenUI kit. The bundled Rachana reads the levels up to 1.13; the Sutras stay at level 1.9.

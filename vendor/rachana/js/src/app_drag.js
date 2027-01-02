@@ -38,9 +38,32 @@ export function datasetRows(vm, name) {
   return (Array.isArray(ds.values) ? ds.values : []).map((v) => (Array.isArray(v) ? Object.fromEntries(names.map((n, i) => [n, v[i]])) : v)).filter(isObj);
 }
 
+/** The field of a table's or ladder's row that the compiler writes as the row's key (Row.key, contract 1.13). */
+export const ROW_KEY = 'key';
+
+/** @private a table or ladder whose rows carry the compiler's key (Row.key: written only where a move, a reorder or an each: needs it) */
+function keyedRows(panel) {
+  const d = isObj(panel) && isObj(panel.data) ? panel.data : {};
+  return ['table', 'ladder'].includes(panel && panel.kind) && !d.dataset && Array.isArray(d.rows) && d.rows.some((r) => isObj(r) && r.key !== undefined && r.key !== null);
+}
+
 /**
- * The field that names a row of a panel (pure; SPEC 2.21.9): the panel's `rowKey`, its data's `rowKey`, its form's `key`, else the one
- * field of the `data:` entry's key (Dataset.key) its rows read; null when there is none (a selection or a move of it is then refused).
+ * The rows a panel's moves are read over (pure): its dataset's records, or a table's or ladder's own rows when they carry the compiler's key
+ * (the top-level rows, each with its `key`); empty when there are none.
+ * @param {Object} panel a PanelView
+ * @param {Object} [vm] the ViewModel (its datasets)
+ */
+export function panelRows(panel, vm) {
+  if (!isObj(panel)) return [];
+  const d = isObj(panel.data) ? panel.data : {};
+  if (typeof d.dataset === 'string') return datasetRows(vm, d.dataset);
+  return keyedRows(panel) ? d.rows.filter(isObj) : [];
+}
+
+/**
+ * The field that names a row of a panel (pure; SPEC 2.21.9): the panel's `rowKey`, its data's `rowKey`, its form's `key`, the one
+ * field of the `data:` entry's key (Dataset.key) its rows read, else a table's or ladder's row key the compiler writes ({@link ROW_KEY});
+ * null when there is none (a selection or a move of it is then refused).
  * @param {Object} panel a PanelView
  * @param {Object} [vm] the ViewModel (its datasets)
  */
@@ -51,7 +74,8 @@ export function rowKeyOf(panel, vm) {
   if (typeof d.rowKey === 'string' && d.rowKey) return d.rowKey;
   if (isObj(panel.form) && panel.form.key) return text(panel.form.key);
   const ds = isObj(vm) && isObj(vm.datasets) && typeof d.dataset === 'string' ? vm.datasets[d.dataset] : null;
-  return isObj(ds) && Array.isArray(ds.key) && ds.key.length === 1 && typeof ds.key[0] === 'string' ? ds.key[0] : null;
+  if (isObj(ds) && Array.isArray(ds.key) && ds.key.length === 1 && typeof ds.key[0] === 'string') return ds.key[0];
+  return keyedRows(panel) ? ROW_KEY : null;
 }
 
 /**
@@ -191,14 +215,15 @@ export class Moves {
   /** Whether a row has a move travelling (a second move of it waits). */
   busy(panel, key) { const m = this.items.get(Moves.id(panel, key)); return !!m && m.state === 'pending'; }
 
-  /** A move started: drawn at its target from now on. */
-  start(panel, trigger, event) { this.items.set(Moves.id(panel, event.key), { panel: text(panel), key: text(event.key), trigger, event: Object.assign({}, event), state: 'pending' }); }
+  /** A move started: drawn at its target from now on, unless the panel painter's drag layer raised it and draws it itself (`layered`). */
+  start(panel, trigger, event, layered) { this.items.set(Moves.id(panel, event.key), { panel: text(panel), key: text(event.key), trigger, event: Object.assign({}, event), state: 'pending', layered: layered === true }); }
 
   /** The list ran: refused goes back with words; cancelled goes back quietly; otherwise it stays pending until the server's next bind. */
   ran(panel, key, refusal) {
     const id = Moves.id(panel, key), m = this.items.get(id);
     if (!m) return;
-    if (refusal && refusal.cancelled) { this.items.delete(id); return; }
+    // a layered move is over once the list ran: the painter's layer holds it at its target, or shows the refusal on the item
+    if (m.layered || (refusal && refusal.cancelled)) { this.items.delete(id); return; }
     if (refusal) { m.state = 'refused'; m.words = refusal.words; m.binds = 0; }
   }
 
@@ -223,7 +248,7 @@ export class Moves {
     const w = Object.assign({}, DRAG_WORDS, words || {});
     const out = JSON.parse(JSON.stringify(vm));
     const byPanel = new Map();
-    for (const m of this.items.values()) { const l = byPanel.get(m.panel) || []; l.push(m); byPanel.set(m.panel, l); }
+    for (const m of this.items.values()) { if (m.layered) continue; const l = byPanel.get(m.panel) || []; l.push(m); byPanel.set(m.panel, l); }
     for (const [id, list] of byPanel) {
       const p = findIn(out, id), spec = p ? dragOf(p, out) : null;
       if (!p) continue;
@@ -231,6 +256,10 @@ export class Moves {
         let rows = datasetRows(out, spec.dataset).map((r) => Object.assign({}, r));
         list.filter((m) => m.state === 'pending').forEach((m) => { rows = placed(spec, rows, m); });
         out.datasets[spec.dataset] = writeRows(out.datasets[spec.dataset], rows);
+      } else if (spec && spec.key === ROW_KEY && keyedRows(p)) {             // a table's or ladder's own keyed rows, drawn in place
+        let rows = p.data.rows.slice();
+        list.filter((m) => m.state === 'pending').forEach((m) => { rows = placed(spec, rows, m); });
+        p.data.rows = rows;
       }
       const pending = list.filter((m) => m.state === 'pending').map((m) => m.key);
       const notes = [];

@@ -1,12 +1,12 @@
 {
   "sample": "1.8.0",
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "rachana": {
     "repository": "drishti-rachana",
     "path_given": "drishti-rachana",
-    "commit": "46b2ee6eff5d3dd09d2f55955bd532c784dd8013",
-    "language_level": "1.12",
-    "python_package_version": "1.12.0"
+    "commit": "af12d22d182b0a5c811082ad28535f2a67d27398",
+    "language_level": "1.13",
+    "python_package_version": "1.13.0"
   },
   "elements": {
     "repository": "drishti-elements",
